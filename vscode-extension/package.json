@@ -38,26 +38,22 @@
         "icon": "$(refresh)"
       },
       {
-        "command": "termq.openWorktree",
-        "title": "Open Worktree in New Window",
+        "command": "termq.openTerminal",
+        "title": "Open Terminal (TermQ Config)",
         "category": "TermQ",
-        "icon": "$(folder-opened)"
+        "icon": "$(play)"
       },
       {
-        "command": "termq.openWorktreeHere",
-        "title": "Open Worktree in This Window",
-        "category": "TermQ"
-      },
-      {
-        "command": "termq.newTerminal",
-        "title": "New Terminal in Worktree",
+        "command": "termq.focusInTermQ",
+        "title": "Open in TermQ",
         "category": "TermQ",
         "icon": "$(terminal)"
       },
       {
-        "command": "termq.focusInTermQ",
-        "title": "Focus Card in TermQ",
-        "category": "TermQ"
+        "command": "termq.openWorktree",
+        "title": "Add Worktree Folder to Workspace",
+        "category": "TermQ",
+        "icon": "$(folder-opened)"
       },
       {
         "command": "termq.revealInFinder",
@@ -80,7 +76,7 @@
       ],
       "view/item/context": [
         {
-          "command": "termq.newTerminal",
+          "command": "termq.focusInTermQ",
           "when": "view == termq.board && viewItem == termqCard",
           "group": "inline@1"
         },
@@ -90,19 +86,14 @@
           "group": "inline@2"
         },
         {
-          "command": "termq.openWorktree",
+          "command": "termq.openTerminal",
           "when": "view == termq.board && viewItem == termqCard",
           "group": "1_open@1"
         },
         {
-          "command": "termq.openWorktreeHere",
+          "command": "termq.openWorktree",
           "when": "view == termq.board && viewItem == termqCard",
           "group": "1_open@2"
-        },
-        {
-          "command": "termq.newTerminal",
-          "when": "view == termq.board && viewItem == termqCard",
-          "group": "1_open@3"
         },
         {
           "command": "termq.focusInTermQ",
@@ -145,16 +136,16 @@
         "termq.clickAction": {
           "type": "string",
           "enum": [
+            "openTerminal",
             "focus",
             "openWorktree",
-            "newTerminal",
             "none"
           ],
-          "default": "focus",
+          "default": "openTerminal",
           "enumDescriptions": [
+            "Open a VS Code terminal using the card's TermQ configuration",
             "Bring TermQ to the front and select the card",
-            "Open the card's worktree in a new window",
-            "Open a terminal in the card's worktree",
+            "Add the card's worktree folder to this workspace",
             "Do nothing on click; use the context menu"
           ],
           "description": "What a single click on a card does. Every action is also on the right-click menu."

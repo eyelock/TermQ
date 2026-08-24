@@ -2,15 +2,15 @@ import * as fs from 'fs';
 import * as vscode from 'vscode';
 import { BOARD_FILENAME, resolveDataDirectory } from './boardLoader';
 import { BoardTreeProvider, CardNode } from './boardTree';
-import { copyPath, focusInTermQ, newTerminal, openWorktree, revealInFinder } from './cardActions';
+import { copyPath, focusInTermQ, openTerminal, openWorktree, revealInFinder } from './cardActions';
 
 const REFRESH_DEBOUNCE_MS = 150;
 
 /** Command bound to a plain single click, per the `termq.clickAction` setting. */
 const CLICK_COMMANDS: Record<string, string | undefined> = {
+  openTerminal: 'termq.openTerminal',
   focus: 'termq.focusInTermQ',
   openWorktree: 'termq.openWorktree',
-  newTerminal: 'termq.newTerminal',
   none: undefined,
 };
 
@@ -20,7 +20,7 @@ function settings() {
   return {
     profile,
     dataDirectory: resolveDataDirectory(profile, config.get<string>('dataDirectory', '')),
-    clickCommand: CLICK_COMMANDS[config.get<string>('clickAction', 'focus')],
+    clickCommand: CLICK_COMMANDS[config.get<string>('clickAction', 'openTerminal')],
   };
 }
 
@@ -122,9 +122,11 @@ export function activate(context: vscode.ExtensionContext): void {
     treeView,
     watcher,
     vscode.commands.registerCommand('termq.refresh', refresh),
-    vscode.commands.registerCommand('termq.openWorktree', onCard((n) => openWorktree(n.card, true))),
-    vscode.commands.registerCommand('termq.openWorktreeHere', onCard((n) => openWorktree(n.card, false))),
-    vscode.commands.registerCommand('termq.newTerminal', onCard((n) => newTerminal(n.card))),
+    vscode.commands.registerCommand('termq.openWorktree', onCard((n) => openWorktree(n.card))),
+    vscode.commands.registerCommand(
+      'termq.openTerminal',
+      onCard((n) => openTerminal(n.card, settings().profile))
+    ),
     vscode.commands.registerCommand('termq.focusInTermQ', onCard((n) => focusInTermQ(n.card, settings().profile))),
     vscode.commands.registerCommand('termq.revealInFinder', onCard((n) => revealInFinder(n.card))),
     vscode.commands.registerCommand('termq.copyPath', onCard((n) => void copyPath(n.card))),
