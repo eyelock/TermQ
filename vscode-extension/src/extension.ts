@@ -1,24 +1,36 @@
 import * as fs from 'fs';
 import * as vscode from 'vscode';
 import { BOARD_FILENAME, resolveDataDirectory } from './boardLoader';
-import { BoardTreeProvider } from './boardTree';
+import { BoardTreeProvider, CardNode } from './boardTree';
+import { copyPath, focusInTermQ, newTerminal, openWorktree, revealInFinder } from './cardActions';
 
 const REFRESH_DEBOUNCE_MS = 150;
 
-function currentDataDirectory(): string {
+/** Command bound to a plain single click, per the `termq.clickAction` setting. */
+const CLICK_COMMANDS: Record<string, string | undefined> = {
+  focus: 'termq.focusInTermQ',
+  openWorktree: 'termq.openWorktree',
+  newTerminal: 'termq.newTerminal',
+  none: undefined,
+};
+
+function settings() {
   const config = vscode.workspace.getConfiguration('termq');
-  return resolveDataDirectory(
-    config.get<string>('profile', 'production'),
-    config.get<string>('dataDirectory', '')
-  );
+  const profile = config.get<string>('profile', 'production');
+  return {
+    profile,
+    dataDirectory: resolveDataDirectory(profile, config.get<string>('dataDirectory', '')),
+    clickCommand: CLICK_COMMANDS[config.get<string>('clickAction', 'focus')],
+  };
 }
 
 /**
  * Watches the data *directory*, not board.json itself.
  *
  * TermQ writes atomically, which means write-temp-then-rename: the original
- * inode is replaced on every save. A watcher bound to the file would go deaf
- * after the first write, so the directory is the only reliable subject.
+ * inode is replaced on every save. A watcher bound to the file receives no
+ * events at all after the first replace, so the directory is the only reliable
+ * subject.
  */
 class BoardWatcher implements vscode.Disposable {
   private watcher: fs.FSWatcher | undefined;
@@ -41,7 +53,7 @@ class BoardWatcher implements vscode.Disposable {
     }
   }
 
-  /** A single board mutation can emit several events; collapse them. */
+  /** A single board mutation emits roughly two events; collapse them. */
   private scheduleRefresh(): void {
     if (this.timer) {
       clearTimeout(this.timer);
@@ -67,7 +79,8 @@ class BoardWatcher implements vscode.Disposable {
 }
 
 export function activate(context: vscode.ExtensionContext): void {
-  const provider = new BoardTreeProvider(currentDataDirectory());
+  const initial = settings();
+  const provider = new BoardTreeProvider(initial.dataDirectory, initial.clickCommand);
 
   const treeView = vscode.window.createTreeView('termq.board', { treeDataProvider: provider });
   const applyStatus = () => {
@@ -81,19 +94,47 @@ export function activate(context: vscode.ExtensionContext): void {
   };
 
   const watcher = new BoardWatcher(refresh);
-  watcher.watch(currentDataDirectory());
+  watcher.watch(initial.dataDirectory);
+
+  /**
+   * Tree items arrive as the command argument. Commands run from the palette
+   * have no argument, so fall back to the current selection.
+   */
+  const cardFrom = (node?: CardNode): CardNode | undefined => {
+    if (node instanceof CardNode) {
+      return node;
+    }
+    const selected = treeView.selection.find((item): item is CardNode => item instanceof CardNode);
+    if (!selected) {
+      void vscode.window.showInformationMessage('Select a TermQ card first.');
+    }
+    return selected;
+  };
+
+  const onCard = (run: (node: CardNode) => void) => (node?: CardNode) => {
+    const target = cardFrom(node);
+    if (target) {
+      run(target);
+    }
+  };
 
   context.subscriptions.push(
     treeView,
     watcher,
     vscode.commands.registerCommand('termq.refresh', refresh),
+    vscode.commands.registerCommand('termq.openWorktree', onCard((n) => openWorktree(n.card, true))),
+    vscode.commands.registerCommand('termq.openWorktreeHere', onCard((n) => openWorktree(n.card, false))),
+    vscode.commands.registerCommand('termq.newTerminal', onCard((n) => newTerminal(n.card))),
+    vscode.commands.registerCommand('termq.focusInTermQ', onCard((n) => focusInTermQ(n.card, settings().profile))),
+    vscode.commands.registerCommand('termq.revealInFinder', onCard((n) => revealInFinder(n.card))),
+    vscode.commands.registerCommand('termq.copyPath', onCard((n) => void copyPath(n.card))),
     vscode.workspace.onDidChangeConfiguration((event) => {
       if (!event.affectsConfiguration('termq')) {
         return;
       }
-      const directory = currentDataDirectory();
-      provider.setDataDirectory(directory);
-      watcher.watch(directory);
+      const next = settings();
+      provider.configure(next.dataDirectory, next.clickCommand);
+      watcher.watch(next.dataDirectory);
       applyStatus();
     })
   );

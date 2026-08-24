@@ -15,14 +15,17 @@ class ColumnNode extends vscode.TreeItem {
   }
 }
 
-class CardNode extends vscode.TreeItem {
-  constructor(readonly card: Card) {
+export class CardNode extends vscode.TreeItem {
+  constructor(readonly card: Card, clickCommand: string | undefined) {
     super(card.title, vscode.TreeItemCollapsibleState.None);
     this.id = `card:${card.id}`;
     this.contextValue = 'termqCard';
     this.iconPath = new vscode.ThemeIcon(card.isFavourite ? 'star-full' : 'terminal');
     this.description = card.badge || undefined;
     this.tooltip = buildTooltip(card);
+    if (clickCommand) {
+      this.command = { command: clickCommand, title: 'Open', arguments: [this] };
+    }
   }
 }
 
@@ -54,12 +57,13 @@ export class BoardTreeProvider implements vscode.TreeDataProvider<Node> {
 
   private result: LoadResult = { status: 'missing', path: '' };
 
-  constructor(private dataDirectory: string) {
+  constructor(private dataDirectory: string, private clickCommand: string | undefined) {
     this.reload();
   }
 
-  setDataDirectory(dataDirectory: string): void {
+  configure(dataDirectory: string, clickCommand: string | undefined): void {
     this.dataDirectory = dataDirectory;
+    this.clickCommand = clickCommand;
     this.refresh();
   }
 
@@ -96,7 +100,7 @@ export class BoardTreeProvider implements vscode.TreeDataProvider<Node> {
       return [];
     }
     if (element instanceof ColumnNode) {
-      return element.cards.map((card) => new CardNode(card));
+      return element.cards.map((card) => new CardNode(card, this.clickCommand));
     }
     return this.visibleColumns().map((column) => new ColumnNode(column, this.cardsIn(column)));
   }
