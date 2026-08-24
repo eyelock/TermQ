@@ -1,12 +1,22 @@
 import * as fs from 'fs';
 import * as vscode from 'vscode';
 import type { Card } from './types';
+import {
+  autorunEnabled,
+  cardEnvironment,
+  cardSecretKeys,
+  globalEnvironment,
+  resolveInitCommand,
+} from './termqConfig';
 
 /**
  * URL schemes from `AppProfile` in Sources/TermQShared/AppProfile.swift.
  * The production and debug apps register different schemes, so the profile
  * setting has to pick the right one or the URL reaches the wrong app.
  */
+/** Matches the delay TermQ leaves before typing the init command. */
+const INIT_COMMAND_DELAY_MS = 500;
+
 const PROFILE_URL_SCHEMES: Record<string, string> = {
   production: 'termq',
   debug: 'termqd',
@@ -34,27 +44,88 @@ function resolveDirectory(card: Card): string | undefined {
   return directory;
 }
 
-export function openWorktree(card: Card, newWindow: boolean): void {
+/**
+ * Add the card's worktree to the current window rather than opening another one.
+ *
+ * `vscode.openFolder` would replace the window's folder or spawn a new window;
+ * neither is wanted when the point is to collect several worktrees side by side.
+ * `updateWorkspaceFolders` appends instead, promoting a single-folder window to
+ * a multi-root workspace on the first add.
+ */
+export function openWorktree(card: Card): void {
   const directory = resolveDirectory(card);
   if (!directory) {
     return;
   }
-  void vscode.commands.executeCommand('vscode.openFolder', vscode.Uri.file(directory), {
-    forceNewWindow: newWindow,
-  });
+  const uri = vscode.Uri.file(directory);
+  const folders = vscode.workspace.workspaceFolders ?? [];
+
+  const existing = folders.find((folder) => folder.uri.fsPath === uri.fsPath);
+  if (existing) {
+    void vscode.commands.executeCommand('revealInExplorer', uri);
+    return;
+  }
+
+  const added = vscode.workspace.updateWorkspaceFolders(folders.length, null, { uri });
+  if (!added) {
+    void vscode.window.showErrorMessage(`Could not add ${directory} to this workspace.`);
+    return;
+  }
+  void vscode.commands.executeCommand('revealInExplorer', uri);
 }
 
-export function newTerminal(card: Card): void {
+/**
+ * Open a VS Code terminal configured the way TermQ would configure the card's
+ * own terminal: the card's login shell in its working directory, TermQ's global
+ * environment with the card's own variables layered on top, and the card's
+ * `initCommand` (typically `ynh run …`) typed in once the shell is up.
+ *
+ * Mirrors `TerminalSessionManager.startDirectProcess` + `runInitCommand`.
+ */
+export function openTerminal(card: Card, profile: string): void {
   const directory = resolveDirectory(card);
   if (!directory) {
     return;
   }
-  // A fresh shell in the card's directory. This is deliberately NOT the card's
-  // own session: TermQ's default `direct` backend owns its PTY inside the app,
-  // so there is nothing external to attach to. Only cards switched to a
-  // tmuxAttach/tmuxControl backend could ever be joined from here.
-  const terminal = vscode.window.createTerminal({ name: card.title, cwd: directory });
+
+  const globals = globalEnvironment(profile);
+  const env: Record<string, string> = { ...globals.values, ...cardEnvironment(card) };
+
+  const terminal = vscode.window.createTerminal({
+    name: card.title,
+    cwd: directory,
+    // TermQ execs the card's shell as a login shell; `-l` matches that so the
+    // same profile scripts run and PATH resolves the same way.
+    shellPath: card.shellPath?.trim() || undefined,
+    shellArgs: card.shellPath?.trim() ? ['-l'] : undefined,
+    env,
+  });
   terminal.show();
+
+  const initCommand = resolveInitCommand(card, autorunEnabled(profile));
+  if (initCommand) {
+    // The app waits before typing so the shell has finished starting; the same
+    // pause avoids racing a login shell's prompt here.
+    setTimeout(() => terminal.sendText(initCommand, true), INIT_COMMAND_DELAY_MS);
+  }
+
+  warnAboutSecrets(card, globals.secretKeys);
+}
+
+/**
+ * TermQ keeps secret environment variables encrypted under a Keychain-held key,
+ * so their values cannot be read from here and the terminal starts without
+ * them. Say so plainly — a harness that needs an API key will otherwise fail
+ * with no visible cause.
+ */
+function warnAboutSecrets(card: Card, globalSecretKeys: string[]): void {
+  const missing = [...globalSecretKeys, ...cardSecretKeys(card)];
+  if (missing.length === 0) {
+    return;
+  }
+  void vscode.window.showWarningMessage(
+    `Started without TermQ's secret variables (${missing.join(', ')}) — they are encrypted and only readable by TermQ itself.`
+  );
 }
 
 export function focusInTermQ(card: Card, profile: string): void {

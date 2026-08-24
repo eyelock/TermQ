@@ -22,6 +22,13 @@ export interface Column {
   color?: string;
 }
 
+export interface EnvironmentVariable {
+  id?: string;
+  key?: string;
+  value?: string;
+  isSecret?: boolean;
+}
+
 export interface Card {
   id: string;
   title: string;
@@ -34,6 +41,14 @@ export interface Card {
   badge?: string;
   llmPrompt?: string;
   llmNextAction?: string;
+
+  /** Login shell the app execs for this card, e.g. "/bin/zsh". */
+  shellPath?: string;
+  /** Command the app types into the shell once it is up, e.g. `ynh run …`. */
+  initCommand?: string;
+  /** Per-card gate on token substitution in `initCommand`. */
+  allowAutorun?: boolean;
+  environmentVariables?: EnvironmentVariable[];
 
   /**
    * Soft-delete marker. Non-null means the card is in the trash and must not

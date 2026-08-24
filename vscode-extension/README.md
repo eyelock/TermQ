@@ -22,25 +22,45 @@ this extension, and is fixed in `Sources/TermQ/URLHandler.swift`.
 
 ## What you can do with a card
 
-| Action | Notes |
-|---|---|
-| Open Worktree in New Window | Opens the card's `workingDirectory` as a folder |
-| Open Worktree in This Window | Same, replacing the current folder |
-| New Terminal in Worktree | VS Code terminal, cwd set to the worktree |
-| Focus Card in TermQ | Fires `<scheme>://focus?id=…` so the app selects that card |
-| Reveal in Finder / Copy Path | The usual |
+| Action | Icon | Notes |
+|---|---|---|
+| Open Terminal (TermQ Config) | — | A VS Code terminal set up the way TermQ sets up that card |
+| Open in TermQ | terminal | Brings the app forward and selects the card |
+| Add Worktree Folder to Workspace | folder | Adds the worktree to *this* window, not a new one |
+| Reveal in Finder / Copy Path | — | The usual |
 
-The first two and the terminal are on hover buttons; everything is on the
-right-click menu and in the command palette under **TermQ:**. A single click
-runs whichever action `termq.clickAction` names — Focus by default.
+A single click opens the terminal; change that with `termq.clickAction`. The two
+icons appear on hover, and everything is on the right-click menu and in the
+command palette under **TermQ:**.
 
-### "New Terminal" is not TermQ's terminal
+### The terminal matches TermQ's configuration
 
-It is a *fresh shell* in the same directory, not the card's session. TermQ's
-default `direct` backend owns its PTY inside the app process, so there is
-nothing for an outside process to attach to — and on a typical board every card
-is `direct`. Only cards deliberately switched to the `tmuxAttach` or
-`tmuxControl` backend produce a tmux session that something else could join.
+Mirrors `TerminalSessionManager.startDirectProcess` and `runInitCommand`:
+
+- the card's `shellPath` as a **login shell** (`-l`), as the app execs it
+- the card's `workingDirectory` as cwd
+- TermQ's global environment variables, with the card's own layered on top
+- the card's `initCommand` typed in once the shell is up — for a harness card
+  that is the `ynh run …` line, so the harness starts exactly as it would in TermQ
+
+`{{PROMPT}}`, `{{LLM_PROMPT}}`, `{{NEXT_ACTION}}` and `{{LLM_NEXT_ACTION}}` are
+substituted only when TermQ's global `enableTerminalAutorun` **and** the card's
+own `allowAutorun` both allow it, matching the app. Otherwise they are cleared,
+so a prompt you disabled cannot slip in through VS Code.
+
+**Secret environment variables cannot be forwarded.** TermQ encrypts them with a
+Keychain-held key and stores them outside UserDefaults, so only TermQ itself can
+read them. The terminal starts without them and says which ones are missing — it
+matters, because a harness needing `ANTHROPIC_API_KEY` will fail with no other
+clue. Put such values in your shell profile if you need them here.
+
+### Adding folders, not replacing them
+
+The folder action calls `updateWorkspaceFolders`, appending the worktree to the
+current window and promoting it to a multi-root workspace on the first add.
+`vscode.openFolder` would have replaced the window or spawned a new one, which
+defeats collecting several worktrees side by side. A folder already present is
+revealed rather than added twice.
 
 ## Settings
 
@@ -48,7 +68,7 @@ is `direct`. Only cards deliberately switched to the `tmuxAttach` or
 |---|---|---|
 | `termq.profile` | `production` | `production` reads `~/Library/Application Support/TermQ`, `debug` reads `.../TermQ-Debug` |
 | `termq.dataDirectory` | *(empty)* | Absolute path override; wins over `termq.profile` |
-| `termq.clickAction` | `focus` | What a single click does: `focus`, `openWorktree`, `newTerminal`, `none` |
+| `termq.clickAction` | `openTerminal` | What a single click does: `openTerminal`, `focus`, `openWorktree`, `none` |
 
 Profile matters more than it looks. A debug build of TermQ writes to an entirely
 separate directory, and pointing at the wrong one shows a stale board with no
