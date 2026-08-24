@@ -1,0 +1,84 @@
+{
+  "name": "termq-vscode",
+  "displayName": "TermQ",
+  "description": "View your TermQ board from inside VS Code.",
+  "version": "0.1.0",
+  "publisher": "eyelock",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.84.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "termq",
+          "title": "TermQ",
+          "icon": "resources/termq.svg"
+        }
+      ]
+    },
+    "views": {
+      "termq": [
+        {
+          "id": "termq.board",
+          "name": "Board"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "termq.refresh",
+        "title": "Refresh Board",
+        "category": "TermQ",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "termq.refresh",
+          "when": "view == termq.board",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "TermQ",
+      "properties": {
+        "termq.profile": {
+          "type": "string",
+          "enum": [
+            "production",
+            "debug"
+          ],
+          "default": "production",
+          "enumDescriptions": [
+            "Read ~/Library/Application Support/TermQ",
+            "Read ~/Library/Application Support/TermQ-Debug"
+          ],
+          "description": "Which TermQ app profile's data directory to read. A debug build of TermQ writes to a separate directory."
+        },
+        "termq.dataDirectory": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path override for the TermQ data directory. When set, this wins over termq.profile."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.84.0",
+    "typescript": "^5.4.0"
+  }
+}
