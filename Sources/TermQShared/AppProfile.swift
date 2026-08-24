@@ -99,6 +99,18 @@ public enum AppProfile {
         Debug.bundleIdentifier,
     ]
 
+    /// Every URL scheme a TermQ build may register.
+    ///
+    /// The two builds register different schemes (`Config/Info-Debug.plist` vs
+    /// `Info.plist.template`), and macOS only routes a URL to the app that
+    /// registered its scheme. Handlers should accept any of these rather than
+    /// hard-coding one, or the build whose scheme is not hard-coded silently
+    /// ignores every incoming URL.
+    public static let allURLSchemes: [String] = [
+        Production.urlScheme,
+        Debug.urlScheme,
+    ]
+
     /// Runtime profile selector — Sendable, injectable for tests.
     ///
     /// Where the compile-time `AppProfile.Current` is fixed at build time, `Variant` lets

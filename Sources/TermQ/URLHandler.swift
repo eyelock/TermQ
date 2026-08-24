@@ -40,7 +40,10 @@ class URLHandler: ObservableObject {
     }
 
     func handleURL(_ url: URL) {
-        guard url.scheme == "termq" else { return }
+        // Accept every scheme a TermQ build registers. Hard-coding "termq" made
+        // the debug build ignore its own `termqd://` URLs, which silently broke
+        // the CLI and MCP server against it.
+        guard let scheme = url.scheme, AppProfile.allURLSchemes.contains(scheme) else { return }
 
         let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
         let queryItems = components?.queryItems ?? []
