@@ -1,7 +1,8 @@
 import * as fs from 'fs';
 import * as vscode from 'vscode';
 import { BOARD_FILENAME, resolveDataDirectory } from './boardLoader';
-import { BoardTreeProvider, CardNode } from './boardTree';
+import { BoardDragAndDrop, BoardTreeProvider, CardNode } from './boardTree';
+import { BoardMutations } from './boardMutations';
 import { copyPath, focusInTermQ, openTerminal, openWorktree, revealInFinder } from './cardActions';
 import { pickCard, RecentCards } from './cardPicker';
 import { isPending, PendingStatusBar, pendingOrder } from './pendingStatus';
@@ -103,7 +104,14 @@ export function activate(context: vscode.ExtensionContext): void {
   const repoCommands = new RepoCommands(currentProfile, currentAppPath, output, context.globalState);
   const mcpProvider = new TermQMcpProvider(currentProfile, currentAppPath);
 
-  const treeView = vscode.window.createTreeView('termq.board', { treeDataProvider: provider });
+  const mutations = new BoardMutations(() => settings().profile, () => settings().appPath);
+
+  const treeView = vscode.window.createTreeView('termq.board', {
+    treeDataProvider: provider,
+    dragAndDropController: new BoardDragAndDrop(provider, mutations),
+    // Lets a drag carry several cards at once.
+    canSelectMany: true,
+  });
   const applyStatus = () => {
     treeView.message = provider.statusMessage;
   };
@@ -161,6 +169,35 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('termq.focusInTermQ', onCard((n) => focusInTermQ(n.card, settings().profile))),
     vscode.commands.registerCommand('termq.revealInFinder', onCard((n) => revealInFinder(n.card))),
     vscode.commands.registerCommand('termq.copyPath', onCard((n) => void copyPath(n.card))),
+    vscode.commands.registerCommand('termq.moveToColumn', async (node?: CardNode) => {
+      // Dragging is awkward with a long board or no pointer; this is the same
+      // operation from the keyboard, and moves the whole selection.
+      const selected = treeView.selection.filter((item): item is CardNode => item instanceof CardNode);
+      const nodes = node instanceof CardNode && !selected.includes(node) ? [node] : selected;
+      if (nodes.length === 0) {
+        void vscode.window.showInformationMessage('Select a TermQ card first.');
+        return;
+      }
+      const columns = provider.columns();
+      const picked = await vscode.window.showQuickPick(
+        columns.map((column) => ({ label: column.name, description: column.description || undefined, column })),
+        {
+          title: nodes.length === 1 ? `Move "${nodes[0].card.title}"` : `Move ${nodes.length} cards`,
+          placeHolder: 'Target column',
+        }
+      );
+      if (!picked) {
+        return;
+      }
+      const moved = await mutations.moveCards(
+        nodes.map((n) => n.card),
+        picked.column.name,
+        picked.column.id
+      );
+      if (moved > 0) {
+        provider.refresh();
+      }
+    }),
     statusBar,
     terminals,
     vscode.window.registerTerminalProfileProvider(

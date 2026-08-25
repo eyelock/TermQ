@@ -109,6 +109,11 @@
         "command": "termq.openAdditionalTerminal",
         "title": "Open Additional Terminal",
         "category": "TermQ"
+      },
+      {
+        "command": "termq.moveToColumn",
+        "title": "Move to Column\u2026",
+        "category": "TermQ"
       }
     ],
     "menus": {
@@ -159,6 +164,11 @@
           "command": "termq.copyPath",
           "when": "view == termq.board && viewItem == termqCard",
           "group": "3_path@2"
+        },
+        {
+          "command": "termq.moveToColumn",
+          "when": "view == termq.board && viewItem == termqCard",
+          "group": "2_termq@2"
         }
       ]
     },
