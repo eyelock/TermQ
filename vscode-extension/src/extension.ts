@@ -3,6 +3,9 @@ import * as vscode from 'vscode';
 import { BOARD_FILENAME, resolveDataDirectory } from './boardLoader';
 import { BoardTreeProvider, CardNode } from './boardTree';
 import { copyPath, focusInTermQ, openTerminal, openWorktree, revealInFinder } from './cardActions';
+import { pickCard, RecentCards } from './cardPicker';
+import { isPending, PendingStatusBar, pendingOrder } from './pendingStatus';
+import { CardTerminalProfileProvider } from './terminalProfile';
 
 const REFRESH_DEBOUNCE_MS = 150;
 
@@ -21,6 +24,7 @@ function settings() {
     profile,
     dataDirectory: resolveDataDirectory(profile, config.get<string>('dataDirectory', '')),
     clickCommand: CLICK_COMMANDS[config.get<string>('clickAction', 'openTerminal')],
+    showStatusBar: config.get<boolean>('showStatusBar', true),
   };
 }
 
@@ -82,6 +86,9 @@ export function activate(context: vscode.ExtensionContext): void {
   const initial = settings();
   const provider = new BoardTreeProvider(initial.dataDirectory, initial.clickCommand);
 
+  const recent = new RecentCards(context.globalState);
+  const statusBar = new PendingStatusBar(provider);
+
   const treeView = vscode.window.createTreeView('termq.board', { treeDataProvider: provider });
   const applyStatus = () => {
     treeView.message = provider.statusMessage;
@@ -91,7 +98,10 @@ export function activate(context: vscode.ExtensionContext): void {
   const refresh = () => {
     provider.refresh();
     applyStatus();
+    statusBar.refresh(settings().showStatusBar);
   };
+
+  statusBar.refresh(initial.showStatusBar);
 
   const watcher = new BoardWatcher(refresh);
   watcher.watch(initial.dataDirectory);
@@ -130,6 +140,32 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('termq.focusInTermQ', onCard((n) => focusInTermQ(n.card, settings().profile))),
     vscode.commands.registerCommand('termq.revealInFinder', onCard((n) => revealInFinder(n.card))),
     vscode.commands.registerCommand('termq.copyPath', onCard((n) => void copyPath(n.card))),
+    statusBar,
+    vscode.window.registerTerminalProfileProvider(
+      'termq.cardTerminal',
+      new CardTerminalProfileProvider(provider, recent, () => settings().profile)
+    ),
+    vscode.commands.registerCommand('termq.goToCard', async () => {
+      const card = await pickCard(provider, recent, {
+        title: 'TermQ: Go to Card',
+        placeholder: 'Recently used first',
+      });
+      if (card) {
+        openTerminal(card, settings().profile);
+      }
+    }),
+    vscode.commands.registerCommand('termq.showPending', async () => {
+      const cards = provider.liveCards();
+      const waiting = cards.filter(isPending);
+      const card = await pickCard(provider, recent, {
+        title: waiting.length > 0 ? 'TermQ: Cards Waiting on You' : 'TermQ: Cards by Staleness',
+        placeholder: waiting.length > 0 ? 'Queued next actions first' : 'Nothing queued — most stale first',
+        cards: pendingOrder(waiting.length > 0 ? waiting : cards),
+      });
+      if (card) {
+        focusInTermQ(card, settings().profile);
+      }
+    }),
     vscode.workspace.onDidChangeConfiguration((event) => {
       if (!event.affectsConfiguration('termq')) {
         return;
@@ -138,6 +174,7 @@ export function activate(context: vscode.ExtensionContext): void {
       provider.configure(next.dataDirectory, next.clickCommand);
       watcher.watch(next.dataDirectory);
       applyStatus();
+      statusBar.refresh(next.showStatusBar);
     })
   );
 }

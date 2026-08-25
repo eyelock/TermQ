@@ -64,6 +64,16 @@
         "command": "termq.copyPath",
         "title": "Copy Worktree Path",
         "category": "TermQ"
+      },
+      {
+        "command": "termq.goToCard",
+        "title": "Go to Card",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.showPending",
+        "title": "Show Cards Waiting on You",
+        "category": "TermQ"
       }
     ],
     "menus": {
@@ -149,9 +159,28 @@
             "Do nothing on click; use the context menu"
           ],
           "description": "What a single click on a card does. Every action is also on the right-click menu."
+        },
+        "termq.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a status bar item counting cards with a queued next action."
         }
       }
-    }
+    },
+    "terminalProfiles": [
+      {
+        "id": "termq.cardTerminal",
+        "title": "TermQ Card\u2026",
+        "icon": "terminal"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "termq.goToCard",
+        "key": "ctrl+k ctrl+t",
+        "mac": "cmd+k cmd+t"
+      }
+    ]
   },
   "scripts": {
     "compile": "tsc -p ./",

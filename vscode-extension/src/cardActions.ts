@@ -82,34 +82,70 @@ export function openWorktree(card: Card): void {
  *
  * Mirrors `TerminalSessionManager.startDirectProcess` + `runInitCommand`.
  */
-export function openTerminal(card: Card, profile: string): void {
+export interface TerminalLaunch {
+  options: vscode.TerminalOptions;
+  /** Command to type once the shell is up; empty when the card has none. */
+  initCommand: string;
+  /** Secret variables that could not be forwarded. */
+  missingSecrets: string[];
+}
+
+/**
+ * Build the launch configuration TermQ would use for this card.
+ *
+ * Shared by the click action and the terminal profile so the two cannot drift
+ * apart. Mirrors `TerminalSessionManager.startDirectProcess` + `runInitCommand`.
+ */
+export function terminalLaunchFor(card: Card, profile: string): TerminalLaunch | undefined {
   const directory = resolveDirectory(card);
   if (!directory) {
+    return undefined;
+  }
+  const globals = globalEnvironment(profile);
+  const shell = card.shellPath?.trim();
+  return {
+    options: {
+      name: card.title,
+      cwd: directory,
+      // TermQ execs the card's shell as a login shell; `-l` matches that so the
+      // same profile scripts run and PATH resolves identically.
+      shellPath: shell || undefined,
+      shellArgs: shell ? ['-l'] : undefined,
+      env: { ...globals.values, ...cardEnvironment(card) },
+    },
+    initCommand: resolveInitCommand(card, autorunEnabled(profile)),
+    missingSecrets: [...globals.secretKeys, ...cardSecretKeys(card)],
+  };
+}
+
+/**
+ * Type the card's init command once the shell has settled.
+ *
+ * The app waits before typing so the shell has finished starting; the same
+ * pause avoids racing a login shell's prompt here.
+ */
+export function sendInitCommand(terminal: vscode.Terminal, initCommand: string): void {
+  if (!initCommand) {
     return;
   }
+  setTimeout(() => terminal.sendText(initCommand, true), INIT_COMMAND_DELAY_MS);
+}
 
-  const globals = globalEnvironment(profile);
-  const env: Record<string, string> = { ...globals.values, ...cardEnvironment(card) };
-
-  const terminal = vscode.window.createTerminal({
-    name: card.title,
-    cwd: directory,
-    // TermQ execs the card's shell as a login shell; `-l` matches that so the
-    // same profile scripts run and PATH resolves the same way.
-    shellPath: card.shellPath?.trim() || undefined,
-    shellArgs: card.shellPath?.trim() ? ['-l'] : undefined,
-    env,
-  });
-  terminal.show();
-
-  const initCommand = resolveInitCommand(card, autorunEnabled(profile));
-  if (initCommand) {
-    // The app waits before typing so the shell has finished starting; the same
-    // pause avoids racing a login shell's prompt here.
-    setTimeout(() => terminal.sendText(initCommand, true), INIT_COMMAND_DELAY_MS);
+/**
+ * Open a VS Code terminal configured the way TermQ configures the card's own:
+ * its login shell, its working directory, TermQ's global environment with the
+ * card's variables layered on top, and its `initCommand` — for a harness card,
+ * the `ynh run …` line.
+ */
+export function openTerminal(card: Card, profile: string): void {
+  const launch = terminalLaunchFor(card, profile);
+  if (!launch) {
+    return;
   }
-
-  warnAboutSecrets(card, globals.secretKeys);
+  const terminal = vscode.window.createTerminal(launch.options);
+  terminal.show();
+  sendInitCommand(terminal, launch.initCommand);
+  warnAboutSecrets(launch.missingSecrets);
 }
 
 /**
@@ -118,8 +154,7 @@ export function openTerminal(card: Card, profile: string): void {
  * them. Say so plainly — a harness that needs an API key will otherwise fail
  * with no visible cause.
  */
-function warnAboutSecrets(card: Card, globalSecretKeys: string[]): void {
-  const missing = [...globalSecretKeys, ...cardSecretKeys(card)];
+export function warnAboutSecrets(missing: string[]): void {
   if (missing.length === 0) {
     return;
   }

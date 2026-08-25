@@ -76,6 +76,16 @@ export class BoardTreeProvider implements vscode.TreeDataProvider<Node> {
     this.result = loadBoard(this.dataDirectory);
   }
 
+  /** Live cards across every column, ordered as the tree orders them. */
+  liveCards(): Card[] {
+    return this.visibleColumns().flatMap((column) => this.cardsIn(column));
+  }
+
+  /** The column a card sits in, for labelling it outside the tree. */
+  columnFor(card: Card): Column | undefined {
+    return this.visibleColumns().find((column) => column.id === card.columnId);
+  }
+
   /**
    * Text for the view header. `undefined` when there is a board to show, so the
    * tree renders unobstructed.
