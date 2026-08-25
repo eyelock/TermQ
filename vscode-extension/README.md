@@ -62,6 +62,47 @@ current window and promoting it to a multi-root workspace on the first add.
 defeats collecting several worktrees side by side. A folder already present is
 revealed rather than added twice.
 
+## Beyond the sidebar
+
+| Where | What |
+|---|---|
+| Terminal `+` dropdown | A **TermQ Card…** profile — pick a card, get its terminal |
+| `cmd+k cmd+t` | **Go to Card**, most-recently-used first |
+| Status bar | Count of cards with a queued `llmNextAction`; click for the list |
+| Command palette | Worktree and stack commands under **TermQ:** |
+| Copilot Chat | TermQ's MCP server, registered automatically |
+
+Profile ids in `contributes.terminalProfiles` are static, so there cannot be one
+profile per card; the single profile asks which card to use and stays correct as
+the board changes.
+
+## Worktrees and stacks
+
+Create and remove worktrees, and drive stacked PRs — status, create stacked
+branch, submit, restack — from the palette.
+
+These go through TermQ's MCP server rather than `termqcli`, which has no
+subcommands for them (`New, Open, Create, Launch, List, Find, Set, Move,
+Pending, Context, Delete`). The transport is newline-delimited JSON-RPC over
+stdio; `initialize` is sent once per process, since the server rejects a second
+one with "Server is already initialized".
+
+Two operations always confirm first: removing a worktree, because uncommitted
+work in it would be lost, and submitting a stack, because it pushes branches and
+opens or updates pull requests. A paused restack is reported as the normal
+outcome it is, naming the conflicted files, not as a failure.
+
+## MCP for Copilot
+
+The extension publishes TermQ's bundled MCP server through
+`registerMcpServerDefinitionProvider`, so Copilot Chat can read and drive the
+board with no hand-written `mcp.json`. Registration is guarded at runtime, so an
+older editor simply does without it.
+
+The server works whether or not TermQ is running — with the app up it drives the
+GUI over `termq://` URLs, and with it closed `HeadlessWriter` writes `board.json`
+directly.
+
 ## Settings
 
 | Setting | Default | Purpose |
@@ -69,6 +110,8 @@ revealed rather than added twice.
 | `termq.profile` | `production` | `production` reads `~/Library/Application Support/TermQ`, `debug` reads `.../TermQ-Debug` |
 | `termq.dataDirectory` | *(empty)* | Absolute path override; wins over `termq.profile` |
 | `termq.clickAction` | `openTerminal` | What a single click does: `openTerminal`, `focus`, `openWorktree`, `none` |
+| `termq.showStatusBar` | `true` | Status bar count of cards with a queued next action |
+| `termq.appPath` | *(empty)* | Path to TermQ.app when it cannot be found automatically |
 
 Profile matters more than it looks. A debug build of TermQ writes to an entirely
 separate directory, and pointing at the wrong one shows a stale board with no
@@ -113,6 +156,7 @@ locking or retry is needed on this side. A parse failure means real corruption.
 
 ## Not included
 
-Mutations of any kind, worktree create/remove, stacks, harnesses, PRs. See
+Harness authoring and publishing, and the Remote PRs feed — the services behind
+those live in the app with no external surface. See
 `.claude/plans/feat-vscode-plugin.md` for the sequence that follows and the
 Swift-side extraction each step needs.

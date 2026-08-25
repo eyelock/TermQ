@@ -6,7 +6,7 @@
   "publisher": "eyelock",
   "license": "MIT",
   "engines": {
-    "vscode": "^1.84.0"
+    "vscode": "^1.101.0"
   },
   "categories": [
     "Other"
@@ -73,6 +73,36 @@
       {
         "command": "termq.showPending",
         "title": "Show Cards Waiting on You",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.createWorktree",
+        "title": "Create Worktree",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.removeWorktree",
+        "title": "Remove Worktree",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.stackStatus",
+        "title": "Stack Status",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.stackCreateBranch",
+        "title": "Create Stacked Branch",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.stackSubmit",
+        "title": "Submit Stack",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.stackRestack",
+        "title": "Restack",
         "category": "TermQ"
       }
     ],
@@ -164,6 +194,11 @@
           "type": "boolean",
           "default": true,
           "description": "Show a status bar item counting cards with a queued next action."
+        },
+        "termq.appPath": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path to TermQ.app, if it is installed somewhere the extension cannot find. Used to locate the bundled MCP server binary."
         }
       }
     },
@@ -180,6 +215,12 @@
         "key": "ctrl+k ctrl+t",
         "mac": "cmd+k cmd+t"
       }
+    ],
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "termq.mcpServers",
+        "label": "TermQ"
+      }
     ]
   },
   "scripts": {
@@ -189,7 +230,7 @@
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
-    "@types/vscode": "^1.84.0",
+    "@types/vscode": "^1.101.0",
     "typescript": "^5.4.0"
   },
   "capabilities": {

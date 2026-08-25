@@ -6,6 +6,8 @@ import { copyPath, focusInTermQ, openTerminal, openWorktree, revealInFinder } fr
 import { pickCard, RecentCards } from './cardPicker';
 import { isPending, PendingStatusBar, pendingOrder } from './pendingStatus';
 import { CardTerminalProfileProvider } from './terminalProfile';
+import { TermQMcpProvider } from './mcpProvider';
+import { RepoCommands } from './repoCommands';
 
 const REFRESH_DEBOUNCE_MS = 150;
 
@@ -25,6 +27,7 @@ function settings() {
     dataDirectory: resolveDataDirectory(profile, config.get<string>('dataDirectory', '')),
     clickCommand: CLICK_COMMANDS[config.get<string>('clickAction', 'openTerminal')],
     showStatusBar: config.get<boolean>('showStatusBar', true),
+    appPath: config.get<string>('appPath', ''),
   };
 }
 
@@ -88,6 +91,11 @@ export function activate(context: vscode.ExtensionContext): void {
 
   const recent = new RecentCards(context.globalState);
   const statusBar = new PendingStatusBar(provider);
+  const output = vscode.window.createOutputChannel('TermQ');
+  const currentProfile = () => settings().profile;
+  const currentAppPath = () => settings().appPath;
+  const repoCommands = new RepoCommands(currentProfile, currentAppPath, output);
+  const mcpProvider = new TermQMcpProvider(currentProfile, currentAppPath);
 
   const treeView = vscode.window.createTreeView('termq.board', { treeDataProvider: provider });
   const applyStatus = () => {
@@ -154,6 +162,14 @@ export function activate(context: vscode.ExtensionContext): void {
         openTerminal(card, settings().profile);
       }
     }),
+    output,
+    mcpProvider,
+    vscode.commands.registerCommand('termq.createWorktree', () => repoCommands.createWorktree()),
+    vscode.commands.registerCommand('termq.removeWorktree', () => repoCommands.removeWorktree()),
+    vscode.commands.registerCommand('termq.stackStatus', () => repoCommands.stackStatus()),
+    vscode.commands.registerCommand('termq.stackSubmit', () => repoCommands.stackSubmit()),
+    vscode.commands.registerCommand('termq.stackRestack', () => repoCommands.stackRestack()),
+    vscode.commands.registerCommand('termq.stackCreateBranch', () => repoCommands.stackCreateBranch()),
     vscode.commands.registerCommand('termq.showPending', async () => {
       const cards = provider.liveCards();
       const waiting = cards.filter(isPending);
@@ -175,8 +191,27 @@ export function activate(context: vscode.ExtensionContext): void {
       watcher.watch(next.dataDirectory);
       applyStatus();
       statusBar.refresh(next.showStatusBar);
+      mcpProvider.refresh();
     })
   );
+
+  registerMcpProvider(context, mcpProvider);
+}
+
+/**
+ * Publish the MCP server if this editor supports provider-based registration.
+ * Guarded rather than assumed so an older editor degrades to the rest of the
+ * extension working normally.
+ */
+function registerMcpProvider(
+  context: vscode.ExtensionContext,
+  provider: TermQMcpProvider
+): void {
+  const register = vscode.lm?.registerMcpServerDefinitionProvider;
+  if (typeof register !== 'function') {
+    return;
+  }
+  context.subscriptions.push(register('termq.mcpServers', provider));
 }
 
 export function deactivate(): void {
