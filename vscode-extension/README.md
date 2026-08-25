@@ -90,6 +90,24 @@ Profile ids in `contributes.terminalProfiles` are static, so there cannot be one
 profile per card; the single profile asks which card to use and stays correct as
 the board changes.
 
+## Moving cards
+
+Drag cards between columns, or use **Move to Column…** on the right-click menu
+when dragging is awkward. Both move the whole selection — the tree allows
+multi-select.
+
+Moves go through TermQ's MCP `move` tool rather than editing `board.json`, so
+the app stays the only writer: with TermQ running the move is driven through the
+GUI, and with it closed the board is written headless.
+
+One wrinkle worth knowing. The GUI path reports **success even when nothing
+moved** — an unrecognised column is ignored by the URL handler, the call times
+out, and the card's unchanged state comes back with no error. (The headless path
+throws `columnNotFound` instead, so the two disagree.) The returned column is
+truthful, so the extension compares it against the one requested and warns
+rather than trusting the call. In practice this only bites if a column is
+renamed between reading the board and dropping the card.
+
 ## Worktrees and stacks
 
 Create and remove worktrees, and drive stacked PRs — status, create stacked

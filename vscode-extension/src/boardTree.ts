@@ -1,8 +1,17 @@
 import * as vscode from 'vscode';
 import { byOrderIndex, isDeleted, type Card, type Column } from './types';
 import { loadBoard, type LoadResult } from './boardLoader';
+import type { BoardMutations } from './boardMutations';
 
-class ColumnNode extends vscode.TreeItem {
+/**
+ * Intra-tree drags carry this automatically; the view id must be lowercased.
+ * A private mime is added alongside so the payload is explicit rather than
+ * relying on the editor's internal encoding of tree items.
+ */
+const TREE_MIME = 'application/vnd.code.tree.termq.board';
+const CARD_MIME = 'application/vnd.termq.cards';
+
+export class ColumnNode extends vscode.TreeItem {
   constructor(readonly column: Column, readonly cards: Card[]) {
     super(column.name, vscode.TreeItemCollapsibleState.Expanded);
     this.id = `column:${column.id}`;
@@ -76,6 +85,11 @@ export class BoardTreeProvider implements vscode.TreeDataProvider<Node> {
     this.result = loadBoard(this.dataDirectory);
   }
 
+  /** Columns in board order, for pickers outside the tree. */
+  columns(): Column[] {
+    return this.visibleColumns();
+  }
+
   /** Live cards across every column, ordered as the tree orders them. */
   liveCards(): Card[] {
     return this.visibleColumns().flatMap((column) => this.cardsIn(column));
@@ -129,5 +143,57 @@ export class BoardTreeProvider implements vscode.TreeDataProvider<Node> {
     return (this.result.board.cards ?? [])
       .filter((card) => card.columnId === column.id && !isDeleted(card))
       .sort(byOrderIndex);
+  }
+}
+
+/**
+ * Moving cards between columns by dragging them.
+ *
+ * The drop target may be a column or a card; dropping onto a card means its
+ * column, which is what people expect when aiming at a list.
+ */
+export class BoardDragAndDrop implements vscode.TreeDragAndDropController<Node> {
+  readonly dropMimeTypes = [CARD_MIME, TREE_MIME];
+  readonly dragMimeTypes = [CARD_MIME];
+
+  constructor(
+    private readonly provider: BoardTreeProvider,
+    private readonly mutations: BoardMutations
+  ) {}
+
+  handleDrag(source: readonly Node[], data: vscode.DataTransfer): void {
+    const cards = source.filter((node): node is CardNode => node instanceof CardNode);
+    if (cards.length === 0) {
+      return;
+    }
+    data.set(CARD_MIME, new vscode.DataTransferItem(cards.map((node) => node.card.id)));
+  }
+
+  async handleDrop(target: Node | undefined, data: vscode.DataTransfer): Promise<void> {
+    const column = target instanceof ColumnNode ? target.column : this.columnOfCardNode(target);
+    if (!column) {
+      return; // Dropped on empty space — no column to infer.
+    }
+
+    const ids = data.get(CARD_MIME)?.value as string[] | undefined;
+    if (!ids || ids.length === 0) {
+      return;
+    }
+    const byId = new Map(this.provider.liveCards().map((card) => [card.id, card]));
+    const cards = ids.map((id) => byId.get(id)).filter((card): card is Card => card !== undefined);
+    if (cards.length === 0) {
+      return;
+    }
+
+    const moved = await this.mutations.moveCards(cards, column.name, column.id);
+    if (moved > 0) {
+      // The board file watcher will catch this too; refreshing now avoids the
+      // card appearing to snap back while the write lands.
+      this.provider.refresh();
+    }
+  }
+
+  private columnOfCardNode(target: Node | undefined): Column | undefined {
+    return target instanceof CardNode ? this.provider.columnFor(target.card) : undefined;
   }
 }
