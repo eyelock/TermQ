@@ -2,6 +2,7 @@ import * as vscode from 'vscode';
 import type { BoardTreeProvider } from './boardTree';
 import { pickCard, type RecentCards } from './cardPicker';
 import { sendInitCommand, terminalLaunchFor, warnAboutSecrets } from './cardActions';
+import type { TerminalRegistry } from './terminalRegistry';
 
 /**
  * Puts TermQ in the terminal panel's `+` dropdown.
@@ -19,21 +20,25 @@ export class CardTerminalProfileProvider implements vscode.TerminalProfileProvid
    * is the only way to run the card's init command for a profile-launched
    * terminal.
    */
-  private readonly awaitingInit = new Map<string, string>();
+  private readonly awaitingInit = new Map<string, { cardId: string; initCommand: string }>();
   private readonly subscription: vscode.Disposable;
 
   constructor(
     private readonly provider: BoardTreeProvider,
     private readonly recent: RecentCards,
-    private readonly profileName: () => string
+    private readonly profileName: () => string,
+    private readonly registry: TerminalRegistry
   ) {
     this.subscription = vscode.window.onDidOpenTerminal((terminal) => {
-      const initCommand = this.awaitingInit.get(terminal.name);
-      if (initCommand === undefined) {
+      const waiting = this.awaitingInit.get(terminal.name);
+      if (waiting === undefined) {
         return;
       }
       this.awaitingInit.delete(terminal.name);
-      sendInitCommand(terminal, initCommand);
+      // The editor creates profile terminals, so this is the first chance to
+      // claim the terminal for its card and type the init command.
+      this.registry.register(waiting.cardId, terminal);
+      sendInitCommand(terminal, waiting.initCommand);
     });
   }
 
@@ -47,13 +52,24 @@ export class CardTerminalProfileProvider implements vscode.TerminalProfileProvid
     if (!card || token.isCancellationRequested) {
       return undefined;
     }
+    // Reveal the card's existing terminal rather than starting a rival one.
+    // A profile provider cannot hand back an existing terminal, so it declines
+    // and shows it directly — otherwise the + button would quietly duplicate a
+    // running harness.
+    const existing = this.registry.find(card.id);
+    if (existing) {
+      existing.show();
+      void vscode.window.showInformationMessage(
+        `"${card.title}" is already open. Use TermQ: Open Additional Terminal for a second one.`
+      );
+      return undefined;
+    }
+
     const launch = terminalLaunchFor(card, this.profileName());
     if (!launch) {
       return undefined;
     }
-    if (launch.initCommand) {
-      this.awaitingInit.set(card.title, launch.initCommand);
-    }
+    this.awaitingInit.set(card.title, { cardId: card.id, initCommand: launch.initCommand });
     warnAboutSecrets(launch.missingSecrets);
     return new vscode.TerminalProfile(launch.options);
   }

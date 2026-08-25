@@ -1,6 +1,7 @@
 import * as fs from 'fs';
 import * as vscode from 'vscode';
 import type { Card } from './types';
+import type { TerminalRegistry } from './terminalRegistry';
 import {
   autorunEnabled,
   cardEnvironment,
@@ -132,17 +133,33 @@ export function sendInitCommand(terminal: vscode.Terminal, initCommand: string):
 }
 
 /**
- * Open a VS Code terminal configured the way TermQ configures the card's own:
- * its login shell, its working directory, TermQ's global environment with the
- * card's variables layered on top, and its `initCommand` — for a harness card,
- * the `ynh run …` line.
+ * Open the card's terminal, reusing the one already open for it.
+ *
+ * Reuse is the default deliberately: creating a second terminal for a card also
+ * re-runs its init command, so a harness card would get a second `ynh run`
+ * against the same worktree. Pass `forceNew` — the explicit "Open Additional
+ * Terminal" action — when that really is what is wanted.
  */
-export function openTerminal(card: Card, profile: string): void {
+export function openTerminal(
+  card: Card,
+  profile: string,
+  registry: TerminalRegistry,
+  options: { forceNew?: boolean } = {}
+): void {
+  if (!options.forceNew) {
+    const existing = registry.find(card.id);
+    if (existing) {
+      existing.show();
+      return;
+    }
+  }
+
   const launch = terminalLaunchFor(card, profile);
   if (!launch) {
     return;
   }
   const terminal = vscode.window.createTerminal(launch.options);
+  registry.register(card.id, terminal);
   terminal.show();
   sendInitCommand(terminal, launch.initCommand);
   warnAboutSecrets(launch.missingSecrets);
