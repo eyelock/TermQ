@@ -2,6 +2,7 @@ import * as fs from 'fs';
 import * as vscode from 'vscode';
 import type { Card } from './types';
 import type { TerminalRegistry } from './terminalRegistry';
+import { focusExplorerOn, rememberReveal, revealWhenAdded } from './explorerReveal';
 import {
   autorunEnabled,
   cardEnvironment,
@@ -53,7 +54,7 @@ function resolveDirectory(card: Card): string | undefined {
  * `updateWorkspaceFolders` appends instead, promoting a single-folder window to
  * a multi-root workspace on the first add.
  */
-export function openWorktree(card: Card): void {
+export async function openWorktree(card: Card, state: vscode.Memento): Promise<void> {
   const directory = resolveDirectory(card);
   if (!directory) {
     return;
@@ -63,26 +64,21 @@ export function openWorktree(card: Card): void {
 
   const existing = folders.find((folder) => folder.uri.fsPath === uri.fsPath);
   if (existing) {
-    void vscode.commands.executeCommand('revealInExplorer', uri);
+    await focusExplorerOn(uri);
     return;
   }
+
+  // Recorded before the call: adding a folder can restart the extension host,
+  // and nothing after this line is guaranteed to run.
+  await rememberReveal(state, uri.fsPath);
+  revealWhenAdded(state, uri);
 
   const added = vscode.workspace.updateWorkspaceFolders(folders.length, null, { uri });
   if (!added) {
     void vscode.window.showErrorMessage(`Could not add ${directory} to this workspace.`);
-    return;
   }
-  void vscode.commands.executeCommand('revealInExplorer', uri);
 }
 
-/**
- * Open a VS Code terminal configured the way TermQ would configure the card's
- * own terminal: the card's login shell in its working directory, TermQ's global
- * environment with the card's own variables layered on top, and the card's
- * `initCommand` (typically `ynh run …`) typed in once the shell is up.
- *
- * Mirrors `TerminalSessionManager.startDirectProcess` + `runInitCommand`.
- */
 export interface TerminalLaunch {
   options: vscode.TerminalOptions;
   /** Command to type once the shell is up; empty when the card has none. */

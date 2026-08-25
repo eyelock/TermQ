@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import { McpClient } from './mcpClient';
 import { mcpServerPath } from './appPaths';
+import { rememberReveal, revealWhenAdded } from './explorerReveal';
 
 export interface Repo {
   id: string;
@@ -47,7 +48,8 @@ export class RepoCommands {
   constructor(
     private readonly profile: () => string,
     private readonly appOverride: () => string,
-    private readonly output: vscode.OutputChannel
+    private readonly output: vscode.OutputChannel,
+    private readonly state: vscode.Memento
   ) {}
 
   private async withClient<T>(run: (client: McpClient) => Promise<T>): Promise<T | undefined> {
@@ -171,10 +173,13 @@ export class RepoCommands {
         'Add to Workspace'
       );
       if (open === 'Add to Workspace') {
+        const uri = vscode.Uri.file(created);
         const folders = vscode.workspace.workspaceFolders ?? [];
-        vscode.workspace.updateWorkspaceFolders(folders.length, null, {
-          uri: vscode.Uri.file(created),
-        });
+        // Same restart hazard as the sidebar's folder action: record the intent
+        // before adding, so the Explorer still lands on the new worktree.
+        await rememberReveal(this.state, uri.fsPath);
+        revealWhenAdded(this.state, uri);
+        vscode.workspace.updateWorkspaceFolders(folders.length, null, { uri });
       }
     });
   }
