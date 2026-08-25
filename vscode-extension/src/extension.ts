@@ -7,6 +7,7 @@ import { pickCard, RecentCards } from './cardPicker';
 import { isPending, PendingStatusBar, pendingOrder } from './pendingStatus';
 import { CardTerminalProfileProvider } from './terminalProfile';
 import { TermQMcpProvider } from './mcpProvider';
+import { TerminalRegistry } from './terminalRegistry';
 import { RepoCommands } from './repoCommands';
 
 const REFRESH_DEBOUNCE_MS = 150;
@@ -90,6 +91,10 @@ export function activate(context: vscode.ExtensionContext): void {
   const provider = new BoardTreeProvider(initial.dataDirectory, initial.clickCommand);
 
   const recent = new RecentCards(context.globalState);
+  const terminals = new TerminalRegistry();
+  // Terminals survive a window reload; reclaim them so a restored session does
+  // not look like a board with nothing open.
+  terminals.adopt(provider.liveCards());
   const statusBar = new PendingStatusBar(provider);
   const output = vscode.window.createOutputChannel('TermQ');
   const currentProfile = () => settings().profile;
@@ -143,15 +148,20 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand('termq.openWorktree', onCard((n) => openWorktree(n.card))),
     vscode.commands.registerCommand(
       'termq.openTerminal',
-      onCard((n) => openTerminal(n.card, settings().profile))
+      onCard((n) => openTerminal(n.card, settings().profile, terminals))
+    ),
+    vscode.commands.registerCommand(
+      'termq.openAdditionalTerminal',
+      onCard((n) => openTerminal(n.card, settings().profile, terminals, { forceNew: true }))
     ),
     vscode.commands.registerCommand('termq.focusInTermQ', onCard((n) => focusInTermQ(n.card, settings().profile))),
     vscode.commands.registerCommand('termq.revealInFinder', onCard((n) => revealInFinder(n.card))),
     vscode.commands.registerCommand('termq.copyPath', onCard((n) => void copyPath(n.card))),
     statusBar,
+    terminals,
     vscode.window.registerTerminalProfileProvider(
       'termq.cardTerminal',
-      new CardTerminalProfileProvider(provider, recent, () => settings().profile)
+      new CardTerminalProfileProvider(provider, recent, () => settings().profile, terminals)
     ),
     vscode.commands.registerCommand('termq.goToCard', async () => {
       const card = await pickCard(provider, recent, {
@@ -159,7 +169,7 @@ export function activate(context: vscode.ExtensionContext): void {
         placeholder: 'Recently used first',
       });
       if (card) {
-        openTerminal(card, settings().profile);
+        openTerminal(card, settings().profile, terminals);
       }
     }),
     output,

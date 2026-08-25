@@ -104,6 +104,11 @@
         "command": "termq.stackRestack",
         "title": "Restack",
         "category": "TermQ"
+      },
+      {
+        "command": "termq.openAdditionalTerminal",
+        "title": "Open Additional Terminal",
+        "category": "TermQ"
       }
     ],
     "menus": {
@@ -131,9 +136,14 @@
           "group": "1_open@1"
         },
         {
-          "command": "termq.openWorktree",
+          "command": "termq.openAdditionalTerminal",
           "when": "view == termq.board && viewItem == termqCard",
           "group": "1_open@2"
+        },
+        {
+          "command": "termq.openWorktree",
+          "when": "view == termq.board && viewItem == termqCard",
+          "group": "1_open@3"
         },
         {
           "command": "termq.focusInTermQ",
