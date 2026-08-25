@@ -8,6 +8,7 @@ import { isPending, PendingStatusBar, pendingOrder } from './pendingStatus';
 import { CardTerminalProfileProvider } from './terminalProfile';
 import { TermQMcpProvider } from './mcpProvider';
 import { TerminalRegistry } from './terminalRegistry';
+import { consumePendingReveal } from './explorerReveal';
 import { RepoCommands } from './repoCommands';
 
 const REFRESH_DEBOUNCE_MS = 150;
@@ -99,7 +100,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const output = vscode.window.createOutputChannel('TermQ');
   const currentProfile = () => settings().profile;
   const currentAppPath = () => settings().appPath;
-  const repoCommands = new RepoCommands(currentProfile, currentAppPath, output);
+  const repoCommands = new RepoCommands(currentProfile, currentAppPath, output, context.globalState);
   const mcpProvider = new TermQMcpProvider(currentProfile, currentAppPath);
 
   const treeView = vscode.window.createTreeView('termq.board', { treeDataProvider: provider });
@@ -145,7 +146,10 @@ export function activate(context: vscode.ExtensionContext): void {
     treeView,
     watcher,
     vscode.commands.registerCommand('termq.refresh', refresh),
-    vscode.commands.registerCommand('termq.openWorktree', onCard((n) => openWorktree(n.card))),
+    vscode.commands.registerCommand(
+      'termq.openWorktree',
+      onCard((n) => void openWorktree(n.card, context.globalState))
+    ),
     vscode.commands.registerCommand(
       'termq.openTerminal',
       onCard((n) => openTerminal(n.card, settings().profile, terminals))
@@ -206,6 +210,9 @@ export function activate(context: vscode.ExtensionContext): void {
   );
 
   registerMcpProvider(context, mcpProvider);
+
+  // Finish a reveal that a host restart interrupted.
+  void consumePendingReveal(context.globalState);
 }
 
 /**

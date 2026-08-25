@@ -54,6 +54,20 @@ read them. The terminal starts without them and says which ones are missing — 
 matters, because a harness needing `ANTHROPIC_API_KEY` will fail with no other
 clue. Put such values in your shell profile if you need them here.
 
+### The Explorer follows the folder
+
+Adding a worktree brings the Explorer forward and selects it — `revealInExplorer`
+on its own selects the folder but leaves whatever view is in front where it is,
+so the folder you just added stays out of sight.
+
+Two things make this less trivial than it sounds. `updateWorkspaceFolders`
+returns before the folder is really there, and a workspace-trust prompt can
+delay it further, so the reveal waits for the folder-added event rather than
+firing immediately. And adding the first folder — or promoting a single-folder
+window to multi-root — restarts the extension host, which kills anything queued
+in memory. The intent is therefore recorded in `globalState` first, and the next
+activation finishes the job.
+
 ### Adding folders, not replacing them
 
 The folder action calls `updateWorkspaceFolders`, appending the worktree to the
