@@ -56,10 +56,25 @@ class BoardWatcher implements vscode.Disposable {
           this.scheduleRefresh();
         }
       });
+      // A watcher emits 'error' asynchronously — the directory removed or its
+      // volume unmounted — and an unhandled 'error' event is an uncaught
+      // exception in the extension host. Drop the watcher; the refresh
+      // command re-arms it.
+      this.watcher.on('error', () => this.stop());
     } catch {
       // Directory does not exist yet. The tree already explains this, and the
       // refresh command remains available once TermQ has been run.
       this.watcher = undefined;
+    }
+  }
+
+  /**
+   * Arm the watcher if it is not already, for when the data directory did not
+   * exist at activation or the watcher was dropped after an error.
+   */
+  rearm(dataDirectory: string): void {
+    if (this.watcher === undefined) {
+      this.watch(dataDirectory);
     }
   }
 
@@ -153,7 +168,10 @@ export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(
     treeView,
     watcher,
-    vscode.commands.registerCommand('termq.refresh', refresh),
+    vscode.commands.registerCommand('termq.refresh', () => {
+      watcher.rearm(settings().dataDirectory);
+      refresh();
+    }),
     vscode.commands.registerCommand(
       'termq.openWorktree',
       onCard((n) => void openWorktree(n.card, context.globalState))

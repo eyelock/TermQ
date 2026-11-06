@@ -100,13 +100,17 @@ Moves go through TermQ's MCP `move` tool rather than editing `board.json`, so
 the app stays the only writer: with TermQ running the move is driven through the
 GUI, and with it closed the board is written headless.
 
-One wrinkle worth knowing. The GUI path reports **success even when nothing
-moved** — an unrecognised column is ignored by the URL handler, the call times
-out, and the card's unchanged state comes back with no error. (The headless path
-throws `columnNotFound` instead, so the two disagree.) The returned column is
-truthful, so the extension compares it against the one requested and warns
-rather than trusting the call. In practice this only bites if a column is
-renamed between reading the board and dropping the card.
+The extension runs whichever MCP server is bundled in the installed TermQ, so
+its behaviour depends on the app version. Since TermQ 0.13 the server resolves
+the column name before dispatching and confirms every GUI-routed move against
+`board.json`, so an unknown column fails with an error naming the valid ones,
+and a move the app dropped is reported as a failure rather than a success.
+Older builds report **success even when nothing moved** — the URL scheme is
+fire-and-forget, an unrecognised column is silently ignored, and the card's
+unchanged state comes back with no error. The returned column is truthful on
+every version, so the extension still compares it against the one requested
+and warns on a mismatch. With a current app that check should never fire; with
+an older one it is the only signal you get.
 
 ## Worktrees and stacks
 
