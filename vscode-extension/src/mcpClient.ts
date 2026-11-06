@@ -39,16 +39,35 @@ export class McpClient {
     const child = spawn(this.serverPath, [], { stdio: ['pipe', 'pipe', 'pipe'] });
     child.stdout.setEncoding('utf8');
     child.stdout.on('data', (chunk: string) => this.consume(chunk));
-    child.on('exit', () => {
-      this.process = undefined;
-      this.ready = undefined;
-      for (const resolve of this.pending.values()) {
-        resolve({ error: { code: -1, message: 'The TermQ MCP server exited.' } });
-      }
-      this.pending.clear();
-    });
+    child.on('exit', () => this.fail(child, 'The TermQ MCP server exited.'));
+    // Both of these are emitted asynchronously and, unhandled, would be
+    // uncaught exceptions in the extension host: 'error' on the child when
+    // spawn itself fails (a serverPath that does not exist), and 'error' on
+    // stdin when a write hits a process that has already gone (EPIPE).
+    child.on('error', (error) => this.fail(child, `Could not start the TermQ MCP server: ${error.message}`));
+    child.stdin.on('error', (error) => this.fail(child, `Lost the TermQ MCP server: ${error.message}`));
     this.process = child;
     return child;
+  }
+
+  /**
+   * Forget `child` and answer every in-flight request with `message`.
+   *
+   * Scoped to the child that raised the event: a failed child is killed but
+   * may still emit `exit` afterwards, and by then a fresh process could be
+   * serving new requests that must not be answered on the old one's behalf.
+   */
+  private fail(child: ChildProcessWithoutNullStreams, message: string): void {
+    if (this.process !== child) {
+      return;
+    }
+    this.process = undefined;
+    this.ready = undefined;
+    child.kill();
+    for (const resolve of this.pending.values()) {
+      resolve({ error: { code: -1, message } });
+    }
+    this.pending.clear();
   }
 
   private consume(chunk: string): void {

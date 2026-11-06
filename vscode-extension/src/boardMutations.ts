@@ -42,6 +42,9 @@ export class BoardMutations {
     }
 
     const client = new McpClient(serverPath);
+    // Kept outside the progress closure so a failure partway through a
+    // multi-card move still reports the cards that did move.
+    let moved = 0;
     try {
       return await vscode.window.withProgress(
         {
@@ -49,19 +52,18 @@ export class BoardMutations {
           title: moving.length === 1 ? `Moving to ${column}…` : `Moving ${moving.length} cards to ${column}…`,
         },
         async () => {
-          let moved = 0;
           const refused: string[] = [];
           for (const card of moving) {
             // Identify by UUID: titles are not unique on a real board.
             const result = (await client.callTool('move', { identifier: card.id, column })) as {
               column?: string;
             };
-            // The tool reports success even when the move did not happen — with
-            // the app running, an unrecognised column is ignored and the call
-            // simply times out into a report of the card's unchanged state. The
-            // returned column is truthful, so compare rather than assume. A
-            // column renamed between reading the board and moving would land
-            // here.
+            // The server is whichever one the installed app bundles. Since
+            // TermQ 0.13 it confirms GUI-routed moves against board.json and
+            // throws on an unknown column, so this branch should not be reached.
+            // Older servers report success even when the app silently dropped
+            // the move, and only the returned column is truthful — so compare
+            // rather than assume, for their sake.
             if (typeof result?.column === 'string' && !sameColumn(result.column, column)) {
               refused.push(card.title);
               continue;
@@ -78,7 +80,7 @@ export class BoardMutations {
       );
     } catch (error) {
       void vscode.window.showErrorMessage(`TermQ: ${(error as Error).message}`);
-      return 0;
+      return moved;
     } finally {
       client.dispose();
     }
