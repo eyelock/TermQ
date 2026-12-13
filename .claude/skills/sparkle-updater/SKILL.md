@@ -187,6 +187,8 @@ Before declaring a release workflow change complete, verify ALL of these:
 | Key pair mismatch | All signature verification fails | Never regenerate keys without updating Info.plist |
 | Appcast served stale (GitHub Pages cache) | Users see old version | Wait 2-5 min after push, verify with `curl -I` |
 | Pre-release in stable feed | Stable users see beta versions | `is_prerelease()` check in appcast generator |
+| curl without `-f` when fetching `.zip.sig` | A GitHub 500 page is embedded as `sparkle:edSignature`; both feeds become malformed XML and Check for Updates errors for everyone (Nov–Dec 2026) | Generator uses `curl -f` with retries, validates the 88-char signature, and parses each feed as XML before finishing |
+| Pages deploy fails transiently | Fixed appcast is on `main` but never served; users keep the broken feed | `docs.yml` retries the deploy and then verifies the live feeds match `main` |
 | `echo` trailing newline in key pipe | Could corrupt key parsing | `sign_update` handles this; don't use `printf` without testing |
 
 ## Debugging
