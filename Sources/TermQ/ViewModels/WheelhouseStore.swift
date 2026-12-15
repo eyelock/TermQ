@@ -31,6 +31,9 @@ final class WheelhouseStore: ObservableObject {
     @Published private(set) var workUnavailable: Set<String> = []
     /// Beads waiting on the human, per Wheelhouse root.
     @Published private(set) var inbox: [String: [WheelhouseInboxItem]] = [:]
+    /// The names each Wheelhouse's own inbox beads are assigned to, per root,
+    /// read once per launch: renaming the human in a Wheelhouse needs a restart.
+    private var discoveredHumanNames: [String: [String]] = [:]
     /// The names each Wheelhouse root's inbox was read for.
     @Published private(set) var inboxNames: [String: [String]] = [:]
     /// Wheelhouse roots whose inbox could not be read.
@@ -230,9 +233,16 @@ final class WheelhouseStore: ObservableObject {
                     inbox[root] = previousInbox[root]
                     continue
                 }
-                if let read = await WheelhouseInbox.fetch(root: root, assignees: assignees, seats: seats[root] ?? []) {
-                    inbox[root] = read.items
-                    inboxNames[root] = read.names
+                // A Wheelhouse's human name is read once; a change needs a restart.
+                var humans = self?.discoveredHumanNames[root]
+                if humans == nil {
+                    humans = await WheelhouseInbox.discoverNames(root: root, seats: seats[root] ?? [])
+                    if let humans { self?.discoveredHumanNames[root] = humans }
+                }
+                let names = assignees + (humans ?? []).filter { !assignees.contains($0) }
+                if humans != nil, let items = await WheelhouseInbox.fetch(root: root, assignees: names) {
+                    inbox[root] = items
+                    inboxNames[root] = names
                 } else {
                     inboxUnavailable.insert(root)
                     inbox[root] = previousInbox[root]
