@@ -55,8 +55,9 @@ public struct WheelhouseInboxItem: Equatable, Sendable, Identifiable {
     public var isReport: Bool { kind == "report" }
 }
 
-/// The human's inbox in a Wheelhouse: `bd ready --assignee <name> --json`,
-/// read-only, for each name the human answers to.
+/// The human's inbox in a Wheelhouse: `bd ready --assignee <name> --json`
+/// for each name the human answers to, in Settings or learned from the
+/// Wheelhouse's own `inbox` beads.
 public enum WheelhouseInbox {
     /// The general name a Wheelhouse uses for "a human", by default.
     public static let defaultHumanName = "stakker"
@@ -122,6 +123,41 @@ public enum WheelhouseInbox {
             .map(\.element)
     }
 
+    /// The names a Wheelhouse uses for the human, learned from its beads:
+    /// the assignees of `bd ready --label inbox --json` output that are not
+    /// seats, in read order, each once. Each Wheelhouse names its human
+    /// itself (`stakker`, `ref`) and records it nowhere else TermQ can read.
+    /// Nil when the output can't be read.
+    public static func discoveredNames(_ data: Data, seats: Set<String>) -> [String]? {
+        guard let items = parse(data, assignee: "") else { return nil }
+        var names: [String] = []
+        for name in items.map(\.assignee) where !name.isEmpty && !seats.contains(name) && !names.contains(name) {
+            names.append(name)
+        }
+        return names
+    }
+
+    /// Runs `bd ready` with `arguments` in `root`; nil when it fails or outlasts
+    /// `WheelhousePoll.readTimeout`.
+    private static func ready(_ bd: String, root: String, _ arguments: [String]) async -> Data? {
+        guard
+            let result = try? await StackProcessRunner.run(
+                bd, WheelhousePoll.readArguments(["ready"] + arguments + ["--json"]), cwd: root,
+                env: ["NO_COLOR": "1"], timeout: WheelhousePoll.readTimeout, terminateOnCancel: true),
+            result.exitCode == 0
+        else { return nil }
+        return Data(result.stdout.utf8)
+    }
+
+    /// The names `root`'s own inbox beads are assigned to, other than its
+    /// `seats`. Nil when `bd` is missing or the read fails.
+    public static func discoverNames(root: String, seats: Set<String>) async -> [String]? {
+        guard let bd = WheelhouseWork.findBd(),
+            let data = await ready(bd, root: root, ["--label", "inbox"])
+        else { return nil }
+        return discoveredNames(data, seats: seats)
+    }
+
     /// Reads the inbox for `assignees` in `root`. Nil when `bd` is missing or
     /// any read fails or outlasts `WheelhousePoll.readTimeout`; never throws.
     public static func fetch(root: String, assignees: [String]) async -> [WheelhouseInboxItem]? {
@@ -129,12 +165,8 @@ public enum WheelhouseInbox {
         guard let bd = WheelhouseWork.findBd() else { return nil }
         var lists: [[WheelhouseInboxItem]] = []
         for assignee in assignees {
-            guard
-                let result = try? await StackProcessRunner.run(
-                    bd, WheelhousePoll.readArguments(["ready", "--assignee", assignee, "--json"]), cwd: root,
-                    env: ["NO_COLOR": "1"], timeout: WheelhousePoll.readTimeout, terminateOnCancel: true),
-                result.exitCode == 0,
-                let items = parse(Data(result.stdout.utf8), assignee: assignee)
+            guard let data = await ready(bd, root: root, ["--assignee", assignee]),
+                let items = parse(data, assignee: assignee)
             else { return nil }
             lists.append(items)
         }
