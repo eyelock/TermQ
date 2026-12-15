@@ -55,8 +55,9 @@ public struct WheelhouseInboxItem: Equatable, Sendable, Identifiable {
     public var isReport: Bool { kind == "report" }
 }
 
-/// The human's inbox in a Wheelhouse: `bd ready --assignee <name> --json`,
-/// read-only, for each name the human answers to.
+/// The human's inbox in a Wheelhouse: `bd ready --assignee <name> --json`
+/// for each name the human answers to, in Settings or learned from the
+/// Wheelhouse's own `inbox` beads.
 public enum WheelhouseInbox {
     /// The general name a Wheelhouse uses for "a human", by default.
     public static let defaultHumanName = "stakker"
@@ -122,22 +123,57 @@ public enum WheelhouseInbox {
             .map(\.element)
     }
 
-    /// Reads the inbox for `assignees` in `root`. Nil when `bd` is missing or
-    /// any read fails; never throws.
-    public static func fetch(root: String, assignees: [String]) async -> [WheelhouseInboxItem]? {
-        guard !assignees.isEmpty else { return [] }
+    /// The names a Wheelhouse uses for the human, learned from its beads:
+    /// the assignees of `bd ready --label inbox --json` output that are not
+    /// seats, in read order, each once. Each Wheelhouse names its human
+    /// itself (`stakker`, `ref`) and records it nowhere else TermQ can read.
+    /// Nil when the output can't be read.
+    public static func discoveredNames(_ data: Data, seats: Set<String>) -> [String]? {
+        guard let items = parse(data, assignee: "") else { return nil }
+        var names: [String] = []
+        for name in items.map(\.assignee) where !name.isEmpty && !seats.contains(name) && !names.contains(name) {
+            names.append(name)
+        }
+        return names
+    }
+
+    /// One Wheelhouse's inbox: the names read, and the beads found for them.
+    public struct Read: Equatable, Sendable {
+        public let names: [String]
+        public let items: [WheelhouseInboxItem]
+
+        public init(names: [String], items: [WheelhouseInboxItem]) {
+            self.names = names
+            self.items = items
+        }
+    }
+
+    /// Reads the inbox in `root`: the beads ready for each of `assignees`, and
+    /// for each name the Wheelhouse's own inbox beads are assigned to, other
+    /// than the seats in `seats`. Nil when `bd` is missing or any read fails;
+    /// never throws.
+    public static func fetch(root: String, assignees: [String], seats: Set<String>) async -> Read? {
         guard let bd = WheelhouseWork.findBd() else { return nil }
-        var lists: [[WheelhouseInboxItem]] = []
-        for assignee in assignees {
+        func ready(_ filter: [String]) async -> Data? {
             guard
                 let result = try? await StackProcessRunner.run(
-                    bd, ["ready", "--assignee", assignee, "--json"], cwd: root, env: ["NO_COLOR": "1"]),
-                result.exitCode == 0,
-                let items = parse(Data(result.stdout.utf8), assignee: assignee)
+                    bd, ["ready"] + filter + ["--json"], cwd: root, env: ["NO_COLOR": "1"]),
+                result.exitCode == 0
+            else { return nil }
+            return Data(result.stdout.utf8)
+        }
+        guard
+            let labelled = await ready(["--label", "inbox"]),
+            let discovered = discoveredNames(labelled, seats: seats)
+        else { return nil }
+        let names = assignees + discovered.filter { !assignees.contains($0) }
+        var lists: [[WheelhouseInboxItem]] = []
+        for name in names {
+            guard let data = await ready(["--assignee", name]), let items = parse(data, assignee: name)
             else { return nil }
             lists.append(items)
         }
-        return merge(lists)
+        return Read(names: names, items: merge(lists))
     }
 
     // MARK: - Responding

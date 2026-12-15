@@ -51,6 +51,21 @@ final class WheelhouseInboxTests: XCTestCase {
         XCTAssertEqual(WheelhouseInbox.assignees(humanName: "", ownName: ""), [])
     }
 
+    func testDiscoveredNamesAreTheInboxBeadsHumansNotSeats() {
+        let json = """
+            [
+              {"id": "c-1", "title": "Review", "issue_type": "task", "assignee": "ref", "labels": ["inbox"]},
+              {"id": "c-2", "title": "Merge", "issue_type": "task", "assignee": "ref", "labels": ["inbox"]},
+              {"id": "c-3", "title": "Seat's", "issue_type": "task", "assignee": "gaffer", "labels": ["inbox"]},
+              {"id": "c-4", "title": "Nobody's", "issue_type": "task", "labels": ["inbox"]},
+              {"id": "c-5", "title": "Owner", "issue_type": "task", "assignee": "david", "labels": ["inbox"]}
+            ]
+            """
+        XCTAssertEqual(WheelhouseInbox.discoveredNames(Data(json.utf8), seats: ["gaffer"]), ["ref", "david"])
+        XCTAssertEqual(WheelhouseInbox.discoveredNames(Data("[]".utf8), seats: []), [])
+        XCTAssertNil(WheelhouseInbox.discoveredNames(Data("oops".utf8), seats: []))
+    }
+
     func testShortNamesForLinks() {
         func short(_ ref: String) -> String? {
             WheelhouseInboxItem(id: "x", title: "T", assignee: "a", externalRef: ref).externalRefShortName

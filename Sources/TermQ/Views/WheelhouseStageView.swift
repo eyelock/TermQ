@@ -410,6 +410,7 @@ struct WheelhouseStageView: View {
         case .inbox:
             WheelhouseInboxView(
                 items: inboxItems,
+                names: store.inboxNames(root: scopeRoot),
                 unavailable: !store.inboxUnavailable.isDisjoint(with: store.wheelhouses.map(\.root)),
                 refreshing: store.isRefreshingWork,
                 onRefresh: { store.refreshWork() },
@@ -783,7 +784,7 @@ extension WheelhouseStageView {
                         .fill(Color.accentColor.opacity(onStage ? 0.22 : 0.1)))
             }
             .buttonStyle(.plain)
-            .help(Strings.Wheelhouse.inboxHelp(WheelhouseStore.inboxAssignees().joined(separator: ", ")))
+            .help(Strings.Wheelhouse.inboxHelp(store.inboxNames(root: scopeRoot).joined(separator: ", ")))
         }
     }
 
