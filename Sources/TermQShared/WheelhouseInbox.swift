@@ -150,14 +150,15 @@ public enum WheelhouseInbox {
 
     /// Reads the inbox in `root`: the beads ready for each of `assignees`, and
     /// for each name the Wheelhouse's own inbox beads are assigned to, other
-    /// than the seats in `seats`. Nil when `bd` is missing or any read fails;
-    /// never throws.
+    /// than the seats in `seats`. Nil when `bd` is missing or any read fails or
+    /// outlasts `WheelhousePoll.readTimeout`; never throws.
     public static func fetch(root: String, assignees: [String], seats: Set<String>) async -> Read? {
         guard let bd = WheelhouseWork.findBd() else { return nil }
         func ready(_ filter: [String]) async -> Data? {
             guard
                 let result = try? await StackProcessRunner.run(
-                    bd, ["ready"] + filter + ["--json"], cwd: root, env: ["NO_COLOR": "1"]),
+                    bd, WheelhousePoll.readArguments(["ready"] + filter + ["--json"]), cwd: root,
+                    env: ["NO_COLOR": "1"], timeout: WheelhousePoll.readTimeout, terminateOnCancel: true),
                 result.exitCode == 0
             else { return nil }
             return Data(result.stdout.utf8)

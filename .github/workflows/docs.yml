@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deploy3.outputs.page_url || steps.deploy2.outputs.page_url || steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout
@@ -48,6 +48,55 @@ jobs:
         with:
           path: '_site'
 
+      # Pages deploys fail transiently on GitHub's side (a stuck "syncing_files"
+      # timeout, "Fetching artifact metadata failed"). When that happens the fixed
+      # appcast sits on main but never reaches users, so retry before giving up.
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
         uses: actions/deploy-pages@v5
+
+      - name: Wait before retry
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy to GitHub Pages (retry 1)
+        id: deploy2
+        if: steps.deployment.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait before final retry
+        if: steps.deploy2.outcome == 'failure'
+        run: sleep 120
+
+      - name: Deploy to GitHub Pages (retry 2)
+        id: deploy3
+        if: steps.deploy2.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+
+      # A green deploy is not proof: confirm users are actually served these feeds.
+      # Sparkle rejects the whole feed if it is malformed, so check that too.
+      - name: Verify live appcasts match main
+        env:
+          PAGE_URL: ${{ steps.deploy3.outputs.page_url || steps.deploy2.outputs.page_url || steps.deployment.outputs.page_url }}
+        run: |
+          base="${PAGE_URL%/}"
+          for f in appcast.xml appcast-beta.xml; do
+            python3 -c 'import sys, xml.etree.ElementTree as ET; ET.parse(sys.argv[1])' "_site/$f"
+            ok=false
+            for attempt in $(seq 1 20); do
+              if curl -fsSL -H 'Cache-Control: no-cache' "$base/$f?nocache=$(date +%s)" -o "live-$f" \
+                && cmp -s "_site/$f" "live-$f"; then
+                ok=true
+                break
+              fi
+              echo "$f not live yet (attempt $attempt/20), waiting..."
+              sleep 30
+            done
+            if [ "$ok" != true ]; then
+              echo "::error::$base/$f does not match main after 10 minutes — Check for Updates may be broken for users. Re-run this workflow."
+              exit 1
+            fi
+            echo "$f is live and matches main"
+          done
