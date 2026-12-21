@@ -1573,6 +1573,15 @@
 "wheelhouse.show.terminal" = "แสดงเทอร์มินัล";
 "wheelhouse.status.idle" = "ว่าง";
 "wheelhouse.working.help" = "กำลังทำงาน: เช็กอินกับ bead ภายใน 20 นาทีที่ผ่านมา แม้จะไม่มีเทอร์มินัลของตัวเองทำงานอยู่";
+"wheelhouse.stop.session" = "หยุดเซสชัน…";
+"wheelhouse.stop.session.started" = "หยุดเซสชัน: %@…";
+"wheelhouse.stop.confirm.title" = "หยุดเซสชันของ %@ ไหม";
+"wheelhouse.stop.confirm.message" = "ynh จะสั่งให้ทำขั้นตอนปัจจุบันให้เสร็จ แล้วจึงสิ้นสุดเซสชันหากยังไม่เสร็จภายใน %d วินาที ทุกอย่างที่ยังไม่ได้บันทึกจะสูญหาย เปิดใช้งานที่นั่งอีกครั้งเพื่อเชื่อมต่อใหม่";
+"wheelhouse.stop.confirm.button" = "หยุดเซสชัน";
+"wheelhouse.stop.failed" = "ไม่สามารถหยุดเซสชันได้: %@";
+"wheelhouse.connected.help" = "เชื่อมต่อแล้ว ว่างอยู่: ynh ติดต่อได้และไม่มีอะไรกำลังทำงาน";
+"wheelhouse.background.help" = "ทำงานเบื้องหลัง: ynh เปิดเซสชันไว้ให้ แต่ไม่มีเทอร์มินัลที่นี่";
+"wheelhouse.background.started.by.help" = "ทำงานเบื้องหลัง เริ่มโดย %@";
 "wheelhouse.pin" = "คงไว้บนเวที";
 "wheelhouse.keep.on.stage" = "คงไว้บนเวที";
 "wheelhouse.seat.harness.title %@ %@" = "Harness ของ %1$@ ที่นั่งของ %2$@";

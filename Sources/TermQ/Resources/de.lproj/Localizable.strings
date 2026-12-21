@@ -1566,6 +1566,15 @@
 "wheelhouse.show.terminal" = "Terminal anzeigen";
 "wheelhouse.status.idle" = "inaktiv";
 "wheelhouse.working.help" = "Arbeitet: hat sich in den letzten 20 Minuten bei einem Bead gemeldet, obwohl kein eigenes Terminal läuft";
+"wheelhouse.stop.session" = "Sitzung beenden …";
+"wheelhouse.stop.session.started" = "Sitzung beenden: %@…";
+"wheelhouse.stop.confirm.title" = "Sitzung von %@ beenden?";
+"wheelhouse.stop.confirm.message" = "ynh fordert sie auf, ihren Schritt abzuschließen, und beendet sie, wenn sie nach %d Sekunden nicht fertig ist. Nicht gesicherte Inhalte gehen verloren. Starte den Platz erneut, um die Verbindung wiederherzustellen.";
+"wheelhouse.stop.confirm.button" = "Sitzung beenden";
+"wheelhouse.stop.failed" = "Die Sitzung konnte nicht beendet werden: %@";
+"wheelhouse.connected.help" = "Verbunden, inaktiv: ynh kann ihn erreichen, und es läuft nichts";
+"wheelhouse.background.help" = "Im Hintergrund: ynh hat eine Sitzung dafür geöffnet, ohne Terminal hier";
+"wheelhouse.background.started.by.help" = "Im Hintergrund, gestartet von %@";
 "wheelhouse.pin" = "Auf der Bühne behalten";
 "wheelhouse.keep.on.stage" = "Auf der Bühne behalten";
 "wheelhouse.seat.harness.title %@ %@" = "%1$@s Harness, ein Platz von %2$@";

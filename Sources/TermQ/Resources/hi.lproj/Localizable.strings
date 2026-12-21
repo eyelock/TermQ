@@ -1572,6 +1572,15 @@
 "wheelhouse.show.terminal" = "टर्मिनल दिखाएँ";
 "wheelhouse.status.idle" = "निष्क्रिय";
 "wheelhouse.working.help" = "काम कर रहा है: पिछले 20 मिनट में किसी bead पर चेक-इन किया, हालाँकि उसका अपना कोई टर्मिनल नहीं चल रहा";
+"wheelhouse.stop.session" = "सत्र रोकें…";
+"wheelhouse.stop.session.started" = "सत्र रोकें: %@…";
+"wheelhouse.stop.confirm.title" = "%@ का सत्र रोकें?";
+"wheelhouse.stop.confirm.message" = "ynh उससे अपना चरण पूरा करने को कहता है, फिर %d सेकंड बाद भी पूरा न होने पर उसे समाप्त कर देता है। उसमें जो कुछ सहेजा नहीं गया है, वह खो जाएगा। दोबारा कनेक्ट करने के लिए सीट को फिर से लॉन्च करें।";
+"wheelhouse.stop.confirm.button" = "सत्र रोकें";
+"wheelhouse.stop.failed" = "सत्र नहीं रोका जा सका: %@";
+"wheelhouse.connected.help" = "कनेक्टेड, निष्क्रिय: ynh उस तक पहुँच सकता है और कुछ भी नहीं चल रहा है";
+"wheelhouse.background.help" = "बैकग्राउंड में: ynh ने इसके लिए एक सत्र खोल रखा है, यहाँ कोई टर्मिनल नहीं है";
+"wheelhouse.background.started.by.help" = "बैकग्राउंड में, %@ द्वारा शुरू किया गया";
 "wheelhouse.pin" = "मंच पर रखें";
 "wheelhouse.keep.on.stage" = "मंच पर रखें";
 "wheelhouse.seat.harness.title %@ %@" = "%1$@ का Harness, %2$@ की एक सीट";

@@ -22,6 +22,9 @@ struct WheelhouseSidebarTab: View {
     @State private var showingAdd = false
     /// The seat whose "action required" fix panel is open.
     @State private var fixing: WheelhouseSeatFixRequest?
+    /// A session the human asked to stop, until they confirm.
+    @State private var stopRequest: WheelhouseStopRequest?
+    @State private var stopFailure: String?
 
     private var roots: [String] { worktreeViewModel.repositories.map(\.path) }
 
@@ -77,6 +80,23 @@ struct WheelhouseSidebarTab: View {
                 try? await Task.sleep(for: .seconds(15))
             }
         }
+        .confirmationDialog(
+            stopRequest.map { Strings.Wheelhouse.stopConfirmTitle($0.seatName) } ?? "",
+            isPresented: Binding(get: { stopRequest != nil }, set: { if !$0 { stopRequest = nil } }),
+            titleVisibility: .visible, presenting: stopRequest
+        ) { request in
+            Button(Strings.Wheelhouse.stopConfirmButton, role: .destructive) {
+                Task { stopFailure = await store.stop(request.session) }
+            }
+        } message: { _ in
+            Text(Strings.Wheelhouse.stopConfirmMessage(YnhPresence.stopGraceSeconds))
+        }
+        .alert(
+            stopFailure.map { Strings.Wheelhouse.stopFailed($0) } ?? "",
+            isPresented: Binding(get: { stopFailure != nil }, set: { if !$0 { stopFailure = nil } })
+        ) {
+            Button(Strings.Common.ok, role: .cancel) {}
+        }
         .sheet(isPresented: $showingAdd) {
             WheelhouseAddSheet { root in await addWheelhouse(root: root) }
         }
@@ -88,6 +108,13 @@ struct WheelhouseSidebarTab: View {
                 store.refreshWork(force: true)
                 // Commits made in a terminal show up without leaving the app.
                 store.refreshDelegateIssues()
+            }
+        }
+        .task {
+            // A delegate that starts or ends is seen within seconds.
+            while !Task.isCancelled {
+                store.refreshPresence()
+                try? await Task.sleep(for: WheelhouseStore.presenceRefreshInterval)
             }
         }
     }
@@ -322,9 +349,20 @@ struct WheelhouseSidebarTab: View {
     private func dotKind(
         _ card: TerminalCard?, seat: WheelhouseSeat, in wheelhouse: Wheelhouse
     ) -> WheelhouseSeatDot.Kind {
-        if let card, needsYou(card) { return .needsYou }
-        if let card, boardVM.activeSessionCards.contains(card.id) { return .open }
-        return store.isWorking(seat, in: wheelhouse) ? .working : .closed
+        let presence = store.presence(for: seat, in: wheelhouse)
+        let status = SeatStatus.resolve(
+            needsYou: needsYou(card),
+            hasOpenTerminal: card.map { boardVM.activeSessionCards.contains($0.id) } ?? false,
+            presence: presence, workedOnBeadRecently: store.isWorking(seat, in: wheelhouse))
+        switch status {
+        case .needsYou: return .needsYou
+        case .open: return .open
+        case .background(let starter):
+            return .background(startedBy: starter.flatMap { store.seatName(forCommand: $0, in: wheelhouse) })
+        case .working: return .working
+        case .connected: return .connected
+        case .closed: return .closed
+        }
     }
 
     private func attentionCount(in wheelhouse: Wheelhouse) -> Int {
@@ -383,7 +421,7 @@ struct WheelhouseSidebarTab: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .help(seat.mandate ?? seat.name)
+        .overlay(WheelhouseRowTooltip(row: seat.mandate ?? seat.name, dot: dot.help))
         .contextMenu { seatMenu(seat, in: wheelhouse, card: card) }
     }
 
@@ -421,7 +459,7 @@ struct WheelhouseSidebarTab: View {
             // needs first.
             openOrFix(seat, in: wheelhouse, issues: issues)
         }
-        .help(seat.mandate ?? seat.name)
+        .overlay(WheelhouseRowTooltip(row: seat.mandate ?? seat.name, dot: dot.help))
         .contextMenu { seatMenu(seat, in: wheelhouse, card: card) }
     }
 
@@ -476,6 +514,26 @@ struct WheelhouseSidebarTab: View {
         seatMenuItems(seat, in: wheelhouse, card: card).labelStyle(.titleAndIcon)
     }
 
+    /// One "Stop Session…" per session ynh has running for the seat, told
+    /// apart by when it started. Asks before anything is stopped.
+    @ViewBuilder
+    private func stopItems(_ seat: WheelhouseSeat, in wheelhouse: Wheelhouse) -> some View {
+        let sessions = store.stoppableSessions(for: seat, in: wheelhouse)
+        ForEach(sessions) { session in
+            Button(role: .destructive) {
+                stopRequest = WheelhouseStopRequest(seatName: seat.name, session: session)
+            } label: {
+                let started = session.startedAt.map { $0.formatted(date: .omitted, time: .shortened) }
+                Label(
+                    sessions.count > 1
+                        ? started.map { Strings.Wheelhouse.stopSessionStarted($0) }
+                            ?? Strings.Wheelhouse.stopSession : Strings.Wheelhouse.stopSession,
+                    systemImage: WheelhouseMenuIcon.stopSession)
+            }
+        }
+        if !sessions.isEmpty { Divider() }
+    }
+
     @ViewBuilder
     private func seatMenuItems(_ seat: WheelhouseSeat, in wheelhouse: Wheelhouse, card: TerminalCard?) -> some View {
         // Same shape for every seat, and the same launch group as every other
@@ -491,6 +549,7 @@ struct WheelhouseSidebarTab: View {
         if let card {
             WheelhouseKeepOnStageToggle(cardId: card.id)
         }
+        stopItems(seat, in: wheelhouse)
         Button {
             NSPasteboard.general.clearContents()
             NSPasteboard.general.setString(seat.command, forType: .string)
@@ -505,15 +564,27 @@ struct WheelhouseSidebarTab: View {
     }
 }
 
+/// A session the human asked to stop, awaiting their confirmation.
+struct WheelhouseStopRequest: Identifiable {
+    let seatName: String
+    let session: YnhSession
+    var id: String { session.address }
+}
+
 // MARK: - Shared pieces
 
 /// A seat's status dot.
 struct WheelhouseSeatDot: View {
-    enum Kind {
+    enum Kind: Equatable {
         /// Rang the bell: the human is next.
         case needsYou
         /// Its terminal's session is running.
         case open
+        /// A session ynh has open with no terminal of TermQ's, and who started
+        /// it. ynh cannot say whether it is busy, so this does not claim work.
+        case background(startedBy: String?)
+        /// Reachable by its A2A endpoint, with nothing running.
+        case connected
         /// No running terminal of its own, but it checked in on a bead recently.
         case working
         /// No running session.
@@ -523,6 +594,14 @@ struct WheelhouseSeatDot: View {
     let kind: Kind
 
     var body: some View {
+        // No tooltip of its own: the seat's row carries one tooltip that
+        // says what the dot means while the pointer is over it (see
+        // `WheelhouseRowTooltip`). Two tooltips over one area flicker.
+        shape.frame(width: 8, height: 8)
+    }
+
+    @ViewBuilder
+    private var shape: some View {
         switch kind {
         case .needsYou:
             Circle()
@@ -533,15 +612,96 @@ struct WheelhouseSeatDot: View {
             Circle()
                 .fill(Color.accentColor)
                 .frame(width: 8, height: 8)
+        case .background:
+            // A ring with a core: unlike the solid dots it is a different
+            // shape, so it reads at a glance as "open, but not here".
+            Circle()
+                .stroke(Color.green, lineWidth: 1.75)
+                .frame(width: 10, height: 10)
+                .overlay(Circle().fill(Color.green).frame(width: 4, height: 4))
+        case .connected:
+            Circle()
+                .stroke(Color.green, lineWidth: 1.75)
+                .frame(width: 8, height: 8)
         case .working:
             Circle()
                 .fill(Color.green)
                 .frame(width: 8, height: 8)
-                .help(Strings.Wheelhouse.workingHelp)
         case .closed:
             Circle()
                 .stroke(Color.secondary.opacity(0.7), lineWidth: 1.5)
                 .frame(width: 8, height: 8)
+        }
+    }
+}
+
+/// One tooltip for a whole seat row, with text that depends on where the
+/// pointer is: what the dot means over the strip the dot sits in, the seat's
+/// description everywhere else. It passes every click through.
+struct WheelhouseRowTooltip: NSViewRepresentable {
+    /// The seat's description.
+    let row: String
+    /// What the dot means; nil when the colour says it all.
+    let dot: String?
+
+    /// Width of the leading strip that counts as "over the dot": the row's
+    /// leading padding, the dot, and a little margin.
+    static let dotStrip: CGFloat = 40
+
+    /// Two tooltip rects that never overlap, each with its own text. One rect
+    /// with text chosen by position does not work: AppKit asks for the text
+    /// when the pointer enters a rect, not as it moves within it.
+    final class Region: NSView, NSViewToolTipOwner {
+        var rowText = ""
+        var dotText: String?
+        private var stripTag: NSView.ToolTipTag = 0
+
+        override func hitTest(_ point: NSPoint) -> NSView? { nil }
+
+        override func layout() {
+            super.layout()
+            removeAllToolTips()
+            let edge = min(WheelhouseRowTooltip.dotStrip, bounds.width)
+            let rtl = userInterfaceLayoutDirection == .rightToLeft
+            let strip = NSRect(
+                x: rtl ? bounds.width - edge : 0, y: 0, width: edge, height: bounds.height)
+            let rest = NSRect(
+                x: rtl ? 0 : edge, y: 0, width: max(0, bounds.width - edge), height: bounds.height)
+            stripTag = addToolTip(strip, owner: self, userData: nil)
+            if rest.width > 0 { addToolTip(rest, owner: self, userData: nil) }
+        }
+
+        func view(
+            _ view: NSView, stringForToolTip tag: NSView.ToolTipTag, point: NSPoint,
+            userData data: UnsafeMutableRawPointer?
+        ) -> String {
+            tag == stripTag ? (dotText ?? rowText) : rowText
+        }
+    }
+
+    func makeNSView(context: Context) -> Region {
+        let view = Region()
+        view.rowText = row
+        view.dotText = dot
+        return view
+    }
+
+    func updateNSView(_ view: Region, context: Context) {
+        view.rowText = row
+        view.dotText = dot
+    }
+}
+
+extension WheelhouseSeatDot.Kind {
+    /// What the dot says, for a tooltip. Nil where the colour says it all.
+    var help: String? {
+        switch self {
+        case .needsYou, .open, .closed: return nil
+        case .connected: return Strings.Wheelhouse.connectedHelp
+        case .working: return Strings.Wheelhouse.workingHelp
+        case .background(let startedBy):
+            return startedBy.map { Strings.Wheelhouse.backgroundStartedByHelp($0) }
+                ?? Strings.Wheelhouse.backgroundHelp
         }
     }
 }

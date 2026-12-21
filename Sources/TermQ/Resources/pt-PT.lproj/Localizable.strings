@@ -1571,6 +1571,15 @@
 "wheelhouse.show.terminal" = "Mostrar terminal";
 "wheelhouse.status.idle" = "inativo";
 "wheelhouse.working.help" = "A trabalhar: registou atividade num bead nos últimos 20 minutos, embora não tenha um terminal próprio em execução";
+"wheelhouse.stop.session" = "Parar sessão…";
+"wheelhouse.stop.session.started" = "Parar sessão: %@…";
+"wheelhouse.stop.confirm.title" = "Parar a sessão de %@?";
+"wheelhouse.stop.confirm.message" = "O ynh pede-lhe que conclua o passo atual e, se não tiver terminado após %d segundos, encerra-a. Tudo o que não foi guardado perde-se. Inicie o assento novamente para voltar a ligar.";
+"wheelhouse.stop.confirm.button" = "Parar sessão";
+"wheelhouse.stop.failed" = "Não foi possível parar a sessão: %@";
+"wheelhouse.connected.help" = "Ligado, inativo: o ynh consegue contactá-lo e nada está em execução";
+"wheelhouse.background.help" = "Em segundo plano: o ynh tem uma sessão aberta para ele, sem terminal aqui";
+"wheelhouse.background.started.by.help" = "Em segundo plano, iniciado por %@";
 "wheelhouse.pin" = "Manter no palco";
 "wheelhouse.keep.on.stage" = "Manter no palco";
 "wheelhouse.seat.harness.title %@ %@" = "O harness de %1$@, um assento de %2$@";

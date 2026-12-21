@@ -35,6 +35,15 @@ final class WheelhouseStore: ObservableObject {
     @Published private(set) var inboxUnavailable: Set<String> = []
     /// Whether the work graph and inbox are being read right now.
     @Published private(set) var isRefreshingWork = false
+    /// Every session `ynh ps` lists. ynh's presence is machine-wide, so seats
+    /// are matched to it by harness and folder.
+    @Published private(set) var ynhSessions: [YnhSession] = []
+    /// `ynh` is missing or `ynh ps` failed: nothing is claimed about presence.
+    @Published private(set) var presenceUnavailable = false
+
+    /// How often ynh's presence is re-read while someone is looking. It is
+    /// quick (`ynh ps` answers in under a second) and cheap to ask often.
+    static let presenceRefreshInterval: Duration = .seconds(10)
 
     /// Settings: the name a Wheelhouse gives "a human", and the human's own.
     static let inboxHumanNameKey = "wheelhouse.inbox.humanName"
@@ -60,6 +69,9 @@ final class WheelhouseStore: ObservableObject {
     private var refreshTask: Task<Void, Never>?
     private var healthTask: Task<Void, Never>?
     private var workTask: Task<Void, Never>?
+    private var presenceTask: Task<Void, Never>?
+    /// Counts presence reads, so a stale answer can be told from the latest.
+    private var presenceGeneration = 0
     private var identityTask: Task<Void, Never>?
     private var identityChecked: Set<String> = []
     /// A forced work read asked for while a round was running.
@@ -82,6 +94,7 @@ final class WheelhouseStore: ObservableObject {
             self.failures = discovery.failures
             self.isLoading = false
             self.refreshWork(force: forceWork || rootsChanged)
+            self.refreshPresence()
             self.refreshIdentities()
             self.refreshDelegateIssues()
         }
@@ -251,6 +264,64 @@ final class WheelhouseStore: ObservableObject {
                 self.refreshWork(force: true)
             }
         }
+    }
+
+    /// Re-reads which sessions ynh has running, unless a read is under way. A
+    /// failed read keeps what was shown and says so, instead of claiming
+    /// every seat stopped.
+    func refreshPresence() {
+        guard presenceTask == nil else { return }
+        startPresenceRead()
+    }
+
+    /// Starts a read whose answer replaces any earlier one. A read that
+    /// finishes after a newer one began is stale and is dropped, so a slow
+    /// read can't put back a session that has since been stopped.
+    private func startPresenceRead() {
+        presenceGeneration += 1
+        let generation = presenceGeneration
+        presenceTask = Task { [weak self] in
+            let sessions = await YnhPresence.fetch()
+            guard let self, generation == self.presenceGeneration else { return }
+            self.presenceTask = nil
+            if let sessions {
+                if sessions != self.ynhSessions { self.ynhSessions = sessions }
+                if self.presenceUnavailable { self.presenceUnavailable = false }
+            } else if !self.presenceUnavailable {
+                self.presenceUnavailable = true
+                TermQLogger.ui.debug("wheelhouse presence: ynh ps unavailable")
+            }
+        }
+    }
+
+    /// What ynh says the seat is doing: running in the background (started
+    /// from another seat, or from a terminal TermQ doesn't own), attached and
+    /// idle, or nil when ynh knows nothing of it.
+    func presence(for seat: WheelhouseSeat, in wheelhouse: Wheelhouse) -> SeatPresence? {
+        YnhPresence.presence(of: seat.command, root: wheelhouse.root, in: ynhSessions)
+    }
+
+    /// The seat's sessions ynh could stop, newest first.
+    func stoppableSessions(for seat: WheelhouseSeat, in wheelhouse: Wheelhouse) -> [YnhSession] {
+        YnhPresence.stoppableSessions(of: seat.command, root: wheelhouse.root, in: ynhSessions)
+    }
+
+    /// Stops a session with `ynh stop`, then re-reads presence. Returns nil on
+    /// success, or what went wrong.
+    func stop(_ session: YnhSession) async -> String? {
+        let failure = await YnhPresence.stop(address: session.address)
+        if failure != nil {
+            TermQLogger.ui.warning("wheelhouse presence: ynh stop failed")
+        } else {
+            TermQLogger.ui.info("wheelhouse presence: stopped a \(session.mode) session")
+        }
+        startPresenceRead()
+        return failure
+    }
+
+    /// The seat's name for a command, for "started by <seat>".
+    func seatName(forCommand command: String, in wheelhouse: Wheelhouse) -> String? {
+        wheelhouse.seats.first { $0.command == command }?.name
     }
 
     /// Comments on or closes an inbox bead, then re-reads the inbox. Returns

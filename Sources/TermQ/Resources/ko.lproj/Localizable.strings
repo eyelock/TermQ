@@ -1573,6 +1573,15 @@
 "wheelhouse.show.terminal" = "터미널 보기";
 "wheelhouse.status.idle" = "유휴";
 "wheelhouse.working.help" = "작업 중: 전용 터미널이 실행 중이지는 않지만 최근 20분 이내에 bead에 체크인함";
+"wheelhouse.stop.session" = "세션 중지…";
+"wheelhouse.stop.session.started" = "세션 중지: %@…";
+"wheelhouse.stop.confirm.title" = "%@의 세션을 중지할까요?";
+"wheelhouse.stop.confirm.message" = "ynh가 현재 단계를 마치도록 요청하고, %d초 후에도 끝나지 않으면 종료합니다. 저장하지 않은 내용은 모두 사라집니다. 다시 연결하려면 좌석을 다시 실행하세요.";
+"wheelhouse.stop.confirm.button" = "세션 중지";
+"wheelhouse.stop.failed" = "세션을 중지할 수 없습니다: %@";
+"wheelhouse.connected.help" = "연결됨, 유휴: ynh가 연결할 수 있으며 실행 중인 것이 없습니다";
+"wheelhouse.background.help" = "백그라운드: ynh가 세션을 열어 두었지만 여기에는 터미널이 없습니다";
+"wheelhouse.background.started.by.help" = "백그라운드, %@이(가) 시작함";
 "wheelhouse.pin" = "무대에 유지";
 "wheelhouse.keep.on.stage" = "무대에 유지";
 "wheelhouse.seat.harness.title %@ %@" = "%1$@의 하니스, %2$@의 좌석";

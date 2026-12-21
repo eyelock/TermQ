@@ -1571,6 +1571,15 @@
 "wheelhouse.show.terminal" = "Terminal tonen";
 "wheelhouse.status.idle" = "inactief";
 "wheelhouse.working.help" = "Aan het werk: heeft de afgelopen 20 minuten ingecheckt bij een bead, maar heeft geen eigen terminal draaien";
+"wheelhouse.stop.session" = "Sessie stoppen…";
+"wheelhouse.stop.session.started" = "Sessie stoppen: %@…";
+"wheelhouse.stop.confirm.title" = "Sessie van %@ stoppen?";
+"wheelhouse.stop.confirm.message" = "ynh vraagt de sessie haar stap af te ronden en beëindigt haar als ze na %d seconden niet klaar is. Alles wat niet is opgeslagen gaat verloren. Start de plek opnieuw om weer verbinding te maken.";
+"wheelhouse.stop.confirm.button" = "Sessie stoppen";
+"wheelhouse.stop.failed" = "De sessie kon niet worden gestopt: %@";
+"wheelhouse.connected.help" = "Verbonden, inactief: ynh kan hem bereiken en er draait niets";
+"wheelhouse.background.help" = "Op de achtergrond: ynh heeft er een sessie voor open, zonder terminal hier";
+"wheelhouse.background.started.by.help" = "Op de achtergrond, gestart door %@";
 "wheelhouse.pin" = "Op het podium houden";
 "wheelhouse.keep.on.stage" = "Op het podium houden";
 "wheelhouse.seat.harness.title %@ %@" = "Het harness van %1$@, een plek van %2$@";

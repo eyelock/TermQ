@@ -1573,6 +1573,15 @@
 "wheelhouse.show.terminal" = "Pokaži terminal";
 "wheelhouse.status.idle" = "nedejaven";
 "wheelhouse.working.help" = "Dela: se je v zadnjih 20 minutah javil pri beadu, čeprav nima zagnanega lastnega terminala";
+"wheelhouse.stop.session" = "Ustavi sejo…";
+"wheelhouse.stop.session.started" = "Ustavi sejo: %@…";
+"wheelhouse.stop.confirm.title" = "Ustavim sejo uporabnika %@?";
+"wheelhouse.stop.confirm.message" = "ynh jo prosi, naj dokonča svoj korak, nato pa jo konča, če po %d s ni končala. Vse neshranjeno bo izgubljeno. Za ponovno povezavo znova zaženite mesto.";
+"wheelhouse.stop.confirm.button" = "Ustavi sejo";
+"wheelhouse.stop.failed" = "Seje ni bilo mogoče ustaviti: %@";
+"wheelhouse.connected.help" = "Povezano, nedejavno: ynh ga lahko doseže in nič se ne izvaja";
+"wheelhouse.background.help" = "V ozadju: ynh ima zanj odprto sejo, brez terminala tukaj";
+"wheelhouse.background.started.by.help" = "V ozadju, zagnal(a) %@";
 "wheelhouse.pin" = "Obdrži na odru";
 "wheelhouse.keep.on.stage" = "Obdrži na odru";
 "wheelhouse.seat.harness.title %@ %@" = "Harness za %1$@, mesto v %2$@";

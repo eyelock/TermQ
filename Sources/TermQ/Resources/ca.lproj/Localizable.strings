@@ -1566,6 +1566,15 @@
 "wheelhouse.show.terminal" = "Mostra el terminal";
 "wheelhouse.status.idle" = "inactiu";
 "wheelhouse.working.help" = "Treballant: ha registrat activitat en un bead en els últims 20 minuts, tot i que no té cap terminal propi en execució";
+"wheelhouse.stop.session" = "Atura la sessió…";
+"wheelhouse.stop.session.started" = "Atura la sessió: %@…";
+"wheelhouse.stop.confirm.title" = "Vols aturar la sessió de %@?";
+"wheelhouse.stop.confirm.message" = "ynh li demana que acabi el seu pas i, si no ha acabat passats %d segons, la finalitza. Tot el que no s’hagi desat es perdrà. Torna a iniciar el seient per reconnectar-te.";
+"wheelhouse.stop.confirm.button" = "Atura la sessió";
+"wheelhouse.stop.failed" = "No s’ha pogut aturar la sessió: %@";
+"wheelhouse.connected.help" = "Connectat, inactiu: ynh hi pot arribar i no s’està executant res";
+"wheelhouse.background.help" = "En segon pla: ynh té una sessió oberta per a ell, sense terminal aquí";
+"wheelhouse.background.started.by.help" = "En segon pla, iniciat per %@";
 "wheelhouse.pin" = "Mantén a l’escenari";
 "wheelhouse.keep.on.stage" = "Mantén a l’escenari";
 "wheelhouse.seat.harness.title %@ %@" = "El harness de %1$@, un seient de %2$@";

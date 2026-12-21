@@ -1566,6 +1566,15 @@
 "wheelhouse.show.terminal" = "Показать терминал";
 "wheelhouse.status.idle" = "простаивает";
 "wheelhouse.working.help" = "Работает: отметился на bead за последние 20 минут, хотя собственный терминал не запущен";
+"wheelhouse.stop.session" = "Остановить сеанс…";
+"wheelhouse.stop.session.started" = "Остановить сеанс: %@…";
+"wheelhouse.stop.confirm.title" = "Остановить сеанс «%@»?";
+"wheelhouse.stop.confirm.message" = "ynh просит его завершить текущий шаг, а если он не завершится через %d с, принудительно прекращает его. Всё несохранённое будет потеряно. Чтобы подключиться снова, запустите место ещё раз.";
+"wheelhouse.stop.confirm.button" = "Остановить сеанс";
+"wheelhouse.stop.failed" = "Не удалось остановить сеанс: %@";
+"wheelhouse.connected.help" = "Подключено, простаивает: ynh может с ним связаться, и ничего не запущено";
+"wheelhouse.background.help" = "В фоне: у ynh открыт для него сеанс, но терминала здесь нет";
+"wheelhouse.background.started.by.help" = "В фоне, запущено: %@";
 "wheelhouse.pin" = "Оставить на сцене";
 "wheelhouse.keep.on.stage" = "Оставить на сцене";
 "wheelhouse.seat.harness.title %@ %@" = "Harness для %1$@, место в %2$@";

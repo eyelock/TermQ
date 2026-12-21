@@ -132,7 +132,8 @@ public enum WheelhouseInbox {
             guard
                 let result = try? await StackProcessRunner.run(
                     bd, WheelhousePoll.readArguments(["ready", "--assignee", assignee, "--json"]), cwd: root,
-                    env: ["NO_COLOR": "1"], timeout: WheelhousePoll.readTimeout, terminateOnCancel: true),
+                    env: ToolEnvironment.environment(for: bd), timeout: WheelhousePoll.readTimeout,
+                    terminateOnCancel: true),
                 result.exitCode == 0,
                 let items = parse(Data(result.stdout.utf8), assignee: assignee)
             else { return nil }
@@ -174,7 +175,8 @@ public enum WheelhouseInbox {
         guard let args = arguments(for: response, id: item.id, actor: item.assignee) else { return nil }
         guard let bd = WheelhouseWork.findBd() else { return "bd not found" }
         do {
-            let result = try await StackProcessRunner.run(bd, args, cwd: root, env: ["NO_COLOR": "1"])
+            let result = try await StackProcessRunner.run(
+                bd, args, cwd: root, env: ToolEnvironment.environment(for: bd))
             guard result.exitCode != 0 else { return nil }
             let message = result.stderr.trimmingCharacters(in: .whitespacesAndNewlines)
             return message.isEmpty ? "bd exited with status \(result.exitCode)" : message
