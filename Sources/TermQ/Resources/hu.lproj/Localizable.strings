@@ -1572,6 +1572,15 @@
 "wheelhouse.show.terminal" = "Terminál megjelenítése";
 "wheelhouse.status.idle" = "tétlen";
 "wheelhouse.working.help" = "Dolgozik: az elmúlt 20 percben bejelentkezett egy beadnél, bár nincs saját futó terminálja";
+"wheelhouse.stop.session" = "Munkamenet leállítása…";
+"wheelhouse.stop.session.started" = "Munkamenet leállítása: %@…";
+"wheelhouse.stop.confirm.title" = "Leállítja %@ munkamenetét?";
+"wheelhouse.stop.confirm.message" = "Az ynh megkéri, hogy fejezze be az aktuális lépést, majd %d másodperc után leállítja, ha még nem végzett. Minden mentetlen adat elvész. Az újracsatlakozáshoz indítsa újra a helyet.";
+"wheelhouse.stop.confirm.button" = "Munkamenet leállítása";
+"wheelhouse.stop.failed" = "Nem sikerült leállítani a munkamenetet: %@";
+"wheelhouse.connected.help" = "Csatlakozva, tétlen: az ynh eléri, és semmi sem fut";
+"wheelhouse.background.help" = "Háttérben: az ynh megnyitott hozzá egy munkamenetet, de itt nincs terminál";
+"wheelhouse.background.started.by.help" = "Háttérben, indította: %@";
 "wheelhouse.pin" = "Maradjon a színpadon";
 "wheelhouse.keep.on.stage" = "Maradjon a színpadon";
 "wheelhouse.seat.harness.title %@ %@" = "%1$@ harnessje, a(z) %2$@ egyik helye";

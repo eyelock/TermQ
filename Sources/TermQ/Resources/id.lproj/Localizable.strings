@@ -1566,6 +1566,15 @@
 "wheelhouse.show.terminal" = "Tampilkan Terminal";
 "wheelhouse.status.idle" = "siaga";
 "wheelhouse.working.help" = "Bekerja: sudah check-in pada sebuah bead dalam 20 menit terakhir, meski tidak ada terminal miliknya yang berjalan";
+"wheelhouse.stop.session" = "Hentikan Sesi…";
+"wheelhouse.stop.session.started" = "Hentikan Sesi: %@…";
+"wheelhouse.stop.confirm.title" = "Hentikan sesi %@?";
+"wheelhouse.stop.confirm.message" = "ynh meminta sesi menyelesaikan langkahnya, lalu mengakhirinya jika belum selesai setelah %d detik. Apa pun yang belum disimpan akan hilang. Luncurkan kursi lagi untuk terhubung kembali.";
+"wheelhouse.stop.confirm.button" = "Hentikan Sesi";
+"wheelhouse.stop.failed" = "Tidak dapat menghentikan sesi: %@";
+"wheelhouse.connected.help" = "Terhubung, siaga: ynh dapat menjangkaunya dan tidak ada yang berjalan";
+"wheelhouse.background.help" = "Di latar belakang: ynh membuka sesi untuknya, tanpa terminal di sini";
+"wheelhouse.background.started.by.help" = "Di latar belakang, dimulai oleh %@";
 "wheelhouse.pin" = "Pertahankan di Panggung";
 "wheelhouse.keep.on.stage" = "Pertahankan di Panggung";
 "wheelhouse.seat.harness.title %@ %@" = "Harness milik %1$@, kursi di %2$@";

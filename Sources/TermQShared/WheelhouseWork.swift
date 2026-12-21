@@ -123,7 +123,7 @@ public enum WheelhouseWork {
         guard
             let result = try? await StackProcessRunner.run(
                 bd, ["list", "--status", "in_progress", "--json"], cwd: root,
-                env: ["NO_COLOR": "1"]),
+                env: ToolEnvironment.environment(for: bd)),
             result.exitCode == 0
         else { return nil }
         return parseInProgress(Data(result.stdout.utf8))
@@ -173,7 +173,7 @@ public enum WheelhouseIdentity {
                     "recall", "--namespace", "seat/\(seatCommand)", "--subject", "seat:\(seatCommand)",
                     "--tags", "identity", "--limit", "1", "--json",
                 ],
-                cwd: root),
+                cwd: root, env: ToolEnvironment.environment(for: ynm)),
             result.exitCode == 0
         else { return nil }
         return hasIdentity(recallOutput: Data(result.stdout.utf8))

@@ -18,6 +18,8 @@ enum WheelhouseMenuIcon {
     static let focus = "scope"
     static let handoff = "moon.zzz"
     static let closeTerminal = "xmark.octagon"
+    /// Stop a session ynh has running for a seat.
+    static let stopSession = "stop.circle"
     /// Repositories: harness items.
     static let harnessDetails = "puzzlepiece.extension"
     static let pin = "pin"

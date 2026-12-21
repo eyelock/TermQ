@@ -1566,6 +1566,15 @@
 "wheelhouse.show.terminal" = "Arată terminalul";
 "wheelhouse.status.idle" = "inactiv";
 "wheelhouse.working.help" = "Lucrează: a raportat activitate pe un bead în ultimele 20 de minute, deși nu are un terminal propriu pornit";
+"wheelhouse.stop.session" = "Oprește sesiunea…";
+"wheelhouse.stop.session.started" = "Oprește sesiunea: %@…";
+"wheelhouse.stop.confirm.title" = "Oprești sesiunea lui %@?";
+"wheelhouse.stop.confirm.message" = "ynh îi cere să-și termine pasul, apoi o încheie dacă nu a terminat după %d secunde. Tot ce nu a fost salvat se pierde. Lansează din nou locul pentru a te reconecta.";
+"wheelhouse.stop.confirm.button" = "Oprește sesiunea";
+"wheelhouse.stop.failed" = "Nu s-a putut opri sesiunea: %@";
+"wheelhouse.connected.help" = "Conectat, inactiv: ynh îl poate contacta și nu rulează nimic";
+"wheelhouse.background.help" = "În fundal: ynh are o sesiune deschisă pentru el, fără terminal aici";
+"wheelhouse.background.started.by.help" = "În fundal, pornit de %@";
 "wheelhouse.pin" = "Păstrează pe scenă";
 "wheelhouse.keep.on.stage" = "Păstrează pe scenă";
 "wheelhouse.seat.harness.title %@ %@" = "Harness-ul lui %1$@, un loc al %2$@";

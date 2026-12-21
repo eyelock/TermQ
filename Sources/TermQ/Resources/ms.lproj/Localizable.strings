@@ -1571,6 +1571,15 @@
 "wheelhouse.show.terminal" = "Tunjuk Terminal";
 "wheelhouse.status.idle" = "melahu";
 "wheelhouse.working.help" = "Sedang bekerja: telah daftar masuk pada sebuah bead dalam 20 minit lalu, walaupun tiada terminal sendiri yang berjalan";
+"wheelhouse.stop.session" = "Henti Sesi…";
+"wheelhouse.stop.session.started" = "Henti Sesi: %@…";
+"wheelhouse.stop.confirm.title" = "Henti sesi %@?";
+"wheelhouse.stop.confirm.message" = "ynh meminta sesi menyelesaikan langkahnya, kemudian menamatkannya jika belum selesai selepas %d saat. Apa-apa yang belum disimpan akan hilang. Lancarkan kerusi sekali lagi untuk menyambung semula.";
+"wheelhouse.stop.confirm.button" = "Henti Sesi";
+"wheelhouse.stop.failed" = "Tidak dapat menghentikan sesi: %@";
+"wheelhouse.connected.help" = "Bersambung, melahu: ynh boleh menghubunginya dan tiada apa yang sedang berjalan";
+"wheelhouse.background.help" = "Di latar belakang: ynh mempunyai sesi terbuka untuknya, tanpa terminal di sini";
+"wheelhouse.background.started.by.help" = "Di latar belakang, dimulakan oleh %@";
 "wheelhouse.pin" = "Kekalkan di Pentas";
 "wheelhouse.keep.on.stage" = "Kekalkan di Pentas";
 "wheelhouse.seat.harness.title %@ %@" = "Harness milik %1$@, kerusi di %2$@";

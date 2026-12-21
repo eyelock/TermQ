@@ -1564,6 +1564,15 @@
 "wheelhouse.show.terminal" = "Show Terminal";
 "wheelhouse.status.idle" = "idle";
 "wheelhouse.working.help" = "Working: checked in on a bead in the last 20 minutes, though it has no terminal of its own running";
+"wheelhouse.stop.session" = "Stop Session…";
+"wheelhouse.stop.session.started" = "Stop Session: %@…";
+"wheelhouse.stop.confirm.title" = "Stop %@'s session?";
+"wheelhouse.stop.confirm.message" = "ynh tells it to finish its step, then ends it if it has not finished after %d seconds. Anything unsaved in it is lost. Launch the seat again to reconnect.";
+"wheelhouse.stop.confirm.button" = "Stop Session";
+"wheelhouse.stop.failed" = "Could not stop the session: %@";
+"wheelhouse.connected.help" = "Connected, idle: ynh can reach it and nothing is running";
+"wheelhouse.background.help" = "In the background: ynh has a session open for it, with no terminal here";
+"wheelhouse.background.started.by.help" = "In the background, started by %@";
 "wheelhouse.pin" = "Keep on Stage";
 "wheelhouse.keep.on.stage" = "Keep on Stage";
 "wheelhouse.seat.harness.title %@ %@" = "%1$@'s harness, a seat of %2$@";

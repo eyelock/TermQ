@@ -1572,6 +1572,15 @@
 "wheelhouse.show.terminal" = "Näytä pääte";
 "wheelhouse.status.idle" = "joutilas";
 "wheelhouse.working.help" = "Työskentelee: on kirjautunut beadiin viimeisen 20 minuutin aikana, vaikka sillä ei ole omaa päätettä käynnissä";
+"wheelhouse.stop.session" = "Pysäytä istunto…";
+"wheelhouse.stop.session.started" = "Pysäytä istunto: %@…";
+"wheelhouse.stop.confirm.title" = "Pysäytetäänkö kohteen %@ istunto?";
+"wheelhouse.stop.confirm.message" = "ynh pyytää sitä viimeistelemään vaiheensa ja päättää istunnon, jos se ei ole valmis %d sekunnin kuluttua. Tallentamattomat muutokset menetetään. Käynnistä paikka uudelleen yhdistääksesi uudelleen.";
+"wheelhouse.stop.confirm.button" = "Pysäytä istunto";
+"wheelhouse.stop.failed" = "Istuntoa ei voitu pysäyttää: %@";
+"wheelhouse.connected.help" = "Yhdistetty, joutilas: ynh tavoittaa sen eikä mitään ole käynnissä";
+"wheelhouse.background.help" = "Taustalla: ynhllä on sille avoin istunto, mutta täällä ei ole päätettä";
+"wheelhouse.background.started.by.help" = "Taustalla, käynnistänyt %@";
 "wheelhouse.pin" = "Pidä lavalla";
 "wheelhouse.keep.on.stage" = "Pidä lavalla";
 "wheelhouse.seat.harness.title %@ %@" = "Kohteen %1$@ harness, paikka kohteessa %2$@";

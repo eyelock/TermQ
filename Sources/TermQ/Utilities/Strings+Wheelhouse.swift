@@ -28,6 +28,21 @@ extension Strings {
         static var showTerminal: String { localized("wheelhouse.show.terminal") }
         static var statusIdle: String { localized("wheelhouse.status.idle") }
         static var workingHelp: String { localized("wheelhouse.working.help") }
+        static var stopSession: String { localized("wheelhouse.stop.session") }
+        static func stopSessionStarted(_ time: String) -> String {
+            localized("wheelhouse.stop.session.started", time)
+        }
+        static func stopConfirmTitle(_ seat: String) -> String { localized("wheelhouse.stop.confirm.title", seat) }
+        static func stopConfirmMessage(_ seconds: Int) -> String {
+            localized("wheelhouse.stop.confirm.message", seconds)
+        }
+        static var stopConfirmButton: String { localized("wheelhouse.stop.confirm.button") }
+        static func stopFailed(_ reason: String) -> String { localized("wheelhouse.stop.failed", reason) }
+        static var connectedHelp: String { localized("wheelhouse.connected.help") }
+        static var backgroundHelp: String { localized("wheelhouse.background.help") }
+        static func backgroundStartedByHelp(_ seat: String) -> String {
+            localized("wheelhouse.background.started.by.help", seat)
+        }
         static var pin: String { localized("wheelhouse.pin") }
         static var keepOnStage: String { localized("wheelhouse.keep.on.stage") }
         static var zoomTerminal: String { localized("wheelhouse.zoom.terminal") }

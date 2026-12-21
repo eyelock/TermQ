@@ -1574,6 +1574,15 @@
 "wheelhouse.show.terminal" = "Hiện terminal";
 "wheelhouse.status.idle" = "nhàn rỗi";
 "wheelhouse.working.help" = "Đang làm việc: đã báo cáo trên một bead trong 20 phút qua, dù không có terminal riêng đang chạy";
+"wheelhouse.stop.session" = "Dừng phiên…";
+"wheelhouse.stop.session.started" = "Dừng phiên: %@…";
+"wheelhouse.stop.confirm.title" = "Dừng phiên của %@?";
+"wheelhouse.stop.confirm.message" = "ynh yêu cầu phiên hoàn tất bước hiện tại, rồi kết thúc phiên nếu sau %d giây vẫn chưa xong. Mọi thứ chưa lưu sẽ bị mất. Hãy khởi chạy lại ghế để kết nối lại.";
+"wheelhouse.stop.confirm.button" = "Dừng phiên";
+"wheelhouse.stop.failed" = "Không thể dừng phiên: %@";
+"wheelhouse.connected.help" = "Đã kết nối, nhàn rỗi: ynh có thể liên hệ được và không có gì đang chạy";
+"wheelhouse.background.help" = "Chạy nền: ynh có một phiên đang mở cho nó, nhưng không có terminal ở đây";
+"wheelhouse.background.started.by.help" = "Chạy nền, do %@ khởi chạy";
 "wheelhouse.pin" = "Giữ trên sân khấu";
 "wheelhouse.keep.on.stage" = "Giữ trên sân khấu";
 "wheelhouse.seat.harness.title %@ %@" = "Harness của %1$@, một ghế của %2$@";
