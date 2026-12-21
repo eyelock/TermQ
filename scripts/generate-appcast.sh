@@ -31,6 +31,10 @@ check_dependencies() {
         missing+=("curl")
     fi
 
+    if ! command -v python3 &> /dev/null; then
+        missing+=("python3")
+    fi
+
     if [[ ${#missing[@]} -gt 0 ]]; then
         log_error "Missing required tools: ${missing[*]}"
         log_info "Install with: brew install ${missing[*]}"
@@ -183,6 +187,13 @@ generate_item() {
     local description
     description=$(markdown_to_html "$body")
 
+    # Built here, not with ${signature:+...} inside the heredoc: bash 3.2 (macOS) keeps
+    # the backslashes in \" there, which produces malformed XML
+    local signature_attr=""
+    if [[ -n "$signature" ]]; then
+        signature_attr="sparkle:edSignature=\"${signature}\""
+    fi
+
     cat << EOF
         <item>
             <title>Version ${sparkle_ver}</title>
@@ -192,7 +203,7 @@ generate_item() {
             <description><![CDATA[${description}]]></description>
             <enclosure
                 url="${download_url}"
-                ${signature:+sparkle:edSignature=\"${signature}\"}
+                ${signature_attr}
                 length="${file_size}"
                 type="application/octet-stream"/>
             <sparkle:minimumSystemVersion>${MIN_SYSTEM_VERSION}</sparkle:minimumSystemVersion>
@@ -263,11 +274,17 @@ generate_appcast() {
         sig_url=$(echo "$release" | jq -r '[.assets[] | select(.name | endswith(".zip.sig"))][0].browser_download_url // empty')
         if [[ -n "$sig_url" && "$sig_url" != "null" ]]; then
             # -L is required: GitHub release asset URLs return a 302 redirect to CDN (content-length: 0)
-            signature=$(curl -sSL "$sig_url" 2>/dev/null | tr -d '[:space:]')
-            if [[ -n "$signature" ]]; then
+            # -f is required: without it an HTTP error page (e.g. a GitHub 500) is taken as the
+            # signature and embedded in the feed, which breaks the XML for every user.
+            if ! signature=$(curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 "$sig_url" | tr -d '[:space:]'); then
+                log_error "Failed to download .zip.sig for $tag — aborting rather than publishing a broken appcast"
+                exit 1
+            fi
+            # An Ed25519 signature is 64 bytes: 88 base64 characters ending in '=='
+            if [[ "$signature" =~ ^[A-Za-z0-9+/]{86}==$ ]]; then
                 log_info "Found EdDSA signature for $tag"
             else
-                log_error "Downloaded .zip.sig for $tag but got empty content — aborting to prevent shipping unsigned update"
+                log_error "Downloaded .zip.sig for $tag but it is not a valid EdDSA signature — aborting to prevent shipping a broken update"
                 exit 1
             fi
         fi
@@ -297,6 +314,12 @@ ${items}
     </channel>
 </rss>
 EOF
+
+    # Sparkle rejects the whole feed if it is not well-formed XML, so never let one out
+    if ! python3 -c 'import sys, xml.etree.ElementTree as ET; ET.parse(sys.argv[1])' "${OUTPUT_DIR}/${output_file}"; then
+        log_error "${output_file} is not well-formed XML — aborting rather than publishing a broken appcast"
+        exit 1
+    fi
 
     log_info "Generated ${output_file} with ${count} release(s)"
 }
