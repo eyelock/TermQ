@@ -202,6 +202,15 @@ error — the two directories on this machine currently hold different boards.
 
 ## Development
 
+```bash
+make install     # package to dist/termq-vscode.vsix and install into VS Code
+make uninstall
+make test        # `make help` lists the rest
+```
+
+From the repository root, use `make -C vscode-extension <target>`. To keep a test
+install out of your everyday setup, add `CODE="code --profile testing"`.
+
 ```sh
 npm install
 npm run compile     # or: npm run watch
