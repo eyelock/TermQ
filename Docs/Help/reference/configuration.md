@@ -67,7 +67,7 @@ The [YNH](https://github.com/eyelock/ynh) toolchain: whether it was found, **Sho
 | **Inbox name for any human** / **Your own inbox name** | The names whose beads make up your Wheelhouse inbox, along with the name each Wheelhouse uses for you in its `inbox` beads |
 | **Quick Terminal placement** | **Split** (the default) opens a seat's Quick Terminals in a panel beneath it; **Staged** gives each its own place on the stage |
 
-### Marketplaces
+### External Sources
 
 Plugin marketplaces for the [Marketplace browser](../tutorials/marketplace-browser.md), whether to refresh them automatically, and the default folder for authored harnesses.
 
@@ -77,7 +77,7 @@ Plugin marketplaces for the [Marketplace browser](../tutorials/marketplace-brows
 |---|---|
 | **Enable Queued Actions** | Global permission for token injection in init commands |
 | **Allow OSC 52 Clipboard Access** | Allow terminal programs to write to the clipboard via escape sequences |
-| **Confirm External LLM Modifications** | Show a confirmation dialog when external tools attempt to modify `llmPrompt` or `llmNextAction` |
+| **Require Confirmation for CLI/MCP LLM Prompt Modifications** | Show a confirmation dialog when external tools attempt to modify `llmPrompt` or `llmNextAction` |
 
 ## Memory report
 
