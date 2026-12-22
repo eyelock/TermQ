@@ -5,6 +5,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { parseSessions, type Session } from './presence';
 import { locate, parseArguments, parseProcessTable, type LocatedSession } from './running';
+import { isPlainName, parseChoices, parseHarnesses, type Harness, type HarnessChoices } from './launch';
 
 // Fixed locations, never a setting: a workspace must not choose what runs.
 const DIRECTORIES = [path.join(os.homedir(), '.ynh', 'bin'), '/opt/homebrew/bin', '/usr/local/bin'];
@@ -60,6 +61,33 @@ export async function locatedSessions(): Promise<LocatedSession[] | undefined> {
     wrappers.length > 0 ? processList(['-ww', '-o', 'pid=,args=', '-p', wrappers.join(',')]) : '',
   ]);
   return locate(found, parseProcessTable(table), parseArguments(args));
+}
+
+/** A harness's focuses and profiles; empty when ynh cannot say. */
+export async function harnessChoices(harness: string): Promise<HarnessChoices> {
+  return parseChoices((await run(['info', harness, '--format', 'json'])) ?? '');
+}
+
+export async function harnesses(): Promise<Harness[]> {
+  return parseHarnesses((await run(['ls', '--format', 'json'])) ?? '');
+}
+
+/** The vendors whose CLI is installed, and whether each can resume. */
+export async function vendors(): Promise<Array<{ name: string; resume: boolean }>> {
+  try {
+    const rows = JSON.parse((await run(['vendors', '--format', 'json'])) ?? '[]') as Array<{
+      name?: unknown;
+      available?: boolean;
+      supports_resume?: boolean;
+    }>;
+    return rows.flatMap((v) =>
+      isPlainName(v.name) && v.available !== false
+        ? [{ name: v.name, resume: v.supports_resume === true }]
+        : []
+    );
+  } catch {
+    return [];
+  }
 }
 
 /** `supports_resume` for a vendor; absent means false, as in the app. */

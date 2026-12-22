@@ -39,13 +39,13 @@
       },
       {
         "command": "termq.openTerminal",
-        "title": "Open Terminal (TermQ Config)",
+        "title": "Open",
         "category": "TermQ",
         "icon": "$(play)"
       },
       {
         "command": "termq.focusInTermQ",
-        "title": "Open in TermQ",
+        "title": "Show in TermQ",
         "category": "TermQ",
         "icon": "$(terminal)"
       },
@@ -112,19 +112,46 @@
       },
       {
         "command": "termq.moveToColumn",
-        "title": "Move to Column\u2026",
+        "title": "Move to Column…",
         "category": "TermQ"
+      },
+      {
+        "command": "termq.launch",
+        "title": "Launch…",
+        "category": "TermQ",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "termq.newShell",
+        "title": "New Terminal Here",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.newCard",
+        "title": "New Card in TermQ",
+        "category": "TermQ",
+        "icon": "$(add)"
       }
     ],
     "menus": {
       "view/title": [
         {
+          "command": "termq.newCard",
+          "when": "view == termq.board",
+          "group": "navigation@1"
+        },
+        {
           "command": "termq.refresh",
           "when": "view == termq.board",
-          "group": "navigation"
+          "group": "navigation@2"
         }
       ],
       "view/item/context": [
+        {
+          "command": "termq.launch",
+          "when": "view == termq.board && viewItem == termqCard",
+          "group": "inline@0"
+        },
         {
           "command": "termq.focusInTermQ",
           "when": "view == termq.board && viewItem == termqCard",
@@ -141,12 +168,12 @@
           "group": "1_open@1"
         },
         {
-          "command": "termq.openAdditionalTerminal",
+          "command": "termq.launch",
           "when": "view == termq.board && viewItem == termqCard",
           "group": "1_open@2"
         },
         {
-          "command": "termq.openWorktree",
+          "command": "termq.newShell",
           "when": "view == termq.board && viewItem == termqCard",
           "group": "1_open@3"
         },
@@ -154,6 +181,16 @@
           "command": "termq.focusInTermQ",
           "when": "view == termq.board && viewItem == termqCard",
           "group": "2_termq@1"
+        },
+        {
+          "command": "termq.moveToColumn",
+          "when": "view == termq.board && viewItem == termqCard",
+          "group": "2_termq@2"
+        },
+        {
+          "command": "termq.openWorktree",
+          "when": "view == termq.board && viewItem == termqCard",
+          "group": "3_path@0"
         },
         {
           "command": "termq.revealInFinder",
@@ -164,11 +201,6 @@
           "command": "termq.copyPath",
           "when": "view == termq.board && viewItem == termqCard",
           "group": "3_path@2"
-        },
-        {
-          "command": "termq.moveToColumn",
-          "when": "view == termq.board && viewItem == termqCard",
-          "group": "2_termq@2"
         }
       ]
     },
@@ -227,7 +259,7 @@
     "terminalProfiles": [
       {
         "id": "termq.cardTerminal",
-        "title": "TermQ Card\u2026",
+        "title": "TermQ Card…",
         "icon": "terminal"
       }
     ],

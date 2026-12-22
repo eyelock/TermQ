@@ -3,8 +3,9 @@ import * as vscode from 'vscode';
 import { BOARD_FILENAME, resolveDataDirectory } from './boardLoader';
 import { BoardDragAndDrop, BoardTreeProvider, CardNode } from './boardTree';
 import { BoardMutations } from './boardMutations';
-import { copyPath, openTerminal, openWorktree, revealInFinder, showInTermQ, useBoard } from './cardActions';
+import { copyPath, launchHarness, newTerminalHere, openTerminal, openWorktree, revealInFinder, showInTermQ, useBoard } from './cardActions';
 import { pickCard, RecentCards } from './cardPicker';
+import { newCard } from './newCard';
 import { isPending, PendingStatusBar, pendingOrder } from './pendingStatus';
 import { CardTerminalProfileProvider } from './terminalProfile';
 import { TermQMcpProvider } from './mcpProvider';
@@ -202,6 +203,15 @@ export function activate(context: vscode.ExtensionContext): void {
       'termq.openAdditionalTerminal',
       onCard((n) => void openTerminal(n.card, settings().profile, terminals, { forceNew: true }))
     ),
+    vscode.commands.registerCommand(
+      'termq.launch',
+      onCard((n) => void launchHarness(n.card, settings().profile, terminals))
+    ),
+    vscode.commands.registerCommand(
+      'termq.newShell',
+      onCard((n) => void newTerminalHere(n.card, settings().profile))
+    ),
+    vscode.commands.registerCommand('termq.newCard', () => newCard(settings().profile)),
     vscode.commands.registerCommand('termq.focusInTermQ', onCard((n) => showInTermQ(n.card, settings().profile))),
     vscode.commands.registerCommand('termq.revealInFinder', onCard((n) => revealInFinder(n.card))),
     vscode.commands.registerCommand('termq.copyPath', onCard((n) => void copyPath(n.card))),

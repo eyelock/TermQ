@@ -2,10 +2,12 @@ import * as fs from 'fs';
 import * as vscode from 'vscode';
 import { tagValue, termqEnvironment } from './cardRules';
 import { heldBy, runningFor, type Running } from './running';
+import { hasResume, withoutResume } from './launch';
+import { pickLaunch } from './launchPicker';
 import { isYnhRun, removePrompt, resumeCommand } from './resume';
 import * as ynh from './ynh';
 import type { Card } from './types';
-import type { TerminalRegistry } from './terminalRegistry';
+import { BESIDE_VARIABLE, type TerminalRegistry } from './terminalRegistry';
 import { focusExplorerOn, rememberReveal, revealWhenAdded } from './explorerReveal';
 import {
   autorunEnabled,
@@ -101,7 +103,7 @@ export interface TerminalLaunch {
 export async function terminalLaunchFor(
   card: Card,
   profile: string,
-  options: { extraSession?: boolean } = {}
+  options: { extraSession?: boolean; command?: string } = {}
 ): Promise<TerminalLaunch | undefined> {
   const directory = resolveDirectory(card);
   if (!directory) {
@@ -119,11 +121,13 @@ export async function terminalLaunchFor(
       shellArgs: shell ? ['-l'] : undefined,
       env: { ...termqEnvironment(card), ...globals.values, ...cardEnvironment(card) },
     },
-    initCommand: await sessionCommand(
-      card,
-      resolveInitCommand(card, autorunEnabled(profile)),
-      options.extraSession === true
-    ),
+    initCommand:
+      options.command ??
+      (await sessionCommand(
+        card,
+        resolveInitCommand(card, autorunEnabled(profile)),
+        options.extraSession === true
+      )),
     missingSecrets: [...globals.secretKeys, ...cardSecretKeys(card)],
   };
 }
@@ -220,7 +224,7 @@ export async function checkRunning(
       return 'stop';
     }
   }
-  const focus = 'Open in TermQ';
+  const focus = 'Show in TermQ';
   const another = 'Start Another Anyway';
   const { message, detail } = describeRunning(card, running);
   const actions = heldBy(running, termqApp(profile)) ? [focus, another] : [another];
@@ -232,20 +236,20 @@ export async function checkRunning(
 }
 
 /**
- * "Open in TermQ" as a command. Selecting a card in TermQ starts it when TermQ
+ * "Show in TermQ" as a command. Selecting a card in TermQ starts it when TermQ
  * has no session for it, so say so first if it is running somewhere else.
  */
 export async function showInTermQ(card: Card, profile: string): Promise<void> {
   const starting = isStarting(card);
   const running = await findRunning(card);
   if (running ? !heldBy(running, termqApp(profile)) : starting && isYnhRun(card.initCommand ?? '')) {
-    const anyway = 'Open in TermQ Anyway';
+    const anyway = 'Show in TermQ Anyway';
     const { message, detail } = running
       ? describeRunning(card, running)
       : { message: `"${card.title}" is being started here.`, detail: 'ynh does not list it yet.' };
     const choice = await vscode.window.showWarningMessage(
       message,
-      { modal: true, detail: `${detail} Opening the card in TermQ may start another.` },
+      { modal: true, detail: `${detail} Showing the card in TermQ may start another.` },
       anyway
     );
     if (choice !== anyway) {
@@ -265,7 +269,9 @@ export function sendInitCommand(card: Card, terminal: vscode.Terminal, initComma
   if (!initCommand) {
     return;
   }
-  startedAt.set(card.id, Date.now());
+  if (isYnhRun(initCommand)) {
+    startedAt.set(card.id, Date.now());
+  }
   setTimeout(() => terminal.sendText(initCommand, true), INIT_COMMAND_DELAY_MS);
 }
 
@@ -291,18 +297,49 @@ export async function openTerminal(
     existing.show();
     return;
   }
+  await startTerminal(card, profile, registry, {
+    wantNew: options.forceNew === true,
+    extraSession: existing !== undefined,
+  });
+}
 
+async function startTerminal(
+  card: Card,
+  profile: string,
+  registry: TerminalRegistry,
+  options: { wantNew: boolean; extraSession: boolean; command?: string }
+): Promise<void> {
   if (launching.has(card.id)) {
     return;
   }
+  // Read before this launch marks itself as starting.
+  const justStarted = isStarting(card);
   launching.add(card.id);
   try {
-    const running = await checkRunning(card, profile, registry, { wantNew: options.forceNew === true });
+    // A chosen command is what has to be checked, not the card's own.
+    const starting = options.command === undefined ? card : { ...card, initCommand: options.command };
+    const running = await checkRunning(starting, profile, registry, { wantNew: options.wantNew });
     if (running === 'stop') {
       return;
     }
+    let command = options.command;
+    if (command !== undefined && hasResume(command)) {
+      // A second session must not resume one that is running, or may be: ynh
+      // does not list a new one at once, and may not be able to say at all.
+      const mayBeOpen =
+        running === 'another' ||
+        justStarted ||
+        (registry.find(card.id) !== undefined && (await ynh.sessions()) === undefined);
+      if (mayBeOpen) {
+        command = withoutResume(command);
+        void vscode.window.showInformationMessage(
+          'Starting a new session without resume: the previous one may still be open.'
+        );
+      }
+    }
     const launch = await terminalLaunchFor(card, profile, {
-      extraSession: existing !== undefined || running === 'another',
+      extraSession: options.extraSession || running === 'another',
+      command,
     });
     if (!launch) {
       return;
@@ -315,6 +352,35 @@ export async function openTerminal(
   } finally {
     launching.delete(card.id);
   }
+}
+
+/** Choose a harness and its settings, then start it. The card is not changed. */
+export async function launchHarness(card: Card, profile: string, registry: TerminalRegistry): Promise<void> {
+  // Template tokens are filled in as for Open, under the same autorun gate.
+  const command = await pickLaunch(
+    `Launch: ${card.title}`,
+    resolveInitCommand(card, autorunEnabled(profile))
+  );
+  if (!command) {
+    return;
+  }
+  await startTerminal(card, profile, registry, { wantNew: true, extraSession: true, command });
+}
+
+/** A bare shell in the card's folder. It is never treated as the card's terminal. */
+export async function newTerminalHere(card: Card, profile: string): Promise<void> {
+  const launch = await terminalLaunchFor(card, profile, { command: '' });
+  if (!launch) {
+    return;
+  }
+  vscode.window
+    .createTerminal({
+      ...launch.options,
+      name: `${card.title} (shell)`,
+      env: { ...launch.options.env, [BESIDE_VARIABLE]: '1' },
+    })
+    .show();
+  warnAboutSecrets(launch.missingSecrets);
 }
 
 /**

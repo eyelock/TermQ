@@ -1,6 +1,9 @@
 import * as vscode from 'vscode';
 import type { Card } from './types';
 
+/** Set on terminals opened beside a card's own, which must not be adopted as it. */
+export const BESIDE_VARIABLE = 'TERMQ_VSCODE_BESIDE';
+
 /**
  * Tracks which terminal belongs to which card, so a card is opened once.
  *
@@ -61,7 +64,10 @@ export class TerminalRegistry implements vscode.Disposable {
       // The card id in the terminal's environment is exact; titles can repeat.
       // Terminals from before the id was set are still matched by name.
       const free = vscode.window.terminals.filter(
-        (terminal) => !claimed.has(terminal) && terminal.exitStatus === undefined
+        (terminal) =>
+          !claimed.has(terminal) &&
+          terminal.exitStatus === undefined &&
+          !(terminal.creationOptions as vscode.TerminalOptions).env?.[BESIDE_VARIABLE]
       );
       const cardId = (terminal: vscode.Terminal) =>
         (terminal.creationOptions as vscode.TerminalOptions).env?.TERMQ_TERMINAL_ID;
