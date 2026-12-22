@@ -34,7 +34,7 @@ brew install tmux
 
 ## 5.3 — Enable tmux in TermQ
 
-Open **Settings** (⌘,), go to the **Integrations** section. The tmux section appears at the top when tmux is installed.
+Open **Settings** (⌘,), go to the **Integrations** section. A tmux group is shown there when tmux is installed.
 
 ![tmux Status](../Images/tmux-status.png)
 

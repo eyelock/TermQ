@@ -7,92 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added — Pull requests
+### Highlights
 
-- **Attention rows have a real menu.** Right-click a PR in one of your repositories for the same menu as the Remote feed. For a PR anywhere else, **Run with Focus…** opens your harness on the PR's code, told which PR it is, using a review checkout from a hidden clone; **Checkout this PR…** clones the repository where you choose, adds it to TermQ and checks the PR out.
-- **Open In, Copy Pathname and terminals for any PR on disk.** A checked-out PR or a review checkout gets the same items as a Local worktree.
-- **Quick Launch Focus** also works on a PR that isn't checked out.
-- **Remove Review Checkout**, and **Checkout this PR** (formerly Checkout as Worktree) carries a review checkout's changes into the new worktree.
+- **Wheelhouses (Beta)** — run a team of AI seats side by side, with a "Needs you" rail, an inbox, Quick Terminals, and a dot showing what each seat is doing. Turn it on in Settings → Wheelhouses.
+- **Stacked PRs on GitHub** — `gh stack` joins git-spice as a backend, including merging, linking and checking out a whole stack.
+- **Pull requests** — an Attention list with full actions, and **Checkout this PR** for any of them.
+- **Harnesses** — resume your previous session, one launch dialog everywhere, profile details inline, and focuses you can copy between harnesses.
+- **Terminal** — upgraded to SwiftTerm 2.x, with working text selection in Copilot CLI and cleaner copied text.
+- **Settings** reorganised into sections, plus **Help → Memory Report**.
 
-### Fixed — Pull requests
+### Changed
 
-- **Review checkouts are pruned reliably.** Prune used to fail silently on any review checkout a session had touched, left a local branch behind in your clone, and could remove one a terminal was using. Review checkouts are now detached (no branch), pruned with force, never removed while a terminal uses them, and cleared automatically once their PR closes if they have no changes. The Prune sheet says why each is kept or removed.
+- New harness launches start fresh; resuming is a choice.
+- The repository refresh button no longer force-pushes stacked branches, and Sync asks before it does.
 
-### Added — Wheelhouses
+### Fixed
 
-- **Quick Terminals.** A seat's menu gains **New Quick Terminal**: a plain shell in the seat's current folder that doesn't start the seat. They show as numbered badges beside the seat in the sidebar, stay out of the tab bar and the general tabs, and can sit on the stage beside the seat.
-- **Your inbox.** Beads that are ready and assigned to the name a Wheelhouse uses for "a human" (`stakker` by default, configurable) or to your own name show as an **Inbox** chip on the Needs you rail. The inbox pane, pinned at the right of the stage, filters by kind, groups and folds by Wheelhouse, and lets you send a bead to a seat, comment on it or close it.
-- **A working dot.** A seat with no terminal here but a fresh heartbeat on a bead, such as a worker woken by the dispatcher, shows a green dot.
-- **Resizable stage columns.** Drag the divider between panes; double-click it to reset.
-- **Add Wheelhouse takes a pasted path,** with the folder panel still a click away.
-
-### Changed — Wheelhouses
-
-- **Columns only for pinned seats.** With nothing pinned the stage shows one seat full width; bringing up another replaces it. Pinned seats keep their columns with one more for the seat you bring up.
-- With seats from more than one Wheelhouse open, the tab bar and panes say which Wheelhouse each seat is from.
-
-### Fixed — Wheelhouses
-
-- Coming back to the Repositories tab from the Wheelhouses tab returns to the terminal you were in instead of the board.
-
-### Added — Diagnostics
-
-- **Help → Memory Report…** collects what we need to look into a "TermQ is using a lot of memory" report, ready to save or copy into an issue. It covers TermQ's current and peak memory, every terminal session it is holding (and whether that session's tab is open, closed, or its process has exited), and summaries from macOS's `footprint`, `heap` and `leaks` tools run against TermQ itself. TermQ may pause for a few seconds while those tools inspect it. The report contains only sizes, counts and object type names — no terminal output, card titles, paths or commands, with your home folder and user name redacted. For when TermQ is too unresponsive to use its own menu, `scripts/memory-report.sh` collects the same diagnostics from outside.
-
-### Added — Harnesses
-
-- **Harness cards can resume their previous LLM session on relaunch.** Edit Terminal → Prompts gains a **Resume Previous LLM Session** toggle: with it on, reopening the card continues the conversation the vendor CLI last recorded for that working directory instead of starting cold. Cards created by the harness launcher have it on by default; existing cards keep their current cold-launch behaviour until you turn it on. The session id comes from the vendor's own on-disk session store — TermQ never scrapes the terminal for it.
-- The toggle stays greyed out unless the card's vendor reports that it can resume, so an older YNH that predates the feature leaves it unavailable rather than sending a flag that would strand the pane on the vendor's interactive session picker.
-
-### Fixed — Harnesses
-
-- **Include and pick links on the Harness Detail page open the right page.** Newer YNH versions report include sources with their scheme (`https://github.com/…`), and TermQ added a second one, opening `https://https//github.com/…`. Links now work whether the source has a scheme or not, including SSH (`git@host:org/repo`, `ssh://…`) and `.git` endings.
-
-### Added — Stacked Branches & PRs
-
-- **Merge Stack** *(GitHub backend)* — merges every PR in a stack as one all-or-nothing operation. The confirmation fetches each PR's review decision and CI state **when the sheet opens** rather than reusing the cached PR feed, because stale readiness is precisely what you don't want when deciding to merge. Review and check state are reported but don't block — branch protection varies per repository and TermQ can't read it, so GitHub makes the final call. A draft or closed PR partway up the stack **does** block, and the sheet says so before you confirm, offering **Open Stack on GitHub** for the partial merge. That one deliberately isn't a TermQ button: `gh stack merge <number>` resolves a bare number as a stack number first and only then as a PR number, so a PR number colliding with a stack number would merge a different stack entirely. `--admin` is never passed.
-- **Link PRs into a Stack** *(GitHub backend)* — adopts existing branches into a stack on GitHub. Given its own menu item rather than folded into Track Branch, because unlike that local-only operation it **creates a pull request for any branch that lacks one**; the sheet marks each branch and counts the PRs it will open.
-- **Check Out Whole Stack** *(GitHub backend)* — in the Remote PRs feed, a PR belonging to a GitHub stack can bring down the entire stack rather than one branch. Checking out a single PR of a stack leaves you with a branch whose parent isn't present, so the diff reads against the wrong base and the stack UI stays inert.
-- **GitHub's native stacked pull requests are now a second stacking backend, alongside git-spice.** Install GitHub's `gh stack` extension (`gh extension install github/gh-stack`) and TermQ detects it, reads its stacks into the same sidebar, and drives the same operations — restack, submit, sync, conflict continue/abort, and enabling stacking on a repo. Both tools can be installed at once: **which one drives a repository is decided by the initialization evidence on disk**, never by a global setting, so a repo already stacked with one tool is never taken over by the other. Settings → Tools gains a **Stacked Pull Requests** section with a card per backend and a **Preferred backend** picker that only breaks ties for repos neither tool has claimed yet.
-- **Untrack Stack** — drops a stack from local tracking and **leaves every branch in place**. Deliberately distinct from Destroy Stack, which deletes them: the two are never offered under the same label, and no backend can inherit the other's blast radius by implication.
-- **Sync now confirms before it force-pushes.** `gh stack sync` force-pushes every branch in the stack and rewrites the stack on GitHub, where `gs repo sync` is local-only. On a GitHub-backed repo, Sync now names the exact branches it will push and asks first.
-
-### Fixed — Build
-
-- **`make check` now fails on formatting violations instead of only reporting them.** `swift-format lint` emits findings as warnings and exits 0, so the formatting step ran, printed violations, and still reported the tree clean — a violation survived two "clean" gate runs before it was spotted. The gate now runs it with `--strict`.
-
-### Fixed — MCP & CLI
-
-- **`move`, `set` and `delete` no longer report success when TermQ silently dropped the command.** While the app is running these are routed through the `termq://` URL scheme, which is fire-and-forget: `NSWorkspace.open` reports only that the URL was dispatched, and the app ignores anything it cannot apply. Moving a card to a column that doesn't exist was accepted, ignored, and reported as done — while the identical request run headless failed with `Column not found`, so the two paths disagreed about whether the same input was even an error. The MCP server already had the right check in place but discarded its result, leaving a timeout indistinguishable from a real move; the CLI never checked at all, and echoed back the column you asked for rather than the one the card was in. Column names are now resolved **before** the URL is sent, so an unknown column fails identically on both paths and names the columns that would have worked, and every GUI-routed mutation is confirmed against the board before it is reported as done. This was not only about bad column names: the board write behind these commands is synchronous, so a change still missing after the full retry budget genuinely did not happen.
-- **`set` is confirmed field by field, not by the card merely still existing.** The old check could not tell an applied update from a dropped one, which also meant an update declined at TermQ's *confirm external LLM changes* prompt was reported as applied — the agent that asked for it had no way to learn it had been refused. `initCommand` is the one field that never reaches `board.json`, so a request carrying only that is still confirmed by presence alone.
-- **A `set` naming an unknown column is rejected instead of half-applied.** It previously wrote every other field and quietly skipped the move, leaving the card partly updated and the caller told everything had worked.
-- **A dropped URL command is now logged.** The URL scheme is one-way and cannot report failure back to the sender, so a silent `return` left nothing to diagnose from either end. Column names are user-authored board content and stay out of Unified Logging; the name is recorded only under `TERMQ_DEBUG`.
-
-### Changed — Stacked Branches & PRs
-
-- **Stack menu items follow what the active backend can actually do.** **Restack from Here**, **Submit This Branch…**, and **Destroy Stack** are git-spice-only; **Untrack Stack** is `gh stack`-only. `gh stack rebase` always pivots on the checked-out branch and `gh stack submit` always covers the whole stack, so scoped actions are hidden rather than silently operating on a wider range than the label promises.
-- **The Settings → Tools "git-spice" card is now a "Stacked Pull Requests" section.** Shared rows (version, path, Check Again, New Stack mode, hide-stacked-worktrees) moved to the section; only the tool-specific naming and install text stays per card.
-
-### Fixed — Stacked Branches & PRs
-
-- **A branch shows its pull request straight after Link, without a manual refresh.** `gh stack link` states outright that it "does not rely on gh-stack local tracking state" — it registers the stack on GitHub and writes nothing locally, so the tracking file still said "no PR" for a branch that had just had one opened for it. Every gh-stack command that would reconcile this carries a side effect TermQ must not apply unasked: `sync` force-pushes every branch, `checkout` moves HEAD, and `init` refuses outright once a branch is tracked. TermQ already holds the repository's open pull requests, keyed by head branch, so a branch the provider reports no change request for now shows the one we already know about. It only ever fills in a missing value — a change request the provider reported always wins, since it carries the URL and the real status (merged, closed) that a list of open pull requests cannot.
-
-- **The repo refresh button no longer force-pushes.** Refreshing a stacked repo runs the provider's sync rather than a plain fetch, because a fetch alone leaves the stack stale after a downstack merge. That is free for git-spice, whose `repo sync` is local-only — but `gh stack sync` force-pushes every branch and rewrites the stack on GitHub, which is precisely why Sync is a confirmed action. Reaching it through ↻ performed that operation unasked, and it was not theoretical: refreshing after a merge silently force-pushed and deleted the merged branches, which is how it was found. Repos whose sync reaches the remote now take the plain fetch on refresh; the stale-after-merge case is reached through Sync, where the branches that will be pushed are named first.
-
-- **A stack whose branches have all been deleted no longer sits in the sidebar.** `gh stack merge` deletes every branch in the stack, locally and on the remote, but leaves the stack in its tracking file. Read back literally that file describes a live stack, so after a successful merge the sidebar kept showing one — offering actions against branches git no longer had. Nothing needed syncing; the cleanup had already happened. Tracked branches that do not exist in the repository are now dropped, so a merged stack disappears with its branches. If the branch list can't be read at all, the tracking file is trusted as-is rather than blanking every stack in the sidebar on a failed subprocess.
-
-- **A merged stack no longer keeps rendering as live.** gh-stack's tracking file records a branch's pull request number and nothing about its state, and the stack graph is built from that file, so merging left every pull request in the stack showing as open — the merge confirmation would say "Already merged" against all of them while the sidebar behind it still showed them live. TermQ now reads which pull requests are merged and reports them as merged. Fetched rather than remembered: noting only what this session merged is wrong after a restart, and wrong for a stack merged on github.com or by a teammate. It is one bounded `gh pr list --state merged` per repository, TTL'd and coalesced, because it is paid on every stack refresh — unlike the per-pull-request readiness fetch, which is paid once when a merge sheet opens. A failed fetch keeps what is already known rather than flipping merged pull requests back to open.
-
-- **The merge confirmation no longer shows a green tick against a pull request that cannot merge.** A PR sitting above the blocker is ready in itself, so it was ticked like any other, while the summary underneath explained that nothing above the blocker can merge. It now gets a neutral mark: ready, blocked, and mergeable are three states, not two.
-
-- **Counts in the stack sheets now agree grammatically.** The Link sheet read "Creates 1 new pull requests on GitHub." — and a count of one is the *common* case there, since a stack usually has a single branch without a pull request yet. TermQ had no plural infrastructure at all: every count-bearing string hardcoded the plural form, visibly enough that some had been papered over as "worktree(s)". The six strings the stack sheets format now resolve through `.stringsdict` files carrying a form per plural category, in the 29 languages whose grammar needs one — the other eleven either have a single category (Japanese, Korean, Chinese, Thai, Vietnamese, Indonesian, Malay) or take the singular after any numeral (Hungarian, Turkish), and were already correct. Each form is derived from the existing translation, so the wording is the translator's and only the number agreement changed. Selecting a language explicitly in Settings previously bypassed this entirely: that path hand-parses `Localizable.strings`, which holds one form per key, so plural keys now go through a real bundle and let Foundation apply the language's rules.
-
-- **The preferred-backend picker no longer offers backends that are not installed.** Choosing one was harmless — repository resolution only ever considers backends that are actually usable, so it fell back silently — but a control that accepts a choice and then ignores it misrepresents what it does. Unavailable backends are now disabled and say why, including one that is installed but unauthenticated.
-- **Re-checking tool availability no longer blanks the stack menus.** Probing cleared the per-repo backend resolution wholesale, and since menu items are gated on the resolved backend's capabilities, an empty cache read as "this backend can do nothing" until a later refresh repopulated it. Probing now re-validates instead, keeping any resolution that still holds.
-
-### Fixed — Terminal
-
-- **Text selection now works in GitHub Copilot CLI panes.** Two separate defects made selection unusable there and nowhere else. Copilot enables mouse tracking, and SwiftTerm's `mouseDown` forwards the click to the app before it clears any live selection, so the next drag extended the previous one and the highlight ballooned across the screen — TermQ now performs that reset itself (shift-click still extends). Copilot also scrolls its transcript inside a partial `DECSTBM` region, where SwiftTerm shifted rows in place without translating the selection anchors, so a highlight made during streaming output stayed pinned to the screen while the text scrolled out from under it and Cmd+C returned whatever had scrolled in. That fix is in SwiftTerm itself and covers the equivalent `ESC M`, `CSI L`, `CSI M`, `CSI S` and `CSI T` paths.
+- `move`, `set` and `delete` (CLI and MCP) no longer report success when nothing changed.
+- Copilot CLI marketplaces load, and its init command is correct.
+- Local harnesses install correctly, the `.agents/harness` layout is read, and include links open.
+- Review checkouts are pruned reliably.
+- Terminal programs can no longer override your theme's colours.
 
 ## [0.12.0] - 2026-07-21
 

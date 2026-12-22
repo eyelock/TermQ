@@ -34,7 +34,18 @@ To add one, click **＋** in the Wheelhouses header (or choose **Add Wheelhouse�
 
 The sidebar lists every seat, grouped the way the plugin groups them — **Desk**, **Crew**, **Standing**, **Workers** — each with its role (Designer, Reviewer, Dispatcher, Builder · ynh, …). Hover a seat for its mandate.
 
-- **The dot** — filled blue when the seat's session is running, green when it has no terminal here but is working on a bead (its heartbeat is less than 20 minutes old — a worker woken by the dispatcher, say), hollow when it is idle, orange when it needs you.
+- **The dot** — what the seat is doing:
+
+  | Dot | Meaning |
+  |---|---|
+  | Orange | The seat needs you |
+  | Filled blue | Its session is running in a TermQ terminal |
+  | Green ring with a centre | A session is open in the background, with no terminal here: started from another terminal, or by another seat |
+  | Solid green | Checked in on a bead in the last 20 minutes |
+  | Hollow green | Connected and idle: ynh can reach it, with nothing running |
+  | Hollow grey | Nothing running |
+
+  Hover the dot for its meaning and, where ynh records it, who started the session. TermQ learns this from `ynh ps`, so background and connected seats need a ynh that has it.
 - **Numbered badges** — the seat's Quick Terminals (see below). Click one to bring it up; right-click to close it.
 - **The line underneath** — the bead the seat is working on, read from the Wheelhouse's work graph, *waiting on #…* when it waits on a pull request, or *idle*.
 - **⚠ Action required** — something stops the seat from running (see [Seats that can't run](#10--seats-that-cant-run)).
@@ -90,6 +101,7 @@ Right-click a seat (in the sidebar or the tab bar) for its actions:
 - **Launch with Focus ▸** — the prompts its harness defines, such as *wake*, *design* or *verify*, each with its own icon; the seat starts with that focus. On a running seat this is **Ask to Focus On ▸**, and the prompt is typed into its session.
 - **Quick Terminal** (**⌘T**) — see §7.
 - **Hand Off** — asks the seat to take a beat and hand off: it writes its own notes for its next session.
+- **Stop Session…** — ends a session ynh has running for the seat, including one TermQ has no terminal for. TermQ asks first; ynh then has the seat finish its step, and ends it after 30 seconds if it hasn't. Anything unsaved in that session is lost. With more than one session, each is listed by the time it started.
 - **Close Terminal** (**⌘⌫**) — as the pane's **✕**: a running seat leaves the stage, a stopped one is closed.
 - **Harness Details…** (**⌘I**) — the seat's harness, to read or edit. Changes apply on the seat's next session. While it runs, the page walks you through it: **① Ask it to Hand Off**, and once it has written its notes, **② Restart** — it wakes fresh on the edited harness and picks up from its own notes.
 - **Install** — for a seat ynh doesn't have yet: runs `ynh install` on the seat's folder in the Wheelhouse.
@@ -118,7 +130,7 @@ Quick Terminals belong to their seat. They show as numbered badges beside it in 
 
 ## 8 — Your inbox
 
-Seats ask you for things through the work graph: beads assigned to the name a Wheelhouse uses for "a human" (`stakker` by default), or to your own name. When any are ready, an **Inbox** chip sits at the right of the **Needs you** rail — calm blue rather than orange, since not all of them are for you personally.
+Seats ask you for things through the work graph: beads assigned to the name a Wheelhouse uses for "a human" (`stakker` by default), or to your own name. TermQ also learns the name each Wheelhouse uses from its beads labelled `inbox`, so Wheelhouses that call you different things all show up. When any are ready, an **Inbox** chip sits at the right of the **Needs you** rail — calm blue rather than orange, since not all of them are for you personally.
 
 Click it to open the inbox, pinned at the right of the stage. Each bead shows its priority, kind, title and who asked; **Show details** reveals the rest, and links open in your browser.
 
@@ -127,7 +139,7 @@ Click it to open the inbox, pinned at the right of the stage. Each bead shows it
 - Right-click a bead (or use **⋯**) to **Send to** a seat — the request is typed into its session, starting it if needed — or to **Comment…**, **Close…**, copy its id or open its link. Comments and closes are made as the name the bead is assigned to.
 - The inbox refreshes every minute; the refresh button reads it now.
 
-Set the names in Settings › **Wheelhouses**: **Inbox name for any human** and **Your own inbox name**.
+Set the names in Settings › **Wheelhouses**: **Inbox name for any human** and **Your own inbox name**. A Wheelhouse's own name is read once per launch: if you change it there, restart TermQ.
 
 ---
 

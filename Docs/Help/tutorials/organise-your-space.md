@@ -43,7 +43,7 @@ Drag column headers to reorder them. Columns can only be deleted when they conta
 
 ## 4.4 — Choose a theme
 
-Open **Settings** (⌘,) and go to the **Appearance** section. TermQ ships with eight themes — Dracula, Nord, Solarized Dark, Solarized Light, One Dark, Monokai, Gruvbox, and the default.
+Open **Settings** (⌘,) and go to the **Terminal** section. TermQ ships with eight themes — Dracula, Nord, Solarized Dark, Solarized Light, One Dark, Monokai, Gruvbox, and the default.
 
 ![Theme Picker](../Images/themes-picker.png)
 

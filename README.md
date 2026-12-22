@@ -22,6 +22,8 @@ The Repositories sidebar surfaces your git repos and worktrees alongside their a
 
 ![Repositories & Worktrees](./Docs/Help/Images/worktree-sidebar-overview.png)
 
+It also shows your open pull requests, lists the ones waiting on you, and manages stacked branches with [git-spice](https://abhinav.github.io/git-spice/) or GitHub's `gh stack`.
+
 ## AI Integration
 
 TermQ exposes two integration points for AI assistants:
@@ -34,26 +36,29 @@ TermQ exposes two integration points for AI assistants:
 
 ## Harnesses
 
-Harnesses are installable tool integrations. Browse a registry, install with one click, and launch managed services directly from the sidebar.
+A harness packages an AI assistant's setup. Browse marketplaces and registries, install one, and launch it against any worktree or pull request.
 
 Each harness can provide:
 
-- **Artifacts** — binaries, scripts, or config bundled with the harness
+- **Artifacts** — skills, agents, rules and commands
 - **Hooks** — shell commands wired to lifecycle events
-- **MCP Servers** — additional AI tool integrations exposed automatically to the board
-- **Profiles** — pre-configured terminal launch configurations
+- **MCP Servers** — additional tools for the assistant
+- **Profiles and focuses** — named configurations and ready-made prompts
 
 ![Harness detail](./Docs/Help/Images/harness-detail-overview.png)
 
 [YNH](https://github.com/eyelock/ynh) is the reference harness runtime — a tool for building and distributing harnesses that TermQ can discover, install, and manage.
 
+## Wheelhouses (Beta)
+
+Run a team of AI agents as named seats: a few side by side, the ones that need you brought to the front, and an inbox for what they ask of you. See the [Wheelhouses guide](./Docs/Help/tutorials/wheelhouses.md).
+
 ## Installation
 
 ### From Release (Recommended)
 
-1. Download the latest `TermQ-{version}.zip` from [Releases](../../releases)
-2. Unzip and move `TermQ.app` to your Applications folder
-3. Right-click → Open on first launch (required for unsigned apps)
+1. Download the latest `TermQ-{version}.dmg` from [Releases](../../releases)
+2. Open it and move `TermQ.app` to your Applications folder
 
 ### From Source
 
@@ -87,7 +92,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for development setup, project structur
 - Terminal emulation powered by [SwiftTerm](https://github.com/migueldeicaza/SwiftTerm) by Miguel de Icaza
 - Session persistence powered by [tmux](https://github.com/tmux/tmux)
 - Harness runtime by [YNH](https://github.com/eyelock/ynh)
-- Built with assistance from [Claude Code](https://claude.ai/code)
+- Built with assistance from [Claude Code](https://claude.com/claude-code)
 
 ## License
 
