@@ -20,6 +20,12 @@ extension Strings {
         static var effort: String { localized("factories.lane.effort") }
         static var allowedVendors: String { localized("factories.lane.vendors.allowed") }
         static var override: String { localized("factories.lane.override") }
+        static var runs: String { localized("factories.runs") }
+        static var copyRunCommand: String { localized("factories.run.copy") }
+        static var retry: String { localized("factories.run.retry") }
+        static var retryHelp: String { localized("factories.run.retry.help") }
+        static var showLog: String { localized("factories.run.log") }
+        static var retryFailed: String { localized("factories.run.retry.failed") }
         static var editFailed: String { localized("factories.edit.failed") }
         static var editNoYnf: String { localized("factories.edit.no.ynf") }
         static var editStale: String { localized("factories.edit.stale") }

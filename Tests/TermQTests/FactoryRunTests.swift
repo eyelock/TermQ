@@ -1,0 +1,104 @@
+import Foundation
+import XCTest
+
+@testable import TermQ
+
+/// The tickets `ynf items ls` reports, and which lane each belongs to.
+final class FactoryRunTests: XCTestCase {
+    /// Trimmed from what ynf reported for a real run.
+    private static let listed = """
+        {"items": [
+          {"key": "item/github.com/o/r/issues/2", "kind": "originate", "lane": "docs",
+           "ticket": {"host": "github.com", "key": "o/r#2"}, "forge": "github.com", "repo": "o/r", "number": 2,
+           "state": "in_review", "reason": "#4: CI green", "pr": 4, "attempts": 0,
+           "last_run": {"id": "x", "outcome": "converged", "finished": "2026-12-22T20:29:11.671935Z"},
+           "updated": "2026-12-22T20:29:58.499352Z"},
+          {"key": "item/github.com/o/r/issues/3", "lane": "docs",
+           "ticket": {"host": "github.com", "key": "o/r#3"}, "forge": "github.com", "repo": "o/r", "number": 3,
+           "state": "escalated", "reason": "outcome.error",
+           "last_run": {"outcome": "error", "detail": "worker error"}, "updated": "2026-12-22T21:00:00Z"}
+        ]}
+        """
+
+    private struct StubRunner: YNHCommandRunner {
+        // swiftlint:disable:next function_parameter_count
+        func run(
+            executable: String, arguments: [String], environment: [String: String]?, currentDirectory: String?,
+            onStdoutLine: (@Sendable (String) -> Void)?, onStderrLine: (@Sendable (String) -> Void)?
+        ) async throws -> CommandRunner.Result {
+            arguments.contains("retry")
+                ? CommandRunner.Result(exitCode: 1, stdout: "", stderr: "not escalated", duration: 0)
+                : CommandRunner.Result(exitCode: 0, stdout: FactoryRunTests.listed, stderr: "", duration: 0)
+        }
+    }
+
+    private let ynf = FactoryYnf(path: "ynf", runner: StubRunner())
+
+    func test_readsRuns_andGivesEachItsLinks() async throws {
+        let runs = try await FactoryYnfReader.runs(with: ynf)
+        XCTAssertEqual(runs.map(\.state), ["in_review", "escalated"])
+        XCTAssertEqual(runs.map(\.account), ["#4: CI green", "worker error"])
+        XCTAssertEqual(runs.map(\.canRetry), [false, true])
+        XCTAssertEqual(runs[0].ticketURL?.absoluteString, "https://github.com/o/r/issues/2")
+        XCTAssertEqual(runs[0].pullRequestURL?.absoluteString, "https://github.com/o/r/pull/4")
+        XCTAssertNil(runs[1].pullRequestURL)
+        XCTAssertNotNil(runs[0].updatedDate)
+        XCTAssertNotNil(runs[1].updatedDate)
+    }
+
+    func test_aRunBelongsToTheFactoryThatWorksOnItsRepository() async throws {
+        let runs = try await FactoryYnfReader.runs(with: ynf)
+        var factory = Factory(name: "f", path: "/f", relativePath: ".", configPath: "/f/c")
+        let lane = FactoryLane(name: "docs", lane: LaneSettings(), defaults: nil)
+        XCTAssertEqual(factory.runs(of: lane, in: runs), [])
+        factory.repos = ["github.com/o/r"]
+        XCTAssertEqual(factory.runs(of: lane, in: runs).map(\.ticket.key), ["o/r#3", "o/r#2"], "newest first")
+        XCTAssertEqual(factory.runs(of: FactoryLane(name: "other", lane: LaneSettings(), defaults: nil), in: runs), [])
+    }
+
+    @MainActor
+    func test_aRefusedRetry_isReported() async throws {
+        let runner = ynf
+        let store = FactoryStore(ynf: { runner })
+        let listed = try await FactoryYnfReader.runs(with: runner)
+        let run = try XCTUnwrap(listed.last)
+        await store.retry(run)
+        XCTAssertEqual(store.editFailure?.message, "not escalated")
+        XCTAssertEqual(store.editFailure?.isRetry, true)
+        XCTAssertEqual(store.runs.count, 2)
+        XCTAssertNil(store.runsFailure)
+        XCTAssertEqual(store.retrying, [])
+    }
+
+    private struct FixedRunner: YNHCommandRunner {
+        let exitCode: Int32
+        let output: String
+
+        // swiftlint:disable:next function_parameter_count
+        func run(
+            executable: String, arguments: [String], environment: [String: String]?, currentDirectory: String?,
+            onStdoutLine: (@Sendable (String) -> Void)?, onStderrLine: (@Sendable (String) -> Void)?
+        ) async throws -> CommandRunner.Result {
+            CommandRunner.Result(exitCode: exitCode, stdout: output, stderr: output, duration: 0)
+        }
+    }
+
+    @MainActor
+    func test_noItems_isNotAFailure_butARefusalIs() async throws {
+        let none = FactoryStore(ynf: {
+            FactoryYnf(path: "ynf", runner: FixedRunner(exitCode: 0, output: #"{"items": null}"#))
+        })
+        await none.refresh(repositories: [])
+        XCTAssertNil(none.runsFailure)
+
+        let refused = FactoryStore(ynf: {
+            FactoryYnf(path: "ynf", runner: FixedRunner(exitCode: 20, output: "no token"))
+        })
+        await refused.refresh(repositories: [])
+        XCTAssertEqual(refused.runsFailure, "no token")
+    }
+
+    func test_theRunCommand_quotesTheLane() {
+        XCTAssertEqual(FactoryCommand.sweep(lane: "a'b"), #"ynf -v sweep --until-settled --lane 'a'\''b'"#)
+    }
+}

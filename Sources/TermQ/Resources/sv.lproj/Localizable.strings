@@ -1737,6 +1737,12 @@
 "factories.lane.vendors.allowed" = "Leverantörer som ett ärende får använda";
 "factories.lane.override" = "Åsidosätter kanske bara en bana i konfigurationsförrådet";
 "factories.invalid %@" = "ynf hittar problem i %@";
+"factories.runs" = "Körningar";
+"factories.run.copy" = "Kopiera körkommando";
+"factories.run.retry" = "Försök igen";
+"factories.run.retry.help" = "Sätter tillbaka ärendet som redo för nästa genomgång";
+"factories.run.log" = "Visa logg";
+"factories.run.retry.failed" = "ynf försökte inte ärendet igen";
 "factories.edit.failed" = "ynf sparade inte ändringen";
 "factories.edit.no.ynf" = "ynf hittas inte eller kan inte längre redigera filer.";
 "factories.edit.stale" = "Filen ändrades efter att TermQ läste den. Den har lästs in igen, så försök en gång till.";

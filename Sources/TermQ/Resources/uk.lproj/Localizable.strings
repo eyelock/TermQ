@@ -1737,6 +1737,12 @@
 "factories.lane.vendors.allowed" = "Постачальники, дозволені для задачі";
 "factories.lane.override" = "Можливо, лише перевизначає лінію з репозиторію конфігурації";
 "factories.invalid %@" = "ynf знаходить проблеми в %@";
+"factories.runs" = "Запуски";
+"factories.run.copy" = "Копіювати команду запуску";
+"factories.run.retry" = "Повторити";
+"factories.run.retry.help" = "Повертає задачу в стан готовності для наступного проходу";
+"factories.run.log" = "Показати журнал";
+"factories.run.retry.failed" = "ynf не повторив задачу";
 "factories.edit.failed" = "ynf не зберіг зміну";
 "factories.edit.no.ynf" = "ynf не знайдено або він більше не може редагувати файли.";
 "factories.edit.stale" = "Файл змінився після того, як TermQ його прочитав. Його прочитано знову, спробуйте ще раз.";

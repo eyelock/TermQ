@@ -1736,6 +1736,12 @@
 "factories.lane.vendors.allowed" = "टिकट के लिए अनुमत विक्रेता";
 "factories.lane.override" = "संभवतः केवल कॉन्फ़िगरेशन रिपॉज़िटरी की एक लेन को ओवरराइड करती है";
 "factories.invalid %@" = "ynf को %@ में समस्याएँ मिलीं";
+"factories.runs" = "रन";
+"factories.run.copy" = "रन कमांड कॉपी करें";
+"factories.run.retry" = "फिर कोशिश करें";
+"factories.run.retry.help" = "अगले स्वीप के लिए टिकट को तैयार स्थिति में लौटाता है";
+"factories.run.log" = "लॉग दिखाएँ";
+"factories.run.retry.failed" = "ynf ने टिकट को दोबारा नहीं आज़माया";
 "factories.edit.failed" = "ynf ने बदलाव सहेजा नहीं";
 "factories.edit.no.ynf" = "ynf नहीं मिला, या वह अब फ़ाइलें संपादित नहीं कर सकता।";
 "factories.edit.stale" = "TermQ के पढ़ने के बाद फ़ाइल बदल गई। इसे दोबारा पढ़ लिया गया है, इसलिए फिर कोशिश करें।";

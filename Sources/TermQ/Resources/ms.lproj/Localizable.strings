@@ -1735,6 +1735,12 @@
 "factories.lane.vendors.allowed" = "Vendor yang boleh digunakan tiket";
 "factories.lane.override" = "Mungkin hanya mengatasi lorong dalam repositori konfigurasi";
 "factories.invalid %@" = "ynf menemui masalah dalam %@";
+"factories.runs" = "Larian";
+"factories.run.copy" = "Salin arahan larian";
+"factories.run.retry" = "Cuba lagi";
+"factories.run.retry.help" = "Mengembalikan tiket kepada sedia untuk sapuan seterusnya";
+"factories.run.log" = "Tunjukkan log";
+"factories.run.retry.failed" = "ynf tidak mencuba semula tiket";
 "factories.edit.failed" = "ynf tidak menyimpan perubahan";
 "factories.edit.no.ynf" = "ynf tidak ditemui, atau tidak lagi boleh mengedit fail.";
 "factories.edit.stale" = "Fail berubah selepas TermQ membacanya. Ia telah dibaca semula, jadi cuba sekali lagi.";

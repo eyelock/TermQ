@@ -1729,6 +1729,12 @@
 "factories.lane.vendors.allowed" = "Vendors a ticket may use";
 "factories.lane.override" = "May only override a lane in the configuration repository";
 "factories.invalid %@" = "ynf finds problems in %@";
+"factories.runs" = "Runs";
+"factories.run.copy" = "Copy run command";
+"factories.run.retry" = "Retry";
+"factories.run.retry.help" = "Puts the ticket back to ready, for the next sweep";
+"factories.run.log" = "Show log";
+"factories.run.retry.failed" = "ynf didn't retry the ticket";
 "factories.edit.failed" = "ynf didn't save the change";
 "factories.edit.no.ynf" = "ynf can't be found, or can no longer edit files.";
 "factories.edit.stale" = "The file changed after TermQ read it. It has been read again, so try once more.";

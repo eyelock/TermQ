@@ -1730,6 +1730,12 @@
 "factories.lane.vendors.allowed" = "Leverandører, en sag må bruge";
 "factories.lane.override" = "Tilsidesætter måske kun en bane i konfigurationsrepositoriet";
 "factories.invalid %@" = "ynf finder problemer i %@";
+"factories.runs" = "Kørsler";
+"factories.run.copy" = "Kopiér kørselskommando";
+"factories.run.retry" = "Prøv igen";
+"factories.run.retry.help" = "Sætter sagen tilbage til klar til næste gennemløb";
+"factories.run.log" = "Vis log";
+"factories.run.retry.failed" = "ynf prøvede ikke sagen igen";
 "factories.edit.failed" = "ynf gemte ikke ændringen";
 "factories.edit.no.ynf" = "ynf kan ikke findes eller kan ikke længere redigere filer.";
 "factories.edit.stale" = "Filen blev ændret, efter at TermQ læste den. Den er læst igen, så prøv en gang til.";

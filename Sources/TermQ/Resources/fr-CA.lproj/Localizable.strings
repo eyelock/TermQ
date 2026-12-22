@@ -1736,6 +1736,12 @@
 "factories.lane.vendors.allowed" = "Fournisseurs autorisés pour un billet";
 "factories.lane.override" = "Remplace peut-être seulement une ligne du dépôt de configuration";
 "factories.invalid %@" = "ynf trouve des problèmes dans %@";
+"factories.runs" = "Exécutions";
+"factories.run.copy" = "Copier la commande d’exécution";
+"factories.run.retry" = "Réessayer";
+"factories.run.retry.help" = "Remet le ticket à l’état prêt pour le prochain passage";
+"factories.run.log" = "Afficher le journal";
+"factories.run.retry.failed" = "ynf n’a pas relancé le ticket";
 "factories.edit.failed" = "ynf n’a pas enregistré la modification";
 "factories.edit.no.ynf" = "ynf est introuvable ou ne peut plus modifier les fichiers.";
 "factories.edit.stale" = "Le fichier a changé après sa lecture par TermQ. Il a été relu : réessayez.";

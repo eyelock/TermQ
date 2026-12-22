@@ -1730,6 +1730,12 @@
 "factories.lane.vendors.allowed" = "Proveïdors que pot fer servir un tiquet";
 "factories.lane.override" = "Potser només sobreescriu un carril del repositori de configuració";
 "factories.invalid %@" = "ynf troba problemes a %@";
+"factories.runs" = "Execucions";
+"factories.run.copy" = "Copia l'ordre d'execució";
+"factories.run.retry" = "Torna-ho a provar";
+"factories.run.retry.help" = "Torna el tiquet a preparat per a la propera passada";
+"factories.run.log" = "Mostra el registre";
+"factories.run.retry.failed" = "ynf no ha reintentat el tiquet";
 "factories.edit.failed" = "ynf no ha desat el canvi";
 "factories.edit.no.ynf" = "No es troba ynf, o ja no pot editar fitxers.";
 "factories.edit.stale" = "El fitxer va canviar després que TermQ el llegís. S'ha tornat a llegir; torna-ho a provar.";

@@ -1732,6 +1732,12 @@
 "factories.lane.vendors.allowed" = "工单可使用的供应商";
 "factories.lane.override" = "可能仅覆盖配置仓库中的一个通道";
 "factories.invalid %@" = "ynf 在 %@ 中发现问题";
+"factories.runs" = "运行记录";
+"factories.run.copy" = "复制运行命令";
+"factories.run.retry" = "重试";
+"factories.run.retry.help" = "将工单恢复为就绪状态,等待下一次扫描";
+"factories.run.log" = "显示日志";
+"factories.run.retry.failed" = "ynf 未重试该工单";
 "factories.edit.failed" = "ynf 未保存更改";
 "factories.edit.no.ynf" = "找不到 ynf,或它已无法编辑文件。";
 "factories.edit.stale" = "TermQ 读取后文件已发生变化。已重新读取,请再试一次。";

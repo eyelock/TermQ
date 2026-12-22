@@ -1735,6 +1735,12 @@
 "factories.lane.vendors.allowed" = "Leverandører en sak kan bruke";
 "factories.lane.override" = "Overstyrer kanskje bare en bane i konfigurasjonsrepositoriet";
 "factories.invalid %@" = "ynf finner problemer i %@";
+"factories.runs" = "Kjøringer";
+"factories.run.copy" = "Kopier kjørekommando";
+"factories.run.retry" = "Prøv igjen";
+"factories.run.retry.help" = "Setter saken tilbake til klar for neste gjennomgang";
+"factories.run.log" = "Vis logg";
+"factories.run.retry.failed" = "ynf prøvde ikke saken på nytt";
 "factories.edit.failed" = "ynf lagret ikke endringen";
 "factories.edit.no.ynf" = "Finner ikke ynf, eller ynf kan ikke lenger redigere filer.";
 "factories.edit.stale" = "Filen ble endret etter at TermQ leste den. Den er lest på nytt, så prøv en gang til.";

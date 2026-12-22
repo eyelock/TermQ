@@ -1730,6 +1730,12 @@
 "factories.lane.vendors.allowed" = "Поставщики, разрешённые для задачи";
 "factories.lane.override" = "Возможно, только переопределяет линию из репозитория конфигурации";
 "factories.invalid %@" = "ynf находит проблемы в %@";
+"factories.runs" = "Запуски";
+"factories.run.copy" = "Скопировать команду запуска";
+"factories.run.retry" = "Повторить";
+"factories.run.retry.help" = "Возвращает задачу в состояние готовности для следующего прохода";
+"factories.run.log" = "Показать журнал";
+"factories.run.retry.failed" = "ynf не повторил задачу";
 "factories.edit.failed" = "ynf не сохранил изменение";
 "factories.edit.no.ynf" = "ynf не найден или больше не может изменять файлы.";
 "factories.edit.stale" = "Файл изменился после того, как TermQ его прочитал. Он прочитан заново, попробуйте ещё раз.";

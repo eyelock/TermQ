@@ -1737,6 +1737,12 @@
 "factories.lane.vendors.allowed" = "티켓에서 사용할 수 있는 공급업체";
 "factories.lane.override" = "구성 저장소의 레인을 덮어쓰기만 하는 것일 수 있습니다";
 "factories.invalid %@" = "ynf가 %@에서 문제를 발견했습니다";
+"factories.runs" = "실행";
+"factories.run.copy" = "실행 명령 복사";
+"factories.run.retry" = "다시 시도";
+"factories.run.retry.help" = "다음 처리를 위해 티켓을 준비 상태로 되돌립니다";
+"factories.run.log" = "로그 보기";
+"factories.run.retry.failed" = "ynf가 티켓을 다시 시도하지 않았습니다";
 "factories.edit.failed" = "ynf가 변경 사항을 저장하지 않았습니다";
 "factories.edit.no.ynf" = "ynf를 찾을 수 없거나 더 이상 파일을 편집할 수 없습니다.";
 "factories.edit.stale" = "TermQ가 읽은 뒤에 파일이 변경되었습니다. 다시 읽었으니 한 번 더 시도하세요.";

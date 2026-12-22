@@ -1735,6 +1735,12 @@
 "factories.lane.vendors.allowed" = "Leveranciers die een ticket mag gebruiken";
 "factories.lane.override" = "Overschrijft mogelijk alleen een baan in de configuratierepository";
 "factories.invalid %@" = "ynf vindt problemen in %@";
+"factories.runs" = "Uitvoeringen";
+"factories.run.copy" = "Uitvoeropdracht kopiëren";
+"factories.run.retry" = "Opnieuw proberen";
+"factories.run.retry.help" = "Zet het ticket terug op klaar voor de volgende ronde";
+"factories.run.log" = "Logboek tonen";
+"factories.run.retry.failed" = "ynf heeft het ticket niet opnieuw geprobeerd";
 "factories.edit.failed" = "ynf heeft de wijziging niet opgeslagen";
 "factories.edit.no.ynf" = "ynf is niet gevonden of kan geen bestanden meer bewerken.";
 "factories.edit.stale" = "Het bestand is gewijzigd nadat TermQ het had gelezen. Het is opnieuw gelezen, probeer het nog eens.";

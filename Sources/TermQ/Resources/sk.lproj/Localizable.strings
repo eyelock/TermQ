@@ -1730,6 +1730,12 @@
 "factories.lane.vendors.allowed" = "Dodávatelia povolení pre tiket";
 "factories.lane.override" = "Možno iba prepisuje linku z konfiguračného repozitára";
 "factories.invalid %@" = "ynf našiel problémy v %@";
+"factories.runs" = "Behy";
+"factories.run.copy" = "Kopírovať príkaz na spustenie";
+"factories.run.retry" = "Skúsiť znova";
+"factories.run.retry.help" = "Vráti tiket medzi pripravené pre ďalší prechod";
+"factories.run.log" = "Zobraziť protokol";
+"factories.run.retry.failed" = "ynf tiket nezopakoval";
 "factories.edit.failed" = "ynf zmenu neuložil";
 "factories.edit.no.ynf" = "ynf sa nenašiel alebo už nevie upravovať súbory.";
 "factories.edit.stale" = "Súbor sa po načítaní v TermQ zmenil. Bol načítaný znova, skúste to ešte raz.";

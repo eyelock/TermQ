@@ -1730,6 +1730,12 @@
 "factories.lane.vendors.allowed" = "Πάροχοι που μπορεί να χρησιμοποιήσει ένα ticket";
 "factories.lane.override" = "Ίσως μόνο παρακάμπτει μια λωρίδα του αποθετηρίου ρυθμίσεων";
 "factories.invalid %@" = "Το ynf βρίσκει προβλήματα στο %@";
+"factories.runs" = "Εκτελέσεις";
+"factories.run.copy" = "Αντιγραφή εντολής εκτέλεσης";
+"factories.run.retry" = "Νέα προσπάθεια";
+"factories.run.retry.help" = "Επαναφέρει το ticket σε έτοιμο για το επόμενο πέρασμα";
+"factories.run.log" = "Εμφάνιση καταγραφής";
+"factories.run.retry.failed" = "Το ynf δεν επανέλαβε το ticket";
 "factories.edit.failed" = "Το ynf δεν αποθήκευσε την αλλαγή";
 "factories.edit.no.ynf" = "Το ynf δεν βρέθηκε ή δεν μπορεί πλέον να επεξεργαστεί αρχεία.";
 "factories.edit.stale" = "Το αρχείο άλλαξε αφού το διάβασε το TermQ. Διαβάστηκε ξανά, οπότε δοκιμάστε πάλι.";

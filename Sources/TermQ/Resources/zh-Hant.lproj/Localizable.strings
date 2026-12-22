@@ -1730,6 +1730,12 @@
 "factories.lane.vendors.allowed" = "工單可使用的供應商";
 "factories.lane.override" = "可能僅覆寫設定儲存庫中的一個通道";
 "factories.invalid %@" = "ynf 在 %@ 中發現問題";
+"factories.runs" = "執行紀錄";
+"factories.run.copy" = "複製執行指令";
+"factories.run.retry" = "重試";
+"factories.run.retry.help" = "將工單恢復為就緒狀態,等待下一次掃描";
+"factories.run.log" = "顯示記錄";
+"factories.run.retry.failed" = "ynf 未重試該工單";
 "factories.edit.failed" = "ynf 未儲存變更";
 "factories.edit.no.ynf" = "找不到 ynf,或它已無法編輯檔案。";
 "factories.edit.stale" = "TermQ 讀取後檔案已變更。已重新讀取,請再試一次。";

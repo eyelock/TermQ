@@ -1736,6 +1736,12 @@
 "factories.lane.vendors.allowed" = "Tiketille sallitut toimittajat";
 "factories.lane.override" = "Saattaa vain ohittaa asetusrepositorion linjan";
 "factories.invalid %@" = "ynf löytää ongelmia kohteessa %@";
+"factories.runs" = "Ajot";
+"factories.run.copy" = "Kopioi ajokomento";
+"factories.run.retry" = "Yritä uudelleen";
+"factories.run.retry.help" = "Palauttaa tiketin valmiiksi seuraavaa läpikäyntiä varten";
+"factories.run.log" = "Näytä loki";
+"factories.run.retry.failed" = "ynf ei yrittänyt tikettiä uudelleen";
 "factories.edit.failed" = "ynf ei tallentanut muutosta";
 "factories.edit.no.ynf" = "ynf:ää ei löydy, tai se ei enää voi muokata tiedostoja.";
 "factories.edit.stale" = "Tiedosto muuttui sen jälkeen, kun TermQ luki sen. Se on luettu uudelleen, joten yritä uudestaan.";

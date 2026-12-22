@@ -1730,6 +1730,12 @@
 "factories.lane.vendors.allowed" = "Für ein Ticket erlaubte Anbieter";
 "factories.lane.override" = "Überschreibt möglicherweise nur eine Lane im Konfigurations-Repository";
 "factories.invalid %@" = "ynf findet Probleme in %@";
+"factories.runs" = "Läufe";
+"factories.run.copy" = "Startbefehl kopieren";
+"factories.run.retry" = "Wiederholen";
+"factories.run.retry.help" = "Setzt das Ticket für den nächsten Durchlauf wieder auf bereit";
+"factories.run.log" = "Protokoll anzeigen";
+"factories.run.retry.failed" = "ynf hat das Ticket nicht erneut versucht";
 "factories.edit.failed" = "ynf hat die Änderung nicht gespeichert";
 "factories.edit.no.ynf" = "ynf wurde nicht gefunden oder kann keine Dateien mehr bearbeiten.";
 "factories.edit.stale" = "Die Datei wurde geändert, nachdem TermQ sie gelesen hatte. Sie wurde neu gelesen; versuche es noch einmal.";

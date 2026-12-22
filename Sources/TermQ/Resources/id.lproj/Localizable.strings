@@ -1730,6 +1730,12 @@
 "factories.lane.vendors.allowed" = "Vendor yang boleh dipakai tiket";
 "factories.lane.override" = "Mungkin hanya menimpa jalur di repositori konfigurasi";
 "factories.invalid %@" = "ynf menemukan masalah di %@";
+"factories.runs" = "Proses";
+"factories.run.copy" = "Salin perintah jalankan";
+"factories.run.retry" = "Coba lagi";
+"factories.run.retry.help" = "Mengembalikan tiket ke siap untuk sapuan berikutnya";
+"factories.run.log" = "Tampilkan log";
+"factories.run.retry.failed" = "ynf tidak mencoba ulang tiket";
 "factories.edit.failed" = "ynf tidak menyimpan perubahan";
 "factories.edit.no.ynf" = "ynf tidak ditemukan, atau tidak dapat lagi menyunting berkas.";
 "factories.edit.stale" = "Berkas berubah setelah TermQ membacanya. Berkas sudah dibaca ulang, silakan coba lagi.";

@@ -1736,6 +1736,12 @@
 "factories.lane.vendors.allowed" = "ספקים שכרטיס רשאי להשתמש בהם";
 "factories.lane.override" = "ייתכן שרק דורס מסלול במאגר התצורה";
 "factories.invalid %@" = "ynf מוצא בעיות ב־%@";
+"factories.runs" = "הרצות";
+"factories.run.copy" = "העתקת פקודת ההרצה";
+"factories.run.retry" = "ניסיון חוזר";
+"factories.run.retry.help" = "מחזיר את הכרטיס למצב מוכן לסריקה הבאה";
+"factories.run.log" = "הצגת היומן";
+"factories.run.retry.failed" = "ynf לא ניסה שוב את הכרטיס";
 "factories.edit.failed" = "ynf לא שמר את השינוי";
 "factories.edit.no.ynf" = "לא ניתן למצוא את ynf, או שהוא כבר לא יכול לערוך קבצים.";
 "factories.edit.stale" = "הקובץ השתנה אחרי ש־TermQ קרא אותו. הוא נקרא מחדש, אז אפשר לנסות שוב.";

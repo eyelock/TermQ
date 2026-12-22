@@ -1737,6 +1737,12 @@
 "factories.lane.vendors.allowed" = "Bir iş kaydının kullanabileceği sağlayıcılar";
 "factories.lane.override" = "Yalnızca yapılandırma deposundaki bir şeridi geçersiz kılıyor olabilir";
 "factories.invalid %@" = "ynf %@ içinde sorun buluyor";
+"factories.runs" = "Çalıştırmalar";
+"factories.run.copy" = "Çalıştırma komutunu kopyala";
+"factories.run.retry" = "Yeniden dene";
+"factories.run.retry.help" = "İş kaydını bir sonraki tarama için hazır durumuna döndürür";
+"factories.run.log" = "Günlüğü göster";
+"factories.run.retry.failed" = "ynf iş kaydını yeniden denemedi";
 "factories.edit.failed" = "ynf değişikliği kaydetmedi";
 "factories.edit.no.ynf" = "ynf bulunamıyor veya artık dosyaları düzenleyemiyor.";
 "factories.edit.stale" = "Dosya, TermQ okuduktan sonra değişti. Yeniden okundu, bir daha deneyin.";

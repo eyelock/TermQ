@@ -1730,6 +1730,12 @@
 "factories.lane.vendors.allowed" = "Furnizori permiși pentru un tichet";
 "factories.lane.override" = "Poate doar suprascrie o bandă din depozitul de configurare";
 "factories.invalid %@" = "ynf găsește probleme în %@";
+"factories.runs" = "Rulări";
+"factories.run.copy" = "Copiază comanda de rulare";
+"factories.run.retry" = "Reîncearcă";
+"factories.run.retry.help" = "Readuce tichetul la gata pentru următoarea trecere";
+"factories.run.log" = "Arată jurnalul";
+"factories.run.retry.failed" = "ynf nu a reîncercat tichetul";
 "factories.edit.failed" = "ynf nu a salvat modificarea";
 "factories.edit.no.ynf" = "ynf nu poate fi găsit sau nu mai poate edita fișiere.";
 "factories.edit.stale" = "Fișierul s-a schimbat după ce TermQ l-a citit. A fost citit din nou, deci încercați încă o dată.";

@@ -1737,6 +1737,12 @@
 "factories.lane.vendors.allowed" = "Ponudniki, dovoljeni za zahtevek";
 "factories.lane.override" = "Morda samo preglasi stezo iz konfiguracijskega repozitorija";
 "factories.invalid %@" = "ynf najde težave v %@";
+"factories.runs" = "Zagoni";
+"factories.run.copy" = "Kopiraj ukaz za zagon";
+"factories.run.retry" = "Poskusi znova";
+"factories.run.retry.help" = "Vrne zahtevek v stanje pripravljeno za naslednji prehod";
+"factories.run.log" = "Pokaži dnevnik";
+"factories.run.retry.failed" = "ynf zahtevka ni ponovil";
 "factories.edit.failed" = "ynf spremembe ni shranil";
 "factories.edit.no.ynf" = "ynf ni najden ali ne more več urejati datotek.";
 "factories.edit.stale" = "Datoteka se je spremenila, potem ko jo je TermQ prebral. Znova je prebrana, zato poskusite še enkrat.";

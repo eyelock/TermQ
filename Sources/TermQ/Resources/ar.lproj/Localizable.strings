@@ -1730,6 +1730,12 @@
 "factories.lane.vendors.allowed" = "المورّدون المسموح بهم للتذكرة";
 "factories.lane.override" = "ربما يتجاوز فقط مسارًا في مستودع الإعدادات";
 "factories.invalid %@" = "يجد ynf مشكلات في %@";
+"factories.runs" = "عمليات التشغيل";
+"factories.run.copy" = "نسخ أمر التشغيل";
+"factories.run.retry" = "إعادة المحاولة";
+"factories.run.retry.help" = "يعيد التذكرة إلى حالة الجاهزية للمسح التالي";
+"factories.run.log" = "عرض السجل";
+"factories.run.retry.failed" = "لم يُعد ynf محاولة التذكرة";
 "factories.edit.failed" = "لم يحفظ ynf التغيير";
 "factories.edit.no.ynf" = "لا يمكن العثور على ynf، أو لم يعد قادرًا على تعديل الملفات.";
 "factories.edit.stale" = "تغيّر الملف بعد أن قرأه TermQ. تمت قراءته من جديد، فحاول مرة أخرى.";

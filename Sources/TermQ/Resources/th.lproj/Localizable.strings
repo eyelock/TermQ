@@ -1737,6 +1737,12 @@
 "factories.lane.vendors.allowed" = "ผู้ให้บริการที่ตั๋วใช้ได้";
 "factories.lane.override" = "อาจเพียงแทนที่ค่าของเลนในที่เก็บการกำหนดค่า";
 "factories.invalid %@" = "ynf พบปัญหาใน %@";
+"factories.runs" = "การรัน";
+"factories.run.copy" = "คัดลอกคำสั่งรัน";
+"factories.run.retry" = "ลองอีกครั้ง";
+"factories.run.retry.help" = "ตั้งตั๋วกลับเป็นพร้อมสำหรับรอบถัดไป";
+"factories.run.log" = "แสดงบันทึก";
+"factories.run.retry.failed" = "ynf ไม่ได้ลองตั๋วอีกครั้ง";
 "factories.edit.failed" = "ynf ไม่ได้บันทึกการเปลี่ยนแปลง";
 "factories.edit.no.ynf" = "ไม่พบ ynf หรือ ynf แก้ไขไฟล์ไม่ได้อีกต่อไป";
 "factories.edit.stale" = "ไฟล์เปลี่ยนไปหลังจาก TermQ อ่านแล้ว ระบบอ่านใหม่ให้แล้ว โปรดลองอีกครั้ง";
