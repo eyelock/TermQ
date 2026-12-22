@@ -6,6 +6,65 @@
         <description>Most recent updates to TermQ</description>
         <language>en</language>
         <item>
+            <title>Version 1.0.0</title>
+            <sparkle:version>1.0.0</sparkle:version>
+            <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+            <pubDate>Tue, 22 Dec 2026 21:27:53 +0000</pubDate>
+            <description><![CDATA[<h3 id="highlights">Highlights</h3>
+<ul>
+<li><strong>Wheelhouses (Beta)</strong> — run a team of AI seats side by side, with a "Needs you" rail, an inbox, Quick Terminals, and a dot showing what each seat is doing. Turn it on in Settings → Wheelhouses.</li>
+<li><strong>Stacked PRs on GitHub</strong> — <code>gh stack</code> joins git-spice as a backend, including merging, linking and checking out a whole stack.</li>
+<li><strong>Pull requests</strong> — an Attention list with full actions, and <strong>Checkout this PR</strong> for any of them.</li>
+<li><strong>Harnesses</strong> — resume your previous session, one launch dialog everywhere, profile details inline, and focuses you can copy between harnesses.</li>
+<li><strong>Terminal</strong> — upgraded to SwiftTerm 2.x, with working text selection in Copilot CLI and cleaner copied text.</li>
+<li><strong>Settings</strong> reorganised into sections, plus <strong>Help → Memory Report</strong>.</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>New harness launches start fresh; resuming is a choice.</li>
+<li>The repository refresh button no longer force-pushes stacked branches, and Sync asks before it does.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><code>move</code>, <code>set</code> and <code>delete</code> (CLI and MCP) no longer report success when nothing changed.</li>
+<li>Copilot CLI marketplaces load, and its init command is correct.</li>
+<li>Local harnesses install correctly, the <code>.agents/harness</code> layout is read, and include links open.</li>
+<li>Review checkouts are pruned reliably.</li>
+<li>Terminal programs can no longer override your theme's colours.</li>
+<li>External commands no longer lose their output now and then, which could wrongly show "YNH upgrade required" and hide your harnesses.</li>
+</ul>
+<hr />
+<h2 id="installation">Installation</h2>
+<h3 id="macos-app-recommended">macOS App (Recommended)</h3>
+<ol type="1">
+<li>Download <code>TermQ-1.0.0.dmg</code></li>
+<li>Open the DMG and drag <code>TermQ.app</code> to your Applications folder</li>
+<li>Double-click to launch</li>
+</ol>
+<h3 id="alternative-zip-archive">Alternative: Zip Archive</h3>
+<ol type="1">
+<li>Download <code>TermQ-1.0.0.zip</code></li>
+<li>Unzip and move <code>TermQ.app</code> to your Applications folder</li>
+</ol>
+<h3 id="cli-tool">CLI Tool</h3>
+<p>The <code>termqcli</code> CLI is bundled inside the app. To install it:</p>
+<ol type="1">
+<li>Open TermQ.app</li>
+<li>Go to <strong>TermQ → Settings</strong> (or press ⌘,)</li>
+<li>Click <strong>Install Command Line Tool</strong></li>
+</ol>
+<p>Or manually:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cp /Applications/TermQ.app/Contents/Resources/termqcli /usr/local/bin/termqcli</span></code></pre></div>
+<h2 id="checksums">Checksums</h2>
+<p>See <code>checksums.txt</code> for SHA-256 checksums of all release artifacts.</p>]]></description>
+            <enclosure
+                url="https://github.com/eyelock/TermQ/releases/download/v1.0.0/TermQ-1.0.0.zip"
+                sparkle:edSignature="25sETmSfLTRFsmMw6ARysazYUSVwc3IE1JVR83W+5GAt1aJpuFoHFgrhihFAR9eHIro/f624QbRp0+YHrLJdDA=="
+                length="34199547"
+                type="application/octet-stream"/>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+        </item>
+        <item>
             <title>Version 1.0.0.b1</title>
             <sparkle:version>1.0.0.b1</sparkle:version>
             <sparkle:shortVersionString>1.0.0.b1</sparkle:shortVersionString>
