@@ -147,6 +147,7 @@ struct LaneSettings: Decodable {
         }
     }
 
+    let kind: String?
     let enabled: Bool?
     let intake: [Intake]?
     let run: Run?
@@ -175,6 +176,7 @@ extension FactoryLane {
 
         self.name = name
         enabled = lane.enabled ?? true
+        adopts = lane.kind == "adopt"
         intake = (lane.intake ?? []).compactMap(\.source)
         executor = run?.executor ?? lane.executor ?? defaults?.executor ?? "docker"
         image = commandImage ?? run?.image

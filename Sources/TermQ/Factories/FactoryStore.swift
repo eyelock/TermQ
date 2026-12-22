@@ -1,4 +1,5 @@
 import Foundation
+import TermQShared
 
 /// The factories in the repositories added to TermQ, for the Factories tab.
 @MainActor
@@ -20,8 +21,14 @@ final class FactoryStore: ObservableObject {
 
     @Published private(set) var groups: [Group] = []
     @Published private(set) var isLoading = false
-    /// The factory whose details are open.
-    @Published var selectedId: Factory.ID?
+    /// A row in the list: a factory, or one of its lanes.
+    struct Selection: Hashable, Sendable {
+        let factory: Factory.ID
+        var lane: String?
+    }
+
+    /// The factory whose details are open, and the lane they are open at.
+    @Published var selection: Selection?
 
     /// The terminal set aside while a factory's details are open.
     var cardBeforeFactory: UUID?
@@ -29,14 +36,14 @@ final class FactoryStore: ObservableObject {
     private var generation = 0
 
     var selected: Factory? {
-        guard let selectedId else { return nil }
-        return groups.lazy.flatMap(\.factories).first { $0.id == selectedId }
+        guard let selection else { return nil }
+        return groups.lazy.flatMap(\.factories).first { $0.id == selection.factory }
     }
 
     /// Closes the details without going back to the terminal set aside for them.
     func closeToBoard() {
         cardBeforeFactory = nil
-        selectedId = nil
+        selection = nil
     }
 
     /// Reads the factories again. The latest call wins when several overlap.
@@ -44,20 +51,50 @@ final class FactoryStore: ObservableObject {
         generation += 1
         let current = generation
         isLoading = true
-        let found = await Task.detached(priority: .userInitiated) { Self.scan(repositories) }.value
+        let found = await Self.scan(repositories)
         guard current == generation else { return }
         isLoading = false
         if found != groups { groups = found }
-        if selected == nil { selectedId = nil }
+        if let selected {
+            if let lane = selection?.lane, !selected.lanes.contains(where: { $0.name == lane }) {
+                selection?.lane = nil
+            }
+        } else {
+            selection = nil
+        }
     }
 
-    nonisolated private static func scan(_ repositories: [Repository]) -> [Group] {
+    nonisolated private static func scan(_ repositories: [Repository]) async -> [Group] {
         var seen = Set<String>()
-        return repositories.compactMap { repository in
-            let path = URL(fileURLWithPath: repository.path).standardizedFileURL.path
-            guard seen.insert(path).inserted else { return nil }
-            let factories = FactoryLoader.discover(repoPath: path)
-            return factories.isEmpty ? nil : Group(repository: repository, factories: factories)
+        let unique = repositories.filter { seen.insert(resolved($0.path)).inserted }
+        let added = seen
+        return await withTaskGroup(of: (Int, Group).self) { tasks in
+            for (index, repository) in unique.enumerated() {
+                tasks.addTask(priority: .userInitiated) {
+                    let worktrees = await worktrees(of: repository.path, excluding: added)
+                    let factories = FactoryLoader.discover(repoPath: repository.path, worktrees: worktrees)
+                    return (index, Group(repository: repository, factories: factories))
+                }
+            }
+            var found: [(Int, Group)] = []
+            for await result in tasks where !result.1.factories.isEmpty { found.append(result) }
+            return found.sorted { $0.0 < $1.0 }.map(\.1)
         }
+    }
+
+    /// The other worktrees of a repository's main checkout. A worktree added as
+    /// a repository itself is listed there, and has none of its own.
+    nonisolated private static func worktrees(
+        of path: String, excluding added: Set<String>
+    ) async -> [FactoryLoader.Worktree] {
+        guard let all = try? await GitServiceShared.listWorktrees(repoPath: path),
+            let main = all.first(where: \.isMainWorktree), resolved(main.path) == resolved(path)
+        else { return [] }
+        return all.filter { !$0.isMainWorktree && !added.contains(resolved($0.path)) }
+            .map { .init(path: $0.path, branch: $0.branch ?? $0.commitHash) }
+    }
+
+    nonisolated private static func resolved(_ path: String) -> String {
+        URL(fileURLWithPath: path).resolvingSymlinksInPath().path
     }
 }

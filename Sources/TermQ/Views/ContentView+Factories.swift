@@ -20,7 +20,7 @@ struct FactorySelectionModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .onChange(of: store.selectedId) { _, selected in
+            .onChange(of: store.selection) { _, selected in
                 if selected != nil {
                     guard let card = board.selectedCard else { return }
                     store.cardBeforeFactory = card.id
@@ -35,10 +35,10 @@ struct FactorySelectionModifier: ViewModifier {
                 }
             }
             .onChange(of: board.selectedCard?.id) { _, card in
-                if card != nil { store.selectedId = nil }
+                if card != nil { store.selection = nil }
             }
             .onChange(of: selectedTab) { _, tab in
-                if tab != .factories { store.selectedId = nil }
+                if tab != .factories { store.selection = nil }
             }
     }
 }

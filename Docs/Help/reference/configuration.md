@@ -64,7 +64,11 @@ The [YNH](https://github.com/eyelock/ynh) toolchain: whether it was found and it
 
 The [ynf](https://github.com/eyelock/ynf) factory tool: whether it was found, its version and its path.
 
-**Show Factories sidebar tab** adds a tab listing the factories in your repositories. TermQ looks for one at the top of each repository you've added and in each folder under `factories/`, reading the files in your checkout as they are. A factory shows the repositories it works on, its harness, and its lanes with the tickets each one looks for. Click it for the rest: vendor, limits, the paths it can change and what happens when a run ends. TermQ only reads these files; it doesn't start runs.
+**Show Factories sidebar tab** adds a tab listing the factories in your repositories. TermQ looks for one at the top of each repository you've added and in each folder under `factories/`, reading the files in your checkout as they are. It looks in the repository's other worktrees too, and shows the branch beside a factory that only a worktree has.
+
+Each factory shows what its harness is for, the vendors it runs, where its tickets come from and the repositories it works on. Its lanes are listed below it, each with its search and whether it is on; click the lane count to hide them. A warning triangle means something is worth a look: a file TermQ can't read, a lane that passes a key without naming a vendor, or two lanes that are on with the same search.
+
+Click a factory or a lane for its details: what each lane picks up, what does the work, its limits and what happens next. TermQ only reads these files; it doesn't start runs.
 
 ### Wheelhouses
 

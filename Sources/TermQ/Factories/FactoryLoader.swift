@@ -25,6 +25,30 @@ enum FactoryLoader {
         return [load(folder: root, relativePath: ".")].compactMap { $0 } + nested
     }
 
+    /// The factories in a repository's checkout, then those only its worktrees
+    /// have, marked with their branch. One the checkout has too isn't repeated,
+    /// nor is one that says the same in several worktrees.
+    static func discover(repoPath: String, worktrees: [Worktree]) -> [Factory] {
+        let own = discover(repoPath: repoPath)
+        let known = Set(own.map(\.relativePath))
+        var added: [Factory] = []
+        for worktree in worktrees {
+            for var factory in discover(repoPath: worktree.path) where !known.contains(factory.relativePath) {
+                guard !added.contains(where: { $0.saysTheSame(as: factory) }) else { continue }
+                if factory.relativePath == "." { factory.name = URL(fileURLWithPath: repoPath).lastPathComponent }
+                factory.branch = worktree.branch
+                added.append(factory)
+            }
+        }
+        return own + added
+    }
+
+    struct Worktree: Equatable, Sendable {
+        let path: String
+        /// Its branch, or the commit when it is on none.
+        let branch: String
+    }
+
     /// The factory kept in `folder`, or nil when there is none.
     static func load(folder: URL, relativePath: String) -> Factory? {
         let fileManager = FileManager.default
@@ -37,7 +61,12 @@ enum FactoryLoader {
 
         var factory = Factory(
             name: folder.lastPathComponent, path: folder.path, relativePath: relativePath, configPath: config.path)
-        factory.harness = harnessName(in: folder)
+        do {
+            factory.harness = try harness(in: folder)
+        } catch {
+            factory.problems.append(
+                FactoryProblem(file: HarnessManifestLayout.manifestFile, reason: reason(for: error)))
+        }
         do {
             factory.repos = try read(FactoryFile.self, from: config.appendingPathComponent(factoryFile))?.repos ?? []
         } catch {
@@ -60,13 +89,12 @@ enum FactoryLoader {
         return try YAMLDecoder().decode(type, from: Data(contentsOf: url))
     }
 
-    private static func harnessName(in folder: URL) -> String? {
+    private static func harness(in folder: URL) throws -> FactoryHarness? {
         guard let layout = HarnessManifestLayout.resolve(at: folder.path) else { return nil }
         let manifest = folder.appendingPathComponent(layout.dir)
             .appendingPathComponent(HarnessManifestLayout.manifestFile)
-        struct Manifest: Decodable { let name: String }
-        guard let data = try? Data(contentsOf: manifest) else { return nil }
-        return try? JSONDecoder().decode(Manifest.self, from: data).name
+        guard FileManager.default.fileExists(atPath: manifest.path) else { return nil }
+        return try JSONDecoder().decode(FactoryHarness.self, from: Data(contentsOf: manifest))
     }
 
     /// Where in the file the problem is and what it is, from the parser.

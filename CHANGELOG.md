@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A harness's details no longer show the previous harness's artifacts, hooks and MCP servers while they load, and a slow load can't replace the details of the harness you've since opened.
 - **Settings → Factories** shows whether ynf, the factory tool, is installed, with its version and path.
 - **Factories** — a sidebar tab listing the ynf factories in your repositories, with each lane's tickets, vendor, limits and outcomes. It only reads them. Turn it on in Settings → Factories, which also shows whether ynf is installed.
+- **Factories** — a sidebar tab listing the ynf factories in your repositories, including those only a worktree has, with each lane's tickets, vendor, limits and outcomes. A warning triangle marks a factory worth a look. It only reads them. Turn it on in Settings → Factories, which also shows whether ynf is installed.
 
 ### Changed
 
