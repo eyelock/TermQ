@@ -21,8 +21,20 @@ struct FactorySelectionModifier: ViewModifier {
     /// Closes an open harness, and returns the terminal it had set aside.
     let closeHarness: () -> UUID?
 
+    private var editFailed: Binding<Bool> {
+        Binding(get: { store.editFailure != nil }, set: { if !$0 { store.editFailure = nil } })
+    }
+
     func body(content: Content) -> some View {
         content
+            // Here, not on the details, which may be closed by the time ynf answers.
+            .alert(Strings.Factories.editFailed, isPresented: editFailed, presenting: store.editFailure) { _ in
+                Button(Strings.Common.ok) {}
+            } message: { failure in
+                Text(
+                    verbatim: [failure.subject, FactoryText.editFailure(failure)].compactMap { $0 }
+                        .joined(separator: "\n"))
+            }
             .onChange(of: store.selection) { old, selected in
                 if selected != nil {
                     let beforeHarness = closeHarness()

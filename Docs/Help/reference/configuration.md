@@ -68,7 +68,7 @@ The [ynf](https://github.com/eyelock/ynf) factory tool: whether it was found, it
 
 Each factory shows what its harness is for, the vendors it runs, where its tickets come from and the repositories it works on. Its lanes are listed below it, each with its search and whether it is on; click the lane count to hide them. A warning triangle means something is worth a look: a file TermQ can't read, a lane that passes a key without naming a vendor, or two lanes that are on with the same search.
 
-Click a factory or a lane for its details: what each lane picks up, what does the work, its limits and what happens next. TermQ only reads these files; it doesn't start runs.
+Click a factory or a lane for its details: what each lane picks up, what does the work, its limits and what happens next. With a ynf that can edit (`lanes-edit`), each lane has a switch to turn it on or off. ynf changes only that line of `lanes.yaml`, in the checkout or worktree the factory was found in; committing it is up to you. TermQ doesn't start runs.
 
 With a ynf that can show these files (`lanes-show-file` and `factory-show-file` in `ynf version`), TermQ asks ynf what they say and reports what ynf finds wrong. Otherwise TermQ reads the files itself. A lane that may only override one in a configuration repository is marked as such, as TermQ doesn't read that repository. A lane that names no vendor, in itself or in the file's `defaults`, runs `claude`, whatever its harness says.
 

@@ -232,6 +232,16 @@ struct FactoryLaneDot: View {
 }
 
 enum FactoryText {
+    /// ynf's own message is in English, for the reasons TermQ has no text for.
+    static func editFailure(_ failure: FactoryYnfReader.EditFailure) -> String {
+        switch failure.reason {
+        case "no_ynf": Strings.Factories.editNoYnf
+        case "stale_file": Strings.Factories.editStale
+        case "unsupported": Strings.Factories.editUnsupported
+        default: failure.message
+        }
+    }
+
     static func issue(_ issue: FactoryIssue) -> String {
         switch issue {
         case .unreadable(let file): return Strings.Factories.unreadable(file)
