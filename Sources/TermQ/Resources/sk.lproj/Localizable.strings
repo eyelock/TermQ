@@ -1730,6 +1730,10 @@
 "factories.lane.vendors.allowed" = "Dodávatelia povolení pre tiket";
 "factories.lane.override" = "Možno iba prepisuje linku z konfiguračného repozitára";
 "factories.invalid %@" = "ynf našiel problémy v %@";
+"factories.edit.failed" = "ynf zmenu neuložil";
+"factories.edit.no.ynf" = "ynf sa nenašiel alebo už nevie upravovať súbory.";
+"factories.edit.stale" = "Súbor sa po načítaní v TermQ zmenil. Bol načítaný znova, skúste to ešte raz.";
+"factories.edit.unsupported" = "ynf túto časť súboru nemôže upraviť pre kotvy, aliasy, viacero dokumentov alebo zmiešané konce riadkov.";
 "factories.lane.group.picks.up" = "Preberá";
 "factories.lane.group.does.the.work" = "Vykonáva prácu";
 "factories.lane.group.limits" = "Limity";

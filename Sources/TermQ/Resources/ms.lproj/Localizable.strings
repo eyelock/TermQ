@@ -1735,6 +1735,10 @@
 "factories.lane.vendors.allowed" = "Vendor yang boleh digunakan tiket";
 "factories.lane.override" = "Mungkin hanya mengatasi lorong dalam repositori konfigurasi";
 "factories.invalid %@" = "ynf menemui masalah dalam %@";
+"factories.edit.failed" = "ynf tidak menyimpan perubahan";
+"factories.edit.no.ynf" = "ynf tidak ditemui, atau tidak lagi boleh mengedit fail.";
+"factories.edit.stale" = "Fail berubah selepas TermQ membacanya. Ia telah dibaca semula, jadi cuba sekali lagi.";
+"factories.edit.unsupported" = "ynf tidak boleh mengedit bahagian fail ini kerana anchor, alias, berbilang dokumen atau penghujung baris bercampur.";
 "factories.lane.group.picks.up" = "Mengambil";
 "factories.lane.group.does.the.work" = "Membuat kerja";
 "factories.lane.group.limits" = "Had";

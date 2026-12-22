@@ -1732,6 +1732,10 @@
 "factories.lane.vendors.allowed" = "工单可使用的供应商";
 "factories.lane.override" = "可能仅覆盖配置仓库中的一个通道";
 "factories.invalid %@" = "ynf 在 %@ 中发现问题";
+"factories.edit.failed" = "ynf 未保存更改";
+"factories.edit.no.ynf" = "找不到 ynf,或它已无法编辑文件。";
+"factories.edit.stale" = "TermQ 读取后文件已发生变化。已重新读取,请再试一次。";
+"factories.edit.unsupported" = "由于存在锚点、别名、多个文档或混合换行符,ynf 无法编辑文件的这一部分。";
 "factories.lane.group.picks.up" = "接收内容";
 "factories.lane.group.does.the.work" = "执行工作";
 "factories.lane.group.limits" = "限制";

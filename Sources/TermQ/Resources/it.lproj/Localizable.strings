@@ -1730,6 +1730,10 @@
 "factories.lane.vendors.allowed" = "Fornitori utilizzabili da un ticket";
 "factories.lane.override" = "Forse sovrascrive soltanto una corsia del repository di configurazione";
 "factories.invalid %@" = "ynf trova problemi in %@";
+"factories.edit.failed" = "ynf non ha salvato la modifica";
+"factories.edit.no.ynf" = "ynf non si trova o non può più modificare i file.";
+"factories.edit.stale" = "Il file è cambiato dopo che TermQ lo aveva letto. È stato riletto: riprova.";
+"factories.edit.unsupported" = "ynf non può modificare questa parte del file a causa di ancore, alias, più documenti o fine riga misti.";
 "factories.lane.group.picks.up" = "Prende in carico";
 "factories.lane.group.does.the.work" = "Svolge il lavoro";
 "factories.lane.group.limits" = "Limiti";

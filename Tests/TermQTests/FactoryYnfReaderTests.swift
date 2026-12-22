@@ -7,6 +7,62 @@ import XCTest
 final class FactoryYnfReaderTests: XCTestCase {
     private var repo: URL!
 
+    /// Records what `lanes set` is given, and refuses it with `refusal`.
+    private final class EditRunner: YNHCommandRunner, @unchecked Sendable {
+        var edits: [[String]] = []
+        var refusal: String?
+
+        // swiftlint:disable:next function_parameter_count
+        func run(
+            executable: String, arguments: [String], environment: [String: String]?, currentDirectory: String?,
+            onStdoutLine: (@Sendable (String) -> Void)?, onStderrLine: (@Sendable (String) -> Void)?
+        ) async throws -> CommandRunner.Result {
+            var exitCode: Int32 = 0
+            var output = #"{"fingerprint": "sha256:a", "lanes": {"docs": {"effective": {}}}}"#
+            if arguments[3] == "set" {
+                edits.append(Array(arguments.dropFirst(2)))
+                if let refusal { (exitCode, output) = (34, refusal) }
+            } else if arguments[2] == "factory" {
+                output = "{}"
+            }
+            return CommandRunner.Result(exitCode: exitCode, stdout: output, stderr: "", duration: 0)
+        }
+    }
+
+    @MainActor
+    func test_setEnabled_asksYnfWithWhatItRead() async throws {
+        let runner = EditRunner()
+        let store = FactoryStore(ynf: { FactoryYnf(path: "ynf", runner: runner, canEdit: true) })
+        await store.refresh(repositories: [.init(name: "r", path: repo.path)])
+        let factory = try XCTUnwrap(store.groups.first?.factories.first)
+
+        await store.setEnabled(false, lane: "docs", in: factory)
+
+        let file = factory.configPath + "/lanes.yaml"
+        XCTAssertEqual(
+            runner.edits, [["lanes", "set", "docs", "enabled=false", "--file", file, "--expect", "sha256:a"]])
+        XCTAssertNil(store.editFailure)
+        XCTAssertNil(store.saving)
+
+        runner.refusal = #"{"error": {"code": 34, "reason": "stale_file", "message": "changed"}}"#
+        await store.setEnabled(true, lane: "docs", in: factory)
+        XCTAssertEqual(store.editFailure?.reason, "stale_file")
+        XCTAssertEqual(store.editFailure?.subject, "\(factory.displayName) · docs")
+    }
+
+    @MainActor
+    func test_ynfThatCannotEdit_offersNoSwitch() async throws {
+        let runner = EditRunner()
+        let store = FactoryStore(ynf: { FactoryYnf(path: "ynf", runner: runner) })
+        await store.refresh(repositories: [.init(name: "r", path: repo.path)])
+        let factory = try XCTUnwrap(store.groups.first?.factories.first)
+
+        XCTAssertNil(factory.lanesFingerprint)
+        await store.setEnabled(false, lane: "docs", in: factory)
+        XCTAssertEqual(runner.edits, [])
+        XCTAssertEqual(store.editFailure?.reason, "no_ynf")
+    }
+
     /// Answers each `show` with the output given for its noun.
     private struct StubRunner: YNHCommandRunner {
         var outputs: [String: String]

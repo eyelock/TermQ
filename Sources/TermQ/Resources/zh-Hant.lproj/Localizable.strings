@@ -1730,6 +1730,10 @@
 "factories.lane.vendors.allowed" = "工單可使用的供應商";
 "factories.lane.override" = "可能僅覆寫設定儲存庫中的一個通道";
 "factories.invalid %@" = "ynf 在 %@ 中發現問題";
+"factories.edit.failed" = "ynf 未儲存變更";
+"factories.edit.no.ynf" = "找不到 ynf,或它已無法編輯檔案。";
+"factories.edit.stale" = "TermQ 讀取後檔案已變更。已重新讀取,請再試一次。";
+"factories.edit.unsupported" = "由於含有錨點、別名、多份文件或混合換行字元,ynf 無法編輯檔案的這一部分。";
 "factories.lane.group.picks.up" = "接收內容";
 "factories.lane.group.does.the.work" = "執行工作";
 "factories.lane.group.limits" = "限制";

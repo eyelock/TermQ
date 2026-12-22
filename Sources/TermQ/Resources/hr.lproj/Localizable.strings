@@ -1736,6 +1736,10 @@
 "factories.lane.vendors.allowed" = "Dobavljači koje zadatak smije koristiti";
 "factories.lane.override" = "Možda samo nadjačava traku iz konfiguracijskog repozitorija";
 "factories.invalid %@" = "ynf nalazi probleme u %@";
+"factories.edit.failed" = "ynf nije spremio promjenu";
+"factories.edit.no.ynf" = "ynf nije pronađen ili više ne može uređivati datoteke.";
+"factories.edit.stale" = "Datoteka se promijenila nakon što ju je TermQ pročitao. Ponovno je pročitana, pa pokušajte još jednom.";
+"factories.edit.unsupported" = "ynf ne može urediti ovaj dio datoteke zbog sidara, aliasa, više dokumenata ili miješanih završetaka redaka.";
 "factories.lane.group.picks.up" = "Preuzima";
 "factories.lane.group.does.the.work" = "Obavlja posao";
 "factories.lane.group.limits" = "Ograničenja";

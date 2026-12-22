@@ -1736,6 +1736,10 @@
 "factories.lane.vendors.allowed" = "Egy jegyhez engedélyezett szolgáltatók";
 "factories.lane.override" = "Lehet, hogy csak felülír egy sávot a konfigurációs tárolóból";
 "factories.invalid %@" = "A ynf hibákat talál itt: %@";
+"factories.edit.failed" = "A ynf nem mentette a módosítást";
+"factories.edit.no.ynf" = "A ynf nem található, vagy már nem tud fájlokat szerkeszteni.";
+"factories.edit.stale" = "A fájl megváltozott, miután a TermQ beolvasta. Újra beolvasta, próbálja meg még egyszer.";
+"factories.edit.unsupported" = "A ynf horgonyok, álnevek, több dokumentum vagy vegyes sorvégek miatt nem tudja szerkeszteni a fájl ezen részét.";
 "factories.lane.group.picks.up" = "Mit vesz fel";
 "factories.lane.group.does.the.work" = "Ki végzi a munkát";
 "factories.lane.group.limits" = "Korlátok";

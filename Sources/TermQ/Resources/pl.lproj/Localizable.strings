@@ -1735,6 +1735,10 @@
 "factories.lane.vendors.allowed" = "Dostawcy dozwoleni dla zgłoszenia";
 "factories.lane.override" = "Być może tylko nadpisuje linię z repozytorium konfiguracji";
 "factories.invalid %@" = "ynf znajduje problemy w %@";
+"factories.edit.failed" = "ynf nie zapisał zmiany";
+"factories.edit.no.ynf" = "Nie można znaleźć ynf albo nie może już edytować plików.";
+"factories.edit.stale" = "Plik zmienił się po odczytaniu przez TermQ. Został odczytany ponownie, więc spróbuj jeszcze raz.";
+"factories.edit.unsupported" = "ynf nie może edytować tej części pliku z powodu kotwic, aliasów, wielu dokumentów lub mieszanych końców wierszy.";
 "factories.lane.group.picks.up" = "Pobiera";
 "factories.lane.group.does.the.work" = "Wykonuje pracę";
 "factories.lane.group.limits" = "Limity";

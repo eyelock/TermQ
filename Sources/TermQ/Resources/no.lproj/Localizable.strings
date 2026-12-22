@@ -1735,6 +1735,10 @@
 "factories.lane.vendors.allowed" = "Leverandører en sak kan bruke";
 "factories.lane.override" = "Overstyrer kanskje bare en bane i konfigurasjonsrepositoriet";
 "factories.invalid %@" = "ynf finner problemer i %@";
+"factories.edit.failed" = "ynf lagret ikke endringen";
+"factories.edit.no.ynf" = "Finner ikke ynf, eller ynf kan ikke lenger redigere filer.";
+"factories.edit.stale" = "Filen ble endret etter at TermQ leste den. Den er lest på nytt, så prøv en gang til.";
+"factories.edit.unsupported" = "ynf kan ikke redigere denne delen av filen på grunn av ankere, aliaser, flere dokumenter eller blandede linjeskift.";
 "factories.lane.group.picks.up" = "Plukker opp";
 "factories.lane.group.does.the.work" = "Gjør arbeidet";
 "factories.lane.group.limits" = "Grenser";

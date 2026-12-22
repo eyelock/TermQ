@@ -1730,6 +1730,10 @@
 "factories.lane.vendors.allowed" = "Πάροχοι που μπορεί να χρησιμοποιήσει ένα ticket";
 "factories.lane.override" = "Ίσως μόνο παρακάμπτει μια λωρίδα του αποθετηρίου ρυθμίσεων";
 "factories.invalid %@" = "Το ynf βρίσκει προβλήματα στο %@";
+"factories.edit.failed" = "Το ynf δεν αποθήκευσε την αλλαγή";
+"factories.edit.no.ynf" = "Το ynf δεν βρέθηκε ή δεν μπορεί πλέον να επεξεργαστεί αρχεία.";
+"factories.edit.stale" = "Το αρχείο άλλαξε αφού το διάβασε το TermQ. Διαβάστηκε ξανά, οπότε δοκιμάστε πάλι.";
+"factories.edit.unsupported" = "Το ynf δεν μπορεί να επεξεργαστεί αυτό το μέρος του αρχείου λόγω άγκυρων, ψευδωνύμων, πολλαπλών εγγράφων ή μικτών τερματισμών γραμμής.";
 "factories.lane.group.picks.up" = "Παραλαμβάνει";
 "factories.lane.group.does.the.work" = "Εκτελεί την εργασία";
 "factories.lane.group.limits" = "Όρια";

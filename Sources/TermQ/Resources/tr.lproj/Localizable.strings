@@ -1737,6 +1737,10 @@
 "factories.lane.vendors.allowed" = "Bir iş kaydının kullanabileceği sağlayıcılar";
 "factories.lane.override" = "Yalnızca yapılandırma deposundaki bir şeridi geçersiz kılıyor olabilir";
 "factories.invalid %@" = "ynf %@ içinde sorun buluyor";
+"factories.edit.failed" = "ynf değişikliği kaydetmedi";
+"factories.edit.no.ynf" = "ynf bulunamıyor veya artık dosyaları düzenleyemiyor.";
+"factories.edit.stale" = "Dosya, TermQ okuduktan sonra değişti. Yeniden okundu, bir daha deneyin.";
+"factories.edit.unsupported" = "Çapalar, takma adlar, birden çok belge veya karışık satır sonları nedeniyle ynf dosyanın bu bölümünü düzenleyemiyor.";
 "factories.lane.group.picks.up" = "Ne alır";
 "factories.lane.group.does.the.work" = "İşi kim yapar";
 "factories.lane.group.limits" = "Sınırlar";

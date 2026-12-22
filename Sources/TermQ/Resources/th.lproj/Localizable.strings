@@ -1737,6 +1737,10 @@
 "factories.lane.vendors.allowed" = "ผู้ให้บริการที่ตั๋วใช้ได้";
 "factories.lane.override" = "อาจเพียงแทนที่ค่าของเลนในที่เก็บการกำหนดค่า";
 "factories.invalid %@" = "ynf พบปัญหาใน %@";
+"factories.edit.failed" = "ynf ไม่ได้บันทึกการเปลี่ยนแปลง";
+"factories.edit.no.ynf" = "ไม่พบ ynf หรือ ynf แก้ไขไฟล์ไม่ได้อีกต่อไป";
+"factories.edit.stale" = "ไฟล์เปลี่ยนไปหลังจาก TermQ อ่านแล้ว ระบบอ่านใหม่ให้แล้ว โปรดลองอีกครั้ง";
+"factories.edit.unsupported" = "ynf แก้ไขส่วนนี้ของไฟล์ไม่ได้ เนื่องจากมี anchor, alias, หลายเอกสาร หรือการขึ้นบรรทัดใหม่ปะปนกัน";
 "factories.lane.group.picks.up" = "รับงานจาก";
 "factories.lane.group.does.the.work" = "ผู้ทำงาน";
 "factories.lane.group.limits" = "ขีดจำกัด";

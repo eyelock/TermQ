@@ -1730,6 +1730,10 @@
 "factories.lane.vendors.allowed" = "チケットで使えるベンダー";
 "factories.lane.override" = "設定リポジトリのレーンを上書きするだけの可能性があります";
 "factories.invalid %@" = "ynf が %@ に問題を見つけました";
+"factories.edit.failed" = "ynf は変更を保存しませんでした";
+"factories.edit.no.ynf" = "ynf が見つからないか、ファイルを編集できなくなっています。";
+"factories.edit.stale" = "TermQ が読み込んだ後にファイルが変更されました。読み直したので、もう一度お試しください。";
+"factories.edit.unsupported" = "アンカー、エイリアス、複数のドキュメント、または改行コードの混在のため、ynf はファイルのこの部分を編集できません。";
 "factories.lane.group.picks.up" = "受け取るもの";
 "factories.lane.group.does.the.work" = "作業の担当";
 "factories.lane.group.limits" = "制限";

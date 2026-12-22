@@ -25,6 +25,8 @@ struct Factory: Equatable, Sendable, Identifiable {
     /// folder, as an agent's scratch copy is.
     var isScratch = false
     var lanes: [FactoryLane] = []
+    /// The fingerprint of `lanes.yaml` as ynf showed it, when ynf can edit it.
+    var lanesFingerprint: String?
     /// Files that are there but could not be read.
     var problems: [FactoryProblem] = []
 

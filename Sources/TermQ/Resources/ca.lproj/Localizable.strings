@@ -1730,6 +1730,10 @@
 "factories.lane.vendors.allowed" = "Proveïdors que pot fer servir un tiquet";
 "factories.lane.override" = "Potser només sobreescriu un carril del repositori de configuració";
 "factories.invalid %@" = "ynf troba problemes a %@";
+"factories.edit.failed" = "ynf no ha desat el canvi";
+"factories.edit.no.ynf" = "No es troba ynf, o ja no pot editar fitxers.";
+"factories.edit.stale" = "El fitxer va canviar després que TermQ el llegís. S'ha tornat a llegir; torna-ho a provar.";
+"factories.edit.unsupported" = "ynf no pot editar aquesta part del fitxer a causa d'àncores, àlies, diversos documents o finals de línia barrejats.";
 "factories.lane.group.picks.up" = "Recull";
 "factories.lane.group.does.the.work" = "Fa la feina";
 "factories.lane.group.limits" = "Límits";

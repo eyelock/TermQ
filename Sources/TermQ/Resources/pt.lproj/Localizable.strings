@@ -1735,6 +1735,10 @@
 "factories.lane.vendors.allowed" = "Fornecedores que um tíquete pode usar";
 "factories.lane.override" = "Talvez apenas sobrescreva uma faixa do repositório de configuração";
 "factories.invalid %@" = "O ynf encontrou problemas em %@";
+"factories.edit.failed" = "O ynf não salvou a alteração";
+"factories.edit.no.ynf" = "O ynf não foi encontrado ou não consegue mais editar arquivos.";
+"factories.edit.stale" = "O arquivo mudou depois que o TermQ o leu. Ele foi lido de novo; tente outra vez.";
+"factories.edit.unsupported" = "O ynf não consegue editar esta parte do arquivo por causa de âncoras, aliases, vários documentos ou finais de linha misturados.";
 "factories.lane.group.picks.up" = "Recebe";
 "factories.lane.group.does.the.work" = "Faz o trabalho";
 "factories.lane.group.limits" = "Limites";

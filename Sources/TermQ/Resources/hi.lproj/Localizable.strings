@@ -1736,6 +1736,10 @@
 "factories.lane.vendors.allowed" = "टिकट के लिए अनुमत विक्रेता";
 "factories.lane.override" = "संभवतः केवल कॉन्फ़िगरेशन रिपॉज़िटरी की एक लेन को ओवरराइड करती है";
 "factories.invalid %@" = "ynf को %@ में समस्याएँ मिलीं";
+"factories.edit.failed" = "ynf ने बदलाव सहेजा नहीं";
+"factories.edit.no.ynf" = "ynf नहीं मिला, या वह अब फ़ाइलें संपादित नहीं कर सकता।";
+"factories.edit.stale" = "TermQ के पढ़ने के बाद फ़ाइल बदल गई। इसे दोबारा पढ़ लिया गया है, इसलिए फिर कोशिश करें।";
+"factories.edit.unsupported" = "एंकर, उपनाम, कई दस्तावेज़ या मिश्रित पंक्ति-अंत के कारण ynf फ़ाइल के इस भाग को संपादित नहीं कर सकता।";
 "factories.lane.group.picks.up" = "क्या उठाती है";
 "factories.lane.group.does.the.work" = "काम कौन करता है";
 "factories.lane.group.limits" = "सीमाएँ";

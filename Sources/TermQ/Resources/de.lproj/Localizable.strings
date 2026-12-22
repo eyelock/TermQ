@@ -1730,6 +1730,10 @@
 "factories.lane.vendors.allowed" = "Für ein Ticket erlaubte Anbieter";
 "factories.lane.override" = "Überschreibt möglicherweise nur eine Lane im Konfigurations-Repository";
 "factories.invalid %@" = "ynf findet Probleme in %@";
+"factories.edit.failed" = "ynf hat die Änderung nicht gespeichert";
+"factories.edit.no.ynf" = "ynf wurde nicht gefunden oder kann keine Dateien mehr bearbeiten.";
+"factories.edit.stale" = "Die Datei wurde geändert, nachdem TermQ sie gelesen hatte. Sie wurde neu gelesen; versuche es noch einmal.";
+"factories.edit.unsupported" = "ynf kann diesen Teil der Datei wegen Ankern, Aliasen, mehreren Dokumenten oder gemischten Zeilenenden nicht bearbeiten.";
 "factories.lane.group.picks.up" = "Nimmt an";
 "factories.lane.group.does.the.work" = "Erledigt die Arbeit";
 "factories.lane.group.limits" = "Limits";

@@ -20,6 +20,10 @@ extension Strings {
         static var effort: String { localized("factories.lane.effort") }
         static var allowedVendors: String { localized("factories.lane.vendors.allowed") }
         static var override: String { localized("factories.lane.override") }
+        static var editFailed: String { localized("factories.edit.failed") }
+        static var editNoYnf: String { localized("factories.edit.no.ynf") }
+        static var editStale: String { localized("factories.edit.stale") }
+        static var editUnsupported: String { localized("factories.edit.unsupported") }
         static func invalid(_ file: String) -> String { localized("factories.invalid %@", file) }
         static var model: String { localized("factories.lane.model") }
         static var runsIn: String { localized("factories.lane.runs.in") }

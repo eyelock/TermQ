@@ -1736,6 +1736,10 @@
 "factories.lane.vendors.allowed" = "ספקים שכרטיס רשאי להשתמש בהם";
 "factories.lane.override" = "ייתכן שרק דורס מסלול במאגר התצורה";
 "factories.invalid %@" = "ynf מוצא בעיות ב־%@";
+"factories.edit.failed" = "ynf לא שמר את השינוי";
+"factories.edit.no.ynf" = "לא ניתן למצוא את ynf, או שהוא כבר לא יכול לערוך קבצים.";
+"factories.edit.stale" = "הקובץ השתנה אחרי ש־TermQ קרא אותו. הוא נקרא מחדש, אז אפשר לנסות שוב.";
+"factories.edit.unsupported" = "ynf לא יכול לערוך את החלק הזה בקובץ בגלל עוגנים, כינויים, כמה מסמכים או סופי שורה מעורבים.";
 "factories.lane.group.picks.up" = "אוסף";
 "factories.lane.group.does.the.work" = "מבצע את העבודה";
 "factories.lane.group.limits" = "מגבלות";

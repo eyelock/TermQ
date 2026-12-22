@@ -1730,6 +1730,10 @@
 "factories.lane.vendors.allowed" = "Furnizori permiși pentru un tichet";
 "factories.lane.override" = "Poate doar suprascrie o bandă din depozitul de configurare";
 "factories.invalid %@" = "ynf găsește probleme în %@";
+"factories.edit.failed" = "ynf nu a salvat modificarea";
+"factories.edit.no.ynf" = "ynf nu poate fi găsit sau nu mai poate edita fișiere.";
+"factories.edit.stale" = "Fișierul s-a schimbat după ce TermQ l-a citit. A fost citit din nou, deci încercați încă o dată.";
+"factories.edit.unsupported" = "ynf nu poate edita această parte a fișierului din cauza ancorelor, aliasurilor, mai multor documente sau a sfârșiturilor de linie amestecate.";
 "factories.lane.group.picks.up" = "Preia";
 "factories.lane.group.does.the.work" = "Face munca";
 "factories.lane.group.limits" = "Limite";

@@ -1730,6 +1730,10 @@
 "factories.lane.vendors.allowed" = "Vendor yang boleh dipakai tiket";
 "factories.lane.override" = "Mungkin hanya menimpa jalur di repositori konfigurasi";
 "factories.invalid %@" = "ynf menemukan masalah di %@";
+"factories.edit.failed" = "ynf tidak menyimpan perubahan";
+"factories.edit.no.ynf" = "ynf tidak ditemukan, atau tidak dapat lagi menyunting berkas.";
+"factories.edit.stale" = "Berkas berubah setelah TermQ membacanya. Berkas sudah dibaca ulang, silakan coba lagi.";
+"factories.edit.unsupported" = "ynf tidak dapat menyunting bagian berkas ini karena anchor, alias, beberapa dokumen, atau akhir baris campuran.";
 "factories.lane.group.picks.up" = "Mengambil";
 "factories.lane.group.does.the.work" = "Mengerjakan";
 "factories.lane.group.limits" = "Batas";

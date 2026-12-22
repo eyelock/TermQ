@@ -8,6 +8,7 @@ struct FactoryDetailView: View {
     /// The lane picked in the list, brought into view.
     let lane: String?
     let onDismiss: () -> Void
+    @ObservedObject var store: FactoryStore = .shared
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -41,8 +42,14 @@ struct FactoryDetailView: View {
                     Text(Strings.Factories.noLanes).foregroundColor(.secondary)
                 }
                 ForEach(factory.lanes) { lane in
-                    FactoryLaneView(factory: factory, lane: lane, isSelected: lane.name == self.lane)
-                        .id(lane.name)
+                    FactoryLaneView(
+                        factory: factory, lane: lane, isSelected: lane.name == self.lane,
+                        saving: store.saving,
+                        setEnabled: { enabled in
+                            Task { await store.setEnabled(enabled, lane: lane.name, in: factory) }
+                        }
+                    )
+                    .id(lane.name)
                 }
             }
             .padding(24)
@@ -117,15 +124,25 @@ private struct FactoryLaneView: View {
     let factory: Factory
     let lane: FactoryLane
     let isSelected: Bool
+    let saving: FactoryStore.Saving?
+    let setEnabled: (Bool) -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 8) {
-                FactoryLaneDot(enabled: lane.enabled)
+                FactoryLaneDot(enabled: shownEnabled)
                 Text(lane.name).font(.headline)
-                Text(lane.enabled ? Strings.Factories.laneOn : Strings.Factories.laneOff)
-                    .font(.caption)
-                    .foregroundColor(.secondary)
+                if factory.lanesFingerprint == nil {
+                    Text(state).font(.caption).foregroundColor(.secondary)
+                } else {
+                    Toggle(isOn: Binding(get: { shownEnabled }, set: setEnabled)) {
+                        Text(state).font(.caption).foregroundColor(.secondary)
+                    }
+                    .toggleStyle(.switch)
+                    .controlSize(.mini)
+                    .disabled(saving != nil)
+                    .accessibilityLabel("\(lane.name), \(state)")
+                }
             }
             if lane.isOverride {
                 Text(Strings.Factories.override).font(.caption).foregroundColor(.secondary)
@@ -178,7 +195,18 @@ private struct FactoryLaneView: View {
                 .stroke(isSelected ? Color.accentColor : Color.secondary.opacity(0.2)))
     }
 
+    /// The value being saved, until the file has been read again.
+    private var shownEnabled: Bool {
+        if let saving, saving.factory == factory.id, saving.lane == lane.name { return saving.enabled }
+        return lane.enabled
+    }
+
+    private var state: String {
+        shownEnabled ? Strings.Factories.laneOn : Strings.Factories.laneOff
+    }
+
     /// What the lane says, else what ynf starts without one.
+
     /// An override leaves it to the lane it overrides.
     private var vendorText: String? {
         lane.vendor ?? (lane.isOverride ? nil : Strings.Factories.vendorDefault(Factory.ynfDefaultVendor))

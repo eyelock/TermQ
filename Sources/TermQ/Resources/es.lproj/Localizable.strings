@@ -1730,6 +1730,10 @@
 "factories.lane.vendors.allowed" = "Proveedores que puede usar un tique";
 "factories.lane.override" = "Puede que solo sobrescriba un carril del repositorio de configuración";
 "factories.invalid %@" = "ynf encuentra problemas en %@";
+"factories.edit.failed" = "ynf no guardó el cambio";
+"factories.edit.no.ynf" = "No se encuentra ynf o ya no puede editar archivos.";
+"factories.edit.stale" = "El archivo cambió después de que TermQ lo leyera. Se ha vuelto a leer; inténtalo de nuevo.";
+"factories.edit.unsupported" = "ynf no puede editar esta parte del archivo por anclas, alias, varios documentos o finales de línea mezclados.";
 "factories.lane.group.picks.up" = "Recoge";
 "factories.lane.group.does.the.work" = "Hace el trabajo";
 "factories.lane.group.limits" = "Límites";

@@ -1738,6 +1738,10 @@
 "factories.lane.vendors.allowed" = "Nhà cung cấp mà phiếu được dùng";
 "factories.lane.override" = "Có thể chỉ ghi đè một làn trong kho cấu hình";
 "factories.invalid %@" = "ynf phát hiện vấn đề trong %@";
+"factories.edit.failed" = "ynf không lưu thay đổi";
+"factories.edit.no.ynf" = "Không tìm thấy ynf, hoặc ynf không còn sửa được tệp.";
+"factories.edit.stale" = "Tệp đã thay đổi sau khi TermQ đọc. Tệp đã được đọc lại, hãy thử lần nữa.";
+"factories.edit.unsupported" = "ynf không thể sửa phần này của tệp do có neo, bí danh, nhiều tài liệu hoặc kiểu xuống dòng lẫn lộn.";
 "factories.lane.group.picks.up" = "Tiếp nhận";
 "factories.lane.group.does.the.work" = "Thực hiện công việc";
 "factories.lane.group.limits" = "Giới hạn";

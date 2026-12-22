@@ -7,6 +7,9 @@ struct FactoryYnf: Sendable {
 
     /// The features `ynf version` must list.
     static let features = ["lanes-show-file", "factory-show-file"]
+    /// Whether it can also change a lanes file.
+    var canEdit = false
+    static let editFeature = "lanes-edit"
 }
 
 /// Takes what a factory's files say from `ynf lanes show` and `ynf factory
@@ -34,12 +37,13 @@ enum FactoryYnfReader {
             }
         }
 
+        let fingerprint: String?
         let lanes: [String: Lane]
         let problems: [Finding]?
         let notChecked: [Finding]?
 
         enum CodingKeys: String, CodingKey {
-            case lanes, problems
+            case fingerprint, lanes, problems
             case notChecked = "not_checked"
         }
     }
@@ -92,11 +96,48 @@ enum FactoryYnfReader {
                     return result
                 }
                 .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+            factory.lanesFingerprint = ynf.canEdit ? shown.fingerprint : nil
             factory.replaceProblems(
                 of: FactoryLoader.lanesFile,
                 with: problems.filter { !($0.code == "missing" && expected.contains($0.path)) })
         }
         return factory
+    }
+
+    /// Why ynf didn't save a change.
+    struct EditFailure: Error, Equatable, Decodable {
+        /// `stale_file`, `unsupported` and so on; nil when ynf couldn't be run.
+        let reason: String?
+        let message: String
+        /// The factory and lane the change was for.
+        var subject: String?
+    }
+
+    private struct Failed: Decodable {
+        let error: EditFailure
+    }
+
+    /// Turns a lane on or off in `lanes.yaml`. ynf changes only that line, and
+    /// refuses when the file is no longer the one `factory` was read from.
+    static func setEnabled(
+        _ enabled: Bool, lane: String, in factory: Factory, with ynf: FactoryYnf
+    ) async throws {
+        guard let fingerprint = factory.lanesFingerprint else { return }
+        let file = URL(fileURLWithPath: factory.configPath).appendingPathComponent(FactoryLoader.lanesFile)
+        let result: CommandRunner.Result
+        do {
+            result = try await ynf.runner.run(
+                executable: ynf.path,
+                arguments: [
+                    "--format", "json", "lanes", "set", lane, "enabled=\(enabled)", "--file", file.path,
+                    "--expect", fingerprint,
+                ])
+        } catch {
+            throw EditFailure(reason: nil, message: error.localizedDescription)
+        }
+        guard !result.didSucceed else { return }
+        throw (try? JSONDecoder().decode(Failed.self, from: Data(result.stdout.utf8)))?.error
+            ?? EditFailure(reason: nil, message: result.stderr)
     }
 
     private static func show<Output: Decodable>(

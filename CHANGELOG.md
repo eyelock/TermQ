@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Factories** — a sidebar tab listing the ynf factories in your repositories, including those only a worktree has, with each lane's tickets, vendor, limits and outcomes. A warning triangle marks a factory worth a look. It only reads them, asking ynf what they say when your ynf can. Turn it on in Settings → Factories, which also shows whether ynf is installed.
+- **Factories** — a sidebar tab listing the ynf factories in your repositories, including those only a worktree has, with each lane's tickets, vendor, limits and outcomes. A warning triangle marks a factory worth a look. When your ynf can, TermQ asks it what they say, and each lane has a switch to turn it on or off. Turn it on in Settings → Factories, which also shows whether ynf is installed.
 
 ### Changed
 

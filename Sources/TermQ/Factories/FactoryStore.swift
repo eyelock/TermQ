@@ -40,6 +40,18 @@ final class FactoryStore: ObservableObject {
     private var isTabShown = true
 
     private var generation = 0
+    private var repositories: [Repository] = []
+
+    /// A change being saved; switches wait for it.
+    struct Saving: Equatable {
+        let factory: Factory.ID
+        let lane: String
+        let enabled: Bool
+    }
+
+    @Published private(set) var saving: Saving?
+    /// Why the last change wasn't saved, until it has been shown.
+    @Published var editFailure: FactoryYnfReader.EditFailure?
 
     /// The installed ynf, when it can show a factory's files.
     private let ynf: @MainActor () async -> FactoryYnf?
@@ -54,7 +66,7 @@ final class FactoryStore: ObservableObject {
         guard case .ready(let path) = detector.status,
             FactoryYnf.features.allSatisfy(detector.features.contains)
         else { return nil }
-        return FactoryYnf(path: path)
+        return FactoryYnf(path: path, canEdit: detector.features.contains(FactoryYnf.editFeature))
     }
 
     var selected: Factory? {
@@ -87,12 +99,15 @@ final class FactoryStore: ObservableObject {
     }
 
     /// Reads the factories again. The latest call wins when several overlap.
-    func refresh(repositories: [Repository]) async {
+    /// Returns false when a later call overtook this one.
+    @discardableResult
+    func refresh(repositories: [Repository]) async -> Bool {
+        self.repositories = repositories
         generation += 1
         let current = generation
         isLoading = true
         let found = await Self.scan(repositories, ynf: await ynf())
-        guard current == generation else { return }
+        guard current == generation else { return false }
         isLoading = false
         if found != groups { groups = found }
         if let selected {
@@ -102,6 +117,27 @@ final class FactoryStore: ObservableObject {
         } else {
             selection = nil
         }
+        return true
+    }
+
+    /// Turns a lane on or off, then reads the factories again, also after a
+    /// refusal, as the file may have changed.
+    func setEnabled(_ enabled: Bool, lane: String, in factory: Factory) async {
+        guard saving == nil else { return }
+        saving = Saving(factory: factory.id, lane: lane, enabled: enabled)
+        defer { saving = nil }
+        do {
+            guard let ynf = await ynf(), ynf.canEdit else {
+                throw FactoryYnfReader.EditFailure(reason: "no_ynf", message: "")
+            }
+            try await FactoryYnfReader.setEnabled(enabled, lane: lane, in: factory, with: ynf)
+        } catch {
+            var failure = error as? FactoryYnfReader.EditFailure
+            failure?.subject = "\(factory.displayName) · \(lane)"
+            editFailure = failure
+        }
+        // Until what is shown was read after the write, the switches stay off limits.
+        while await !refresh(repositories: repositories) {}
     }
 
     nonisolated private static func scan(_ repositories: [Repository], ynf: FactoryYnf?) async -> [Group] {

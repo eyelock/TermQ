@@ -1730,6 +1730,10 @@
 "factories.lane.vendors.allowed" = "Leverandører, en sag må bruge";
 "factories.lane.override" = "Tilsidesætter måske kun en bane i konfigurationsrepositoriet";
 "factories.invalid %@" = "ynf finder problemer i %@";
+"factories.edit.failed" = "ynf gemte ikke ændringen";
+"factories.edit.no.ynf" = "ynf kan ikke findes eller kan ikke længere redigere filer.";
+"factories.edit.stale" = "Filen blev ændret, efter at TermQ læste den. Den er læst igen, så prøv en gang til.";
+"factories.edit.unsupported" = "ynf kan ikke redigere denne del af filen på grund af ankre, aliasser, flere dokumenter eller blandede linjeskift.";
 "factories.lane.group.picks.up" = "Tager imod";
 "factories.lane.group.does.the.work" = "Udfører arbejdet";
 "factories.lane.group.limits" = "Grænser";

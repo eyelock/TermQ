@@ -1735,6 +1735,10 @@
 "factories.lane.vendors.allowed" = "Fornecedores que um ticket pode usar";
 "factories.lane.override" = "Talvez apenas substitua uma faixa do repositório de configuração";
 "factories.invalid %@" = "O ynf encontrou problemas em %@";
+"factories.edit.failed" = "O ynf não guardou a alteração";
+"factories.edit.no.ynf" = "O ynf não foi encontrado ou já não consegue editar ficheiros.";
+"factories.edit.stale" = "O ficheiro mudou depois de o TermQ o ler. Foi lido de novo; tente outra vez.";
+"factories.edit.unsupported" = "O ynf não consegue editar esta parte do ficheiro devido a âncoras, aliases, vários documentos ou fins de linha misturados.";
 "factories.lane.group.picks.up" = "Recebe";
 "factories.lane.group.does.the.work" = "Faz o trabalho";
 "factories.lane.group.limits" = "Limites";

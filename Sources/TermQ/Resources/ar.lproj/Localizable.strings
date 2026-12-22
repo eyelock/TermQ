@@ -1730,6 +1730,10 @@
 "factories.lane.vendors.allowed" = "المورّدون المسموح بهم للتذكرة";
 "factories.lane.override" = "ربما يتجاوز فقط مسارًا في مستودع الإعدادات";
 "factories.invalid %@" = "يجد ynf مشكلات في %@";
+"factories.edit.failed" = "لم يحفظ ynf التغيير";
+"factories.edit.no.ynf" = "لا يمكن العثور على ynf، أو لم يعد قادرًا على تعديل الملفات.";
+"factories.edit.stale" = "تغيّر الملف بعد أن قرأه TermQ. تمت قراءته من جديد، فحاول مرة أخرى.";
+"factories.edit.unsupported" = "لا يستطيع ynf تعديل هذا الجزء من الملف بسبب المراسي أو الأسماء المستعارة أو تعدد المستندات أو اختلاط نهايات الأسطر.";
 "factories.lane.group.picks.up" = "يلتقط";
 "factories.lane.group.does.the.work" = "ينفّذ العمل";
 "factories.lane.group.limits" = "الحدود";
