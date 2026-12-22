@@ -11,8 +11,11 @@ import { TermQMcpProvider } from './mcpProvider';
 import { TerminalRegistry } from './terminalRegistry';
 import { consumePendingReveal } from './explorerReveal';
 import { RepoCommands } from './repoCommands';
+import * as ynh from './ynh';
 
 const REFRESH_DEBOUNCE_MS = 150;
+/** How often the running markers are rechecked while the board is visible. */
+const PRESENCE_INTERVAL_MS = 30_000;
 
 /** Command bound to a plain single click, per the `termq.clickAction` setting. */
 const CLICK_COMMANDS: Record<string, string | undefined> = {
@@ -105,7 +108,7 @@ class BoardWatcher implements vscode.Disposable {
 
 export function activate(context: vscode.ExtensionContext): void {
   const initial = settings();
-  const provider = new BoardTreeProvider(initial.dataDirectory, initial.clickCommand);
+  const provider = new BoardTreeProvider(initial.dataDirectory, initial.clickCommand, initial.profile);
 
   const recent = new RecentCards(context.globalState);
   const terminals = new TerminalRegistry();
@@ -132,7 +135,21 @@ export function activate(context: vscode.ExtensionContext): void {
   };
   applyStatus();
 
+  const refreshPresence = async () => {
+    if (treeView.visible) {
+      provider.recheckSettings();
+      provider.setSessions((await ynh.sessions()) ?? []);
+    }
+  };
+  const presenceTimer = setInterval(() => void refreshPresence(), PRESENCE_INTERVAL_MS);
+  context.subscriptions.push(
+    { dispose: () => clearInterval(presenceTimer) },
+    treeView.onDidChangeVisibility(() => void refreshPresence())
+  );
+  void refreshPresence();
+
   const refresh = () => {
+    void refreshPresence();
     provider.refresh();
     applyStatus();
     statusBar.refresh(settings().showStatusBar);
@@ -178,11 +195,11 @@ export function activate(context: vscode.ExtensionContext): void {
     ),
     vscode.commands.registerCommand(
       'termq.openTerminal',
-      onCard((n) => openTerminal(n.card, settings().profile, terminals))
+      onCard((n) => void openTerminal(n.card, settings().profile, terminals))
     ),
     vscode.commands.registerCommand(
       'termq.openAdditionalTerminal',
-      onCard((n) => openTerminal(n.card, settings().profile, terminals, { forceNew: true }))
+      onCard((n) => void openTerminal(n.card, settings().profile, terminals, { forceNew: true }))
     ),
     vscode.commands.registerCommand('termq.focusInTermQ', onCard((n) => focusInTermQ(n.card, settings().profile))),
     vscode.commands.registerCommand('termq.revealInFinder', onCard((n) => revealInFinder(n.card))),
@@ -228,7 +245,7 @@ export function activate(context: vscode.ExtensionContext): void {
         placeholder: 'Recently used first',
       });
       if (card) {
-        openTerminal(card, settings().profile, terminals);
+        await openTerminal(card, settings().profile, terminals);
       }
     }),
     output,
@@ -256,7 +273,7 @@ export function activate(context: vscode.ExtensionContext): void {
         return;
       }
       const next = settings();
-      provider.configure(next.dataDirectory, next.clickCommand);
+      provider.configure(next.dataDirectory, next.clickCommand, next.profile);
       watcher.watch(next.dataDirectory);
       applyStatus();
       statusBar.refresh(next.showStatusBar);

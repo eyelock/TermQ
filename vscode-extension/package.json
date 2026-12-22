@@ -191,7 +191,8 @@
         "termq.dataDirectory": {
           "type": "string",
           "default": "",
-          "description": "Absolute path override for the TermQ data directory. When set, this wins over termq.profile."
+          "description": "Absolute path override for the TermQ data directory. When set, this wins over termq.profile.",
+          "scope": "machine"
         },
         "termq.clickAction": {
           "type": "string",
@@ -218,7 +219,8 @@
         "termq.appPath": {
           "type": "string",
           "default": "",
-          "description": "Absolute path to TermQ.app, if it is installed somewhere the extension cannot find. Used to locate the bundled MCP server binary."
+          "description": "Absolute path to TermQ.app, if it is installed somewhere the extension cannot find. Used to locate the bundled MCP server binary.",
+          "scope": "machine"
         }
       }
     },
@@ -246,7 +248,8 @@
   "scripts": {
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "vscode:prepublish": "npm run compile"
+    "vscode:prepublish": "npm run compile",
+    "test": "npm run compile && node --test test/*.test.js"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
@@ -256,7 +259,7 @@
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": true,
-      "description": "Reads TermQ's board file from Application Support; does not execute workspace code."
+      "description": "Reads TermQ's board and runs the installed TermQ and ynh. Workspace settings cannot redirect either."
     },
     "virtualWorkspaces": {
       "supported": false,

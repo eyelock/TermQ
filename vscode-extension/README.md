@@ -54,6 +54,27 @@ read them. The terminal starts without them and says which ones are missing — 
 matters, because a harness needing `ANTHROPIC_API_KEY` will fail with no other
 clue. Put such values in your shell profile if you need them here.
 
+It also sets the variables the app gives a card's terminal: `TERMQ_TERMINAL_ID`,
+`TERMQ_BACKEND` (always `direct` here), `TERMQ_WORKSPACE_ID` and
+`TERMQ_TERMINAL_TAG_*`.
+
+**Resume.** A card set to resume gets `--resume` and loses its first prompt, as
+in the app, when `ynh vendors` says the vendor supports it.
+
+**Already running.** Before starting a harness, the extension asks
+`ynh ps --format json`. If an interactive session of that harness is running in
+the card's folder, it offers **Open in TermQ** or **Start Another Anyway**, and
+the tree marks the card `● running`. A second session you ask for starts fresh:
+it does not resume the running one or replay the first prompt. It cannot tell apart two cards on one
+folder and harness, or see agents started without `ynh`. Without ynh 0.18.0 or
+later it launches without asking.
+
+With Wheelhouses on in TermQ, seat cards and their Quick Terminals are left off
+the board, as in the app.
+
+`termq.appPath` and `termq.dataDirectory` are read from user settings only, so a
+repository cannot point the extension at its own program or board.
+
 ### The Explorer follows the folder
 
 Adding a worktree brings the Explorer forward and selects it — `revealInExplorer`
@@ -158,6 +179,7 @@ error — the two directories on this machine currently hold different boards.
 ```sh
 npm install
 npm run compile     # or: npm run watch
+npm test            # compiles, then runs test/*.test.js
 ```
 
 Then press F5 in VS Code to launch an Extension Development Host.

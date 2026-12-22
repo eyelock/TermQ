@@ -2,6 +2,7 @@ import * as vscode from 'vscode';
 import { McpClient } from './mcpClient';
 import { mcpServerPath } from './appPaths';
 import { rememberReveal, revealWhenAdded } from './explorerReveal';
+import { worktreeLabel } from './worktreeLabel';
 
 export interface Repo {
   id: string;
@@ -11,7 +12,8 @@ export interface Repo {
 }
 
 export interface Worktree {
-  branch: string;
+  /** null for a detached HEAD. */
+  branch: string | null;
   commitHash: string;
   isLocked: boolean;
   isMainWorktree: boolean;
@@ -92,11 +94,14 @@ export class RepoCommands {
     client: McpClient,
     repo: Repo,
     title: string,
-    options: { includeMain: boolean }
+    options: { includeMain: boolean; branchOnly?: boolean }
   ): Promise<Worktree | undefined> {
     const all = (await client.readResource('termq://worktrees')) as Worktree[];
     const worktrees = all.filter(
-      (worktree) => worktree.repoId === repo.id && (options.includeMain || !worktree.isMainWorktree)
+      (worktree) =>
+        worktree.repoId === repo.id &&
+        (options.includeMain || !worktree.isMainWorktree) &&
+        (!options.branchOnly || Boolean(worktree.branch))
     );
     if (worktrees.length === 0) {
       void vscode.window.showInformationMessage(`No matching worktrees in ${repo.name}.`);
@@ -111,7 +116,7 @@ export class RepoCommands {
 
     const picked = await vscode.window.showQuickPick(
       ordered.map((worktree) => ({
-        label: worktree.branch,
+        label: worktreeLabel(worktree),
         description: [
           worktree.isMainWorktree ? 'main worktree' : undefined,
           worktree.isLocked ? 'locked' : undefined,
@@ -156,7 +161,7 @@ export class RepoCommands {
       const result = (await vscode.window.withProgress(
         { location: vscode.ProgressLocation.Notification, title: `Creating worktree ${branch.trim()}…` },
         () =>
-          client.callTool('create_worktree', {
+          client.callSlowTool('create_worktree', {
             repoId: repo.id,
             branch: branch.trim(),
             createBranch: createBranch.value,
@@ -210,9 +215,9 @@ export class RepoCommands {
       }
 
       const result = await vscode.window.withProgress(
-        { location: vscode.ProgressLocation.Notification, title: `Removing ${worktree.branch}…` },
+        { location: vscode.ProgressLocation.Notification, title: `Removing ${worktreeLabel(worktree)}…` },
         () =>
-          client.callTool('remove_worktree', {
+          client.callSlowTool('remove_worktree', {
             repoId: repo.id,
             path: worktree.path,
             force: confirmed === 'Remove (force)',
@@ -268,6 +273,7 @@ export class RepoCommands {
       }
       const worktree = await this.pickWorktree(client, repo, 'Submit which stack?', {
         includeMain: true,
+        branchOnly: true,
       });
       if (!worktree) {
         return;
@@ -298,7 +304,7 @@ export class RepoCommands {
       const result = await vscode.window.withProgress(
         { location: vscode.ProgressLocation.Notification, title: `Submitting ${worktree.branch}…` },
         () =>
-          client.callTool('stack_submit', {
+          client.callSlowTool('stack_submit', {
             repoId: repo.id,
             worktreePath: worktree.path,
             draft: mode.draft,
@@ -317,13 +323,14 @@ export class RepoCommands {
       }
       const worktree = await this.pickWorktree(client, repo, 'Restack which stack?', {
         includeMain: true,
+        branchOnly: true,
       });
       if (!worktree) {
         return;
       }
       const result = (await vscode.window.withProgress(
         { location: vscode.ProgressLocation.Notification, title: `Restacking ${worktree.branch}…` },
-        () => client.callTool('stack_restack', { repoId: repo.id, worktreePath: worktree.path })
+        () => client.callSlowTool('stack_restack', { repoId: repo.id, worktreePath: worktree.path })
       )) as { paused?: boolean; conflictedFiles?: string[] };
 
       // A paused restack is a normal outcome, not a failure: conflicts need
@@ -348,6 +355,7 @@ export class RepoCommands {
       }
       const worktree = await this.pickWorktree(client, repo, 'Work in which worktree?', {
         includeMain: true,
+        branchOnly: true,
       });
       if (!worktree) {
         return;
@@ -381,7 +389,7 @@ export class RepoCommands {
       const result = await vscode.window.withProgress(
         { location: vscode.ProgressLocation.Notification, title: `Creating ${name.trim()}…` },
         () =>
-          client.callTool('stack_create_branch', {
+          client.callSlowTool('stack_create_branch', {
             repoId: repo.id,
             worktreePath: worktree.path,
             name: name.trim(),
