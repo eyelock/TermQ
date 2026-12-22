@@ -45,6 +45,8 @@ struct FactoryDetailView: View {
                     FactoryLaneView(
                         factory: factory, lane: lane, isSelected: lane.name == self.lane,
                         saving: store.saving,
+                        runs: factory.runs(of: lane, in: store.runs),
+                        store: store,
                         setEnabled: { enabled in
                             Task { await store.setEnabled(enabled, lane: lane.name, in: factory) }
                         }
@@ -125,6 +127,8 @@ private struct FactoryLaneView: View {
     let lane: FactoryLane
     let isSelected: Bool
     let saving: FactoryStore.Saving?
+    let runs: [FactoryRun]
+    let store: FactoryStore
     let setEnabled: (Bool) -> Void
 
     var body: some View {
@@ -185,6 +189,15 @@ private struct FactoryLaneView: View {
                         Strings.Factories.pullRequests, [lane.draft ? Strings.Actions.draft : Strings.Factories.ready])
                 }
                 FactoryField(Strings.Factories.labels, lane.labels.map(labelLine), monospaced: true)
+            }
+            // Where there is a ynf to run it, or it has already run.
+            if !runs.isEmpty || factory.lanesFingerprint != nil {
+                VStack(alignment: .leading, spacing: 8) {
+                    Divider()
+                    Label(Strings.Factories.runs, systemImage: "play.circle")
+                        .font(.subheadline).fontWeight(.semibold)
+                    FactoryRunsView(lane: lane.name, runs: runs, store: store)
+                }
             }
         }
         .padding(16)

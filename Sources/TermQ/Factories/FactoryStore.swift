@@ -50,6 +50,12 @@ final class FactoryStore: ObservableObject {
     }
 
     @Published private(set) var saving: Saving?
+    /// The tickets ynf has taken on, across every factory.
+    @Published private(set) var runs: [FactoryRun] = []
+    /// Why the tickets couldn't be listed; `runs` keeps what was last read.
+    @Published private(set) var runsFailure: String?
+    /// The tickets being retried, by key.
+    @Published private(set) var retrying: Set<String> = []
     /// Why the last change wasn't saved, until it has been shown.
     @Published var editFailure: FactoryYnfReader.EditFailure?
 
@@ -106,8 +112,17 @@ final class FactoryStore: ObservableObject {
         generation += 1
         let current = generation
         isLoading = true
-        let found = await Self.scan(repositories, ynf: await ynf())
+        let tool = await ynf()
+        async let listed = Self.runs(with: tool)
+        let found = await Self.scan(repositories, ynf: tool)
+        let latest = await listed
         guard current == generation else { return false }
+        switch latest {
+        case .success(let listed):
+            if listed != runs { runs = listed }
+            runsFailure = nil
+        case .failure(let failure): runsFailure = failure.message
+        }
         isLoading = false
         if found != groups { groups = found }
         if let selected {
@@ -138,6 +153,39 @@ final class FactoryStore: ObservableObject {
         }
         // Until what is shown was read after the write, the switches stay off limits.
         while await !refresh(repositories: repositories) {}
+    }
+
+    func retry(_ run: FactoryRun) async {
+        guard retrying.insert(run.key).inserted else { return }
+        defer { retrying.remove(run.key) }
+        do {
+            guard let ynf = await ynf() else { throw FactoryYnfReader.EditFailure(reason: "no_ynf", message: "") }
+            try await FactoryYnfReader.retry(run, with: ynf)
+        } catch {
+            var failure = error as? FactoryYnfReader.EditFailure
+            failure?.subject = run.ticket.key
+            failure?.isRetry = true
+            editFailure = failure
+        }
+        while await !refresh(repositories: repositories) {}
+    }
+
+    func log(of run: FactoryRun) async -> String {
+        guard let ynf = await ynf() else { return Strings.Factories.editNoYnf }
+        return await FactoryYnfReader.log(of: run, with: ynf)
+    }
+
+    nonisolated private static func runs(
+        with ynf: FactoryYnf?
+    ) async -> Result<[FactoryRun], FactoryYnfReader.EditFailure> {
+        guard let ynf else { return .success([]) }
+        do {
+            return .success(try await FactoryYnfReader.runs(with: ynf))
+        } catch let failure as FactoryYnfReader.EditFailure {
+            return .failure(failure)
+        } catch {
+            return .failure(.init(reason: nil, message: error.localizedDescription))
+        }
     }
 
     nonisolated private static func scan(_ repositories: [Repository], ynf: FactoryYnf?) async -> [Group] {

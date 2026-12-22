@@ -25,10 +25,14 @@ struct FactorySelectionModifier: ViewModifier {
         Binding(get: { store.editFailure != nil }, set: { if !$0 { store.editFailure = nil } })
     }
 
+    private var editTitle: String {
+        store.editFailure?.isRetry == true ? Strings.Factories.retryFailed : Strings.Factories.editFailed
+    }
+
     func body(content: Content) -> some View {
         content
             // Here, not on the details, which may be closed by the time ynf answers.
-            .alert(Strings.Factories.editFailed, isPresented: editFailed, presenting: store.editFailure) { _ in
+            .alert(editTitle, isPresented: editFailed, presenting: store.editFailure) { _ in
                 Button(Strings.Common.ok) {}
             } message: { failure in
                 Text(

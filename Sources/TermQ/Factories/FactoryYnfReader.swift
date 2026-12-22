@@ -1,4 +1,5 @@
 import Foundation
+import TermQShared
 
 /// An installed ynf that can show a factory's files.
 struct FactoryYnf: Sendable {
@@ -111,6 +112,10 @@ enum FactoryYnfReader {
         let message: String
         /// The factory and lane the change was for.
         var subject: String?
+        /// Whether it was a retry of a ticket that failed, not an edit.
+        var isRetry = false
+
+        enum CodingKeys: String, CodingKey { case reason, message, subject }
     }
 
     private struct Failed: Decodable {
@@ -138,6 +143,49 @@ enum FactoryYnfReader {
         guard !result.didSucceed else { return }
         throw (try? JSONDecoder().decode(Failed.self, from: Data(result.stdout.utf8)))?.error
             ?? EditFailure(reason: nil, message: result.stderr)
+    }
+
+    private struct Items: Decodable {
+        /// Null when there are none.
+        let items: [FactoryRun]?
+    }
+
+    /// The tickets ynf knows about.
+    static func runs(with ynf: FactoryYnf) async throws -> [FactoryRun] {
+        let output = try await output(["--format", "json", "items", "ls"], ynf)
+        return try JSONDecoder().decode(Items.self, from: Data(output.utf8)).items ?? []
+    }
+
+    /// Everything ynf decided and did about a ticket.
+    static func log(of run: FactoryRun, with ynf: FactoryYnf) async -> String {
+        do {
+            return try await output(["items", "log", run.key], ynf)
+        } catch {
+            return (error as? EditFailure)?.message ?? error.localizedDescription
+        }
+    }
+
+    /// Puts a ticket back to ready, for the next sweep.
+    static func retry(_ run: FactoryRun, with ynf: FactoryYnf) async throws {
+        _ = try await output(["items", "retry", run.key], ynf)
+    }
+
+    /// What a command prints; ynf's own message when it fails.
+    private static func output(_ arguments: [String], _ ynf: FactoryYnf) async throws -> String {
+        // The item commands sign in to the forge, through `gh` if need be, so
+        // they need more than the PATH an app is started with.
+        let environment = ProcessInfo.processInfo.environment
+            .merging(ToolEnvironment.environment(for: ynf.path)) { $1 }
+        let result: CommandRunner.Result
+        do {
+            result = try await ynf.runner.run(executable: ynf.path, arguments: arguments, environment: environment)
+        } catch {
+            throw EditFailure(reason: nil, message: error.localizedDescription)
+        }
+        guard result.didSucceed else {
+            throw EditFailure(reason: nil, message: result.stderr.nonEmpty ?? result.stdout)
+        }
+        return result.stdout
     }
 
     private static func show<Output: Decodable>(
