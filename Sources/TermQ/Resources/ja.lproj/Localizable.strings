@@ -350,10 +350,6 @@
 "settings.section.agents" = "エージェント";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -363,6 +359,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "アクティブなセッション:";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -772,7 +769,6 @@
 "settings.ynh.resolved.paths" = "解決済みパス";
 "settings.ynh.redetect" = "再検出";
 "settings.ynh.init.required" = "未初期化";
-"settings.ynh.ready" = "準備完了";
 "settings.ynh.path.label" = "パス：";
 "settings.ynh.ynd.path.label" = "ynd パス：";
 "settings.ynh.status.label" = "ステータス：";
@@ -1035,6 +1031,12 @@
 "settings.ynh.capabilities.label" = "機能:";
 "settings.ynh.capabilities.unknown" = "不明";
 "settings.ynh.docs.link.label" = "YNH ドキュメント →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "ファクトリー";
+"settings.ynf.section" = "YNF ツールチェーン";
+"settings.ynf.description" = "チケットに対して AI エージェントを実行します";
+"settings.ynf.docs.link.label" = "YNF ドキュメント →";
 "settings.ynh.outdated.badge" = "アップグレードが必要です";
 
 // MARK: - Sidebar (added sync)

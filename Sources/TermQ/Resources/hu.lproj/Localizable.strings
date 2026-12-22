@@ -351,10 +351,6 @@
 "settings.section.agents" = "Agentek";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -364,6 +360,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "Aktív munkamenetek:";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -762,7 +759,6 @@
 "settings.ynh.resolved.paths" = "Feloldott útvonalak";
 "settings.ynh.redetect" = "Újraészlelés";
 "settings.ynh.init.required" = "Nem inicializált";
-"settings.ynh.ready" = "Kész";
 "settings.ynh.path.label" = "Útvonal:";
 "settings.ynh.ynd.path.label" = "ynd útvonal:";
 "settings.ynh.status.label" = "Állapot:";
@@ -1041,6 +1037,12 @@
 "settings.ynh.capabilities.label" = "Képességek:";
 "settings.ynh.capabilities.unknown" = "ismeretlen";
 "settings.ynh.docs.link.label" = "YNH dokumentáció →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "Gyárak";
+"settings.ynf.section" = "YNF eszközlánc";
+"settings.ynf.description" = "AI-ügynököket futtat a jegyeiden";
+"settings.ynf.docs.link.label" = "YNF dokumentáció →";
 "settings.ynh.outdated.badge" = "Frissítés szükséges";
 
 // MARK: - Sidebar (added sync)

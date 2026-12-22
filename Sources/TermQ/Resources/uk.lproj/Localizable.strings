@@ -352,10 +352,6 @@
 "settings.section.agents" = "Агенти";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -365,6 +361,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "Активні сеанси:";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -763,7 +760,6 @@
 "settings.ynh.resolved.paths" = "Розрішені шляхи";
 "settings.ynh.redetect" = "Визначити повторно";
 "settings.ynh.init.required" = "Не ініціалізовано";
-"settings.ynh.ready" = "Готовий";
 "settings.ynh.path.label" = "Шлях:";
 "settings.ynh.ynd.path.label" = "Шлях ynd:";
 "settings.ynh.status.label" = "Статус:";
@@ -1042,6 +1038,12 @@
 "settings.ynh.capabilities.label" = "Можливості:";
 "settings.ynh.capabilities.unknown" = "невідомо";
 "settings.ynh.docs.link.label" = "Документація YNH →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "Фабрики";
+"settings.ynf.section" = "Інструментарій YNF";
+"settings.ynf.description" = "Запускає ШІ-агентів для ваших тікетів";
+"settings.ynf.docs.link.label" = "Документація YNF →";
 "settings.ynh.outdated.badge" = "Потрібне оновлення";
 
 // MARK: - Sidebar (added sync)

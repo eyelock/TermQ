@@ -352,10 +352,6 @@
 "settings.section.agents" = "Agenti";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -365,6 +361,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "Aktivne seje:";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -763,7 +760,6 @@
 "settings.ynh.resolved.paths" = "Razrešene poti";
 "settings.ynh.redetect" = "Znova zazna";
 "settings.ynh.init.required" = "Ni inicializirano";
-"settings.ynh.ready" = "Pripravljeno";
 "settings.ynh.path.label" = "Pot:";
 "settings.ynh.ynd.path.label" = "Pot ynd:";
 "settings.ynh.status.label" = "Stanje:";
@@ -1042,6 +1038,12 @@
 "settings.ynh.capabilities.label" = "Zmogljivosti:";
 "settings.ynh.capabilities.unknown" = "neznano";
 "settings.ynh.docs.link.label" = "Dokumentacija YNH →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "Tovarne";
+"settings.ynf.section" = "Orodna veriga YNF";
+"settings.ynf.description" = "Zaganja agente UI na vaših zahtevkih";
+"settings.ynf.docs.link.label" = "Dokumentacija YNF →";
 "settings.ynh.outdated.badge" = "Potrebna posodobitev";
 
 // MARK: - Sidebar (added sync)

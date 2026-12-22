@@ -350,10 +350,6 @@
 "settings.section.agents" = "Agenti";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -363,6 +359,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "Aktívne relácie:";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -772,7 +769,6 @@
 "settings.ynh.resolved.paths" = "Vyriešené cesty";
 "settings.ynh.redetect" = "Znovu detekovať";
 "settings.ynh.init.required" = "Neinicializované";
-"settings.ynh.ready" = "Pripravené";
 "settings.ynh.path.label" = "Cesta:";
 "settings.ynh.ynd.path.label" = "Cesta ynd:";
 "settings.ynh.status.label" = "Stav:";
@@ -1035,6 +1031,12 @@
 "settings.ynh.capabilities.label" = "Funkcie:";
 "settings.ynh.capabilities.unknown" = "neznámy";
 "settings.ynh.docs.link.label" = "Dokumentácia YNH →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "Továrne";
+"settings.ynf.section" = "Nástrojový reťazec YNF";
+"settings.ynf.description" = "Spúšťa AI agentov na vašich tiketoch";
+"settings.ynf.docs.link.label" = "Dokumentácia YNF →";
 "settings.ynh.outdated.badge" = "Vyžaduje sa aktualizácia";
 
 // MARK: - Sidebar (added sync)

@@ -54,6 +54,7 @@ struct SettingsView: View {
         case gitAndStacks
         case integrations
         case harnesses
+        case factories
         case wheelhouses
         case marketplaces
         case dataAndSecurity
@@ -66,6 +67,7 @@ struct SettingsView: View {
             case .gitAndStacks: return Strings.Settings.tabGitAndStacks
             case .integrations: return Strings.Settings.tabIntegrations
             case .harnesses: return Strings.Menu.workspaceHarnesses
+            case .factories: return Strings.Settings.Ynf.tabFactories
             case .wheelhouses: return Strings.Wheelhouse.title
             case .marketplaces: return Strings.Settings.tabMarketplaces
             case .dataAndSecurity: return Strings.Settings.tabDataAndSecurity
@@ -80,6 +82,7 @@ struct SettingsView: View {
             case .gitAndStacks: return "arrow.triangle.branch"
             case .integrations: return "puzzlepiece"
             case .harnesses: return "puzzlepiece.extension"
+            case .factories: return "gearshape.2"
             case .wheelhouses: return "steeringwheel"
             case .marketplaces: return "storefront"
             case .dataAndSecurity: return "lock.shield"
@@ -100,8 +103,9 @@ struct SettingsView: View {
         var toolsParts: Set<ToolsTabContent.Part> {
             switch self {
             case .gitAndStacks: return [.gh, .stackProviders]
-            case .integrations: return [.status, .mcp, .cli, .tmux]
+            case .integrations: return [.mcp, .cli, .tmux]
             case .harnesses: return [.ynh]
+            case .factories: return [.ynf]
             default: return []
             }
         }

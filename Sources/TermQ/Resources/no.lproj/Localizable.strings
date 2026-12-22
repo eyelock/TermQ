@@ -351,10 +351,6 @@
 "settings.section.agents" = "Agenter";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -364,6 +360,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "Aktive økter:";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -761,7 +758,6 @@
 "settings.ynh.resolved.paths" = "Løste stier";
 "settings.ynh.redetect" = "Gjenkjenn på nytt";
 "settings.ynh.init.required" = "Ikke initialisert";
-"settings.ynh.ready" = "Klar";
 "settings.ynh.path.label" = "Sti:";
 "settings.ynh.ynd.path.label" = "ynd-sti:";
 "settings.ynh.status.label" = "Status:";
@@ -1040,6 +1036,12 @@
 "settings.ynh.capabilities.label" = "Funksjoner:";
 "settings.ynh.capabilities.unknown" = "ukjent";
 "settings.ynh.docs.link.label" = "YNH-dokumentasjon →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "Fabrikker";
+"settings.ynf.section" = "YNF-verktøykjede";
+"settings.ynf.description" = "Kjører AI-agenter på sakene dine";
+"settings.ynf.docs.link.label" = "YNF-dokumentasjon →";
 "settings.ynh.outdated.badge" = "Oppdatering påkrevd";
 
 // MARK: - Sidebar (added sync)

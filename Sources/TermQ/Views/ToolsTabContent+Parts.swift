@@ -1,7 +1,7 @@
 extension ToolsTabContent {
     /// The groups of tools this view shows: Settings spreads them over its
-    /// Integrations, Git & Stacks and Harnesses sections.
+    /// Integrations, Git & Stacks, Harnesses and Factories sections.
     enum Part: CaseIterable {
-        case status, mcp, cli, tmux, gh, stackProviders, ynh
+        case mcp, cli, tmux, gh, stackProviders, ynh, ynf
     }
 }

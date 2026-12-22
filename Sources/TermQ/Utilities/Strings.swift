@@ -613,10 +613,6 @@ enum Strings {
         static var sectionAgents: String { localized("settings.section.agents") }
 
         // Tools - Status section
-        static var sectionStatus: String { localized("settings.section.status") }
-        static var statusReady: String { localized("settings.status.ready") }
-        static var statusEnabled: String { localized("settings.status.enabled") }
-        static var statusDisabled: String { localized("settings.status.disabled") }
         static var notInstalled: String { localized("settings.not.installed") }
 
         // Tools - tmux section
@@ -625,6 +621,7 @@ enum Strings {
         static var tmuxEnabled: String { localized("settings.tmux.enabled") }
         static var tmuxEnabledHelp: String { localized("settings.tmux.enabled.help") }
         static var tmuxVersion: String { localized("settings.tmux.version") }
+        static var tmuxActiveSessions: String { localized("settings.tmux.active.sessions") }
         static var tmuxPath: String { localized("settings.tmux.path") }
         static var tmuxInfo: String { localized("settings.tmux.info") }
         static var tmuxNotInstalledDescription: String { localized("settings.tmux.not.installed.description") }

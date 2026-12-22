@@ -352,10 +352,6 @@
 "settings.section.agents" = "ตัวแทน";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -365,6 +361,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "เซสชันที่ใช้งานอยู่:";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -763,7 +760,6 @@
 "settings.ynh.resolved.paths" = "เส้นทางที่แก้ไขแล้ว";
 "settings.ynh.redetect" = "ตรวจหาใหม่";
 "settings.ynh.init.required" = "ยังไม่ได้เริ่มต้น";
-"settings.ynh.ready" = "พร้อมใช้งาน";
 "settings.ynh.path.label" = "เส้นทาง:";
 "settings.ynh.ynd.path.label" = "เส้นทาง ynd:";
 "settings.ynh.status.label" = "สถานะ:";
@@ -1042,6 +1038,12 @@
 "settings.ynh.capabilities.label" = "ความสามารถ:";
 "settings.ynh.capabilities.unknown" = "ไม่ทราบ";
 "settings.ynh.docs.link.label" = "เอกสาร YNH →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "โรงงาน";
+"settings.ynf.section" = "ชุดเครื่องมือ YNF";
+"settings.ynf.description" = "รัน AI agent กับทิกเก็ตของคุณ";
+"settings.ynf.docs.link.label" = "เอกสาร YNF →";
 "settings.ynh.outdated.badge" = "ต้องอัปเกรด";
 
 // MARK: - Sidebar (added sync)

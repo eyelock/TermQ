@@ -352,10 +352,6 @@
 "settings.section.agents" = "Aracılar";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -365,6 +361,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "Etkin oturumlar:";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -763,7 +760,6 @@
 "settings.ynh.resolved.paths" = "Çözümlenen Yollar";
 "settings.ynh.redetect" = "Yeniden Algıla";
 "settings.ynh.init.required" = "Başlatılmadı";
-"settings.ynh.ready" = "Hazır";
 "settings.ynh.path.label" = "Yol:";
 "settings.ynh.ynd.path.label" = "ynd Yolu:";
 "settings.ynh.status.label" = "Durum:";
@@ -1042,6 +1038,12 @@
 "settings.ynh.capabilities.label" = "Özellikler:";
 "settings.ynh.capabilities.unknown" = "bilinmiyor";
 "settings.ynh.docs.link.label" = "YNH Belgeleri →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "Fabrikalar";
+"settings.ynf.section" = "YNF Araç Zinciri";
+"settings.ynf.description" = "Biletleriniz üzerinde YZ aracıları çalıştırır";
+"settings.ynf.docs.link.label" = "YNF Belgeleri →";
 "settings.ynh.outdated.badge" = "Güncelleme gerekli";
 
 // MARK: - Sidebar (added sync)

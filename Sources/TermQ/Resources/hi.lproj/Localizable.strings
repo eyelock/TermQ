@@ -351,10 +351,6 @@
 "settings.section.agents" = "एजेंट";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -364,6 +360,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "सक्रिय सत्र:";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -762,7 +759,6 @@
 "settings.ynh.resolved.paths" = "हल किए गए पथ";
 "settings.ynh.redetect" = "फिर से खोजें";
 "settings.ynh.init.required" = "आरंभ नहीं किया गया";
-"settings.ynh.ready" = "तैयार";
 "settings.ynh.path.label" = "पथ:";
 "settings.ynh.ynd.path.label" = "ynd पथ:";
 "settings.ynh.status.label" = "स्थिति:";
@@ -1041,6 +1037,12 @@
 "settings.ynh.capabilities.label" = "क्षमताएं:";
 "settings.ynh.capabilities.unknown" = "अज्ञात";
 "settings.ynh.docs.link.label" = "YNH दस्तावेज़ीकरण →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "फ़ैक्टरियाँ";
+"settings.ynf.section" = "YNF टूलचेन";
+"settings.ynf.description" = "आपके टिकटों पर AI एजेंट चलाता है";
+"settings.ynf.docs.link.label" = "YNF दस्तावेज़ीकरण →";
 "settings.ynh.outdated.badge" = "अपग्रेड आवश्यक";
 
 // MARK: - Sidebar (added sync)

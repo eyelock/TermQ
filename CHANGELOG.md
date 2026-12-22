@@ -19,6 +19,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A Wheelhouse that keeps its roster in `.agents/skills/` appears in the Wheelhouses tab again. The older `skills/` folder is still read.
 - In 19 languages, including German, Japanese, Russian and both forms of Chinese, only the first few translations loaded. All of them load now, and **Open**, **Edit Details…** and **Delete** on cards are translated again.
 - A harness's details no longer show the previous harness's artifacts, hooks and MCP servers while they load, and a slow load can't replace the details of the harness you've since opened.
+- **Settings → Factories** shows whether ynf, the factory tool, is installed, with its version and path.
+
+### Changed
+
+- **Settings → Integrations** no longer repeats the status of `gh`, stacked PRs and ynh. Each is in the section it belongs to: Git & Stacks and Harnesses. The number of active tmux sessions moves to the tmux group.
 
 ## [1.0.0] - 2026-12-22
 

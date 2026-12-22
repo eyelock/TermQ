@@ -352,10 +352,6 @@
 "settings.section.agents" = "Agenter";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -365,6 +361,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "Aktiva sessioner:";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -763,7 +760,6 @@
 "settings.ynh.resolved.paths" = "Lösta sökvägar";
 "settings.ynh.redetect" = "Identifiera igen";
 "settings.ynh.init.required" = "Inte initierat";
-"settings.ynh.ready" = "Redo";
 "settings.ynh.path.label" = "Sökväg:";
 "settings.ynh.ynd.path.label" = "ynd-sökväg:";
 "settings.ynh.status.label" = "Status:";
@@ -1042,6 +1038,12 @@
 "settings.ynh.capabilities.label" = "Funktioner:";
 "settings.ynh.capabilities.unknown" = "okänd";
 "settings.ynh.docs.link.label" = "YNH-dokumentation →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "Fabriker";
+"settings.ynf.section" = "YNF-verktygskedja";
+"settings.ynf.description" = "Kör AI-agenter på dina ärenden";
+"settings.ynf.docs.link.label" = "YNF-dokumentation →";
 "settings.ynh.outdated.badge" = "Uppdatering krävs";
 
 // MARK: - Sidebar (added sync)

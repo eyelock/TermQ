@@ -350,10 +350,6 @@
 "settings.section.agents" = "Agenți";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -363,6 +359,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "Sesiuni active:";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -772,7 +769,6 @@
 "settings.ynh.resolved.paths" = "Căi rezolvate";
 "settings.ynh.redetect" = "Re-detectare";
 "settings.ynh.init.required" = "Neinițializat";
-"settings.ynh.ready" = "Gata";
 "settings.ynh.path.label" = "Cale:";
 "settings.ynh.ynd.path.label" = "Cale ynd:";
 "settings.ynh.status.label" = "Stare:";
@@ -1035,6 +1031,12 @@
 "settings.ynh.capabilities.label" = "Capabilități:";
 "settings.ynh.capabilities.unknown" = "necunoscut";
 "settings.ynh.docs.link.label" = "Documentație YNH →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "Fabrici";
+"settings.ynf.section" = "Lanț de instrumente YNF";
+"settings.ynf.description" = "Rulează agenți AI pe tichetele tale";
+"settings.ynf.docs.link.label" = "Documentație YNF →";
 "settings.ynh.outdated.badge" = "Actualizare necesară";
 
 // MARK: - Sidebar (added sync)

@@ -351,10 +351,6 @@
 "settings.section.agents" = "סוכנים";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -364,6 +360,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "הפעלות פעילות:";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -762,7 +759,6 @@
 "settings.ynh.resolved.paths" = "נתיבים שנפתרו";
 "settings.ynh.redetect" = "זיהוי מחדש";
 "settings.ynh.init.required" = "לא אותחל";
-"settings.ynh.ready" = "מוכן";
 "settings.ynh.path.label" = "נתיב:";
 "settings.ynh.ynd.path.label" = "נתיב ynd:";
 "settings.ynh.status.label" = "סטטוס:";
@@ -1041,6 +1037,12 @@
 "settings.ynh.capabilities.label" = "יכולות:";
 "settings.ynh.capabilities.unknown" = "לא ידוע";
 "settings.ynh.docs.link.label" = "תיעוד YNH →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "מפעלים";
+"settings.ynf.section" = "שרשרת כלים YNF";
+"settings.ynf.description" = "מריץ סוכני בינה מלאכותית על הכרטיסים שלך";
+"settings.ynf.docs.link.label" = "תיעוד YNF →";
 "settings.ynh.outdated.badge" = "נדרש עדכון";
 
 // MARK: - Sidebar (added sync)

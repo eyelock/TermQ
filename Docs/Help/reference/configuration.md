@@ -46,7 +46,7 @@ Global environment variables injected into every terminal session. Manage variab
 | **Protected Branches** | Comma-separated list of branch names that are never offered for deletion when pruning merged branches. Defaults to `main, master, develop`. Can be overridden per-repository in **Edit Repository**. |
 | **Initialize Git Submodules** | Fetch submodule content when creating a worktree or adding a repository |
 | **PRs per repository** | Most pull requests shown per repository in [Remote PRs](../tutorials/remote-prs.md) |
-| **GitHub CLI and stacked PRs** | The `gh` CLI's status, and the backend used for [stacked branches](../tutorials/stacked-branches.md) |
+| **GitHub CLI and stacked PRs** | The `gh` CLI's version and sign-in, whether each stacking tool is installed, and the backend used for [stacked branches](../tutorials/stacked-branches.md) |
 
 ### Integrations
 
@@ -58,7 +58,11 @@ Global environment variables injected into every terminal session. Manage variab
 
 ### Harnesses
 
-The [YNH](https://github.com/eyelock/ynh) toolchain: whether it was found, **Show Harnesses sidebar tab**, the paths it uses, and **YNH Marketplaces** — the registries ynh installs harnesses from.
+The [YNH](https://github.com/eyelock/ynh) toolchain: whether it was found and its version, **Show Harnesses sidebar tab**, the paths it uses, and **YNH Marketplaces** — the registries ynh installs harnesses from.
+
+### Factories
+
+The [ynf](https://github.com/eyelock/ynf) factory tool: whether it was found, its version and its path.
 
 ### Wheelhouses
 

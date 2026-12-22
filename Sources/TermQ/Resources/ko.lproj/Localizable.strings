@@ -351,10 +351,6 @@
 "settings.section.agents" = "에이전트";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -364,6 +360,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "활성 세션:";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -761,7 +758,6 @@
 "settings.ynh.resolved.paths" = "해결된 경로";
 "settings.ynh.redetect" = "재감지";
 "settings.ynh.init.required" = "초기화되지 않음";
-"settings.ynh.ready" = "준비 완료";
 "settings.ynh.path.label" = "경로:";
 "settings.ynh.ynd.path.label" = "ynd 경로:";
 "settings.ynh.status.label" = "상태:";
@@ -1040,6 +1036,12 @@
 "settings.ynh.capabilities.label" = "기능:";
 "settings.ynh.capabilities.unknown" = "알 수 없음";
 "settings.ynh.docs.link.label" = "YNH 문서 →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "팩토리";
+"settings.ynf.section" = "YNF 툴체인";
+"settings.ynf.description" = "티켓에 대해 AI 에이전트를 실행합니다";
+"settings.ynf.docs.link.label" = "YNF 문서 →";
 "settings.ynh.outdated.badge" = "업그레이드 필요";
 
 // MARK: - Sidebar (added sync)
