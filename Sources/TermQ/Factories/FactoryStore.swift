@@ -41,6 +41,22 @@ final class FactoryStore: ObservableObject {
 
     private var generation = 0
 
+    /// The installed ynf, when it can show a factory's files.
+    private let ynf: @MainActor () async -> FactoryYnf?
+
+    init(ynf: @escaping @MainActor () async -> FactoryYnf? = FactoryStore.installedYnf) {
+        self.ynf = ynf
+    }
+
+    static func installedYnf() async -> FactoryYnf? {
+        let detector = YNFDetector.shared
+        await detector.detect()
+        guard case .ready(let path) = detector.status,
+            FactoryYnf.features.allSatisfy(detector.features.contains)
+        else { return nil }
+        return FactoryYnf(path: path)
+    }
+
     var selected: Factory? {
         guard let selection else { return nil }
         return groups.lazy.flatMap(\.factories).first { $0.id == selection.factory }
@@ -75,7 +91,7 @@ final class FactoryStore: ObservableObject {
         generation += 1
         let current = generation
         isLoading = true
-        let found = await Self.scan(repositories)
+        let found = await Self.scan(repositories, ynf: await ynf())
         guard current == generation else { return }
         isLoading = false
         if found != groups { groups = found }
@@ -88,7 +104,7 @@ final class FactoryStore: ObservableObject {
         }
     }
 
-    nonisolated private static func scan(_ repositories: [Repository]) async -> [Group] {
+    nonisolated private static func scan(_ repositories: [Repository], ynf: FactoryYnf?) async -> [Group] {
         var seen = Set<String>()
         let unique = repositories.filter { seen.insert(resolved($0.path)).inserted }
         let added = seen
@@ -96,7 +112,12 @@ final class FactoryStore: ObservableObject {
             for (index, repository) in unique.enumerated() {
                 tasks.addTask(priority: .userInitiated) {
                     let worktrees = await worktrees(of: repository, excluding: added)
-                    let factories = FactoryLoader.discover(repoPath: repository.path, worktrees: worktrees)
+                    var factories = FactoryLoader.discover(repoPath: repository.path, worktrees: worktrees)
+                    if let ynf {
+                        for index in factories.indices {
+                            factories[index] = await FactoryYnfReader.read(factories[index], with: ynf)
+                        }
+                    }
                     return (index, Group(repository: repository, factories: factories))
                 }
             }

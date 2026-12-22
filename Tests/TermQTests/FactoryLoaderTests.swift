@@ -193,8 +193,8 @@ final class FactoryLoaderTests: XCTestCase {
         XCTAssertEqual(both.vendor, "codex")
     }
 
-    /// The lane's own vendor, else the default of the harness beside it. A
-    /// lane that names another harness gets no guess.
+    /// The lane's own vendor, else the one ynf starts without one, whatever
+    /// the harness says.
     func test_vendorsAndSources_areGatheredFromTheLanes() throws {
         try write(#"{"name": "h", "default_vendor": "codex"}"#, to: ".agents/harness/plugin.json")
         try write(
@@ -206,9 +206,9 @@ final class FactoryLoaderTests: XCTestCase {
               d: { run: { command: { argv: [x] } } }
             """, to: ".agents/factory/lanes.yaml")
         let factory = try XCTUnwrap(FactoryLoader.discover(repoPath: repo.path).first)
-        XCTAssertEqual(factory.vendors, ["claude", "codex"])
+        XCTAssertEqual(factory.vendors, ["claude"])
         XCTAssertEqual(factory.sources, ["GitHub", "JIRA"])
-        XCTAssertEqual(factory.lanes.map(factory.vendor(of:)), ["codex", "claude", nil, nil])
+        XCTAssertEqual(factory.lanes.map(factory.vendor(of:)), ["claude", "claude", "claude", nil])
         XCTAssertEqual(factory.lanes.map(\.adopts), [false, true, false, false])
     }
 
@@ -221,7 +221,7 @@ final class FactoryLoaderTests: XCTestCase {
         }
         let found = FactoryLoader.discover(repoPath: repo.path)
         XCTAssertEqual(found.map { $0.harnessName(of: $0.lanes[0]) }, ["h", "."])
-        XCTAssertEqual(found.map(\.vendors), [["codex"], []])
+        XCTAssertEqual(found.map(\.vendors), [["claude"], ["claude"]])
         XCTAssertEqual(found.map(\.harnessNames), [["h"], ["h", "."]])
     }
 
@@ -348,7 +348,7 @@ final class FactoryLoaderTests: XCTestCase {
         }
         try write("version: 1", to: "tree/factories/a/.agents/factory/lanes.yaml")
 
-        let store = FactoryStore()
+        let store = FactoryStore(ynf: { nil })
         await store.refresh(repositories: [.init(name: "Main", path: main)])
         XCTAssertEqual(store.groups.map(\.repository.name), ["Main"])
         XCTAssertEqual(store.groups.first?.factories.map(\.branch), ["feat/x"])
@@ -375,7 +375,7 @@ final class FactoryLoaderTests: XCTestCase {
     /// Back to board must not bring back the terminal set aside for a factory.
     @MainActor
     func test_closeToBoard_forgetsTheTerminalSetAside() {
-        let store = FactoryStore()
+        let store = FactoryStore(ynf: { nil })
         store.cardBeforeFactory = UUID()
         store.selection = .init(factory: "x")
         store.closeToBoard()
@@ -386,7 +386,7 @@ final class FactoryLoaderTests: XCTestCase {
     @MainActor
     func test_store_groupsByRepository_andDropsAVanishedSelection() async throws {
         try write("version: 1", to: "factories/a/.agents/factory/lanes.yaml")
-        let store = FactoryStore()
+        let store = FactoryStore(ynf: { nil })
         let added = [
             FactoryStore.Repository(name: "One", path: repo.path),
             FactoryStore.Repository(name: "Same", path: repo.path + "/"),

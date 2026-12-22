@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Settings → Factories** shows whether ynf, the factory tool, is installed, with its version and path.
 - **Factories** — a sidebar tab listing the ynf factories in your repositories, with each lane's tickets, vendor, limits and outcomes. It only reads them. Turn it on in Settings → Factories, which also shows whether ynf is installed.
 - **Factories** — a sidebar tab listing the ynf factories in your repositories, including those only a worktree has, with each lane's tickets, vendor, limits and outcomes. A warning triangle marks a factory worth a look. It only reads them. Turn it on in Settings → Factories, which also shows whether ynf is installed.
+- **Factories** — a sidebar tab listing the ynf factories in your repositories, including those only a worktree has, with each lane's tickets, vendor, limits and outcomes. A warning triangle marks a factory worth a look. It only reads them, asking ynf what they say when your ynf can. Turn it on in Settings → Factories, which also shows whether ynf is installed.
 
 ### Changed
 

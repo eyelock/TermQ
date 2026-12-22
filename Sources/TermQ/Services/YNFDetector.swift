@@ -17,6 +17,8 @@ final class YNFDetector: ObservableObject {
 
     @Published private(set) var status: YNFStatus = .missing
     @Published private(set) var version: String?
+    /// What this ynf says it can do; empty for one too old to say.
+    @Published private(set) var features: [String] = []
 
     private let candidates: [String]
 
@@ -36,23 +38,27 @@ final class YNFDetector: ObservableObject {
         guard let path = candidates.first(where: { FileManager.default.isExecutableFile(atPath: $0) }) else {
             status = .missing
             version = nil
+            features = []
             return
         }
-        version = await Self.fetchVersion(ynfPath: path)
+        let info = await Self.fetchVersion(ynfPath: path)
+        version = info?.version
+        features = info?.features ?? []
         status = .ready(ynfPath: path)
     }
 
     private struct VersionInfo: Decodable {
         let version: String
+        let features: [String]?
     }
 
     /// `--format` is one of ynf's global flags, so it goes before the command.
-    private static func fetchVersion(ynfPath: String) async -> String? {
+    private static func fetchVersion(ynfPath: String) async -> VersionInfo? {
         guard
             let result = try? await CommandRunner.run(
                 executable: ynfPath, arguments: ["--format", "json", "version"]),
             result.didSucceed
         else { return nil }
-        return try? JSONDecoder().decode(VersionInfo.self, from: Data(result.stdout.utf8)).version
+        return try? JSONDecoder().decode(VersionInfo.self, from: Data(result.stdout.utf8))
     }
 }

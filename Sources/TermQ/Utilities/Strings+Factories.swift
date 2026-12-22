@@ -14,7 +14,13 @@ extension Strings {
         static var laneOff: String { localized("factories.lane.off") }
         static var tickets: String { localized("factories.lane.tickets") }
         static func every(_ interval: String) -> String { localized("factories.lane.every %@", interval) }
-        static var vendorUnset: String { localized("factories.lane.vendor.unset") }
+        static func vendorDefault(_ vendor: String) -> String {
+            localized("factories.lane.vendor.default %@", vendor)
+        }
+        static var effort: String { localized("factories.lane.effort") }
+        static var allowedVendors: String { localized("factories.lane.vendors.allowed") }
+        static var override: String { localized("factories.lane.override") }
+        static func invalid(_ file: String) -> String { localized("factories.invalid %@", file) }
         static var model: String { localized("factories.lane.model") }
         static var runsIn: String { localized("factories.lane.runs.in") }
         static var environment: String { localized("factories.lane.environment") }
@@ -34,9 +40,6 @@ extension Strings {
         static var limits: String { localized("factories.lane.group.limits") }
         static var happensNext: String { localized("factories.lane.group.happens.next") }
         static var existingPullRequests: String { localized("factories.lane.existing.pull.requests") }
-        static func vendorFromHarness(_ vendor: String) -> String {
-            localized("factories.lane.vendor.from.harness %@", vendor)
-        }
         static func keyWithoutVendor(_ lane: String) -> String {
             localized("factories.issue.key.without.vendor %@", lane)
         }

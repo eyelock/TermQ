@@ -4,6 +4,8 @@ import Foundation
 // doesn't know are ignored, so a newer ynf's files still load.
 
 struct FactoryFile: Decodable {
+    let title: String?
+    let description: String?
     let repos: [String]?
 }
 
@@ -77,9 +79,15 @@ struct LaneSettings: Decodable {
         let harness: String?
         let vendor: String?
         let model: String?
+        let effort: String?
+        let vendors: [String: AllowedVendor]?
         let focus: String?
         let profile: String?
         let budgets: Budgets?
+    }
+
+    struct AllowedVendor: Decodable {
+        let env: [String]?
     }
 
     struct Command: Decodable {
@@ -147,17 +155,19 @@ struct LaneSettings: Decodable {
         }
     }
 
-    let kind: String?
-    let enabled: Bool?
-    let intake: [Intake]?
-    let run: Run?
-    let when: [String: Reaction]?
-    let pr: PullRequest?
-    let stop: Stop?
-    let executor: String?
-    let attempts: Int?
-    let egress: Egress?
-    let labels: [String: LabelChange]?
+    var kind: String?
+    var enabled: Bool?
+    var intake: [Intake]?
+    var run: Run?
+    var when: [String: Reaction]?
+    var pr: PullRequest?
+    var stop: Stop?
+    var executor: String?
+    var attempts: Int?
+    var egress: Egress?
+    /// The vendor, model and effort `defaults` gives agent lanes.
+    var ynh: Ynh?
+    var labels: [String: LabelChange]?
 }
 
 extension FactoryLane {
@@ -182,8 +192,10 @@ extension FactoryLane {
         image = commandImage ?? run?.image
         usesYnh = !usesCommand
         harness = ynh?.harness
-        vendor = ynh?.vendor
-        model = ynh?.model
+        vendor = usesCommand ? nil : ynh?.vendor ?? defaults?.ynh?.vendor
+        model = usesCommand ? nil : ynh?.model ?? defaults?.ynh?.model
+        effort = usesCommand ? nil : ynh?.effort ?? defaults?.ynh?.effort
+        allowedVendors = (ynh?.vendors?.keys).map { $0.sorted() } ?? []
         focus = ynh?.focus
         profile = ynh?.profile
         env = run?.env ?? []

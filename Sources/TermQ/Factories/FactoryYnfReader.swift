@@ -1,0 +1,129 @@
+import Foundation
+
+/// An installed ynf that can show a factory's files.
+struct FactoryYnf: Sendable {
+    let path: String
+    var runner: any YNHCommandRunner = LiveYNHCommandRunner()
+
+    /// The features `ynf version` must list.
+    static let features = ["lanes-show-file", "factory-show-file"]
+}
+
+/// Takes what a factory's files say from `ynf lanes show` and `ynf factory
+/// show`, so TermQ applies ynf's rules rather than its own copy of them. A
+/// file ynf can't show keeps what `FactoryLoader` read.
+enum FactoryYnfReader {
+    /// A problem, note or unchecked item. The code is stable; the message is English.
+    struct Finding: Decodable {
+        let code: String
+        let path: String
+        let message: String
+    }
+
+    // What ynf shows of a file keeps wrong values as they are, so each part is
+    // decoded on its own: a value TermQ can't read must not lose the problems.
+    private struct Lanes: Decodable {
+        struct Lane: Decodable {
+            let effective: LaneSettings?
+
+            enum CodingKeys: String, CodingKey { case effective }
+
+            init(from decoder: Decoder) throws {
+                let container = try decoder.container(keyedBy: CodingKeys.self)
+                effective = try? container.decode(LaneSettings.self, forKey: .effective)
+            }
+        }
+
+        let lanes: [String: Lane]
+        let problems: [Finding]?
+        let notChecked: [Finding]?
+
+        enum CodingKeys: String, CodingKey {
+            case lanes, problems
+            case notChecked = "not_checked"
+        }
+    }
+
+    private struct Shown: Decodable {
+        let set: FactoryFile?
+        let problems: [Finding]?
+
+        enum CodingKeys: String, CodingKey { case set, problems }
+
+        init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            set = try? container.decode(FactoryFile.self, forKey: .set)
+            problems = try container.decodeIfPresent([Finding].self, forKey: .problems)
+        }
+    }
+
+    static func read(_ factory: Factory, with ynf: FactoryYnf) async -> Factory {
+        var factory = factory
+        let config = URL(fileURLWithPath: factory.configPath)
+        if let shown = await show(Shown.self, "factory", config.appendingPathComponent(FactoryLoader.factoryFile), ynf)
+        {
+            if let set = shown.set {
+                factory.title = set.title?.nonEmpty
+                factory.summary = set.description?.nonEmpty
+                factory.repos = set.repos ?? []
+            }
+            factory.replaceProblems(of: FactoryLoader.factoryFile, with: shown.problems ?? [])
+        }
+        if let shown = await show(Lanes.self, "lanes", config.appendingPathComponent(FactoryLoader.lanesFile), ynf) {
+            let mayOverride = (shown.notChecked ?? []).contains { $0.code == "incomplete_lane" }
+            let problems = shown.problems ?? []
+            var expected: Set<String> = []
+            let read = factory.lanes
+            factory.lanes = shown.lanes
+                .map { name, lane in
+                    var result =
+                        lane.effective.map { FactoryLane(name: name, lane: $0, defaults: nil) }
+                        ?? read.first { $0.name == name }
+                        ?? FactoryLane(name: name, lane: LaneSettings(), defaults: nil)
+                    // A lane with neither a kind nor outcomes is taken to
+                    // override one in the configuration repository, so lacking
+                    // those is not a mistake. Anything else it lacks still is.
+                    let missing = Set(problems.filter { $0.code == "missing" }.map(\.path))
+                    let prefix = FactoryYnfReader.Finding.path(of: name)
+                    if mayOverride && missing.isSuperset(of: [prefix + "/kind", prefix + "/when"]) {
+                        result.isOverride = true
+                        expected.formUnion(["kind", "intake", "run", "when"].map { "\(prefix)/\($0)" })
+                    }
+                    return result
+                }
+                .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+            factory.replaceProblems(
+                of: FactoryLoader.lanesFile,
+                with: problems.filter { !($0.code == "missing" && expected.contains($0.path)) })
+        }
+        return factory
+    }
+
+    private static func show<Output: Decodable>(
+        _ type: Output.Type, _ noun: String, _ file: URL, _ ynf: FactoryYnf
+    ) async -> Output? {
+        guard FileManager.default.fileExists(atPath: file.path),
+            let result = try? await ynf.runner.run(
+                executable: ynf.path, arguments: ["--format", "json", noun, "show", "--file", file.path]),
+            result.didSucceed
+        else { return nil }
+        return try? JSONDecoder().decode(type, from: Data(result.stdout.utf8))
+    }
+}
+
+extension FactoryYnfReader.Finding {
+    /// The path ynf gives a lane, as a JSON Pointer.
+    static func path(of lane: String) -> String {
+        "/lanes/" + lane.replacingOccurrences(of: "~", with: "~0").replacingOccurrences(of: "/", with: "~1")
+    }
+}
+
+extension Factory {
+    /// Puts what ynf finds wrong in a file in place of what TermQ made of it.
+    fileprivate mutating func replaceProblems(of file: String, with found: [FactoryYnfReader.Finding]) {
+        problems.removeAll { $0.file == file }
+        guard !found.isEmpty else { return }
+        let lines = found.map { $0.path.isEmpty ? $0.message : "\($0.path): \($0.message)" }
+        problems.append(FactoryProblem(file: file, reason: lines.joined(separator: "\n"), isInvalid: true))
+    }
+}

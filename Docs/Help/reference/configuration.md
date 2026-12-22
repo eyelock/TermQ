@@ -70,6 +70,8 @@ Each factory shows what its harness is for, the vendors it runs, where its ticke
 
 Click a factory or a lane for its details: what each lane picks up, what does the work, its limits and what happens next. TermQ only reads these files; it doesn't start runs.
 
+With a ynf that can show these files (`lanes-show-file` and `factory-show-file` in `ynf version`), TermQ asks ynf what they say and reports what ynf finds wrong. Otherwise TermQ reads the files itself. A lane that may only override one in a configuration repository is marked as such, as TermQ doesn't read that repository. A lane that names no vendor, in itself or in the file's `defaults`, runs `claude`, whatever its harness says.
+
 ### Wheelhouses
 
 | Setting | Description |
