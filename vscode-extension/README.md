@@ -62,12 +62,24 @@ It also sets the variables the app gives a card's terminal: `TERMQ_TERMINAL_ID`,
 in the app, when `ynh vendors` says the vendor supports it.
 
 **Already running.** Before starting a harness, the extension asks
-`ynh ps --format json`. If an interactive session of that harness is running in
-the card's folder, it offers **Open in TermQ** or **Start Another Anyway**, and
-the tree marks the card `● running`. A second session you ask for starts fresh:
-it does not resume the running one or replay the first prompt. It cannot tell apart two cards on one
-folder and harness, or see agents started without `ynh`. Without ynh 0.18.0 or
-later it launches without asking.
+`ynh ps --format json`. It matches a session to a card by the card's
+`--session-name`, and otherwise (or when two cards share a name, as duplicated
+cards do) by harness and folder. If the session is in a
+terminal of this window, that terminal is shown. If TermQ holds it, you are
+offered **Open in TermQ** or **Start Another Anyway**. Anywhere else, the warning
+says where it is, if it can tell, and offers only **Start Another Anyway**. A
+TermQ tmux session runs under the tmux server, so it is treated as elsewhere. **Open in TermQ** from
+the menu warns first in the same cases, because selecting a card in TermQ starts
+it when TermQ has no session for it. The tree marks a card `● running` by harness
+and folder only. A
+second session you ask for starts fresh: it does not resume the running one or
+replay the first prompt. It cannot see agents started without `ynh`. Without ynh
+0.18.0 or later it launches without asking.
+
+`ynh ps` does not report session names yet
+([ynh#1281](https://github.com/eyelock/ynh/issues/1281)), so as a stopgap the
+name and the app are read from the process list. Nothing from it is stored or
+logged.
 
 With Wheelhouses on in TermQ, seat cards and their Quick Terminals are left off
 the board, as in the app.

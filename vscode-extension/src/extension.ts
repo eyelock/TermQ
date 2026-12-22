@@ -3,7 +3,7 @@ import * as vscode from 'vscode';
 import { BOARD_FILENAME, resolveDataDirectory } from './boardLoader';
 import { BoardDragAndDrop, BoardTreeProvider, CardNode } from './boardTree';
 import { BoardMutations } from './boardMutations';
-import { copyPath, focusInTermQ, openTerminal, openWorktree, revealInFinder } from './cardActions';
+import { copyPath, openTerminal, openWorktree, revealInFinder, showInTermQ, useBoard } from './cardActions';
 import { pickCard, RecentCards } from './cardPicker';
 import { isPending, PendingStatusBar, pendingOrder } from './pendingStatus';
 import { CardTerminalProfileProvider } from './terminalProfile';
@@ -109,6 +109,7 @@ class BoardWatcher implements vscode.Disposable {
 export function activate(context: vscode.ExtensionContext): void {
   const initial = settings();
   const provider = new BoardTreeProvider(initial.dataDirectory, initial.clickCommand, initial.profile);
+  useBoard(() => provider.liveCards());
 
   const recent = new RecentCards(context.globalState);
   const terminals = new TerminalRegistry();
@@ -201,7 +202,7 @@ export function activate(context: vscode.ExtensionContext): void {
       'termq.openAdditionalTerminal',
       onCard((n) => void openTerminal(n.card, settings().profile, terminals, { forceNew: true }))
     ),
-    vscode.commands.registerCommand('termq.focusInTermQ', onCard((n) => focusInTermQ(n.card, settings().profile))),
+    vscode.commands.registerCommand('termq.focusInTermQ', onCard((n) => showInTermQ(n.card, settings().profile))),
     vscode.commands.registerCommand('termq.revealInFinder', onCard((n) => revealInFinder(n.card))),
     vscode.commands.registerCommand('termq.copyPath', onCard((n) => void copyPath(n.card))),
     vscode.commands.registerCommand('termq.moveToColumn', async (node?: CardNode) => {
@@ -265,7 +266,7 @@ export function activate(context: vscode.ExtensionContext): void {
         cards: pendingOrder(waiting.length > 0 ? waiting : cards),
       });
       if (card) {
-        focusInTermQ(card, settings().profile);
+        await showInTermQ(card, settings().profile);
       }
     }),
     vscode.workspace.onDidChangeConfiguration((event) => {

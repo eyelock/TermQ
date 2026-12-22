@@ -1,7 +1,7 @@
 import * as fs from 'fs';
 import * as vscode from 'vscode';
 import { tagValue, termqEnvironment } from './cardRules';
-import { isHarnessRunning } from './presence';
+import { heldBy, runningFor, type Running } from './running';
 import { isYnhRun, removePrompt, resumeCommand } from './resume';
 import * as ynh from './ynh';
 import type { Card } from './types';
@@ -143,33 +143,116 @@ async function sessionCommand(card: Card, command: string, extraSession: boolean
   return resumeCommand(command, await ynh.supportsResume(vendor));
 }
 
+let boardCards: () => Card[] = () => [];
+
+/** Where to read the board's cards from, to tell shared session names apart. */
+export function useBoard(cards: () => Card[]): void {
+  boardCards = cards;
+}
+
+/** How long ynh may take to list a session that was just started. */
+const STARTING_MS = 15_000;
+const startedAt = new Map<string, number>();
+
+function isStarting(card: Card): boolean {
+  return launching.has(card.id) || Date.now() - (startedAt.get(card.id) ?? 0) < STARTING_MS;
+}
+
+/** The bundle name of the TermQ app each profile talks to. */
+function termqApp(profile: string): string {
+  return profile === 'debug' ? 'TermQDebug' : 'TermQ';
+}
+
+async function findRunning(card: Card): Promise<Running | undefined> {
+  if (!isYnhRun(card.initCommand ?? '')) {
+    return undefined;
+  }
+  const sessions = await ynh.locatedSessions();
+  return sessions && runningFor(card, sessions, boardCards());
+}
+
+/** The terminal in this window whose shell is running one of these sessions. */
+async function terminalHolding(running: Running): Promise<vscode.Terminal | undefined> {
+  const pids = new Set(running.sessions.flatMap((entry) => entry.pids));
+  for (const terminal of vscode.window.terminals) {
+    const pid = await terminal.processId;
+    if (pid !== undefined && pids.has(pid)) {
+      return terminal;
+    }
+  }
+  return undefined;
+}
+
+function describeRunning(card: Card, running: Running): { message: string; detail: string } {
+  const app = running.sessions.find((entry) => entry.app)?.app;
+  const where = app ? ` in ${app}` : '';
+  return running.own
+    ? { message: `"${card.title}" is already running${where}.`, detail: 'ynh reports its session as live.' }
+    : {
+        message: `"${card.title}" looks like it is already running${where}.`,
+        detail: 'ynh reports an interactive session of this harness in the same folder.',
+      };
+}
+
 /**
  * Before starting a harness, check it is not already running: a second agent on
  * one worktree is worse than a missed click. When ynh cannot say, go ahead.
  *
  * `clear` means nothing is running, `another` that the user wants a second
- * session, `stop` that the launch should not happen.
+ * session, `stop` that the launch should not happen. A session in a terminal of
+ * this window is shown instead, unless a new one was asked for.
  */
-export async function checkRunning(card: Card, profile: string): Promise<'clear' | 'another' | 'stop'> {
-  if (!isYnhRun(card.initCommand ?? '')) {
+export async function checkRunning(
+  card: Card,
+  profile: string,
+  registry: TerminalRegistry,
+  options: { wantNew?: boolean } = {}
+): Promise<'clear' | 'another' | 'stop'> {
+  const running = await findRunning(card);
+  if (!running) {
     return 'clear';
   }
-  const sessions = await ynh.sessions();
-  if (!sessions || !isHarnessRunning(card, sessions)) {
-    return 'clear';
+  if (!options.wantNew) {
+    const terminal = running.own ? await terminalHolding(running) : undefined;
+    if (terminal) {
+      registry.register(card.id, terminal);
+      terminal.show();
+      return 'stop';
+    }
   }
   const focus = 'Open in TermQ';
   const another = 'Start Another Anyway';
-  const choice = await vscode.window.showWarningMessage(
-    `"${card.title}" looks like it is already running.`,
-    { modal: true, detail: 'ynh reports an interactive session of this harness in the same folder.' },
-    focus,
-    another
-  );
+  const { message, detail } = describeRunning(card, running);
+  const actions = heldBy(running, termqApp(profile)) ? [focus, another] : [another];
+  const choice = await vscode.window.showWarningMessage(message, { modal: true, detail }, ...actions);
   if (choice === focus) {
     focusInTermQ(card, profile);
   }
   return choice === another ? 'another' : 'stop';
+}
+
+/**
+ * "Open in TermQ" as a command. Selecting a card in TermQ starts it when TermQ
+ * has no session for it, so say so first if it is running somewhere else.
+ */
+export async function showInTermQ(card: Card, profile: string): Promise<void> {
+  const starting = isStarting(card);
+  const running = await findRunning(card);
+  if (running ? !heldBy(running, termqApp(profile)) : starting && isYnhRun(card.initCommand ?? '')) {
+    const anyway = 'Open in TermQ Anyway';
+    const { message, detail } = running
+      ? describeRunning(card, running)
+      : { message: `"${card.title}" is being started here.`, detail: 'ynh does not list it yet.' };
+    const choice = await vscode.window.showWarningMessage(
+      message,
+      { modal: true, detail: `${detail} Opening the card in TermQ may start another.` },
+      anyway
+    );
+    if (choice !== anyway) {
+      return;
+    }
+  }
+  focusInTermQ(card, profile);
 }
 
 /**
@@ -178,10 +261,11 @@ export async function checkRunning(card: Card, profile: string): Promise<'clear'
  * The app waits before typing so the shell has finished starting; the same
  * pause avoids racing a login shell's prompt here.
  */
-export function sendInitCommand(terminal: vscode.Terminal, initCommand: string): void {
+export function sendInitCommand(card: Card, terminal: vscode.Terminal, initCommand: string): void {
   if (!initCommand) {
     return;
   }
+  startedAt.set(card.id, Date.now());
   setTimeout(() => terminal.sendText(initCommand, true), INIT_COMMAND_DELAY_MS);
 }
 
@@ -213,7 +297,7 @@ export async function openTerminal(
   }
   launching.add(card.id);
   try {
-    const running = await checkRunning(card, profile);
+    const running = await checkRunning(card, profile, registry, { wantNew: options.forceNew === true });
     if (running === 'stop') {
       return;
     }
@@ -226,7 +310,7 @@ export async function openTerminal(
     const terminal = vscode.window.createTerminal(launch.options);
     registry.register(card.id, terminal);
     terminal.show();
-    sendInitCommand(terminal, launch.initCommand);
+    sendInitCommand(card, terminal, launch.initCommand);
     warnAboutSecrets(launch.missingSecrets);
   } finally {
     launching.delete(card.id);
@@ -248,7 +332,7 @@ export function warnAboutSecrets(missing: string[]): void {
   );
 }
 
-export function focusInTermQ(card: Card, profile: string): void {
+function focusInTermQ(card: Card, profile: string): void {
   const scheme = urlSchemeForProfile(profile);
   void vscode.env.openExternal(vscode.Uri.parse(`${scheme}://focus?id=${card.id}`));
 }

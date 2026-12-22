@@ -4,6 +4,7 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import { parseSessions, type Session } from './presence';
+import { locate, parseArguments, parseProcessTable, type LocatedSession } from './running';
 
 // Fixed locations, never a setting: a workspace must not choose what runs.
 const DIRECTORIES = [path.join(os.homedir(), '.ynh', 'bin'), '/opt/homebrew/bin', '/usr/local/bin'];
@@ -34,6 +35,31 @@ function run(args: string[]): Promise<string | undefined> {
 export async function sessions(): Promise<Session[] | undefined> {
   const output = await run(['ps', '--format', 'json']);
   return output === undefined ? undefined : parseSessions(output);
+}
+
+function processList(args: string[]): Promise<string> {
+  return new Promise((resolve) => {
+    execFile('/bin/ps', args, { timeout: 5000, maxBuffer: 8 * 1024 * 1024 }, (error, stdout) =>
+      resolve(error ? '' : stdout)
+    );
+  });
+}
+
+/**
+ * The running interactive sessions, each with the session name and app read
+ * from the process list where possible. Never log these: arguments hold prompts.
+ */
+export async function locatedSessions(): Promise<LocatedSession[] | undefined> {
+  const found = await sessions();
+  if (!found) {
+    return undefined;
+  }
+  const wrappers = found.flatMap((session) => (session.wrapper_pid ? [session.wrapper_pid] : []));
+  const [table, args] = await Promise.all([
+    processList(['-axo', 'pid=,ppid=,comm=']),
+    wrappers.length > 0 ? processList(['-ww', '-o', 'pid=,args=', '-p', wrappers.join(',')]) : '',
+  ]);
+  return locate(found, parseProcessTable(table), parseArguments(args));
 }
 
 /** `supports_resume` for a vendor; absent means false, as in the app. */

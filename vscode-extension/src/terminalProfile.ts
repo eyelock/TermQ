@@ -1,4 +1,5 @@
 import * as vscode from 'vscode';
+import type { Card } from './types';
 import type { BoardTreeProvider } from './boardTree';
 import { pickCard, type RecentCards } from './cardPicker';
 import { checkRunning, launching, sendInitCommand, terminalLaunchFor, warnAboutSecrets } from './cardActions';
@@ -25,7 +26,7 @@ export class CardTerminalProfileProvider implements vscode.TerminalProfileProvid
    */
   private readonly awaitingInit = new Map<
     string,
-    { name: string; initCommand: string; expiry: NodeJS.Timeout }
+    { card: Card; name: string; initCommand: string; expiry: NodeJS.Timeout }
   >();
   private readonly subscription: vscode.Disposable;
 
@@ -50,7 +51,7 @@ export class CardTerminalProfileProvider implements vscode.TerminalProfileProvid
       // The editor creates profile terminals, so this is the first chance to
       // claim the terminal for its card and type the init command.
       this.registry.register(cardId, terminal);
-      sendInitCommand(terminal, waiting.initCommand);
+      sendInitCommand(waiting.card, terminal, waiting.initCommand);
     });
   }
 
@@ -85,7 +86,7 @@ export class CardTerminalProfileProvider implements vscode.TerminalProfileProvid
     launching.add(card.id);
     let handedOver = false;
     try {
-      const running = await checkRunning(card, this.profileName());
+      const running = await checkRunning(card, this.profileName(), this.registry);
       if (running === 'stop') {
         return undefined;
       }
@@ -98,6 +99,7 @@ export class CardTerminalProfileProvider implements vscode.TerminalProfileProvid
       // The editor opens the terminal right after this returns, so an entry still
       // here seconds later belongs to a terminal that never appeared.
       this.awaitingInit.set(card.id, {
+        card,
         name: launch.options.name ?? card.title,
         initCommand: launch.initCommand,
         expiry: setTimeout(() => this.settle(card.id), PENDING_INIT_TTL_MS),
