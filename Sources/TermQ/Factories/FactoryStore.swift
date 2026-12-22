@@ -187,3 +187,10 @@ final class FactoryStore: ObservableObject {
         URL(fileURLWithPath: path).resolvingSymlinksInPath().path
     }
 }
+
+extension Factory {
+    /// Its lanes, each with what selecting it in the list selects.
+    var laneRows: [(selection: FactoryStore.Selection, lane: FactoryLane)] {
+        lanes.map { (.init(factory: id, lane: $0.name), $0) }
+    }
+}

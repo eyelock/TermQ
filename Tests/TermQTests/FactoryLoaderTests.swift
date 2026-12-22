@@ -307,6 +307,15 @@ final class FactoryLoaderTests: XCTestCase {
         XCTAssertEqual(found.map(\.name), ["main", "main"])
     }
 
+    func test_lanesOfTheSameName_areDifferentRows() throws {
+        for folder in ["factories/a/", "factories/b/"] {
+            try write("lanes:\n  docs: {}", to: "\(folder).agents/factory/lanes.yaml")
+        }
+        let rows = FactoryLoader.discover(repoPath: repo.path).flatMap(\.laneRows)
+        XCTAssertEqual(rows.map(\.lane.name), ["docs", "docs"])
+        XCTAssertEqual(Set(rows.map(\.selection)).count, 2)
+    }
+
     /// The person's own copy is kept over a scratch one that says the same.
     func test_scratchWorktrees_comeLast() throws {
         for (tree, repos) in [("scratch", "a/b"), ("other", "a/c"), ("mine", "a/b")] {

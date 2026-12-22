@@ -92,10 +92,12 @@ struct FactoriesSidebarTab: View {
             .tag(FactoryStore.Selection(factory: factory.id))
             .contextMenu { WheelhousePathMenuItems(path: factory.path) }
         if !collapsed.contains(factory.id) {
-            ForEach(factory.lanes) { lane in
-                FactoryLaneRow(lane: lane)
+            // Identified by what selecting it selects: two factories can have
+            // lanes of the same name, and the list must not take them for one.
+            ForEach(factory.laneRows, id: \.selection) { row in
+                FactoryLaneRow(lane: row.lane)
                     .opacity(factory.isScratch ? 0.55 : 1)
-                    .tag(FactoryStore.Selection(factory: factory.id, lane: lane.name))
+                    .tag(row.selection)
                     .contextMenu { WheelhousePathMenuItems(path: factory.path) }
             }
         }
