@@ -18,6 +18,9 @@ struct Factory: Equatable, Sendable, Identifiable {
     /// The branch of the worktree it was found in, when the repository's own
     /// checkout doesn't have it.
     var branch: String?
+    /// Whether that worktree is kept outside the repository's own worktree
+    /// folder, as an agent's scratch copy is.
+    var isScratch = false
     var lanes: [FactoryLane] = []
     /// Files that are there but could not be read.
     var problems: [FactoryProblem] = []

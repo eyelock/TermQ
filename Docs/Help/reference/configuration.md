@@ -64,7 +64,7 @@ The [YNH](https://github.com/eyelock/ynh) toolchain: whether it was found and it
 
 The [ynf](https://github.com/eyelock/ynf) factory tool: whether it was found, its version and its path.
 
-**Show Factories sidebar tab** adds a tab listing the factories in your repositories. TermQ looks for one at the top of each repository you've added and in each folder under `factories/`, reading the files in your checkout as they are. It looks in the repository's other worktrees too, and shows the branch beside a factory that only a worktree has.
+**Show Factories sidebar tab** adds a tab listing the factories in your repositories. TermQ looks for one at the top of each repository you've added and in each folder under `factories/`, reading the files in your checkout as they are. It looks in the repository's other worktrees too, and shows the branch beside a factory that only a worktree has. Those from worktrees outside the repository's worktree folder (`.worktrees` unless you chose another), such as an agent's scratch copies, are listed last and dimmed.
 
 Each factory shows what its harness is for, the vendors it runs, where its tickets come from and the repositories it works on. Its lanes are listed below it, each with its search and whether it is on; click the lane count to hide them. A warning triangle means something is worth a look: a file TermQ can't read, a lane that passes a key without naming a vendor, or two lanes that are on with the same search.
 

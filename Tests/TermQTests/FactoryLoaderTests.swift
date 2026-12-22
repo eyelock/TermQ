@@ -307,12 +307,28 @@ final class FactoryLoaderTests: XCTestCase {
         XCTAssertEqual(found.map(\.name), ["main", "main"])
     }
 
+    /// The person's own copy is kept over a scratch one that says the same.
+    func test_scratchWorktrees_comeLast() throws {
+        for (tree, repos) in [("scratch", "a/b"), ("other", "a/c"), ("mine", "a/b")] {
+            try write("repos: [\(repos)]", to: "\(tree)/.agents/factory/factory.yaml")
+        }
+        let found = FactoryLoader.discover(
+            repoPath: repo.appendingPathComponent("main").path,
+            worktrees: ["scratch", "other", "mine"].map {
+                .init(path: repo.appendingPathComponent($0).path, branch: $0, isScratch: $0 != "mine")
+            })
+        XCTAssertEqual(found.map(\.branch), ["mine", "other"])
+        XCTAssertEqual(found.map(\.isScratch), [false, true])
+    }
+
     /// A worktree added as a repository is listed there, not under its main
     /// checkout as well.
     @MainActor
     func test_store_readsWorktrees_unlessAddedThemselves() async throws {
         let main = repo.appendingPathComponent("main").path
         let tree = repo.appendingPathComponent("tree").path
+        let own = repo.appendingPathComponent("main/.worktrees/own").path
+        let agent = repo.appendingPathComponent("main/.agent/worktrees/one").path
         for arguments in [
             ["init", "-q", main],
             [
@@ -320,6 +336,8 @@ final class FactoryLoaderTests: XCTestCase {
                 "commit", "-q", "--allow-empty", "-m", "x",
             ],
             ["-C", main, "worktree", "add", "-q", "-b", "feat/x", tree],
+            ["-C", main, "worktree", "add", "-q", "-b", "agent", agent],
+            ["-C", main, "worktree", "add", "-q", "-b", "own", own],
         ] {
             let git = Process()
             git.executableURL = URL(fileURLWithPath: "/usr/bin/git")
@@ -334,6 +352,18 @@ final class FactoryLoaderTests: XCTestCase {
         await store.refresh(repositories: [.init(name: "Main", path: main)])
         XCTAssertEqual(store.groups.map(\.repository.name), ["Main"])
         XCTAssertEqual(store.groups.first?.factories.map(\.branch), ["feat/x"])
+        XCTAssertEqual(store.groups.first?.factories.map(\.isScratch), [true])
+        await store.refresh(repositories: [.init(name: "Main", path: main, worktreeFolder: repo.path)])
+        XCTAssertEqual(store.groups.first?.factories.map(\.isScratch), [false], "in its worktree folder")
+
+        for copy in ["main/.worktrees/own", "main/.agent/worktrees/one"] {
+            try write("version: 1", to: "\(copy)/factories/b/.agents/factory/lanes.yaml")
+        }
+        await store.refresh(repositories: [.init(name: "Main", path: main)])
+        XCTAssertEqual(
+            store.groups.first?.factories.map(\.branch), ["own", "feat/x"], "own copy kept over the agent's")
+        XCTAssertEqual(store.groups.first?.factories.map(\.isScratch), [false, true])
+        for copy in [own, agent] { try FileManager.default.removeItem(atPath: copy + "/factories") }
 
         await store.refresh(repositories: [.init(name: "Main", path: main), .init(name: "Tree", path: tree)])
         XCTAssertEqual(store.groups.map(\.repository.name), ["Tree"])

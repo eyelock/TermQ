@@ -27,16 +27,17 @@ enum FactoryLoader {
 
     /// The factories in a repository's checkout, then those only its worktrees
     /// have, marked with their branch. One the checkout has too isn't repeated,
-    /// nor is one that says the same in several worktrees.
+    /// nor is one that says the same in several worktrees. Scratch copies are last.
     static func discover(repoPath: String, worktrees: [Worktree]) -> [Factory] {
         let own = discover(repoPath: repoPath)
         let known = Set(own.map(\.relativePath))
         var added: [Factory] = []
-        for worktree in worktrees {
+        for worktree in worktrees.filter({ !$0.isScratch }) + worktrees.filter(\.isScratch) {
             for var factory in discover(repoPath: worktree.path) where !known.contains(factory.relativePath) {
                 guard !added.contains(where: { $0.saysTheSame(as: factory) }) else { continue }
                 if factory.relativePath == "." { factory.name = URL(fileURLWithPath: repoPath).lastPathComponent }
                 factory.branch = worktree.branch
+                factory.isScratch = worktree.isScratch
                 added.append(factory)
             }
         }
@@ -47,6 +48,8 @@ enum FactoryLoader {
         let path: String
         /// Its branch, or the commit when it is on none.
         let branch: String
+        /// Whether it is outside the repository's own worktree folder.
+        var isScratch = false
     }
 
     /// The factory kept in `folder`, or nil when there is none.
