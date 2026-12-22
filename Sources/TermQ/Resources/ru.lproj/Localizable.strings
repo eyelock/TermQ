@@ -350,10 +350,6 @@
 "settings.section.agents" = "Агенты";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -363,6 +359,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "Активные сеансы:";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -772,7 +769,6 @@
 "settings.ynh.resolved.paths" = "Разрешённые пути";
 "settings.ynh.redetect" = "Определить повторно";
 "settings.ynh.init.required" = "Не инициализирован";
-"settings.ynh.ready" = "Готов";
 "settings.ynh.path.label" = "Путь:";
 "settings.ynh.ynd.path.label" = "Путь ynd:";
 "settings.ynh.status.label" = "Статус:";
@@ -1035,6 +1031,12 @@
 "settings.ynh.capabilities.label" = "Возможности:";
 "settings.ynh.capabilities.unknown" = "неизвестно";
 "settings.ynh.docs.link.label" = "Документация YNH →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "Фабрики";
+"settings.ynf.section" = "Инструментарий YNF";
+"settings.ynf.description" = "Запускает ИИ-агентов для ваших тикетов";
+"settings.ynf.docs.link.label" = "Документация YNF →";
 "settings.ynh.outdated.badge" = "Требуется обновление";
 
 // MARK: - Sidebar (added sync)

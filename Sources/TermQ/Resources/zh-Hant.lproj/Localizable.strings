@@ -350,10 +350,6 @@
 "settings.section.agents" = "代理程式";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -363,6 +359,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "使用中的工作階段：";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -772,7 +769,6 @@
 "settings.ynh.resolved.paths" = "已解析路徑";
 "settings.ynh.redetect" = "重新偵測";
 "settings.ynh.init.required" = "未初始化";
-"settings.ynh.ready" = "就緒";
 "settings.ynh.path.label" = "路徑：";
 "settings.ynh.ynd.path.label" = "ynd 路徑：";
 "settings.ynh.status.label" = "狀態：";
@@ -1035,6 +1031,12 @@
 "settings.ynh.capabilities.label" = "功能：";
 "settings.ynh.capabilities.unknown" = "未知";
 "settings.ynh.docs.link.label" = "YNH 說明文件 →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "工廠";
+"settings.ynf.section" = "YNF 工具鏈";
+"settings.ynf.description" = "針對您的工單執行 AI 代理程式";
+"settings.ynf.docs.link.label" = "YNF 說明文件 →";
 "settings.ynh.outdated.badge" = "需要升級";
 
 // MARK: - Sidebar (added sync)

@@ -399,10 +399,6 @@
 "settings.section.agents" = "Agents";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -412,6 +408,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "Active sessions:";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -1003,7 +1000,6 @@
 "settings.ynh.resolved.paths" = "Resolved Paths";
 "settings.ynh.redetect" = "Re-detect";
 "settings.ynh.init.required" = "Not initialised";
-"settings.ynh.ready" = "Ready";
 "settings.ynh.outdated.badge" = "Upgrade required";
 "settings.ynh.capabilities.label" = "Capabilities:";
 "settings.ynh.capabilities.unknown" = "unknown";
@@ -1015,6 +1011,12 @@
 "settings.ynh.advanced" = "Advanced";
 "settings.ynh.version.label" = "Version:";
 "settings.ynh.docs.link.label" = "YNH Documentation →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "Factories";
+"settings.ynf.section" = "YNF Factory Toolchain";
+"settings.ynf.description" = "Runs AI agents on your tickets";
+"settings.ynf.docs.link.label" = "YNF Documentation →";
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "Marketplaces";

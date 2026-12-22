@@ -351,10 +351,6 @@
 "settings.section.agents" = "Agentit";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -364,6 +360,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "Aktiiviset istunnot:";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -762,7 +759,6 @@
 "settings.ynh.resolved.paths" = "Ratkaistut polut";
 "settings.ynh.redetect" = "Tunnista uudelleen";
 "settings.ynh.init.required" = "Ei alustettu";
-"settings.ynh.ready" = "Valmis";
 "settings.ynh.path.label" = "Polku:";
 "settings.ynh.ynd.path.label" = "ynd-polku:";
 "settings.ynh.status.label" = "Tila:";
@@ -1041,6 +1037,12 @@
 "settings.ynh.capabilities.label" = "Ominaisuudet:";
 "settings.ynh.capabilities.unknown" = "tuntematon";
 "settings.ynh.docs.link.label" = "YNH-dokumentaatio →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "Tehtaat";
+"settings.ynf.section" = "YNF-työkaluketju";
+"settings.ynf.description" = "Suorittaa tekoälyagentteja tiketeilläsi";
+"settings.ynf.docs.link.label" = "YNF-dokumentaatio →";
 "settings.ynh.outdated.badge" = "Päivitys vaaditaan";
 
 // MARK: - Sidebar (added sync)

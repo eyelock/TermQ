@@ -351,10 +351,6 @@
 "settings.section.agents" = "Ejen";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -364,6 +360,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "Sesi aktif:";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -761,7 +758,6 @@
 "settings.ynh.resolved.paths" = "Laluan yang diselesaikan";
 "settings.ynh.redetect" = "Kesan semula";
 "settings.ynh.init.required" = "Belum dimulakan";
-"settings.ynh.ready" = "Sedia";
 "settings.ynh.path.label" = "Laluan:";
 "settings.ynh.ynd.path.label" = "Laluan ynd:";
 "settings.ynh.status.label" = "Status:";
@@ -1040,6 +1036,12 @@
 "settings.ynh.capabilities.label" = "Keupayaan:";
 "settings.ynh.capabilities.unknown" = "tidak diketahui";
 "settings.ynh.docs.link.label" = "Dokumentasi YNH →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "Kilang";
+"settings.ynf.section" = "Rantaian Alat YNF";
+"settings.ynf.description" = "Menjalankan ejen AI pada tiket anda";
+"settings.ynf.docs.link.label" = "Dokumentasi YNF →";
 "settings.ynh.outdated.badge" = "Naik taraf diperlukan";
 
 // MARK: - Sidebar (added sync)

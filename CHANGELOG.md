@@ -5,6 +5,16 @@ All notable changes to TermQ will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Settings → Factories** shows whether ynf, the factory tool, is installed, with its version and path.
+
+### Changed
+
+- **Settings → Integrations** no longer repeats the status of `gh`, stacked PRs and ynh. Each is in the section it belongs to: Git & Stacks and Harnesses. The number of active tmux sessions moves to the tmux group.
+
 ## [1.0.0] - 2026-12-22
 
 ### Highlights

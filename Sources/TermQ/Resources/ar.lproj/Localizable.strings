@@ -351,10 +351,6 @@
 "settings.section.agents" = "الوكلاء";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -364,6 +360,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "الجلسات النشطة:";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -772,7 +769,6 @@
 "settings.ynh.resolved.paths" = "المسارات المحلولة";
 "settings.ynh.redetect" = "إعادة الاكتشاف";
 "settings.ynh.init.required" = "غير مُهيَّأ";
-"settings.ynh.ready" = "جاهز";
 "settings.ynh.path.label" = "المسار:";
 "settings.ynh.ynd.path.label" = "مسار ynd:";
 "settings.ynh.status.label" = "الحالة:";
@@ -1035,6 +1031,12 @@
 "settings.ynh.capabilities.label" = "القدرات:";
 "settings.ynh.capabilities.unknown" = "غير معروف";
 "settings.ynh.docs.link.label" = "توثيق YNH →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "المصانع";
+"settings.ynf.section" = "سلسلة أدوات YNF";
+"settings.ynf.description" = "يشغّل وكلاء الذكاء الاصطناعي على تذاكرك";
+"settings.ynf.docs.link.label" = "توثيق YNF →";
 "settings.ynh.outdated.badge" = "مطلوب تحديث";
 
 // MARK: - Sidebar (added sync)

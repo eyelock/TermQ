@@ -351,10 +351,6 @@
 "settings.section.agents" = "Πράκτορες";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -364,6 +360,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "Ενεργές συνεδρίες:";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -772,7 +769,6 @@
 "settings.ynh.resolved.paths" = "Επιλυμένες διαδρομές";
 "settings.ynh.redetect" = "Εκ νέου εντοπισμός";
 "settings.ynh.init.required" = "Μη αρχικοποιημένο";
-"settings.ynh.ready" = "Έτοιμο";
 "settings.ynh.path.label" = "Διαδρομή:";
 "settings.ynh.ynd.path.label" = "Διαδρομή ynd:";
 "settings.ynh.status.label" = "Κατάσταση:";
@@ -1035,6 +1031,12 @@
 "settings.ynh.capabilities.label" = "Δυνατότητες:";
 "settings.ynh.capabilities.unknown" = "άγνωστο";
 "settings.ynh.docs.link.label" = "Τεκμηρίωση YNH →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "Εργοστάσια";
+"settings.ynf.section" = "Αλυσίδα εργαλείων YNF";
+"settings.ynf.description" = "Εκτελεί πράκτορες AI στα αιτήματά σας";
+"settings.ynf.docs.link.label" = "Τεκμηρίωση YNF →";
 "settings.ynh.outdated.badge" = "Απαιτείται αναβάθμιση";
 
 // MARK: - Sidebar (added sync)

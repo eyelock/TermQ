@@ -352,10 +352,6 @@
 "settings.section.agents" = "Tác nhân";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -365,6 +361,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "Phiên đang hoạt động:";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -763,7 +760,6 @@
 "settings.ynh.resolved.paths" = "Đường dẫn đã phân giải";
 "settings.ynh.redetect" = "Phát hiện lại";
 "settings.ynh.init.required" = "Chưa khởi tạo";
-"settings.ynh.ready" = "Sẵn sàng";
 "settings.ynh.path.label" = "Đường dẫn:";
 "settings.ynh.ynd.path.label" = "Đường dẫn ynd:";
 "settings.ynh.status.label" = "Trạng thái:";
@@ -1042,6 +1038,12 @@
 "settings.ynh.capabilities.label" = "Khả năng:";
 "settings.ynh.capabilities.unknown" = "không xác định";
 "settings.ynh.docs.link.label" = "Tài liệu YNH →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "Nhà máy";
+"settings.ynf.section" = "Chuỗi công cụ YNF";
+"settings.ynf.description" = "Chạy tác nhân AI trên các ticket của bạn";
+"settings.ynf.docs.link.label" = "Tài liệu YNF →";
 "settings.ynh.outdated.badge" = "Yêu cầu nâng cấp";
 
 // MARK: - Sidebar (added sync)

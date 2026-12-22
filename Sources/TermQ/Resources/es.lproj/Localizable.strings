@@ -351,10 +351,6 @@
 "settings.section.agents" = "Agentes";
 
 // Settings - Status section
-"settings.section.status" = "Status";
-"settings.status.ready" = "Ready";
-"settings.status.enabled" = "Enabled";
-"settings.status.disabled" = "Disabled";
 "settings.not.installed" = "Not Installed";
 
 // Settings - tmux section
@@ -364,6 +360,7 @@
 "settings.tmux.enabled.help" = "Use tmux for persistent terminal sessions that survive app restarts";
 "settings.tmux.version" = "Version:";
 "settings.tmux.path" = "Path:";
+"settings.tmux.active.sessions" = "Sesiones activas:";
 "settings.tmux.info" = "When enabled, terminal sessions persist when TermQ closes. Sessions can be recovered on restart.";
 "settings.tmux.not.installed.description" = "tmux enables persistent terminal sessions that survive app restarts, and split panes within a single terminal.";
 "settings.tmux.install.hint" = "Install using Homebrew:";
@@ -772,7 +769,6 @@
 "settings.ynh.resolved.paths" = "Rutas resueltas";
 "settings.ynh.redetect" = "Volver a detectar";
 "settings.ynh.init.required" = "No inicializado";
-"settings.ynh.ready" = "Listo";
 "settings.ynh.path.label" = "Ruta:";
 "settings.ynh.ynd.path.label" = "Ruta de ynd:";
 "settings.ynh.status.label" = "Estado:";
@@ -1035,6 +1031,12 @@
 "settings.ynh.capabilities.label" = "Capacidades:";
 "settings.ynh.capabilities.unknown" = "desconocido";
 "settings.ynh.docs.link.label" = "Documentación de YNH →";
+
+/* Settings - Factories */
+"settings.tab.factories" = "Fábricas";
+"settings.ynf.section" = "Cadena de herramientas YNF";
+"settings.ynf.description" = "Ejecuta agentes de IA en tus tickets";
+"settings.ynf.docs.link.label" = "Documentación de YNF →";
 "settings.ynh.outdated.badge" = "Actualización requerida";
 
 // MARK: - Sidebar (added sync)

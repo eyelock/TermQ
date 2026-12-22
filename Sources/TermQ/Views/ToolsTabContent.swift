@@ -26,6 +26,7 @@ struct ToolsTabContent: View {
     @ObservedObject private var boardViewModel = BoardViewModel.shared
     @ObservedObject private var tmuxManager = TmuxManager.shared
     @ObservedObject private var ynhDetector = YNHDetector.shared
+    @ObservedObject var ynfDetector = YNFDetector.shared
     @ObservedObject private var ghProbe = GhCliProbe.shared
     @ObservedObject var stackService = StackService.shared
 
@@ -44,77 +45,13 @@ struct ToolsTabContent: View {
     var parts: Set<Part> = Set(Part.allCases)
 
     var body: some View {
-        if parts.contains(.status) { statusSection }
         if parts.contains(.mcp) { mcpSection }
         if parts.contains(.cli) { cliSection }
         if parts.contains(.tmux) { tmuxSection }
         if parts.contains(.gh) { ghSection }
         if parts.contains(.stackProviders) { stackProvidersSection }
         if parts.contains(.ynh) { ynhSection }
-    }
-}
-
-// MARK: - Status Section
-
-extension ToolsTabContent {
-    @ViewBuilder
-    var statusSection: some View {
-        Section {
-            StatusIndicator(
-                icon: "server.rack",
-                label: Strings.Settings.mcpTitle,
-                status: isMCPInstalled ? .installed : .inactive,
-                message: isMCPInstalled ? Strings.Settings.cliInstalled : Strings.Settings.notInstalled
-            )
-
-            StatusIndicator(
-                icon: "terminal",
-                label: Strings.Settings.cliTitle,
-                status: isCLIInstalled ? .installed : .inactive,
-                message: isCLIInstalled ? Strings.Settings.cliInstalled : Strings.Settings.notInstalled
-            )
-
-            StatusIndicator(
-                icon: "rectangle.split.3x3",
-                label: "tmux",
-                status: tmuxManager.isAvailable
-                    ? (settings.tmuxEnabled ? .ready : .disabled) : .inactive,
-                message: {
-                    if !tmuxManager.isAvailable {
-                        return Strings.Settings.notInstalled
-                    }
-                    if settings.tmuxEnabled {
-                        return "\(tmuxManager.version ?? "") · \(activeTmuxSessionCount) active"
-                    }
-                    return Strings.Settings.statusDisabled
-                }()
-            )
-
-            StatusIndicator(
-                icon: "arrow.triangle.branch",
-                label: Strings.Settings.GhCli.title,
-                status: ghStatusIndicator,
-                message: ghStatusMessage
-            )
-
-            StatusIndicator(
-                icon: "square.stack.3d.up",
-                // Feature-level, not tool-level: the summary row says whether stacking
-                // works at all, and either backend can be the one making it work.
-                label: Strings.Settings.Stacking.section,
-                status: stackingStatusIndicator,
-                message: stackingStatusMessage
-            )
-
-            StatusIndicator(
-                icon: "puzzlepiece.extension",
-                label: "ynh",
-                status: ynhStatusIndicator,
-                message: ynhStatusMessage
-            )
-        } header: {
-            Text(Strings.Settings.sectionStatus)
-        }
+        if parts.contains(.ynf) { ynfSection }
     }
 }
 
@@ -142,6 +79,8 @@ extension ToolsTabContent {
 
                     if installedMCPLocation != nil {
                         installedBadge
+                    } else {
+                        notInstalledBadge
                     }
                 }
 
@@ -274,6 +213,8 @@ extension ToolsTabContent {
 
                     if installedLocation != nil {
                         installedBadge
+                    } else {
+                        notInstalledBadge
                     }
                 }
 
@@ -420,6 +361,16 @@ extension ToolsTabContent {
                 .font(.caption)
             }
 
+            if settings.tmuxEnabled {
+                HStack {
+                    Text(Strings.Settings.tmuxActiveSessions)
+                        .foregroundColor(.secondary)
+                    Text(verbatim: "\(activeTmuxSessionCount)")
+                        .font(.system(.body, design: .monospaced))
+                }
+                .font(.caption)
+            }
+
             HStack {
                 Image(systemName: "info.circle")
                     .foregroundColor(.blue)
@@ -472,28 +423,6 @@ extension ToolsTabContent {
 // MARK: - GitHub CLI (gh) Section
 
 extension ToolsTabContent {
-    var ghStatusIndicator: StatusIndicatorState {
-        switch ghProbe.status {
-        case .missing: return .inactive
-        case .unauthenticated, .authCheckFailed: return .disabled
-        case .ready: return .ready
-        }
-    }
-
-    var ghStatusMessage: String {
-        switch ghProbe.status {
-        case .missing:
-            return Strings.Settings.notInstalled
-        case .unauthenticated:
-            return Strings.Settings.GhCli.statusUnauthenticated
-        case .authCheckFailed:
-            return Strings.Settings.GhCli.statusAuthCheckFailed
-        case .ready(_, let login):
-            let version = ghProbe.version.map { "\($0) · " } ?? ""
-            return "\(version)\(Strings.Settings.GhCli.statusSignedInAs(login))"
-        }
-    }
-
     @ViewBuilder
     var ghSection: some View {
         Section {
@@ -653,24 +582,6 @@ extension ToolsTabContent {
 // MARK: - YNH Section
 
 extension ToolsTabContent {
-    var ynhStatusIndicator: StatusIndicatorState {
-        switch ynhDetector.status {
-        case .missing: return .inactive
-        case .binaryOnly: return .disabled
-        case .outdated: return .disabled
-        case .ready: return .installed
-        }
-    }
-
-    var ynhStatusMessage: String {
-        switch ynhDetector.status {
-        case .missing: return Strings.Settings.notInstalled
-        case .binaryOnly: return Strings.Settings.Ynh.initRequired
-        case .outdated: return Strings.Settings.Ynh.outdatedBadge
-        case .ready: return Strings.Settings.Ynh.ready
-        }
-    }
-
     @ViewBuilder
     var ynhSection: some View {
         Section {

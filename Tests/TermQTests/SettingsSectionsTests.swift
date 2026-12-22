@@ -24,8 +24,8 @@ final class SettingsSectionsTests: XCTestCase {
         XCTAssertEqual(
             SettingsView.SettingsTab.allCases,
             [
-                .general, .terminal, .environment, .gitAndStacks, .integrations, .harnesses, .wheelhouses,
-                .marketplaces, .dataAndSecurity,
+                .general, .terminal, .environment, .gitAndStacks, .integrations, .harnesses, .factories,
+                .wheelhouses, .marketplaces, .dataAndSecurity,
             ])
     }
 
@@ -41,6 +41,7 @@ final class SettingsSectionsTests: XCTestCase {
         XCTAssertTrue(SettingsView.SettingsTab.gitAndStacks.generalParts.contains(.git))
         XCTAssertTrue(SettingsView.SettingsTab.gitAndStacks.toolsParts.contains(.gh))
         XCTAssertEqual(SettingsView.SettingsTab.harnesses.toolsParts, [.ynh])
+        XCTAssertEqual(SettingsView.SettingsTab.factories.toolsParts, [.ynf])
     }
 
     func testOwnViewSectionsTakeNoSharedGroups() {
