@@ -216,6 +216,10 @@ export function activate(context: vscode.ExtensionContext): void {
   // "Open in VS Code" on a card in TermQ. Any web page can send such a link, so
   // it only selects the card and offers what to do next.
   const showCard = async (uri: vscode.Uri) => {
+    if (uri.path === '/walkthrough') {
+      await vscode.commands.executeCommand('termq.getStarted');
+      return;
+    }
     const id = new URLSearchParams(uri.query).get('id')?.toLowerCase();
     refresh();
     const card = provider.liveCards().find((candidate) => candidate.id.toLowerCase() === id);

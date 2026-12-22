@@ -1707,6 +1707,18 @@
 "actions.choose.clone.folder %@" = "Valitse kansio, johon %@ kloonataan. Se lisätään TermQ:hun.";
 "actions.pr.not.found %lld" = "Pull request #%lld ei ole auki tässä repositoriossa.";
 "actions.folder.not.repository %@ %@" = "%@ ei ole kohteen %@ klooni, joten sitä ei lisätty. Valitse toinen kansio.";
+"vscode.section" = "VS Code -laajennus";
+"vscode.explanation" = "Taulusi VS Codessa: avaa kortin pääte tai harness ja tarkastele sen muutoksia poistumatta editorista.";
+"vscode.not.installed" = "Ei asennettu";
+"vscode.installed %@" = "Versio %@ asennettu";
+"vscode.update.available %@" = "Versio %@ asennettu, päivitys saatavilla";
+"vscode.install" = "Asenna";
+"vscode.update" = "Päivitä";
+"vscode.walkthrough" = "Näytä esittely";
+"vscode.not.now" = "Ei nyt";
+"vscode.offer.title" = "Päivitetäänkö VS Code -laajennus?";
+"vscode.offer.message" = "Tässä TermQ-versiossa on uudempi laajennus kuin VS Codessa. Lataa avoimet VS Code -ikkunat sen jälkeen uudelleen.";
+"vscode.failed" = "VS Code ei voinut asentaa laajennusta.";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "Päätteet";

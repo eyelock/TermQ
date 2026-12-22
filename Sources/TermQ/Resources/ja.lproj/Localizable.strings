@@ -1701,6 +1701,18 @@
 "actions.choose.clone.folder %@" = "%@ をクローンするフォルダを選択してください。TermQ に追加されます。";
 "actions.pr.not.found %lld" = "プルリクエスト #%lld はそのリポジトリでオープンになっていません。";
 "actions.folder.not.repository %@ %@" = "%@ は %@ のクローンではないため、追加しませんでした。別のフォルダを選択してください。";
+"vscode.section" = "VS Code 拡張機能";
+"vscode.explanation" = "VS Code の中でボードを利用できます。エディタを離れずに、カードのターミナルや harness を開き、変更内容を確認できます。";
+"vscode.not.installed" = "未インストール";
+"vscode.installed %@" = "バージョン %@ がインストール済み";
+"vscode.update.available %@" = "バージョン %@ がインストール済み、アップデートがあります";
+"vscode.install" = "インストール";
+"vscode.update" = "アップデート";
+"vscode.walkthrough" = "ウォークスルーを表示";
+"vscode.not.now" = "今はしない";
+"vscode.offer.title" = "VS Code 拡張機能をアップデートしますか？";
+"vscode.offer.message" = "このバージョンの TermQ には、VS Code にあるものより新しい拡張機能が含まれています。アップデート後、開いている VS Code ウインドウを再読み込みしてください。";
+"vscode.failed" = "VS Code は拡張機能をインストールできませんでした。";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "ターミナル";

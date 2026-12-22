@@ -6,6 +6,15 @@ enum VSCodeLink {
         URL(string: "vscode://eyelock.termq-vscode/card?id=\(id.uuidString)")
     }
 
+    static var walkthroughURL: URL? {
+        URL(string: "vscode://eyelock.termq-vscode/walkthrough")
+    }
+
+    static func openWalkthrough() {
+        guard let url = walkthroughURL else { return }
+        NSWorkspace.shared.open(url)
+    }
+
     /// Whether any installed app handles `vscode://`.
     static var isAvailable: Bool {
         guard let url = URL(string: "vscode://") else { return false }

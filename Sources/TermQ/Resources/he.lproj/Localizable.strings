@@ -1707,6 +1707,18 @@
 "actions.choose.clone.folder %@" = "בחר את התיקייה שאליה ישוכפל %@. הוא יתווסף ל־TermQ.";
 "actions.pr.not.found %lld" = "ה־pull request ‏#%lld אינו פתוח במאגר הזה.";
 "actions.folder.not.repository %@ %@" = "%@ אינו שכפול של %@, ולכן לא נוסף. בחר תיקייה אחרת.";
+"vscode.section" = "הרחבת VS Code";
+"vscode.explanation" = "הלוח שלך בתוך VS Code: פתיחת המסוף או ה-harness של כרטיס וצפייה בשינויים שלו, בלי לצאת מהעורך.";
+"vscode.not.installed" = "לא מותקנת";
+"vscode.installed %@" = "גרסה %@ מותקנת";
+"vscode.update.available %@" = "גרסה %@ מותקנת, קיים עדכון";
+"vscode.install" = "התקן";
+"vscode.update" = "עדכן";
+"vscode.walkthrough" = "הצג סיור מודרך";
+"vscode.not.now" = "לא עכשיו";
+"vscode.offer.title" = "לעדכן את הרחבת VS Code?";
+"vscode.offer.message" = "גרסה זו של TermQ כוללת הרחבה חדשה יותר מזו שב-VS Code. לאחר מכן יש לטעון מחדש את חלונות VS Code הפתוחים.";
+"vscode.failed" = "VS Code לא הצליח להתקין את ההרחבה.";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "טרמינלים";
