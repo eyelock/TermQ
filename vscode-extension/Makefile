@@ -9,7 +9,7 @@ CODE ?= code
 
 SOURCES := $(wildcard src/*.ts walkthrough/*.md resources/*) package.json tsconfig.json README.md
 
-.PHONY: build test vsix install uninstall clean help
+.PHONY: build test vsix install uninstall demo-board clean help
 
 help:
 	@echo "  build      Compile the extension"
@@ -17,6 +17,7 @@ help:
 	@echo "  vsix       Package to $(VSIX)"
 	@echo "  install    Package and install into VS Code (your everyday one)"
 	@echo "  uninstall  Remove it from VS Code"
+	@echo "  demo-board An invented board in dist/demo, for screenshots"
 	@echo "  clean      Remove build output"
 
 node_modules: package-lock.json
@@ -45,6 +46,9 @@ install: $(VSIX)
 
 uninstall:
 	$(CODE) --uninstall-extension $(EXTENSION)
+
+demo-board:
+	node scripts/demo-board.js
 
 clean:
 	rm -rf out dist
