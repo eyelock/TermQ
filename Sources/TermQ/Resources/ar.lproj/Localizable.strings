@@ -843,7 +843,6 @@
 "harnesses.add.registry.toolbar.help" = "إضافة سجل YNH";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "الأسواق";
 "settings.tab.git.and.stacks" = "Git والتكديس";
 "settings.tab.integrations" = "التكاملات";
 "settings.marketplaces.section.list" = "الأسواق المُهيَّأة";
@@ -861,9 +860,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "الأسواق";
-"marketplace.add.help" = "إضافة سوق";
 "marketplace.empty" = "لا توجد أسواق بعد";
-"marketplace.add.button" = "إضافة سوق";
 "marketplace.row.refresh.help" = "تحديث السوق";
 "marketplace.row.refresh" = "تحديث";
 "marketplace.row.remove" = "إزالة";
@@ -1161,7 +1158,6 @@
 "harnesses.include.add.button" = "إضافة تضمين…";
 "harnesses.include.add.edit.existing" = "تعديل";
 "harnesses.include.add.search.placeholder" = "البحث في الإضافات…";
-"harnesses.include.add.no.marketplaces" = "لا توجد أسواق مُهيّأة. استخدم تبويب الأسواق لإضافة واحد.";
 "harnesses.include.add.no.matches" = "لا توجد إضافات مطابقة.";
 "harnesses.include.add.giturl.label" = "رابط URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1702,3 +1698,34 @@
 "actions.choose.clone.folder %@" = "اختر المجلد الذي سيُستنسخ فيه %@. ستتم إضافته إلى TermQ.";
 "actions.pr.not.found %lld" = "الـ PR رقم %lld ليس مفتوحًا في هذا المستودع.";
 "actions.folder.not.repository %@ %@" = "%@ ليس نسخة من %@، لذا لم تتم إضافته. اختر مجلدًا آخر.";
+
+// MARK: - Factories
+"factories.empty" = "لم يُعثر على مصانع";
+"factories.empty.hint" = "يبحث TermQ في أعلى كل مستودع أضفته وفي مجلد factories بداخله.";
+"factories.refresh.help" = "البحث عن المصانع مجددًا";
+"factories.works.on" = "يعمل على";
+"factories.lanes" = "المسارات";
+"factories.lanes.none" = "لا توجد مسارات في هذا المصنع.";
+"factories.lane.on" = "مفعّل";
+"factories.lane.off" = "متوقف";
+"factories.lane.tickets" = "التذاكر";
+"factories.lane.every %@" = "يُفحص كل %@";
+"factories.lane.vendor.unset" = "غير محدد في هذا المسار";
+"factories.lane.model" = "النموذج";
+"factories.lane.runs.in" = "يعمل في";
+"factories.lane.environment" = "متغيرات البيئة";
+"factories.lane.network" = "الوصول إلى الشبكة";
+"factories.lane.network.model.only" = "واجهة API الخاصة بالنموذج فقط";
+"factories.lane.attempts" = "المحاولات";
+"factories.lane.open.proposals" = "حد طلبات السحب المفتوحة";
+"factories.lane.budgets" = "الميزانية";
+"factories.lane.pull.requests" = "تُفتح طلبات السحب كـ";
+"factories.lane.pull.requests.ready" = "جاهز للمراجعة";
+"factories.lane.paths.allowed" = "يمكنه تغيير";
+"factories.lane.paths.protected" = "لا يمكنه تغيير";
+"factories.lane.outcomes" = "عند انتهاء التشغيل";
+"factories.lane.labels" = "تسميات التذاكر";
+"factories.unreadable %@" = "يتعذر على TermQ قراءة %@";
+"settings.factories.enable.tab" = "إظهار تبويب المصانع في الشريط الجانبي";
+"settings.factories.enable.tab.help" = "يضيف تبويب المصانع الذي يسرد المصانع في مستودعاتك ومساراتها";
+"marketplace.browse.help" = "تصفح الأسواق";

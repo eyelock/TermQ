@@ -27,6 +27,7 @@ struct ToolsTabContent: View {
     @ObservedObject private var tmuxManager = TmuxManager.shared
     @ObservedObject private var ynhDetector = YNHDetector.shared
     @ObservedObject var ynfDetector = YNFDetector.shared
+    @AppStorage("feature.factoryTab") var factoryTabEnabled = false
     @ObservedObject private var ghProbe = GhCliProbe.shared
     @ObservedObject var stackService = StackService.shared
 

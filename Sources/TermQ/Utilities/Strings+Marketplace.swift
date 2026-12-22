@@ -6,7 +6,7 @@ import SwiftUI
 extension Strings {
     enum Marketplace {
         static var title: String { localized("marketplace.title") }
-        static var addHelp: String { localized("marketplace.add.help") }
+        static var browseHelp: String { localized("marketplace.browse.help") }
         static var groupDefault: String { localized("marketplace.group.default") }
         static func groupGitHub(_ org: String) -> String { localized("marketplace.group.github %@", org) }
         static var groupLocal: String { localized("marketplace.group.local") }
@@ -17,7 +17,6 @@ extension Strings {
         static var rowLocal: String { localized("marketplace.row.local") }
         static var rowReveal: String { localized("marketplace.row.reveal") }
         static var empty: String { localized("marketplace.empty") }
-        static var addButton: String { localized("marketplace.add.button") }
         static var rowRefreshHelp: String { localized("marketplace.row.refresh.help") }
         static var rowRefresh: String { localized("marketplace.row.refresh") }
         static var rowRemove: String { localized("marketplace.row.remove") }
@@ -129,7 +128,6 @@ extension Strings {
 extension Strings.Settings {
     enum Marketplaces {
         static var sectionMarketplaces: String { localized("settings.marketplaces.section.list") }
-        static var noMarketplaces: String { localized("settings.marketplaces.empty") }
         static var addMarketplace: String { localized("settings.marketplaces.add") }
         static var neverFetched: String { localized("settings.marketplaces.never.fetched") }
         static var removeConfirmTitle: String { localized("settings.marketplaces.remove.confirm.title") }

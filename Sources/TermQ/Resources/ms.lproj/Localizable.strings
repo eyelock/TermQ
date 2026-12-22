@@ -848,7 +848,6 @@
 "harnesses.add.registry.toolbar.help" = "Tambah registry YNH";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "Pasaran";
 "settings.tab.git.and.stacks" = "Git & Penindanan";
 "settings.tab.integrations" = "Integrasi";
 "settings.marketplaces.section.list" = "Pasaran yang dikonfigurasi";
@@ -866,9 +865,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "Pasaran";
-"marketplace.add.help" = "Tambah pasaran";
 "marketplace.empty" = "Tiada pasaran lagi";
-"marketplace.add.button" = "Tambah pasaran";
 "marketplace.row.refresh.help" = "Muat semula pasaran";
 "marketplace.row.refresh" = "Muat semula";
 "marketplace.row.remove" = "Buang";
@@ -1166,7 +1163,6 @@
 "harnesses.include.add.button" = "Tambah Sertaan…";
 "harnesses.include.add.edit.existing" = "Edit";
 "harnesses.include.add.search.placeholder" = "Cari pemalam…";
-"harnesses.include.add.no.marketplaces" = "Tiada marketplace dikonfigurasi. Gunakan tab Marketplace untuk menambah satu.";
 "harnesses.include.add.no.matches" = "Tiada pemalam yang sepadan.";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1707,3 +1703,34 @@
 "actions.choose.clone.folder %@" = "Pilih folder untuk mengklon %@. Ia akan ditambah ke TermQ.";
 "actions.pr.not.found %lld" = "Pull request #%lld tidak dibuka dalam repositori itu.";
 "actions.folder.not.repository %@ %@" = "%@ bukan klon %@, jadi ia tidak ditambah. Pilih folder lain.";
+
+// MARK: - Factories
+"factories.empty" = "Tiada kilang ditemui";
+"factories.empty.hint" = "TermQ mencari di aras teratas setiap repositori yang anda tambah dan dalam folder factories.";
+"factories.refresh.help" = "Cari kilang semula";
+"factories.works.on" = "Bekerja pada";
+"factories.lanes" = "Lorong";
+"factories.lanes.none" = "Kilang ini tiada lorong.";
+"factories.lane.on" = "Hidup";
+"factories.lane.off" = "Mati";
+"factories.lane.tickets" = "Tiket";
+"factories.lane.every %@" = "Disemak setiap %@";
+"factories.lane.vendor.unset" = "Tidak ditetapkan dalam lorong ini";
+"factories.lane.model" = "Model";
+"factories.lane.runs.in" = "Berjalan dalam";
+"factories.lane.environment" = "Pemboleh ubah persekitaran";
+"factories.lane.network" = "Akses rangkaian";
+"factories.lane.network.model.only" = "Hanya API model";
+"factories.lane.attempts" = "Percubaan";
+"factories.lane.open.proposals" = "Had pull request terbuka";
+"factories.lane.budgets" = "Belanjawan";
+"factories.lane.pull.requests" = "Pull request dibuka sebagai";
+"factories.lane.pull.requests.ready" = "Sedia untuk semakan";
+"factories.lane.paths.allowed" = "Boleh mengubah";
+"factories.lane.paths.protected" = "Tidak boleh mengubah";
+"factories.lane.outcomes" = "Apabila larian tamat";
+"factories.lane.labels" = "Label tiket";
+"factories.unreadable %@" = "TermQ tidak dapat membaca %@";
+"settings.factories.enable.tab" = "Tunjuk tab Kilang dalam bar sisi";
+"settings.factories.enable.tab.help" = "Menambah tab Kilang yang menyenaraikan kilang dalam repositori anda dan lorongnya";
+"marketplace.browse.help" = "Semak imbas pasaran";

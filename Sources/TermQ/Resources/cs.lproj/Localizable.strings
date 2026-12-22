@@ -843,7 +843,6 @@
 "harnesses.add.registry.toolbar.help" = "Přidat registr YNH";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "Tržiště";
 "settings.tab.git.and.stacks" = "Git a skládání";
 "settings.tab.integrations" = "Integrace";
 "settings.marketplaces.section.list" = "Nakonfigurovaná tržiště";
@@ -861,9 +860,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "Tržiště";
-"marketplace.add.help" = "Přidat tržiště";
 "marketplace.empty" = "Žádná tržiště zatím";
-"marketplace.add.button" = "Přidat tržiště";
 "marketplace.row.refresh.help" = "Aktualizovat tržiště";
 "marketplace.row.refresh" = "Aktualizovat";
 "marketplace.row.remove" = "Odebrat";
@@ -1161,7 +1158,6 @@
 "harnesses.include.add.button" = "Přidat zahrnutí…";
 "harnesses.include.add.edit.existing" = "Upravit";
 "harnesses.include.add.search.placeholder" = "Hledat pluginy…";
-"harnesses.include.add.no.marketplaces" = "Žádná tržiště nejsou nakonfigurována. Přidejte jedno přes záložku Tržiště.";
 "harnesses.include.add.no.matches" = "Žádný plugin neodpovídá.";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1702,3 +1698,34 @@
 "actions.choose.clone.folder %@" = "Vyberte složku, do které se má %@ naklonovat. Bude přidán do TermQ.";
 "actions.pr.not.found %lld" = "Pull request #%lld v tomto repozitáři není otevřený.";
 "actions.folder.not.repository %@ %@" = "%@ není klonem %@, proto nebyl přidán. Vyberte jinou složku.";
+
+// MARK: - Factories
+"factories.empty" = "Nenalezeny žádné továrny";
+"factories.empty.hint" = "TermQ hledá v kořeni každého přidaného repozitáře a v jeho složce factories.";
+"factories.refresh.help" = "Znovu vyhledat továrny";
+"factories.works.on" = "Pracuje na";
+"factories.lanes" = "Linky";
+"factories.lanes.none" = "Tato továrna nemá žádné linky.";
+"factories.lane.on" = "Zapnuto";
+"factories.lane.off" = "Vypnuto";
+"factories.lane.tickets" = "Tikety";
+"factories.lane.every %@" = "Kontrola každých %@";
+"factories.lane.vendor.unset" = "V této lince nenastaveno";
+"factories.lane.model" = "Model";
+"factories.lane.runs.in" = "Běží v";
+"factories.lane.environment" = "Proměnné prostředí";
+"factories.lane.network" = "Přístup k síti";
+"factories.lane.network.model.only" = "Pouze API modelu";
+"factories.lane.attempts" = "Pokusy";
+"factories.lane.open.proposals" = "Limit otevřených pull requestů";
+"factories.lane.budgets" = "Rozpočet";
+"factories.lane.pull.requests" = "Pull requesty se otevírají jako";
+"factories.lane.pull.requests.ready" = "Připraveno ke kontrole";
+"factories.lane.paths.allowed" = "Smí měnit";
+"factories.lane.paths.protected" = "Nesmí měnit";
+"factories.lane.outcomes" = "Když běh skončí";
+"factories.lane.labels" = "Štítky tiketu";
+"factories.unreadable %@" = "TermQ nemůže přečíst %@";
+"settings.factories.enable.tab" = "Zobrazit kartu Továrny v postranním panelu";
+"settings.factories.enable.tab.help" = "Přidá kartu Továrny se seznamem továren ve vašich repozitářích a jejich linek";
+"marketplace.browse.help" = "Procházet tržiště";

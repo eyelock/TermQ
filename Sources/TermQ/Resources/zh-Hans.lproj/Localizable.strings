@@ -843,7 +843,6 @@
 "harnesses.add.registry.toolbar.help" = "添加 YNH 注册表";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "市场";
 "settings.tab.git.and.stacks" = "Git 与堆叠";
 "settings.tab.integrations" = "集成";
 "settings.marketplaces.section.list" = "已配置的市场";
@@ -861,9 +860,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "市场";
-"marketplace.add.help" = "添加市场";
 "marketplace.empty" = "尚无市场";
-"marketplace.add.button" = "添加市场";
 "marketplace.row.refresh.help" = "刷新市场";
 "marketplace.row.refresh" = "刷新";
 "marketplace.row.remove" = "移除";
@@ -1163,7 +1160,6 @@
 "harnesses.include.add.button" = "添加包含…";
 "harnesses.include.add.edit.existing" = "编辑";
 "harnesses.include.add.search.placeholder" = "搜索插件…";
-"harnesses.include.add.no.marketplaces" = "未配置应用市场。请使用"应用市场"标签页添加一个。";
 "harnesses.include.add.no.matches" = "没有匹配的插件。";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1704,3 +1700,34 @@
 "actions.choose.clone.folder %@" = "选择要将 %@ 克隆到的文件夹。它会被添加到 TermQ。";
 "actions.pr.not.found %lld" = "拉取请求 #%lld 在该仓库中未处于打开状态。";
 "actions.folder.not.repository %@ %@" = "%@ 不是 %@ 的克隆，因此未添加。请选择其他文件夹。";
+
+// MARK: - Factories
+"factories.empty" = "未找到工厂";
+"factories.empty.hint" = "TermQ 会在你添加的每个仓库的顶层及其 factories 文件夹中查找。";
+"factories.refresh.help" = "重新查找工厂";
+"factories.works.on" = "处理对象";
+"factories.lanes" = "通道";
+"factories.lanes.none" = "此工厂没有通道。";
+"factories.lane.on" = "开";
+"factories.lane.off" = "关";
+"factories.lane.tickets" = "工单";
+"factories.lane.every %@" = "每 %@ 检查一次";
+"factories.lane.vendor.unset" = "此通道未设置";
+"factories.lane.model" = "模型";
+"factories.lane.runs.in" = "运行环境";
+"factories.lane.environment" = "环境变量";
+"factories.lane.network" = "网络访问";
+"factories.lane.network.model.only" = "仅模型的 API";
+"factories.lane.attempts" = "尝试次数";
+"factories.lane.open.proposals" = "打开的拉取请求上限";
+"factories.lane.budgets" = "预算";
+"factories.lane.pull.requests" = "拉取请求打开时为";
+"factories.lane.pull.requests.ready" = "可供审查";
+"factories.lane.paths.allowed" = "可以更改";
+"factories.lane.paths.protected" = "不能更改";
+"factories.lane.outcomes" = "运行结束时";
+"factories.lane.labels" = "工单标签";
+"factories.unreadable %@" = "TermQ 无法读取 %@";
+"settings.factories.enable.tab" = "显示工厂侧边栏标签页";
+"settings.factories.enable.tab.help" = "添加一个工厂标签页，列出你仓库中的工厂及其通道";
+"marketplace.browse.help" = "浏览市场";

@@ -843,7 +843,6 @@
 "harnesses.add.registry.toolbar.help" = "新增 YNH 登錄檔";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "市場";
 "settings.tab.git.and.stacks" = "Git 與堆疊";
 "settings.tab.integrations" = "整合";
 "settings.marketplaces.section.list" = "已設定的市場";
@@ -861,9 +860,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "市集";
-"marketplace.add.help" = "新增市集";
 "marketplace.empty" = "尚無市集";
-"marketplace.add.button" = "新增市集";
 "marketplace.row.refresh.help" = "重新整理市集";
 "marketplace.row.refresh" = "重新整理";
 "marketplace.row.remove" = "移除";
@@ -1161,7 +1158,6 @@
 "harnesses.include.add.button" = "新增包含…";
 "harnesses.include.add.edit.existing" = "編輯";
 "harnesses.include.add.search.placeholder" = "搜尋外掛程式…";
-"harnesses.include.add.no.marketplaces" = "未設定市集。請使用「市集」標籤頁新增一個。";
 "harnesses.include.add.no.matches" = "沒有符合的外掛程式。";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1702,3 +1698,34 @@
 "actions.choose.clone.folder %@" = "選擇要將 %@ 複製到的資料夾。它會被加入 TermQ。";
 "actions.pr.not.found %lld" = "拉取請求 #%lld 在該儲存庫中未處於開啟狀態。";
 "actions.folder.not.repository %@ %@" = "%@ 不是 %@ 的複製，因此未加入。請選擇其他資料夾。";
+
+// MARK: - Factories
+"factories.empty" = "找不到工廠";
+"factories.empty.hint" = "TermQ 會在你加入的每個儲存庫的最上層及其 factories 資料夾中尋找。";
+"factories.refresh.help" = "重新尋找工廠";
+"factories.works.on" = "處理對象";
+"factories.lanes" = "通道";
+"factories.lanes.none" = "此工廠沒有通道。";
+"factories.lane.on" = "開";
+"factories.lane.off" = "關";
+"factories.lane.tickets" = "工單";
+"factories.lane.every %@" = "每 %@ 檢查一次";
+"factories.lane.vendor.unset" = "此通道未設定";
+"factories.lane.model" = "模型";
+"factories.lane.runs.in" = "執行環境";
+"factories.lane.environment" = "環境變數";
+"factories.lane.network" = "網絡存取";
+"factories.lane.network.model.only" = "僅模型的 API";
+"factories.lane.attempts" = "嘗試次數";
+"factories.lane.open.proposals" = "開啟的拉取請求上限";
+"factories.lane.budgets" = "預算";
+"factories.lane.pull.requests" = "拉取請求開啟時為";
+"factories.lane.pull.requests.ready" = "可供審查";
+"factories.lane.paths.allowed" = "可以變更";
+"factories.lane.paths.protected" = "不能變更";
+"factories.lane.outcomes" = "執行結束時";
+"factories.lane.labels" = "工單標籤";
+"factories.unreadable %@" = "TermQ 無法讀取 %@";
+"settings.factories.enable.tab" = "顯示工廠側邊欄分頁";
+"settings.factories.enable.tab.help" = "加入一個工廠分頁，列出你儲存庫中的工廠及其通道";
+"marketplace.browse.help" = "瀏覽市集";

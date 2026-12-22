@@ -843,7 +843,6 @@
 "harnesses.add.registry.toolbar.help" = "Afegeix un registre YNH";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "Mercats";
 "settings.tab.git.and.stacks" = "Git i apilament";
 "settings.tab.integrations" = "Integracions";
 "settings.marketplaces.section.list" = "Mercats configurats";
@@ -861,9 +860,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "Mercats";
-"marketplace.add.help" = "Afegeix mercat";
 "marketplace.empty" = "Encara no hi ha mercats";
-"marketplace.add.button" = "Afegeix mercat";
 "marketplace.row.refresh.help" = "Actualitza el mercat";
 "marketplace.row.refresh" = "Actualitza";
 "marketplace.row.remove" = "Elimina";
@@ -1161,7 +1158,6 @@
 "harnesses.include.add.button" = "Afegeix inclusió…";
 "harnesses.include.add.edit.existing" = "Edita";
 "harnesses.include.add.search.placeholder" = "Cerca connectors…";
-"harnesses.include.add.no.marketplaces" = "Cap mercat configurat. Utilitza la pestanya Mercats per afegir-ne un.";
 "harnesses.include.add.no.matches" = "Cap connector coincideix.";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1702,3 +1698,34 @@
 "actions.choose.clone.folder %@" = "Tria la carpeta on clonar %@. S'afegirà a TermQ.";
 "actions.pr.not.found %lld" = "La pull request #%lld no està oberta en aquest repositori.";
 "actions.folder.not.repository %@ %@" = "%@ no és un clon de %@, així que no s'ha afegit. Tria una altra carpeta.";
+
+// MARK: - Factories
+"factories.empty" = "No s'ha trobat cap fàbrica";
+"factories.empty.hint" = "TermQ mira a l'arrel de cada repositori que has afegit i a la seva carpeta factories.";
+"factories.refresh.help" = "Torna a cercar fàbriques";
+"factories.works.on" = "Treballa en";
+"factories.lanes" = "Carrils";
+"factories.lanes.none" = "Aquesta fàbrica no té carrils.";
+"factories.lane.on" = "Actiu";
+"factories.lane.off" = "Inactiu";
+"factories.lane.tickets" = "Tiquets";
+"factories.lane.every %@" = "Es comprova cada %@";
+"factories.lane.vendor.unset" = "No definit en aquest carril";
+"factories.lane.model" = "Model";
+"factories.lane.runs.in" = "S'executa a";
+"factories.lane.environment" = "Variables d'entorn";
+"factories.lane.network" = "Accés a la xarxa";
+"factories.lane.network.model.only" = "Només l'API del model";
+"factories.lane.attempts" = "Intents";
+"factories.lane.open.proposals" = "Límit de pull requests obertes";
+"factories.lane.budgets" = "Pressupost";
+"factories.lane.pull.requests" = "Les pull requests s'obren com a";
+"factories.lane.pull.requests.ready" = "A punt per revisar";
+"factories.lane.paths.allowed" = "Pot canviar";
+"factories.lane.paths.protected" = "No pot canviar";
+"factories.lane.outcomes" = "Quan acaba una execució";
+"factories.lane.labels" = "Etiquetes del tiquet";
+"factories.unreadable %@" = "TermQ no pot llegir %@";
+"settings.factories.enable.tab" = "Mostra la pestanya Fàbriques a la barra lateral";
+"settings.factories.enable.tab.help" = "Afegeix una pestanya Fàbriques que llista les fàbriques dels teus repositoris i els seus carrils";
+"marketplace.browse.help" = "Explora els mercats";

@@ -850,7 +850,6 @@
 "harnesses.add.registry.toolbar.help" = "Додати реєстр YNH";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "Маркетплейси";
 "settings.tab.git.and.stacks" = "Git і стек";
 "settings.tab.integrations" = "Інтеграції";
 "settings.marketplaces.section.list" = "Налаштовані маркетплейси";
@@ -868,9 +867,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "Маркетплейси";
-"marketplace.add.help" = "Додати маркетплейс";
 "marketplace.empty" = "Маркетплейси ще не додані";
-"marketplace.add.button" = "Додати маркетплейс";
 "marketplace.row.refresh.help" = "Оновити маркетплейс";
 "marketplace.row.refresh" = "Оновити";
 "marketplace.row.remove" = "Видалити";
@@ -1168,7 +1165,6 @@
 "harnesses.include.add.button" = "Додати включення…";
 "harnesses.include.add.edit.existing" = "Редагувати";
 "harnesses.include.add.search.placeholder" = "Пошук плагінів…";
-"harnesses.include.add.no.marketplaces" = "Маркетплейси не налаштовані. Скористайтеся вкладкою «Маркетплейси», щоб додати один.";
 "harnesses.include.add.no.matches" = "Немає відповідних плагінів.";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1709,3 +1705,34 @@
 "actions.choose.clone.folder %@" = "Виберіть теку для клонування %@. Репозиторій буде додано до TermQ.";
 "actions.pr.not.found %lld" = "Pull request #%lld не відкритий у цьому репозиторії.";
 "actions.folder.not.repository %@ %@" = "%@ не є клоном %@, тому його не додано. Виберіть іншу теку.";
+
+// MARK: - Factories
+"factories.empty" = "Фабрик не знайдено";
+"factories.empty.hint" = "TermQ шукає в корені кожного доданого репозиторію та в його теці factories.";
+"factories.refresh.help" = "Шукати фабрики знову";
+"factories.works.on" = "Працює з";
+"factories.lanes" = "Лінії";
+"factories.lanes.none" = "Ця фабрика не має ліній.";
+"factories.lane.on" = "Увімк.";
+"factories.lane.off" = "Вимк.";
+"factories.lane.tickets" = "Тікети";
+"factories.lane.every %@" = "Перевірка кожні %@";
+"factories.lane.vendor.unset" = "Не задано в цій лінії";
+"factories.lane.model" = "Модель";
+"factories.lane.runs.in" = "Виконується в";
+"factories.lane.environment" = "Змінні середовища";
+"factories.lane.network" = "Доступ до мережі";
+"factories.lane.network.model.only" = "Лише API моделі";
+"factories.lane.attempts" = "Спроби";
+"factories.lane.open.proposals" = "Ліміт відкритих пул-реквестів";
+"factories.lane.budgets" = "Бюджет";
+"factories.lane.pull.requests" = "Пул-реквести відкриваються як";
+"factories.lane.pull.requests.ready" = "Готовий до рев’ю";
+"factories.lane.paths.allowed" = "Може змінювати";
+"factories.lane.paths.protected" = "Не може змінювати";
+"factories.lane.outcomes" = "Коли запуск завершується";
+"factories.lane.labels" = "Мітки тікета";
+"factories.unreadable %@" = "TermQ не може прочитати %@";
+"settings.factories.enable.tab" = "Показати вкладку «Фабрики» на бічній панелі";
+"settings.factories.enable.tab.help" = "Додає вкладку «Фабрики» зі списком фабрик у ваших репозиторіях та їхніх ліній";
+"marketplace.browse.help" = "Огляд маркетплейсів";

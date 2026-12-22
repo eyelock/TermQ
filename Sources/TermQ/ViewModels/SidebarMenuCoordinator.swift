@@ -2,7 +2,7 @@ import Foundation
 
 /// Coordinates the top-level Repositories / Harnesses / Marketplaces menu
 /// commands that need to drive sheet-backed flows owned by the sidebar tab
-/// views.
+/// views, or by Settings for Marketplaces.
 ///
 /// Each tab view presents its Add / Create / Install sheets from local `@State`,
 /// and only the selected tab's view is mounted at a time, so a menu command
@@ -36,6 +36,13 @@ final class SidebarMenuCoordinator: ObservableObject {
         // Ensure the sidebar is visible so the owning tab view is mounted to
         // consume the request (mirrors ContentView's @AppStorage key).
         SidebarState.shared.reveal(tab)
+        pending = request
+    }
+
+    /// Record `request` for Settings' Marketplaces section to consume. The
+    /// caller also opens the Settings window.
+    func requestInMarketplaces(_ request: Request? = nil) {
+        SettingsCoordinator.shared.openSettings(tab: .marketplaces)
         pending = request
     }
 

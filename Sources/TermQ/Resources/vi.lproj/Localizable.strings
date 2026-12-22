@@ -850,7 +850,6 @@
 "harnesses.add.registry.toolbar.help" = "Thêm sổ đăng ký YNH";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "Chợ ứng dụng";
 "settings.tab.git.and.stacks" = "Git & xếp chồng";
 "settings.tab.integrations" = "Tích hợp";
 "settings.marketplaces.section.list" = "Chợ ứng dụng đã cấu hình";
@@ -868,9 +867,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "Chợ ứng dụng";
-"marketplace.add.help" = "Thêm chợ";
 "marketplace.empty" = "Chưa có chợ nào";
-"marketplace.add.button" = "Thêm chợ";
 "marketplace.row.refresh.help" = "Làm mới chợ";
 "marketplace.row.refresh" = "Làm mới";
 "marketplace.row.remove" = "Xóa";
@@ -1169,7 +1166,6 @@
 "harnesses.include.add.button" = "Thêm mục bao gồm…";
 "harnesses.include.add.edit.existing" = "Chỉnh sửa";
 "harnesses.include.add.search.placeholder" = "Tìm kiếm plugin…";
-"harnesses.include.add.no.marketplaces" = "Chưa có marketplace nào được cấu hình. Dùng tab Marketplaces để thêm một cái.";
 "harnesses.include.add.no.matches" = "Không có plugin nào phù hợp.";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1710,3 +1706,34 @@
 "actions.choose.clone.folder %@" = "Chọn thư mục để clone %@. Kho này sẽ được thêm vào TermQ.";
 "actions.pr.not.found %lld" = "Pull request #%lld không mở trong kho đó.";
 "actions.folder.not.repository %@ %@" = "%@ không phải bản clone của %@ nên chưa được thêm. Hãy chọn thư mục khác.";
+
+// MARK: - Factories
+"factories.empty" = "Không tìm thấy nhà máy";
+"factories.empty.hint" = "TermQ tìm ở cấp cao nhất của mỗi kho lưu trữ bạn đã thêm và trong thư mục factories của kho đó.";
+"factories.refresh.help" = "Tìm lại nhà máy";
+"factories.works.on" = "Làm việc trên";
+"factories.lanes" = "Làn";
+"factories.lanes.none" = "Nhà máy này không có làn nào.";
+"factories.lane.on" = "Bật";
+"factories.lane.off" = "Tắt";
+"factories.lane.tickets" = "Phiếu";
+"factories.lane.every %@" = "Kiểm tra mỗi %@";
+"factories.lane.vendor.unset" = "Chưa đặt trong làn này";
+"factories.lane.model" = "Mô hình";
+"factories.lane.runs.in" = "Chạy trong";
+"factories.lane.environment" = "Biến môi trường";
+"factories.lane.network" = "Truy cập mạng";
+"factories.lane.network.model.only" = "Chỉ API của mô hình";
+"factories.lane.attempts" = "Số lần thử";
+"factories.lane.open.proposals" = "Giới hạn pull request đang mở";
+"factories.lane.budgets" = "Ngân sách";
+"factories.lane.pull.requests" = "Pull request được mở dưới dạng";
+"factories.lane.pull.requests.ready" = "Sẵn sàng để xem xét";
+"factories.lane.paths.allowed" = "Có thể thay đổi";
+"factories.lane.paths.protected" = "Không thể thay đổi";
+"factories.lane.outcomes" = "Khi một lượt chạy kết thúc";
+"factories.lane.labels" = "Nhãn phiếu";
+"factories.unreadable %@" = "TermQ không thể đọc %@";
+"settings.factories.enable.tab" = "Hiện tab Nhà máy trên thanh bên";
+"settings.factories.enable.tab.help" = "Thêm tab Nhà máy liệt kê các nhà máy trong kho lưu trữ của bạn và các làn của chúng";
+"marketplace.browse.help" = "Duyệt chợ ứng dụng";

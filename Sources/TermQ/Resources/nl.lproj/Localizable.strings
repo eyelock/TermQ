@@ -848,7 +848,6 @@
 "harnesses.add.registry.toolbar.help" = "Een YNH-register toevoegen";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "Marktplaatsen";
 "settings.tab.git.and.stacks" = "Git & stapelen";
 "settings.tab.integrations" = "Integraties";
 "settings.marketplaces.section.list" = "Geconfigureerde marktplaatsen";
@@ -866,9 +865,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "Marktplaatsen";
-"marketplace.add.help" = "Marktplaats toevoegen";
 "marketplace.empty" = "Nog geen marktplaatsen";
-"marketplace.add.button" = "Marktplaats toevoegen";
 "marketplace.row.refresh.help" = "Marktplaats vernieuwen";
 "marketplace.row.refresh" = "Vernieuwen";
 "marketplace.row.remove" = "Verwijderen";
@@ -1166,7 +1163,6 @@
 "harnesses.include.add.button" = "Include toevoegen…";
 "harnesses.include.add.edit.existing" = "Bewerken";
 "harnesses.include.add.search.placeholder" = "Plugins zoeken…";
-"harnesses.include.add.no.marketplaces" = "Geen marketplaces geconfigureerd. Gebruik het tabblad Marketplaces om er een toe te voegen.";
 "harnesses.include.add.no.matches" = "Geen plugins gevonden.";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1707,3 +1703,34 @@
 "actions.choose.clone.folder %@" = "Kies de map waarin %@ gekloond wordt. Deze wordt aan TermQ toegevoegd.";
 "actions.pr.not.found %lld" = "Pull request #%lld is niet open in die repository.";
 "actions.folder.not.repository %@ %@" = "%@ is geen kloon van %@ en is daarom niet toegevoegd. Kies een andere map.";
+
+// MARK: - Factories
+"factories.empty" = "Geen fabrieken gevonden";
+"factories.empty.hint" = "TermQ kijkt op het hoogste niveau van elke toegevoegde repository en in de map factories daarvan.";
+"factories.refresh.help" = "Opnieuw naar fabrieken zoeken";
+"factories.works.on" = "Werkt aan";
+"factories.lanes" = "Banen";
+"factories.lanes.none" = "Deze fabriek heeft geen banen.";
+"factories.lane.on" = "Aan";
+"factories.lane.off" = "Uit";
+"factories.lane.tickets" = "Tickets";
+"factories.lane.every %@" = "Elke %@ gecontroleerd";
+"factories.lane.vendor.unset" = "Niet ingesteld in deze baan";
+"factories.lane.model" = "Model";
+"factories.lane.runs.in" = "Draait in";
+"factories.lane.environment" = "Omgevingsvariabelen";
+"factories.lane.network" = "Netwerktoegang";
+"factories.lane.network.model.only" = "Alleen de API van het model";
+"factories.lane.attempts" = "Pogingen";
+"factories.lane.open.proposals" = "Limiet voor open pull requests";
+"factories.lane.budgets" = "Budget";
+"factories.lane.pull.requests" = "Pull requests openen als";
+"factories.lane.pull.requests.ready" = "Klaar voor review";
+"factories.lane.paths.allowed" = "Mag wijzigen";
+"factories.lane.paths.protected" = "Mag niet wijzigen";
+"factories.lane.outcomes" = "Wanneer een run eindigt";
+"factories.lane.labels" = "Ticketlabels";
+"factories.unreadable %@" = "TermQ kan %@ niet lezen";
+"settings.factories.enable.tab" = "Fabrieken-tabblad in de navigatiekolom tonen";
+"settings.factories.enable.tab.help" = "Voegt een Fabrieken-tabblad toe met de fabrieken in je repositories en hun banen";
+"marketplace.browse.help" = "Marktplaatsen bekijken";

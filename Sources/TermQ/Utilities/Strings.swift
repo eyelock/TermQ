@@ -513,7 +513,6 @@ enum Strings {
         static var title: String { localized("settings.title") }
         static var tabGeneral: String { localized("settings.tab.general") }
         static var tabDataAndSecurity: String { localized("settings.tab.data.and.security") }
-        static var tabMarketplaces: String { localized("settings.tab.marketplaces") }
 
         // Remote PR feed (shown in General → Git section)
         static var githubFeedCapLabel: String { localized("settings.github.feed.cap.label") }

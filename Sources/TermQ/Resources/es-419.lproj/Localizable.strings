@@ -843,7 +843,6 @@
 "harnesses.add.registry.toolbar.help" = "Agregar un registro YNH";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "Mercados";
 "settings.tab.git.and.stacks" = "Git y apilado";
 "settings.tab.integrations" = "Integraciones";
 "settings.marketplaces.section.list" = "Mercados configurados";
@@ -861,9 +860,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "Marketplaces";
-"marketplace.add.help" = "Agregar marketplace";
 "marketplace.empty" = "Todavía no hay marketplaces";
-"marketplace.add.button" = "Agregar marketplace";
 "marketplace.row.refresh.help" = "Actualizar marketplace";
 "marketplace.row.refresh" = "Actualizar";
 "marketplace.row.remove" = "Eliminar";
@@ -1161,7 +1158,6 @@
 "harnesses.include.add.button" = "Agregar inclusión…";
 "harnesses.include.add.edit.existing" = "Editar";
 "harnesses.include.add.search.placeholder" = "Buscar plugins…";
-"harnesses.include.add.no.marketplaces" = "No hay marketplaces configurados. Usa la pestaña Marketplaces para agregar uno.";
 "harnesses.include.add.no.matches" = "Ningún plugin coincide.";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1702,3 +1698,34 @@
 "actions.choose.clone.folder %@" = "Elige la carpeta donde clonar %@. Se agregará a TermQ.";
 "actions.pr.not.found %lld" = "La pull request #%lld no está abierta en ese repositorio.";
 "actions.folder.not.repository %@ %@" = "%@ no es un clon de %@, así que no se agregó. Elige otra carpeta.";
+
+// MARK: - Factories
+"factories.empty" = "No se encontraron fábricas";
+"factories.empty.hint" = "TermQ busca en la raíz de cada repositorio que agregaste y en su carpeta factories.";
+"factories.refresh.help" = "Volver a buscar fábricas";
+"factories.works.on" = "Trabaja en";
+"factories.lanes" = "Carriles";
+"factories.lanes.none" = "Esta fábrica no tiene carriles.";
+"factories.lane.on" = "Activo";
+"factories.lane.off" = "Inactivo";
+"factories.lane.tickets" = "Tickets";
+"factories.lane.every %@" = "Se revisa cada %@";
+"factories.lane.vendor.unset" = "Sin definir en este carril";
+"factories.lane.model" = "Modelo";
+"factories.lane.runs.in" = "Se ejecuta en";
+"factories.lane.environment" = "Variables de entorno";
+"factories.lane.network" = "Acceso a la red";
+"factories.lane.network.model.only" = "Solo la API del modelo";
+"factories.lane.attempts" = "Intentos";
+"factories.lane.open.proposals" = "Límite de pull requests abiertas";
+"factories.lane.budgets" = "Presupuesto";
+"factories.lane.pull.requests" = "Las pull requests se abren como";
+"factories.lane.pull.requests.ready" = "Lista para revisión";
+"factories.lane.paths.allowed" = "Puede cambiar";
+"factories.lane.paths.protected" = "No puede cambiar";
+"factories.lane.outcomes" = "Cuando termina una ejecución";
+"factories.lane.labels" = "Etiquetas del ticket";
+"factories.unreadable %@" = "TermQ no puede leer %@";
+"settings.factories.enable.tab" = "Mostrar pestaña Fábricas en la barra lateral";
+"settings.factories.enable.tab.help" = "Agrega una pestaña Fábricas que lista las fábricas de tus repositorios y sus carriles";
+"marketplace.browse.help" = "Explorar marketplaces";

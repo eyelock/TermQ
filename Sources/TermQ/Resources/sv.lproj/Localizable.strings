@@ -850,7 +850,6 @@
 "harnesses.add.registry.toolbar.help" = "Lägg till ett YNH-register";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "Marknadsplatser";
 "settings.tab.git.and.stacks" = "Git och stapling";
 "settings.tab.integrations" = "Integrationer";
 "settings.marketplaces.section.list" = "Konfigurerade marknadsplatser";
@@ -868,9 +867,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "Marknadsplatser";
-"marketplace.add.help" = "Lägg till marknadsplats";
 "marketplace.empty" = "Inga marknadsplatser ännu";
-"marketplace.add.button" = "Lägg till marknadsplats";
 "marketplace.row.refresh.help" = "Uppdatera marknadsplats";
 "marketplace.row.refresh" = "Uppdatera";
 "marketplace.row.remove" = "Ta bort";
@@ -1168,7 +1165,6 @@
 "harnesses.include.add.button" = "Lägg till include…";
 "harnesses.include.add.edit.existing" = "Redigera";
 "harnesses.include.add.search.placeholder" = "Sök plugins…";
-"harnesses.include.add.no.marketplaces" = "Inga marknadsplatser konfigurerade. Använd fliken Marknadsplatser för att lägga till en.";
 "harnesses.include.add.no.matches" = "Inga plugins matchar.";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1709,3 +1705,34 @@
 "actions.choose.clone.folder %@" = "Välj mappen som %@ ska klonas till. Den läggs till i TermQ.";
 "actions.pr.not.found %lld" = "Pull request #%lld är inte öppen i det repot.";
 "actions.folder.not.repository %@ %@" = "%@ är inte en klon av %@, så den lades inte till. Välj en annan mapp.";
+
+// MARK: - Factories
+"factories.empty" = "Inga fabriker hittades";
+"factories.empty.hint" = "TermQ letar högst upp i varje repositorium du har lagt till och i dess mapp factories.";
+"factories.refresh.help" = "Leta efter fabriker igen";
+"factories.works.on" = "Arbetar med";
+"factories.lanes" = "Banor";
+"factories.lanes.none" = "Den här fabriken har inga banor.";
+"factories.lane.on" = "På";
+"factories.lane.off" = "Av";
+"factories.lane.tickets" = "Ärenden";
+"factories.lane.every %@" = "Kontrolleras var %@";
+"factories.lane.vendor.unset" = "Inte angivet i den här banan";
+"factories.lane.model" = "Modell";
+"factories.lane.runs.in" = "Körs i";
+"factories.lane.environment" = "Miljövariabler";
+"factories.lane.network" = "Nätverksåtkomst";
+"factories.lane.network.model.only" = "Endast modellens API";
+"factories.lane.attempts" = "Försök";
+"factories.lane.open.proposals" = "Gräns för öppna pull requests";
+"factories.lane.budgets" = "Budget";
+"factories.lane.pull.requests" = "Pull requests öppnas som";
+"factories.lane.pull.requests.ready" = "Redo för granskning";
+"factories.lane.paths.allowed" = "Får ändra";
+"factories.lane.paths.protected" = "Får inte ändra";
+"factories.lane.outcomes" = "När en körning avslutas";
+"factories.lane.labels" = "Ärendeetiketter";
+"factories.unreadable %@" = "TermQ kan inte läsa %@";
+"settings.factories.enable.tab" = "Visa fliken Fabriker i sidofältet";
+"settings.factories.enable.tab.help" = "Lägger till en Fabriker-flik som listar fabrikerna i dina repositorier och deras banor";
+"marketplace.browse.help" = "Bläddra bland marknadsplatser";

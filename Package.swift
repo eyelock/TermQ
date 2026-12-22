@@ -44,7 +44,9 @@ let package = Package(
         // MCP Swift SDK for Model Context Protocol support
         .package(url: "https://github.com/modelcontextprotocol/swift-sdk.git", from: "0.12.0"),
         // Sparkle for auto-updates
-        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.6.0")
+        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.6.0"),
+        // Reads the factory files (factory.yaml, lanes.yaml) for the Factories tab.
+        .package(url: "https://github.com/jpsim/Yams.git", from: "6.4.0")
     ],
     targets: [
         // Core library with models (testable)
@@ -68,7 +70,8 @@ let package = Package(
                 "TermQCore",
                 "TermQShared",
                 .product(name: "SwiftTerm", package: "SwiftTerm"),
-                .product(name: "Sparkle", package: "Sparkle")
+                .product(name: "Sparkle", package: "Sparkle"),
+                .product(name: "Yams", package: "Yams")
             ],
             path: "Sources/TermQ",
             resources: [

@@ -848,7 +848,6 @@
 "harnesses.add.registry.toolbar.help" = "YNH 레지스트리 추가";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "마켓플레이스";
 "settings.tab.git.and.stacks" = "Git 및 스택";
 "settings.tab.integrations" = "통합";
 "settings.marketplaces.section.list" = "설정된 마켓플레이스";
@@ -866,9 +865,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "마켓플레이스";
-"marketplace.add.help" = "마켓플레이스 추가";
 "marketplace.empty" = "아직 마켓플레이스가 없습니다";
-"marketplace.add.button" = "마켓플레이스 추가";
 "marketplace.row.refresh.help" = "마켓플레이스 새로 고침";
 "marketplace.row.refresh" = "새로 고침";
 "marketplace.row.remove" = "제거";
@@ -1168,7 +1165,6 @@
 "harnesses.include.add.button" = "포함 추가…";
 "harnesses.include.add.edit.existing" = "편집";
 "harnesses.include.add.search.placeholder" = "플러그인 검색…";
-"harnesses.include.add.no.marketplaces" = "마켓플레이스가 설정되지 않았습니다. 마켓플레이스 탭을 사용하여 추가하세요.";
 "harnesses.include.add.no.matches" = "일치하는 플러그인이 없습니다.";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1709,3 +1705,34 @@
 "actions.choose.clone.folder %@" = "%@을(를) 복제할 폴더를 선택하세요. TermQ에 추가됩니다.";
 "actions.pr.not.found %lld" = "풀 리퀘스트 #%lld이(가) 해당 저장소에서 열려 있지 않습니다.";
 "actions.folder.not.repository %@ %@" = "%@은(는) %@의 복제본이 아니어서 추가하지 않았습니다. 다른 폴더를 선택하세요.";
+
+// MARK: - Factories
+"factories.empty" = "팩토리를 찾을 수 없음";
+"factories.empty.hint" = "TermQ는 추가한 각 저장소의 최상위와 factories 폴더를 찾아봅니다.";
+"factories.refresh.help" = "팩토리 다시 찾기";
+"factories.works.on" = "작업 대상";
+"factories.lanes" = "레인";
+"factories.lanes.none" = "이 팩토리에는 레인이 없습니다.";
+"factories.lane.on" = "켬";
+"factories.lane.off" = "끔";
+"factories.lane.tickets" = "티켓";
+"factories.lane.every %@" = "%@마다 확인";
+"factories.lane.vendor.unset" = "이 레인에 설정되지 않음";
+"factories.lane.model" = "모델";
+"factories.lane.runs.in" = "실행 위치";
+"factories.lane.environment" = "환경 변수";
+"factories.lane.network" = "네트워크 접근";
+"factories.lane.network.model.only" = "모델 API만";
+"factories.lane.attempts" = "시도 횟수";
+"factories.lane.open.proposals" = "열린 풀 리퀘스트 한도";
+"factories.lane.budgets" = "예산";
+"factories.lane.pull.requests" = "풀 리퀘스트 생성 상태";
+"factories.lane.pull.requests.ready" = "검토 준비됨";
+"factories.lane.paths.allowed" = "변경 가능";
+"factories.lane.paths.protected" = "변경 불가";
+"factories.lane.outcomes" = "실행이 끝나면";
+"factories.lane.labels" = "티켓 레이블";
+"factories.unreadable %@" = "TermQ가 %@을(를) 읽을 수 없습니다";
+"settings.factories.enable.tab" = "팩토리 사이드바 탭 보기";
+"settings.factories.enable.tab.help" = "저장소의 팩토리와 레인을 나열하는 팩토리 탭을 추가합니다";
+"marketplace.browse.help" = "마켓플레이스 둘러보기";

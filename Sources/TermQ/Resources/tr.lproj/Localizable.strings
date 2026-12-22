@@ -850,7 +850,6 @@
 "harnesses.add.registry.toolbar.help" = "YNH kayıt defteri ekle";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "Pazar Yerleri";
 "settings.tab.git.and.stacks" = "Git ve Yığınlama";
 "settings.tab.integrations" = "Entegrasyonlar";
 "settings.marketplaces.section.list" = "Yapılandırılmış pazar yerleri";
@@ -868,9 +867,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "Pazar Yerleri";
-"marketplace.add.help" = "Pazar yeri ekle";
 "marketplace.empty" = "Henüz pazar yeri yok";
-"marketplace.add.button" = "Pazar yeri ekle";
 "marketplace.row.refresh.help" = "Pazar yerini yenile";
 "marketplace.row.refresh" = "Yenile";
 "marketplace.row.remove" = "Kaldır";
@@ -1168,7 +1165,6 @@
 "harnesses.include.add.button" = "Ekleme Ekle…";
 "harnesses.include.add.edit.existing" = "Düzenle";
 "harnesses.include.add.search.placeholder" = "Eklentileri ara…";
-"harnesses.include.add.no.marketplaces" = "Yapılandırılmış pazar yok. Bir tane eklemek için Pazarlar sekmesini kullanın.";
 "harnesses.include.add.no.matches" = "Eşleşen eklenti yok.";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1709,3 +1705,34 @@
 "actions.choose.clone.folder %@" = "%@ deposunun klonlanacağı klasörü seçin. TermQ'ya eklenecek.";
 "actions.pr.not.found %lld" = "#%lld numaralı pull request o depoda açık değil.";
 "actions.folder.not.repository %@ %@" = "%@, %@ deposunun bir klonu değil; bu yüzden eklenmedi. Başka bir klasör seçin.";
+
+// MARK: - Factories
+"factories.empty" = "Fabrika bulunamadı";
+"factories.empty.hint" = "TermQ, eklediğiniz her deponun en üst düzeyine ve factories klasörüne bakar.";
+"factories.refresh.help" = "Fabrikaları yeniden ara";
+"factories.works.on" = "Üzerinde çalıştığı";
+"factories.lanes" = "Hatlar";
+"factories.lanes.none" = "Bu fabrikanın hattı yok.";
+"factories.lane.on" = "Açık";
+"factories.lane.off" = "Kapalı";
+"factories.lane.tickets" = "Biletler";
+"factories.lane.every %@" = "Her %@ denetlenir";
+"factories.lane.vendor.unset" = "Bu hatta ayarlanmamış";
+"factories.lane.model" = "Model";
+"factories.lane.runs.in" = "Çalıştığı yer";
+"factories.lane.environment" = "Ortam değişkenleri";
+"factories.lane.network" = "Ağ erişimi";
+"factories.lane.network.model.only" = "Yalnızca modelin API’si";
+"factories.lane.attempts" = "Denemeler";
+"factories.lane.open.proposals" = "Açık pull request sınırı";
+"factories.lane.budgets" = "Bütçe";
+"factories.lane.pull.requests" = "Pull request’lerin açılış durumu";
+"factories.lane.pull.requests.ready" = "İncelemeye hazır";
+"factories.lane.paths.allowed" = "Değiştirebilir";
+"factories.lane.paths.protected" = "Değiştiremez";
+"factories.lane.outcomes" = "Bir çalıştırma bittiğinde";
+"factories.lane.labels" = "Bilet etiketleri";
+"factories.unreadable %@" = "TermQ %@ dosyasını okuyamıyor";
+"settings.factories.enable.tab" = "Fabrikalar kenar çubuğu sekmesini göster";
+"settings.factories.enable.tab.help" = "Depolarınızdaki fabrikaları ve hatlarını listeleyen bir Fabrikalar sekmesi ekler";
+"marketplace.browse.help" = "Pazar yerlerine göz at";

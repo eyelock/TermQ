@@ -849,7 +849,6 @@
 "harnesses.add.registry.toolbar.help" = "Lisää YNH-rekisteri";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "Markkinapaikat";
 "settings.tab.git.and.stacks" = "Git ja pinoaminen";
 "settings.tab.integrations" = "Integraatiot";
 "settings.marketplaces.section.list" = "Määritetyt markkinapaikat";
@@ -867,9 +866,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "Markkinapaikat";
-"marketplace.add.help" = "Lisää markkinapaikka";
 "marketplace.empty" = "Ei markkinapaikkoja vielä";
-"marketplace.add.button" = "Lisää markkinapaikka";
 "marketplace.row.refresh.help" = "Päivitä markkinapaikka";
 "marketplace.row.refresh" = "Päivitä";
 "marketplace.row.remove" = "Poista";
@@ -1167,7 +1164,6 @@
 "harnesses.include.add.button" = "Lisää sisällytys…";
 "harnesses.include.add.edit.existing" = "Muokkaa";
 "harnesses.include.add.search.placeholder" = "Hae lisäosia…";
-"harnesses.include.add.no.marketplaces" = "Ei markkinapaikkoja määritetty. Lisää yksi Markkinapaikat-välilehdeltä.";
 "harnesses.include.add.no.matches" = "Ei vastaavia lisäosia.";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1708,3 +1704,34 @@
 "actions.choose.clone.folder %@" = "Valitse kansio, johon %@ kloonataan. Se lisätään TermQ:hun.";
 "actions.pr.not.found %lld" = "Pull request #%lld ei ole auki tässä repositoriossa.";
 "actions.folder.not.repository %@ %@" = "%@ ei ole kohteen %@ klooni, joten sitä ei lisätty. Valitse toinen kansio.";
+
+// MARK: - Factories
+"factories.empty" = "Tehtaita ei löytynyt";
+"factories.empty.hint" = "TermQ etsii jokaisen lisäämäsi tietovaraston juuresta ja sen factories-kansiosta.";
+"factories.refresh.help" = "Etsi tehtaita uudelleen";
+"factories.works.on" = "Työskentelee kohteessa";
+"factories.lanes" = "Linjat";
+"factories.lanes.none" = "Tällä tehtaalla ei ole linjoja.";
+"factories.lane.on" = "Päällä";
+"factories.lane.off" = "Pois";
+"factories.lane.tickets" = "Tiketit";
+"factories.lane.every %@" = "Tarkistetaan %@ välein";
+"factories.lane.vendor.unset" = "Ei asetettu tällä linjalla";
+"factories.lane.model" = "Malli";
+"factories.lane.runs.in" = "Suoritusympäristö";
+"factories.lane.environment" = "Ympäristömuuttujat";
+"factories.lane.network" = "Verkkoyhteys";
+"factories.lane.network.model.only" = "Vain mallin API";
+"factories.lane.attempts" = "Yritykset";
+"factories.lane.open.proposals" = "Avoimien pull requestien raja";
+"factories.lane.budgets" = "Budjetti";
+"factories.lane.pull.requests" = "Pull requestit avataan tilassa";
+"factories.lane.pull.requests.ready" = "Valmis katselmoitavaksi";
+"factories.lane.paths.allowed" = "Saa muuttaa";
+"factories.lane.paths.protected" = "Ei saa muuttaa";
+"factories.lane.outcomes" = "Kun ajo päättyy";
+"factories.lane.labels" = "Tiketin tunnisteet";
+"factories.unreadable %@" = "TermQ ei voi lukea tiedostoa %@";
+"settings.factories.enable.tab" = "Näytä Tehtaat-välilehti sivupalkissa";
+"settings.factories.enable.tab.help" = "Lisää Tehtaat-välilehden, jossa luetellaan tietovarastojesi tehtaat ja niiden linjat";
+"marketplace.browse.help" = "Selaa markkinapaikkoja";

@@ -841,7 +841,6 @@
 "harnesses.add.registry.toolbar.help" = "Add a YNH registry";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "Marketplaces";
 "settings.tab.git.and.stacks" = "Git & Stacks";
 "settings.tab.integrations" = "Integrations";
 "settings.marketplaces.section.list" = "Configured Marketplaces";
@@ -859,9 +858,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "Marketplaces";
-"marketplace.add.help" = "Add marketplace";
 "marketplace.empty" = "No marketplaces yet";
-"marketplace.add.button" = "Add Marketplace";
 "marketplace.row.refresh.help" = "Refresh marketplace";
 "marketplace.row.refresh" = "Refresh";
 "marketplace.row.remove" = "Remove";
@@ -1159,7 +1156,6 @@
 "harnesses.include.add.button" = "Add Include…";
 "harnesses.include.add.edit.existing" = "Edit";
 "harnesses.include.add.search.placeholder" = "Search plugins…";
-"harnesses.include.add.no.marketplaces" = "No marketplaces configured. Use the Marketplaces tab to add one.";
 "harnesses.include.add.no.matches" = "No plugins match.";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1700,3 +1696,34 @@
 "actions.choose.clone.folder %@" = "Choose the folder to clone %@ into. It will be added to TermQ.";
 "actions.pr.not.found %lld" = "Pull request #%lld isn't open in that repository.";
 "actions.folder.not.repository %@ %@" = "%@ isn't a clone of %@, so it wasn't added. Choose another folder.";
+
+// MARK: - Factories
+"factories.empty" = "No factories found";
+"factories.empty.hint" = "TermQ looks at the top of each repository you've added and in its factories folder.";
+"factories.refresh.help" = "Look for factories again";
+"factories.works.on" = "Works on";
+"factories.lanes" = "Lanes";
+"factories.lanes.none" = "This factory has no lanes.";
+"factories.lane.on" = "On";
+"factories.lane.off" = "Off";
+"factories.lane.tickets" = "Tickets";
+"factories.lane.every %@" = "Checked every %@";
+"factories.lane.vendor.unset" = "Not set in this lane";
+"factories.lane.model" = "Model";
+"factories.lane.runs.in" = "Runs in";
+"factories.lane.environment" = "Environment variables";
+"factories.lane.network" = "Network access";
+"factories.lane.network.model.only" = "Only the model's API";
+"factories.lane.attempts" = "Attempts";
+"factories.lane.open.proposals" = "Open pull request limit";
+"factories.lane.budgets" = "Budget";
+"factories.lane.pull.requests" = "Pull requests open as";
+"factories.lane.pull.requests.ready" = "Ready for review";
+"factories.lane.paths.allowed" = "Can change";
+"factories.lane.paths.protected" = "Can't change";
+"factories.lane.outcomes" = "When a run ends";
+"factories.lane.labels" = "Ticket labels";
+"factories.unreadable %@" = "TermQ can't read %@";
+"settings.factories.enable.tab" = "Show Factories sidebar tab";
+"settings.factories.enable.tab.help" = "Adds a Factories tab listing the factories in your repositories and their lanes";
+"marketplace.browse.help" = "Browse marketplaces";

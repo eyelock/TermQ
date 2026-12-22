@@ -849,7 +849,6 @@
 "harnesses.add.registry.toolbar.help" = "YNH रजिस्ट्री जोड़ें";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "मार्केटप्लेस";
 "settings.tab.git.and.stacks" = "Git और स्टैकिंग";
 "settings.tab.integrations" = "इंटीग्रेशन";
 "settings.marketplaces.section.list" = "कॉन्फ़िगर किए गए मार्केटप्लेस";
@@ -867,9 +866,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "मार्केटप्लेस";
-"marketplace.add.help" = "मार्केटप्लेस जोड़ें";
 "marketplace.empty" = "अभी कोई मार्केटप्लेस नहीं";
-"marketplace.add.button" = "मार्केटप्लेस जोड़ें";
 "marketplace.row.refresh.help" = "मार्केटप्लेस रीफ़्रेश करें";
 "marketplace.row.refresh" = "रीफ़्रेश";
 "marketplace.row.remove" = "हटाएं";
@@ -1167,7 +1164,6 @@
 "harnesses.include.add.button" = "समाविष्ट जोड़ें…";
 "harnesses.include.add.edit.existing" = "संपादित करें";
 "harnesses.include.add.search.placeholder" = "प्लगइन खोजें…";
-"harnesses.include.add.no.marketplaces" = "कोई marketplace कॉन्फ़िगर नहीं किया गया। एक जोड़ने के लिए Marketplaces टैब का उपयोग करें।";
 "harnesses.include.add.no.matches" = "कोई प्लगइन मेल नहीं खाता।";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1708,3 +1704,34 @@
 "actions.choose.clone.folder %@" = "वह फ़ोल्डर चुनें जिसमें %@ क्लोन करना है। इसे TermQ में जोड़ा जाएगा।";
 "actions.pr.not.found %lld" = "pull request #%lld उस रिपॉज़िटरी में खुला नहीं है।";
 "actions.folder.not.repository %@ %@" = "%@ %@ का क्लोन नहीं है, इसलिए इसे नहीं जोड़ा गया। कोई दूसरा फ़ोल्डर चुनें।";
+
+// MARK: - Factories
+"factories.empty" = "कोई फ़ैक्टरी नहीं मिली";
+"factories.empty.hint" = "TermQ आपकी जोड़ी गई हर रिपॉज़िटरी के शीर्ष पर और उसके factories फ़ोल्डर में देखता है।";
+"factories.refresh.help" = "फ़ैक्टरियाँ फिर से खोजें";
+"factories.works.on" = "इस पर काम करती है";
+"factories.lanes" = "लेन";
+"factories.lanes.none" = "इस फ़ैक्टरी में कोई लेन नहीं है।";
+"factories.lane.on" = "चालू";
+"factories.lane.off" = "बंद";
+"factories.lane.tickets" = "टिकट";
+"factories.lane.every %@" = "हर %@ में जाँच";
+"factories.lane.vendor.unset" = "इस लेन में सेट नहीं";
+"factories.lane.model" = "मॉडल";
+"factories.lane.runs.in" = "इसमें चलती है";
+"factories.lane.environment" = "एनवायरनमेंट वेरिएबल";
+"factories.lane.network" = "नेटवर्क एक्सेस";
+"factories.lane.network.model.only" = "केवल मॉडल का API";
+"factories.lane.attempts" = "प्रयास";
+"factories.lane.open.proposals" = "खुली पुल रिक्वेस्ट की सीमा";
+"factories.lane.budgets" = "बजट";
+"factories.lane.pull.requests" = "पुल रिक्वेस्ट इस रूप में खुलती हैं";
+"factories.lane.pull.requests.ready" = "समीक्षा के लिए तैयार";
+"factories.lane.paths.allowed" = "बदल सकती है";
+"factories.lane.paths.protected" = "नहीं बदल सकती";
+"factories.lane.outcomes" = "रन समाप्त होने पर";
+"factories.lane.labels" = "टिकट लेबल";
+"factories.unreadable %@" = "TermQ %@ नहीं पढ़ सकता";
+"settings.factories.enable.tab" = "फ़ैक्टरियाँ साइडबार टैब दिखाएँ";
+"settings.factories.enable.tab.help" = "एक फ़ैक्टरियाँ टैब जोड़ता है जो आपकी रिपॉज़िटरी की फ़ैक्टरियाँ और उनकी लेन सूचीबद्ध करता है";
+"marketplace.browse.help" = "मार्केटप्लेस ब्राउज़ करें";

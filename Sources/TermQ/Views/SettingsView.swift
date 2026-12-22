@@ -69,7 +69,7 @@ struct SettingsView: View {
             case .harnesses: return Strings.Menu.workspaceHarnesses
             case .factories: return Strings.Settings.Ynf.tabFactories
             case .wheelhouses: return Strings.Wheelhouse.title
-            case .marketplaces: return Strings.Settings.tabMarketplaces
+            case .marketplaces: return Strings.Marketplace.title
             case .dataAndSecurity: return Strings.Settings.tabDataAndSecurity
             }
         }

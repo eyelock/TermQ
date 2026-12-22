@@ -843,7 +843,6 @@
 "harnesses.add.registry.toolbar.help" = "Προσθήκη μητρώου YNH";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "Αγορές";
 "settings.tab.git.and.stacks" = "Git και στοίβα";
 "settings.tab.integrations" = "Ενσωματώσεις";
 "settings.marketplaces.section.list" = "Διαμορφωμένες αγορές";
@@ -861,9 +860,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "Αγορές";
-"marketplace.add.help" = "Προσθήκη αγοράς";
 "marketplace.empty" = "Δεν υπάρχουν ακόμη αγορές";
-"marketplace.add.button" = "Προσθήκη αγοράς";
 "marketplace.row.refresh.help" = "Ανανέωση αγοράς";
 "marketplace.row.refresh" = "Ανανέωση";
 "marketplace.row.remove" = "Αφαίρεση";
@@ -1161,7 +1158,6 @@
 "harnesses.include.add.button" = "Προσθήκη συμπερίληψης…";
 "harnesses.include.add.edit.existing" = "Επεξεργασία";
 "harnesses.include.add.search.placeholder" = "Αναζήτηση προσθέτων…";
-"harnesses.include.add.no.marketplaces" = "Δεν έχουν ρυθμιστεί marketplace. Χρησιμοποιήστε την καρτέλα Marketplace για να προσθέσετε ένα.";
 "harnesses.include.add.no.matches" = "Κανένα πρόσθετο δεν ταιριάζει.";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1702,3 +1698,34 @@
 "actions.choose.clone.folder %@" = "Επιλέξτε τον φάκελο όπου θα κλωνοποιηθεί το %@. Θα προστεθεί στο TermQ.";
 "actions.pr.not.found %lld" = "Το pull request #%lld δεν είναι ανοιχτό σε αυτό το αποθετήριο.";
 "actions.folder.not.repository %@ %@" = "Το %@ δεν είναι κλώνος του %@, οπότε δεν προστέθηκε. Επιλέξτε άλλο φάκελο.";
+
+// MARK: - Factories
+"factories.empty" = "Δεν βρέθηκαν εργοστάσια";
+"factories.empty.hint" = "Το TermQ κοιτάζει στη ρίζα κάθε αποθετηρίου που έχετε προσθέσει και στον φάκελό του factories.";
+"factories.refresh.help" = "Νέα αναζήτηση εργοστασίων";
+"factories.works.on" = "Εργάζεται σε";
+"factories.lanes" = "Λωρίδες";
+"factories.lanes.none" = "Αυτό το εργοστάσιο δεν έχει λωρίδες.";
+"factories.lane.on" = "Ενεργή";
+"factories.lane.off" = "Ανενεργή";
+"factories.lane.tickets" = "Δελτία";
+"factories.lane.every %@" = "Έλεγχος κάθε %@";
+"factories.lane.vendor.unset" = "Δεν ορίζεται σε αυτή τη λωρίδα";
+"factories.lane.model" = "Μοντέλο";
+"factories.lane.runs.in" = "Εκτελείται σε";
+"factories.lane.environment" = "Μεταβλητές περιβάλλοντος";
+"factories.lane.network" = "Πρόσβαση στο δίκτυο";
+"factories.lane.network.model.only" = "Μόνο το API του μοντέλου";
+"factories.lane.attempts" = "Προσπάθειες";
+"factories.lane.open.proposals" = "Όριο ανοιχτών pull requests";
+"factories.lane.budgets" = "Προϋπολογισμός";
+"factories.lane.pull.requests" = "Τα pull requests ανοίγουν ως";
+"factories.lane.pull.requests.ready" = "Έτοιμο για έλεγχο";
+"factories.lane.paths.allowed" = "Μπορεί να αλλάξει";
+"factories.lane.paths.protected" = "Δεν μπορεί να αλλάξει";
+"factories.lane.outcomes" = "Όταν τελειώνει μια εκτέλεση";
+"factories.lane.labels" = "Ετικέτες δελτίου";
+"factories.unreadable %@" = "Το TermQ δεν μπορεί να διαβάσει το %@";
+"settings.factories.enable.tab" = "Εμφάνιση καρτέλας Εργοστάσια στην πλαϊνή στήλη";
+"settings.factories.enable.tab.help" = "Προσθέτει μια καρτέλα Εργοστάσια με τα εργοστάσια στα αποθετήριά σας και τις λωρίδες τους";
+"marketplace.browse.help" = "Περιήγηση στις αγορές";

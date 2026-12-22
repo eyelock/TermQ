@@ -843,7 +843,6 @@
 "harnesses.add.registry.toolbar.help" = "YNH レジストリを追加";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "マーケットプレイス";
 "settings.tab.git.and.stacks" = "Git とスタック";
 "settings.tab.integrations" = "連携";
 "settings.marketplaces.section.list" = "設定済みのマーケットプレイス";
@@ -861,9 +860,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "マーケットプレイス";
-"marketplace.add.help" = "マーケットプレイスを追加";
 "marketplace.empty" = "マーケットプレイスはまだありません";
-"marketplace.add.button" = "マーケットプレイスを追加";
 "marketplace.row.refresh.help" = "マーケットプレイスを更新";
 "marketplace.row.refresh" = "更新";
 "marketplace.row.remove" = "削除";
@@ -1161,7 +1158,6 @@
 "harnesses.include.add.button" = "インクルードを追加…";
 "harnesses.include.add.edit.existing" = "編集";
 "harnesses.include.add.search.placeholder" = "プラグインを検索…";
-"harnesses.include.add.no.marketplaces" = "マーケットプレイスが設定されていません。マーケットプレイスタブから追加してください。";
 "harnesses.include.add.no.matches" = "一致するプラグインがありません。";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1702,3 +1698,34 @@
 "actions.choose.clone.folder %@" = "%@ をクローンするフォルダを選択してください。TermQ に追加されます。";
 "actions.pr.not.found %lld" = "プルリクエスト #%lld はそのリポジトリでオープンになっていません。";
 "actions.folder.not.repository %@ %@" = "%@ は %@ のクローンではないため、追加しませんでした。別のフォルダを選択してください。";
+
+// MARK: - Factories
+"factories.empty" = "ファクトリーが見つかりません";
+"factories.empty.hint" = "TermQ は、追加した各リポジトリの最上位と factories フォルダを探します。";
+"factories.refresh.help" = "ファクトリーを再検索";
+"factories.works.on" = "対象";
+"factories.lanes" = "レーン";
+"factories.lanes.none" = "このファクトリーにはレーンがありません。";
+"factories.lane.on" = "オン";
+"factories.lane.off" = "オフ";
+"factories.lane.tickets" = "チケット";
+"factories.lane.every %@" = "%@ごとに確認";
+"factories.lane.vendor.unset" = "このレーンでは未設定";
+"factories.lane.model" = "モデル";
+"factories.lane.runs.in" = "実行環境";
+"factories.lane.environment" = "環境変数";
+"factories.lane.network" = "ネットワークアクセス";
+"factories.lane.network.model.only" = "モデルの API のみ";
+"factories.lane.attempts" = "試行回数";
+"factories.lane.open.proposals" = "オープンなプルリクエストの上限";
+"factories.lane.budgets" = "予算";
+"factories.lane.pull.requests" = "プルリクエストの作成状態";
+"factories.lane.pull.requests.ready" = "レビュー可能";
+"factories.lane.paths.allowed" = "変更できるもの";
+"factories.lane.paths.protected" = "変更できないもの";
+"factories.lane.outcomes" = "実行が終わったとき";
+"factories.lane.labels" = "チケットのラベル";
+"factories.unreadable %@" = "TermQ は %@ を読み込めません";
+"settings.factories.enable.tab" = "ファクトリーサイドバータブを表示";
+"settings.factories.enable.tab.help" = "リポジトリ内のファクトリーとそのレーンを一覧表示するファクトリータブを追加します";
+"marketplace.browse.help" = "マーケットプレイスを見る";

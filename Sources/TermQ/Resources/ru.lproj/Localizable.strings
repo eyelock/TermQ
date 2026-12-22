@@ -843,7 +843,6 @@
 "harnesses.add.registry.toolbar.help" = "Добавить реестр YNH";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "Маркетплейсы";
 "settings.tab.git.and.stacks" = "Git и стек";
 "settings.tab.integrations" = "Интеграции";
 "settings.marketplaces.section.list" = "Настроенные маркетплейсы";
@@ -861,9 +860,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "Маркетплейсы";
-"marketplace.add.help" = "Добавить маркетплейс";
 "marketplace.empty" = "Маркетплейсы ещё не добавлены";
-"marketplace.add.button" = "Добавить маркетплейс";
 "marketplace.row.refresh.help" = "Обновить маркетплейс";
 "marketplace.row.refresh" = "Обновить";
 "marketplace.row.remove" = "Удалить";
@@ -1161,7 +1158,6 @@
 "harnesses.include.add.button" = "Добавить включение…";
 "harnesses.include.add.edit.existing" = "Изменить";
 "harnesses.include.add.search.placeholder" = "Поиск плагинов…";
-"harnesses.include.add.no.marketplaces" = "Магазины не настроены. Используйте вкладку «Магазины», чтобы добавить один.";
 "harnesses.include.add.no.matches" = "Нет подходящих плагинов.";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1702,3 +1698,34 @@
 "actions.choose.clone.folder %@" = "Выберите папку для клонирования %@. Репозиторий будет добавлен в TermQ.";
 "actions.pr.not.found %lld" = "Pull request #%lld не открыт в этом репозитории.";
 "actions.folder.not.repository %@ %@" = "%@ не является клоном %@, поэтому не добавлен. Выберите другую папку.";
+
+// MARK: - Factories
+"factories.empty" = "Фабрики не найдены";
+"factories.empty.hint" = "TermQ ищет в корне каждого добавленного репозитория и в его папке factories.";
+"factories.refresh.help" = "Искать фабрики снова";
+"factories.works.on" = "Работает с";
+"factories.lanes" = "Линии";
+"factories.lanes.none" = "У этой фабрики нет линий.";
+"factories.lane.on" = "Вкл.";
+"factories.lane.off" = "Выкл.";
+"factories.lane.tickets" = "Тикеты";
+"factories.lane.every %@" = "Проверка каждые %@";
+"factories.lane.vendor.unset" = "Не задано в этой линии";
+"factories.lane.model" = "Модель";
+"factories.lane.runs.in" = "Выполняется в";
+"factories.lane.environment" = "Переменные среды";
+"factories.lane.network" = "Доступ к сети";
+"factories.lane.network.model.only" = "Только API модели";
+"factories.lane.attempts" = "Попытки";
+"factories.lane.open.proposals" = "Лимит открытых пул-реквестов";
+"factories.lane.budgets" = "Бюджет";
+"factories.lane.pull.requests" = "Пул-реквесты открываются как";
+"factories.lane.pull.requests.ready" = "Готов к ревью";
+"factories.lane.paths.allowed" = "Может изменять";
+"factories.lane.paths.protected" = "Не может изменять";
+"factories.lane.outcomes" = "Когда запуск завершается";
+"factories.lane.labels" = "Метки тикета";
+"factories.unreadable %@" = "TermQ не может прочитать %@";
+"settings.factories.enable.tab" = "Показать вкладку «Фабрики» в боковой панели";
+"settings.factories.enable.tab.help" = "Добавляет вкладку «Фабрики» со списком фабрик в ваших репозиториях и их линий";
+"marketplace.browse.help" = "Обзор маркетплейсов";

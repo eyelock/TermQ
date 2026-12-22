@@ -849,7 +849,6 @@
 "harnesses.add.registry.toolbar.help" = "הוסף רישום YNH";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "שווקים";
 "settings.tab.git.and.stacks" = "Git וערימה";
 "settings.tab.integrations" = "אינטגרציות";
 "settings.marketplaces.section.list" = "שווקים מוגדרים";
@@ -867,9 +866,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "שווקים";
-"marketplace.add.help" = "הוסף שוק";
 "marketplace.empty" = "אין שווקים עדיין";
-"marketplace.add.button" = "הוסף שוק";
 "marketplace.row.refresh.help" = "רענן שוק";
 "marketplace.row.refresh" = "רענן";
 "marketplace.row.remove" = "הסר";
@@ -1167,7 +1164,6 @@
 "harnesses.include.add.button" = "הוסף הכללה…";
 "harnesses.include.add.edit.existing" = "ערוך";
 "harnesses.include.add.search.placeholder" = "חפש תוספים…";
-"harnesses.include.add.no.marketplaces" = "לא הוגדרו שווקים. השתמש בכרטיסיית שווקים כדי להוסיף אחד.";
 "harnesses.include.add.no.matches" = "לא נמצאו תוספים תואמים.";
 "harnesses.include.add.giturl.label" = "כתובת URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1708,3 +1704,34 @@
 "actions.choose.clone.folder %@" = "בחר את התיקייה שאליה ישוכפל %@. הוא יתווסף ל־TermQ.";
 "actions.pr.not.found %lld" = "ה־pull request ‏#%lld אינו פתוח במאגר הזה.";
 "actions.folder.not.repository %@ %@" = "%@ אינו שכפול של %@, ולכן לא נוסף. בחר תיקייה אחרת.";
+
+// MARK: - Factories
+"factories.empty" = "לא נמצאו מפעלים";
+"factories.empty.hint" = "TermQ מחפש בשורש של כל מאגר שהוספת ובתיקיית factories שלו.";
+"factories.refresh.help" = "חפש מפעלים שוב";
+"factories.works.on" = "עובד על";
+"factories.lanes" = "מסלולים";
+"factories.lanes.none" = "אין מסלולים במפעל הזה.";
+"factories.lane.on" = "פועל";
+"factories.lane.off" = "כבוי";
+"factories.lane.tickets" = "כרטיסים";
+"factories.lane.every %@" = "נבדק כל %@";
+"factories.lane.vendor.unset" = "לא מוגדר במסלול הזה";
+"factories.lane.model" = "מודל";
+"factories.lane.runs.in" = "רץ ב־";
+"factories.lane.environment" = "משתני סביבה";
+"factories.lane.network" = "גישה לרשת";
+"factories.lane.network.model.only" = "רק ה־API של המודל";
+"factories.lane.attempts" = "ניסיונות";
+"factories.lane.open.proposals" = "מגבלת בקשות משיכה פתוחות";
+"factories.lane.budgets" = "תקציב";
+"factories.lane.pull.requests" = "בקשות משיכה נפתחות כ־";
+"factories.lane.pull.requests.ready" = "מוכן לסקירה";
+"factories.lane.paths.allowed" = "יכול לשנות";
+"factories.lane.paths.protected" = "לא יכול לשנות";
+"factories.lane.outcomes" = "כשריצה מסתיימת";
+"factories.lane.labels" = "תוויות הכרטיס";
+"factories.unreadable %@" = "TermQ לא יכול לקרוא את %@";
+"settings.factories.enable.tab" = "הצג את לשונית מפעלים בסרגל הצד";
+"settings.factories.enable.tab.help" = "מוסיף לשונית מפעלים שמפרטת את המפעלים במאגרים שלך ואת המסלולים שלהם";
+"marketplace.browse.help" = "עיון בשווקים";

@@ -843,7 +843,6 @@
 "harnesses.add.registry.toolbar.help" = "Pridať register YNH";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "Trhoviská";
 "settings.tab.git.and.stacks" = "Git a skladanie";
 "settings.tab.integrations" = "Integrácie";
 "settings.marketplaces.section.list" = "Nakonfigurované trhoviská";
@@ -861,9 +860,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "Trhoviská";
-"marketplace.add.help" = "Pridať trhovisko";
 "marketplace.empty" = "Zatiaľ žiadne trhoviská";
-"marketplace.add.button" = "Pridať trhovisko";
 "marketplace.row.refresh.help" = "Obnoviť trhovisko";
 "marketplace.row.refresh" = "Obnoviť";
 "marketplace.row.remove" = "Odstrániť";
@@ -1161,7 +1158,6 @@
 "harnesses.include.add.button" = "Pridať zahrnutie…";
 "harnesses.include.add.edit.existing" = "Upraviť";
 "harnesses.include.add.search.placeholder" = "Hľadať pluginy…";
-"harnesses.include.add.no.marketplaces" = "Žiadne trhy nie sú nakonfigurované. Pridajte jeden cez záložku Trhy.";
 "harnesses.include.add.no.matches" = "Žiadny plugin nezodpovedá.";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1702,3 +1698,34 @@
 "actions.choose.clone.folder %@" = "Vyberte priečinok, do ktorého sa má %@ naklonovať. Pridá sa do TermQ.";
 "actions.pr.not.found %lld" = "Pull request #%lld v tomto repozitári nie je otvorený.";
 "actions.folder.not.repository %@ %@" = "%@ nie je klonom %@, preto sa nepridal. Vyberte iný priečinok.";
+
+// MARK: - Factories
+"factories.empty" = "Nenašli sa žiadne továrne";
+"factories.empty.hint" = "TermQ hľadá v koreni každého pridaného repozitára a v jeho priečinku factories.";
+"factories.refresh.help" = "Znova vyhľadať továrne";
+"factories.works.on" = "Pracuje na";
+"factories.lanes" = "Linky";
+"factories.lanes.none" = "Táto továreň nemá žiadne linky.";
+"factories.lane.on" = "Zapnuté";
+"factories.lane.off" = "Vypnuté";
+"factories.lane.tickets" = "Tikety";
+"factories.lane.every %@" = "Kontrola každých %@";
+"factories.lane.vendor.unset" = "V tejto linke nenastavené";
+"factories.lane.model" = "Model";
+"factories.lane.runs.in" = "Beží v";
+"factories.lane.environment" = "Premenné prostredia";
+"factories.lane.network" = "Prístup k sieti";
+"factories.lane.network.model.only" = "Iba API modelu";
+"factories.lane.attempts" = "Pokusy";
+"factories.lane.open.proposals" = "Limit otvorených pull requestov";
+"factories.lane.budgets" = "Rozpočet";
+"factories.lane.pull.requests" = "Pull requesty sa otvárajú ako";
+"factories.lane.pull.requests.ready" = "Pripravené na kontrolu";
+"factories.lane.paths.allowed" = "Môže meniť";
+"factories.lane.paths.protected" = "Nemôže meniť";
+"factories.lane.outcomes" = "Keď sa beh skončí";
+"factories.lane.labels" = "Štítky tiketu";
+"factories.unreadable %@" = "TermQ nemôže prečítať %@";
+"settings.factories.enable.tab" = "Zobraziť kartu Továrne v bočnom paneli";
+"settings.factories.enable.tab.help" = "Pridá kartu Továrne so zoznamom tovární vo vašich repozitároch a ich liniek";
+"marketplace.browse.help" = "Prehľadávať trhoviská";

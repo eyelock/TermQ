@@ -1,0 +1,34 @@
+import Foundation
+
+// MARK: - Factories
+
+extension Strings {
+    enum Factories {
+        static var empty: String { localized("factories.empty") }
+        static var emptyHint: String { localized("factories.empty.hint") }
+        static var refreshHelp: String { localized("factories.refresh.help") }
+        static var worksOn: String { localized("factories.works.on") }
+        static var lanes: String { localized("factories.lanes") }
+        static var noLanes: String { localized("factories.lanes.none") }
+        static var laneOn: String { localized("factories.lane.on") }
+        static var laneOff: String { localized("factories.lane.off") }
+        static var tickets: String { localized("factories.lane.tickets") }
+        static func every(_ interval: String) -> String { localized("factories.lane.every %@", interval) }
+        static var vendorUnset: String { localized("factories.lane.vendor.unset") }
+        static var model: String { localized("factories.lane.model") }
+        static var runsIn: String { localized("factories.lane.runs.in") }
+        static var environment: String { localized("factories.lane.environment") }
+        static var network: String { localized("factories.lane.network") }
+        static var networkModelOnly: String { localized("factories.lane.network.model.only") }
+        static var attempts: String { localized("factories.lane.attempts") }
+        static var openProposals: String { localized("factories.lane.open.proposals") }
+        static var budgets: String { localized("factories.lane.budgets") }
+        static var pullRequests: String { localized("factories.lane.pull.requests") }
+        static var ready: String { localized("factories.lane.pull.requests.ready") }
+        static var allowedPaths: String { localized("factories.lane.paths.allowed") }
+        static var protectedPaths: String { localized("factories.lane.paths.protected") }
+        static var outcomes: String { localized("factories.lane.outcomes") }
+        static var labels: String { localized("factories.lane.labels") }
+        static func unreadable(_ file: String) -> String { localized("factories.unreadable %@", file) }
+    }
+}

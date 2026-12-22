@@ -39,6 +39,8 @@ struct ContentView: View {
     /// the sidebar's max drag width so it can reach at least half the window.
     @State private var windowWidth: CGFloat = 640
 
+    @AppStorage("feature.factoryTab") var factoryTabEnabled = false
+    @ObservedObject var factoryStore = FactoryStore.shared
     @AppStorage("feature.wheelhouseTab") var wheelhouseTabEnabled = false
     @ObservedObject var sidebarState = SidebarState.shared
     @ObservedObject var wheelhouseStage = WheelhouseStage.shared
@@ -105,6 +107,8 @@ struct ContentView: View {
             ZStack {
                 if harnessRepo.selectedHarness != nil {
                     harnessDetailView()
+                } else if let factory = shownFactory {
+                    FactoryDetailView(factory: factory, onDismiss: { factoryStore.selectedId = nil })
                 } else if showsWheelhouseStage {
                     WheelhouseStageView(onSeatAction: seatAction)
                 } else if let selectedCard = selectedNonSeatCard {
@@ -220,6 +224,10 @@ struct ContentView: View {
                     Task { await harnessRepo.fetchDetail(for: name) }
                 }
             }
+            .modifier(
+                FactorySelectionModifier(
+                    store: factoryStore, board: viewModel, selectedTab: sidebarState.selectedTab)
+            )
             .onChange(of: harnessRepo.harnesses.count) { _, count in
                 guard count > 0 else { return }
                 Task { await updateAvailabilityService.refreshAll() }
@@ -351,9 +359,10 @@ struct ContentView: View {
                 }
 
                 ToolbarItem(placement: .navigation) {
-                    if viewModel.selectedCard != nil || harnessRepo.selectedHarness != nil {
+                    if viewModel.selectedCard != nil || harnessRepo.selectedHarness != nil || shownFactory != nil {
                         Button {
                             launchCoordinator.clearAllSelection()
+                            factoryStore.closeToBoard()
                             viewModel.deselectCard()
                         } label: {
                             Image(systemName: "rectangle.grid.2x2")
@@ -596,6 +605,7 @@ extension ContentView {
             goBack: {
                 isZoomed = false
                 isSearching = false
+                factoryStore.closeToBoard()
                 viewModel.deselectCard()
             },
             toggleFavourite: {
@@ -666,6 +676,7 @@ extension ContentView {
         case .backToBoard:
             isZoomed = false
             isSearching = false
+            factoryStore.closeToBoard()
             viewModel.deselectCard()
         case .openInTerminalApp:
             if let selectedCard = viewModel.selectedCard {

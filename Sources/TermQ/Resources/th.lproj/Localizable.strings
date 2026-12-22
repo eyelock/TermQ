@@ -850,7 +850,6 @@
 "harnesses.add.registry.toolbar.help" = "เพิ่ม YNH registry";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "มาร์เก็ตเพลส";
 "settings.tab.git.and.stacks" = "Git และการทำสแต็ก";
 "settings.tab.integrations" = "การเชื่อมต่อ";
 "settings.marketplaces.section.list" = "มาร์เก็ตเพลสที่กำหนดค่าไว้";
@@ -868,9 +867,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "มาร์เก็ตเพลส";
-"marketplace.add.help" = "เพิ่มมาร์เก็ตเพลส";
 "marketplace.empty" = "ยังไม่มีมาร์เก็ตเพลส";
-"marketplace.add.button" = "เพิ่มมาร์เก็ตเพลส";
 "marketplace.row.refresh.help" = "รีเฟรชมาร์เก็ตเพลส";
 "marketplace.row.refresh" = "รีเฟรช";
 "marketplace.row.remove" = "ลบออก";
@@ -1168,7 +1165,6 @@
 "harnesses.include.add.button" = "เพิ่มการรวมรายการ…";
 "harnesses.include.add.edit.existing" = "แก้ไข";
 "harnesses.include.add.search.placeholder" = "ค้นหาปลั๊กอิน…";
-"harnesses.include.add.no.marketplaces" = "ไม่มี marketplace ที่กำหนดค่าไว้ ใช้แท็บ Marketplaces เพื่อเพิ่ม";
 "harnesses.include.add.no.matches" = "ไม่พบปลั๊กอินที่ตรงกัน";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1709,3 +1705,34 @@
 "actions.choose.clone.folder %@" = "เลือกโฟลเดอร์ที่จะโคลน %@ ไปไว้ ระบบจะเพิ่มลงใน TermQ";
 "actions.pr.not.found %lld" = "pull request #%lld ไม่ได้เปิดอยู่ในรีโพสิทอรีนั้น";
 "actions.folder.not.repository %@ %@" = "%@ ไม่ใช่โคลนของ %@ จึงไม่ได้เพิ่ม โปรดเลือกโฟลเดอร์อื่น";
+
+// MARK: - Factories
+"factories.empty" = "ไม่พบโรงงาน";
+"factories.empty.hint" = "TermQ จะค้นหาที่ระดับบนสุดของแต่ละคลังเก็บโค้ดที่คุณเพิ่มและในโฟลเดอร์ factories";
+"factories.refresh.help" = "ค้นหาโรงงานอีกครั้ง";
+"factories.works.on" = "ทำงานกับ";
+"factories.lanes" = "เลน";
+"factories.lanes.none" = "โรงงานนี้ไม่มีเลน";
+"factories.lane.on" = "เปิด";
+"factories.lane.off" = "ปิด";
+"factories.lane.tickets" = "ทิกเก็ต";
+"factories.lane.every %@" = "ตรวจสอบทุก %@";
+"factories.lane.vendor.unset" = "ไม่ได้ตั้งค่าในเลนนี้";
+"factories.lane.model" = "โมเดล";
+"factories.lane.runs.in" = "ทำงานใน";
+"factories.lane.environment" = "ตัวแปรสภาพแวดล้อม";
+"factories.lane.network" = "การเข้าถึงเครือข่าย";
+"factories.lane.network.model.only" = "เฉพาะ API ของโมเดล";
+"factories.lane.attempts" = "จำนวนครั้งที่ลอง";
+"factories.lane.open.proposals" = "ขีดจำกัด pull request ที่เปิดอยู่";
+"factories.lane.budgets" = "งบประมาณ";
+"factories.lane.pull.requests" = "pull request เปิดเป็น";
+"factories.lane.pull.requests.ready" = "พร้อมสำหรับการรีวิว";
+"factories.lane.paths.allowed" = "เปลี่ยนได้";
+"factories.lane.paths.protected" = "เปลี่ยนไม่ได้";
+"factories.lane.outcomes" = "เมื่อการทำงานสิ้นสุด";
+"factories.lane.labels" = "ป้ายกำกับทิกเก็ต";
+"factories.unreadable %@" = "TermQ อ่าน %@ ไม่ได้";
+"settings.factories.enable.tab" = "แสดงแท็บโรงงานในแถบด้านข้าง";
+"settings.factories.enable.tab.help" = "เพิ่มแท็บโรงงานที่แสดงรายการโรงงานในคลังเก็บโค้ดของคุณและเลนของโรงงาน";
+"marketplace.browse.help" = "เรียกดูมาร์เก็ตเพลส";

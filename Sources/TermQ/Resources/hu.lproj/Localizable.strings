@@ -849,7 +849,6 @@
 "harnesses.add.registry.toolbar.help" = "YNH-beállításjegyzék hozzáadása";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "Piacterek";
 "settings.tab.git.and.stacks" = "Git és verem";
 "settings.tab.integrations" = "Integrációk";
 "settings.marketplaces.section.list" = "Beállított piacterek";
@@ -867,9 +866,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "Piacterek";
-"marketplace.add.help" = "Piactér hozzáadása";
 "marketplace.empty" = "Még nincsenek piacterek";
-"marketplace.add.button" = "Piactér hozzáadása";
 "marketplace.row.refresh.help" = "Piactér frissítése";
 "marketplace.row.refresh" = "Frissítés";
 "marketplace.row.remove" = "Eltávolítás";
@@ -1167,7 +1164,6 @@
 "harnesses.include.add.button" = "Belefoglalás hozzáadása…";
 "harnesses.include.add.edit.existing" = "Szerkesztés";
 "harnesses.include.add.search.placeholder" = "Bővítmények keresése…";
-"harnesses.include.add.no.marketplaces" = "Nincs beállított piactér. Adjon hozzá egyet a Piacterek lapfülön.";
 "harnesses.include.add.no.matches" = "Nincs egyező bővítmény.";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1708,3 +1704,34 @@
 "actions.choose.clone.folder %@" = "Válassza ki a mappát, ahová a(z) %@ klónozva lesz. Hozzáadjuk a TermQ-hoz.";
 "actions.pr.not.found %lld" = "A(z) #%lld pull request nincs nyitva abban a tárolóban.";
 "actions.folder.not.repository %@ %@" = "%@ nem a(z) %@ klónja, ezért nem lett hozzáadva. Válasszon másik mappát.";
+
+// MARK: - Factories
+"factories.empty" = "Nem található gyár";
+"factories.empty.hint" = "A TermQ minden hozzáadott tároló gyökerében és annak factories mappájában keres.";
+"factories.refresh.help" = "Gyárak újbóli keresése";
+"factories.works.on" = "Ezen dolgozik";
+"factories.lanes" = "Sávok";
+"factories.lanes.none" = "Ennek a gyárnak nincsenek sávjai.";
+"factories.lane.on" = "Be";
+"factories.lane.off" = "Ki";
+"factories.lane.tickets" = "Jegyek";
+"factories.lane.every %@" = "Ellenőrzés gyakorisága: %@";
+"factories.lane.vendor.unset" = "Nincs megadva ebben a sávban";
+"factories.lane.model" = "Modell";
+"factories.lane.runs.in" = "Futtatás helye";
+"factories.lane.environment" = "Környezeti változók";
+"factories.lane.network" = "Hálózati hozzáférés";
+"factories.lane.network.model.only" = "Csak a modell API-ja";
+"factories.lane.attempts" = "Próbálkozások";
+"factories.lane.open.proposals" = "Nyitott pull requestek korlátja";
+"factories.lane.budgets" = "Keret";
+"factories.lane.pull.requests" = "A pull requestek megnyitási állapota";
+"factories.lane.pull.requests.ready" = "Áttekintésre kész";
+"factories.lane.paths.allowed" = "Módosíthatja";
+"factories.lane.paths.protected" = "Nem módosíthatja";
+"factories.lane.outcomes" = "Amikor egy futás véget ér";
+"factories.lane.labels" = "Jegycímkék";
+"factories.unreadable %@" = "A TermQ nem tudja olvasni: %@";
+"settings.factories.enable.tab" = "Gyárak oldalsáv-lapjának megjelenítése";
+"settings.factories.enable.tab.help" = "Hozzáad egy Gyárak lapot, amely felsorolja a tárolóid gyárait és azok sávjait";
+"marketplace.browse.help" = "Piacterek böngészése";

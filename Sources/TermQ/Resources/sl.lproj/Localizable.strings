@@ -850,7 +850,6 @@
 "harnesses.add.registry.toolbar.help" = "Dodaj register YNH";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "Tržnice";
 "settings.tab.git.and.stacks" = "Git in zlaganje";
 "settings.tab.integrations" = "Integracije";
 "settings.marketplaces.section.list" = "Konfigurirane tržnice";
@@ -868,9 +867,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "Tržnice";
-"marketplace.add.help" = "Dodaj tržnico";
 "marketplace.empty" = "Zaenkrat ni tržnic";
-"marketplace.add.button" = "Dodaj tržnico";
 "marketplace.row.refresh.help" = "Osveži tržnico";
 "marketplace.row.refresh" = "Osveži";
 "marketplace.row.remove" = "Odstrani";
@@ -1168,7 +1165,6 @@
 "harnesses.include.add.button" = "Dodaj vključitev…";
 "harnesses.include.add.edit.existing" = "Uredi";
 "harnesses.include.add.search.placeholder" = "Išči vtičnike…";
-"harnesses.include.add.no.marketplaces" = "Ni konfiguriranih tržišč. Dodajte eno prek zavihka Tržišča.";
 "harnesses.include.add.no.matches" = "Ni ujemajočih vtičnikov.";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1709,3 +1705,34 @@
 "actions.choose.clone.folder %@" = "Izberite mapo, v katero se klonira %@. Dodan bo v TermQ.";
 "actions.pr.not.found %lld" = "Pull request #%lld v tem repozitoriju ni odprt.";
 "actions.folder.not.repository %@ %@" = "%@ ni klon %@, zato ni bil dodan. Izberite drugo mapo.";
+
+// MARK: - Factories
+"factories.empty" = "Ni najdenih tovarn";
+"factories.empty.hint" = "TermQ išče v korenu vsakega dodanega repozitorija in v njegovi mapi factories.";
+"factories.refresh.help" = "Znova poišči tovarne";
+"factories.works.on" = "Dela na";
+"factories.lanes" = "Linije";
+"factories.lanes.none" = "Ta tovarna nima linij.";
+"factories.lane.on" = "Vklopljeno";
+"factories.lane.off" = "Izklopljeno";
+"factories.lane.tickets" = "Zahtevki";
+"factories.lane.every %@" = "Preverjanje na %@";
+"factories.lane.vendor.unset" = "Ni nastavljeno v tej liniji";
+"factories.lane.model" = "Model";
+"factories.lane.runs.in" = "Teče v";
+"factories.lane.environment" = "Spremenljivke okolja";
+"factories.lane.network" = "Dostop do omrežja";
+"factories.lane.network.model.only" = "Samo API modela";
+"factories.lane.attempts" = "Poskusi";
+"factories.lane.open.proposals" = "Omejitev odprtih pull requestov";
+"factories.lane.budgets" = "Proračun";
+"factories.lane.pull.requests" = "Pull requesti se odprejo kot";
+"factories.lane.pull.requests.ready" = "Pripravljeno za pregled";
+"factories.lane.paths.allowed" = "Lahko spreminja";
+"factories.lane.paths.protected" = "Ne more spreminjati";
+"factories.lane.outcomes" = "Ko se zagon konča";
+"factories.lane.labels" = "Oznake zahtevka";
+"factories.unreadable %@" = "TermQ ne more prebrati %@";
+"settings.factories.enable.tab" = "Pokaži zavihek Tovarne v stranski vrstici";
+"settings.factories.enable.tab.help" = "Doda zavihek Tovarne s seznamom tovarn v vaših repozitorijih in njihovih linij";
+"marketplace.browse.help" = "Prebrskaj tržnice";

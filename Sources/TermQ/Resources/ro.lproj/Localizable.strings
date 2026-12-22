@@ -843,7 +843,6 @@
 "harnesses.add.registry.toolbar.help" = "Adăugare registru YNH";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "Piețe";
 "settings.tab.git.and.stacks" = "Git și stivuire";
 "settings.tab.integrations" = "Integrări";
 "settings.marketplaces.section.list" = "Piețe configurate";
@@ -861,9 +860,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "Piețe";
-"marketplace.add.help" = "Adaugă piață";
 "marketplace.empty" = "Nicio piață deocamdată";
-"marketplace.add.button" = "Adaugă piață";
 "marketplace.row.refresh.help" = "Reîmprospătează piața";
 "marketplace.row.refresh" = "Reîmprospătează";
 "marketplace.row.remove" = "Elimină";
@@ -1161,7 +1158,6 @@
 "harnesses.include.add.button" = "Adăugați includere…";
 "harnesses.include.add.edit.existing" = "Editează";
 "harnesses.include.add.search.placeholder" = "Căutați pluginuri…";
-"harnesses.include.add.no.marketplaces" = "Nu există piețe configurate. Utilizați fila Piețe pentru a adăuga una.";
 "harnesses.include.add.no.matches" = "Niciun plugin nu corespunde.";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1702,3 +1698,34 @@
 "actions.choose.clone.folder %@" = "Alege dosarul în care să fie clonat %@. Va fi adăugat în TermQ.";
 "actions.pr.not.found %lld" = "Pull request-ul #%lld nu este deschis în acel depozit.";
 "actions.folder.not.repository %@ %@" = "%@ nu este o clonă a %@, așa că nu a fost adăugat. Alege alt dosar.";
+
+// MARK: - Factories
+"factories.empty" = "Nu s-au găsit fabrici";
+"factories.empty.hint" = "TermQ caută la rădăcina fiecărui depozit adăugat și în folderul factories al acestuia.";
+"factories.refresh.help" = "Caută din nou fabrici";
+"factories.works.on" = "Lucrează la";
+"factories.lanes" = "Benzi";
+"factories.lanes.none" = "Această fabrică nu are benzi.";
+"factories.lane.on" = "Pornită";
+"factories.lane.off" = "Oprită";
+"factories.lane.tickets" = "Tichete";
+"factories.lane.every %@" = "Verificat la fiecare %@";
+"factories.lane.vendor.unset" = "Nesetat în această bandă";
+"factories.lane.model" = "Model";
+"factories.lane.runs.in" = "Rulează în";
+"factories.lane.environment" = "Variabile de mediu";
+"factories.lane.network" = "Acces la rețea";
+"factories.lane.network.model.only" = "Doar API-ul modelului";
+"factories.lane.attempts" = "Încercări";
+"factories.lane.open.proposals" = "Limită de pull request-uri deschise";
+"factories.lane.budgets" = "Buget";
+"factories.lane.pull.requests" = "Pull request-urile se deschid ca";
+"factories.lane.pull.requests.ready" = "Gata de revizuire";
+"factories.lane.paths.allowed" = "Poate modifica";
+"factories.lane.paths.protected" = "Nu poate modifica";
+"factories.lane.outcomes" = "Când se termină o rulare";
+"factories.lane.labels" = "Etichetele tichetului";
+"factories.unreadable %@" = "TermQ nu poate citi %@";
+"settings.factories.enable.tab" = "Afișează fila Fabrici în bara laterală";
+"settings.factories.enable.tab.help" = "Adaugă o filă Fabrici care listează fabricile din depozitele tale și benzile lor";
+"marketplace.browse.help" = "Răsfoiește piețele";

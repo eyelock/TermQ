@@ -9,10 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Settings → Factories** shows whether ynf, the factory tool, is installed, with its version and path.
+- **Factories** — a sidebar tab listing the ynf factories in your repositories, with each lane's tickets, vendor, limits and outcomes. It only reads them. Turn it on in Settings → Factories, which also shows whether ynf is installed.
 
 ### Changed
 
+- **Marketplaces** move from the sidebar into Settings → Marketplaces (previously External Sources). A button on the Harnesses tab and ⌃⌘M open them.
 - **Settings → Integrations** no longer repeats the status of `gh`, stacked PRs and ynh. Each is in the section it belongs to: Git & Stacks and Harnesses. The number of active tmux sessions moves to the tmux group.
 
 ## [1.0.0] - 2026-12-22

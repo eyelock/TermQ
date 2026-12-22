@@ -30,7 +30,8 @@ A few shortcuts act on the focused seat while the [Wheelhouses](../tutorials/whe
 |---|---|
 | **⌘B** | Back to board |
 | **⌘1**–**⌘9** | Jump to an open terminal (on the Wheelhouse stage: to a seat, left to right) |
-| **⌃⌘R** / **⌃⌘H** / **⌃⌘M** / **⌃⌘W** | Show the Repositories / Harnesses / Marketplaces / Wheelhouses sidebar tab |
+| **⌃⌘R** / **⌃⌘H** / **⌃⌘T** / **⌃⌘W** | Show the Repositories / Harnesses / Factories / Wheelhouses sidebar tab |
+| **⌃⌘M** | Open Marketplaces in Settings |
 | **⌘K** | Command palette |
 | **⌘]** | Next pinned terminal tab |
 | **⌘[** | Previous pinned terminal tab |

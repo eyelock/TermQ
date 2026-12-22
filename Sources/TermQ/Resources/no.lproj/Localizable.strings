@@ -848,7 +848,6 @@
 "harnesses.add.registry.toolbar.help" = "Legg til et YNH-register";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "Markedsplasser";
 "settings.tab.git.and.stacks" = "Git og stabling";
 "settings.tab.integrations" = "Integrasjoner";
 "settings.marketplaces.section.list" = "Konfigurerte markedsplasser";
@@ -866,9 +865,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "Markedsplasser";
-"marketplace.add.help" = "Legg til markedsplass";
 "marketplace.empty" = "Ingen markedsplasser ennå";
-"marketplace.add.button" = "Legg til markedsplass";
 "marketplace.row.refresh.help" = "Oppdater markedsplass";
 "marketplace.row.refresh" = "Oppdater";
 "marketplace.row.remove" = "Fjern";
@@ -1166,7 +1163,6 @@
 "harnesses.include.add.button" = "Legg til inkludering…";
 "harnesses.include.add.edit.existing" = "Rediger";
 "harnesses.include.add.search.placeholder" = "Søk i plugins…";
-"harnesses.include.add.no.marketplaces" = "Ingen markedsplasser konfigurert. Bruk fanen Markedsplasser for å legge til en.";
 "harnesses.include.add.no.matches" = "Ingen plugins stemmer.";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1707,3 +1703,34 @@
 "actions.choose.clone.folder %@" = "Velg mappen %@ skal klones til. Den legges til i TermQ.";
 "actions.pr.not.found %lld" = "Pull request #%lld er ikke åpen i det repositoriet.";
 "actions.folder.not.repository %@ %@" = "%@ er ikke en klon av %@, så den ble ikke lagt til. Velg en annen mappe.";
+
+// MARK: - Factories
+"factories.empty" = "Ingen fabrikker funnet";
+"factories.empty.hint" = "TermQ ser øverst i hvert repository du har lagt til, og i mappen factories.";
+"factories.refresh.help" = "Se etter fabrikker på nytt";
+"factories.works.on" = "Jobber med";
+"factories.lanes" = "Baner";
+"factories.lanes.none" = "Denne fabrikken har ingen baner.";
+"factories.lane.on" = "På";
+"factories.lane.off" = "Av";
+"factories.lane.tickets" = "Saker";
+"factories.lane.every %@" = "Sjekkes hver %@";
+"factories.lane.vendor.unset" = "Ikke angitt i denne banen";
+"factories.lane.model" = "Modell";
+"factories.lane.runs.in" = "Kjører i";
+"factories.lane.environment" = "Miljøvariabler";
+"factories.lane.network" = "Nettverkstilgang";
+"factories.lane.network.model.only" = "Bare modellens API";
+"factories.lane.attempts" = "Forsøk";
+"factories.lane.open.proposals" = "Grense for åpne pull requests";
+"factories.lane.budgets" = "Budsjett";
+"factories.lane.pull.requests" = "Pull requests åpnes som";
+"factories.lane.pull.requests.ready" = "Klar for gjennomgang";
+"factories.lane.paths.allowed" = "Kan endre";
+"factories.lane.paths.protected" = "Kan ikke endre";
+"factories.lane.outcomes" = "Når en kjøring avsluttes";
+"factories.lane.labels" = "Saksetiketter";
+"factories.unreadable %@" = "TermQ kan ikke lese %@";
+"settings.factories.enable.tab" = "Vis Fabrikker-fanen i sidefeltet";
+"settings.factories.enable.tab.help" = "Legger til en Fabrikker-fane som viser fabrikkene i repositoriene dine og banene deres";
+"marketplace.browse.help" = "Bla gjennom markedsplasser";
