@@ -41,6 +41,7 @@
 "card.unpin" = "Bỏ ghim terminal";
 "card.running" = "Terminal đang chạy";
 "card.open" = "Mở";
+"card.open.vscode" = "Mở trong VS Code";
 
 "card.edit" = "Sửa chi tiết...";
 

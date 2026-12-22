@@ -41,6 +41,7 @@
 "card.unpin" = "Nyahsemat terminal";
 "card.running" = "Terminal sedang berjalan";
 "card.open" = "Terbuka";
+"card.open.vscode" = "Buka dalam VS Code";
 
 "card.edit" = "Edit Butiran...";
 

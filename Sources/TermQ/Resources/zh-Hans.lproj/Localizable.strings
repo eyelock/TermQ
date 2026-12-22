@@ -40,6 +40,7 @@
 "card.unpin" = "取消固定终端";
 "card.running" = "终端运行中";
 "card.open" = "打开";
+"card.open.vscode" = "在 VS Code 中打开";
 
 "card.edit" = "编辑详情...";
 

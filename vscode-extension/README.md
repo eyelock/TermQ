@@ -76,6 +76,10 @@ Expand a harness card to see its focuses and profiles; clicking one launches
 with it. **Open Board** (the icon above the list) shows the columns side by side
 in an editor tab: click a card to open it, drag it to move it.
 
+**From TermQ.** **Open in VS Code** on a card in the app selects it here and
+offers to open it or add its folder. The extension has to be installed for the
+link to reach it.
+
 **New cards.** **+** on the board asks for a folder and a name, then creates the
 card in TermQ and brings it forward, where you set up the rest.
 

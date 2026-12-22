@@ -240,6 +240,13 @@ struct TerminalCardView: View {
             } label: {
                 Label(Strings.Card.open, systemImage: "macwindow")
             }
+            if VSCodeLink.isAvailable {
+                Button {
+                    VSCodeLink.open(cardId: card.id)
+                } label: {
+                    Label(Strings.Card.openInVSCode, systemImage: "chevron.left.forwardslash.chevron.right")
+                }
+            }
 
             // Launch family for a non-live card — mirrors the sidebar worktree
             // menu, keyed off whatever the card resolves back to.

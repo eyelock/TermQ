@@ -41,6 +41,7 @@
 "card.unpin" = "Frigør terminal";
 "card.running" = "Terminal kører";
 "card.open" = "Åben";
+"card.open.vscode" = "Åbn i VS Code";
 
 "card.edit" = "Rediger detaljer...";
 

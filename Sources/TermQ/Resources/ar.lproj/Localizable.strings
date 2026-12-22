@@ -41,6 +41,7 @@
 "card.unpin" = "إلغاء تثبيت الطرفية";
 "card.running" = "الطرفية تعمل";
 "card.open" = "مفتوح";
+"card.open.vscode" = "فتح في VS Code";
 
 "card.edit" = "تعديل التفاصيل...";
 

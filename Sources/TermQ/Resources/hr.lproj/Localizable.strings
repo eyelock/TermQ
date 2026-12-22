@@ -41,6 +41,7 @@
 "card.unpin" = "Otkvači terminal";
 "card.running" = "Terminal je aktivan";
 "card.open" = "Otvoreno";
+"card.open.vscode" = "Otvori u VS Codeu";
 
 "card.edit" = "Uredi detalje...";
 

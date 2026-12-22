@@ -40,6 +40,7 @@
 "card.unpin" = "ターミナルのピン留めを解除";
 "card.running" = "ターミナル実行中";
 "card.open" = "開く";
+"card.open.vscode" = "VS Codeで開く";
 
 "card.edit" = "詳細を編集...";
 

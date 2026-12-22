@@ -40,6 +40,7 @@
 "card.unpin" = "取消釘選終端機";
 "card.running" = "終端機執行中";
 "card.open" = "開啟";
+"card.open.vscode" = "在 VS Code 中打開";
 
 "card.edit" = "編輯詳細資訊...";
 

@@ -40,6 +40,7 @@
 "card.unpin" = "Eliberare terminal";
 "card.running" = "Terminalul rulează";
 "card.open" = "Deschis";
+"card.open.vscode" = "Deschide în VS Code";
 
 "card.edit" = "Editare detalii...";
 

@@ -41,6 +41,7 @@
 "card.unpin" = "Desfer fixar terminal";
 "card.running" = "Terminal en execució";
 "card.open" = "Obert";
+"card.open.vscode" = "Obre al VS Code";
 
 "card.edit" = "Editar detalls...";
 

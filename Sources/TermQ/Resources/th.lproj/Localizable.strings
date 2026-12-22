@@ -41,6 +41,7 @@
 "card.unpin" = "เลิกปักหมุดเทอร์มินัล";
 "card.running" = "เทอร์มินัลกำลังทำงาน";
 "card.open" = "เปิด";
+"card.open.vscode" = "เปิดใน VS Code";
 
 "card.edit" = "แก้ไขรายละเอียด...";
 
