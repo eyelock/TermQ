@@ -1,7 +1,7 @@
 {
   "name": "termq-vscode",
   "displayName": "TermQ",
-  "description": "View your TermQ board from inside VS Code.",
+  "description": "Your TermQ board inside VS Code.",
   "version": "0.1.0",
   "publisher": "eyelock",
   "license": "MIT",
@@ -151,6 +151,11 @@
       {
         "command": "termq.launchOption",
         "title": "Launch Option",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.getStarted",
+        "title": "Get Started",
         "category": "TermQ"
       }
     ],
@@ -316,6 +321,99 @@
       {
         "id": "termq.mcpServers",
         "label": "TermQ"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "termq.start",
+        "title": "Get started with TermQ",
+        "description": "What TermQ is, and using it from VS Code.",
+        "steps": [
+          {
+            "id": "termq.meet",
+            "title": "Meet TermQ",
+            "description": "Cards, columns and the board.\n[Open Board](command:termq.openBoard)",
+            "media": {
+              "markdown": "walkthrough/meet.md"
+            },
+            "completionEvents": [
+              "onCommand:termq.openBoard"
+            ]
+          },
+          {
+            "id": "termq.setup",
+            "title": "Get TermQ",
+            "description": "Install the app this works with.\n[Download TermQ](https://github.com/eyelock/TermQ/releases)",
+            "media": {
+              "markdown": "walkthrough/setup.md"
+            },
+            "completionEvents": [
+              "onContext:termq.hasBoard"
+            ]
+          },
+          {
+            "id": "termq.card",
+            "title": "Make your first card",
+            "description": "A card for a folder you work in.\n[New Card](command:termq.newCard)",
+            "media": {
+              "markdown": "walkthrough/card.md"
+            },
+            "completionEvents": [
+              "onCommand:termq.newCard"
+            ]
+          },
+          {
+            "id": "termq.open",
+            "title": "Open a card",
+            "description": "Its terminal, here in VS Code.\n[Go to Card](command:termq.goToCard)",
+            "media": {
+              "markdown": "walkthrough/open.md"
+            },
+            "completionEvents": [
+              "onCommand:termq.goToCard"
+            ]
+          },
+          {
+            "id": "termq.harness",
+            "title": "Work with an AI assistant",
+            "description": "Harnesses, focuses and profiles.\n[Show the board list](command:termq.board.focus)",
+            "media": {
+              "markdown": "walkthrough/harness.md"
+            },
+            "completionEvents": [
+              "onCommand:termq.launch"
+            ]
+          },
+          {
+            "id": "termq.track",
+            "title": "See what needs you",
+            "description": "Running, open and waiting.\n[Cards waiting on you](command:termq.showPending)",
+            "media": {
+              "markdown": "walkthrough/track.md"
+            },
+            "completionEvents": [
+              "onCommand:termq.showPending"
+            ]
+          },
+          {
+            "id": "termq.more",
+            "title": "Go further",
+            "description": "Worktrees, stacked branches and the tutorials.\n[Create Worktree](command:termq.createWorktree)",
+            "media": {
+              "markdown": "walkthrough/more.md"
+            },
+            "completionEvents": [
+              "onCommand:termq.createWorktree"
+            ]
+          }
+        ]
+      }
+    ],
+    "viewsWelcome": [
+      {
+        "view": "termq.board",
+        "when": "termq.noBoard",
+        "contents": "No TermQ board found. TermQ is a macOS app that keeps your terminals as cards on a board; install it and open it once.\n[Download TermQ](https://github.com/eyelock/TermQ/releases)\n[Get Started](command:termq.getStarted)\n[Refresh](command:termq.refresh)\nUsing a debug build? Set termq.profile to \"debug\"."
       }
     ]
   },

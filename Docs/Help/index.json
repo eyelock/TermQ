@@ -131,6 +131,12 @@
           "title": "Queued Actions",
           "icon": "list.bullet",
           "keywords": ["queue", "action", "batch", "autorun", "sequence", "automation"]
+        },
+        {
+          "id": "tutorials/vscode",
+          "title": "TermQ in VS Code",
+          "icon": "chevron.left.forwardslash.chevron.right",
+          "keywords": ["vscode", "vs code", "editor", "extension", "board"]
         }
       ]
     },

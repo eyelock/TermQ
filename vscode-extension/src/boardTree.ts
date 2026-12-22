@@ -177,6 +177,11 @@ export class BoardTreeProvider implements vscode.TreeDataProvider<Node> {
     return this.visibleColumns().find((column) => column.id === card.columnId);
   }
 
+  /** True until TermQ has saved a board; the view's welcome text covers it. */
+  get boardMissing(): boolean {
+    return this.result.status === 'missing';
+  }
+
   /**
    * Text for the view header. `undefined` when there is a board to show, so the
    * tree renders unobstructed.
@@ -184,7 +189,7 @@ export class BoardTreeProvider implements vscode.TreeDataProvider<Node> {
   get statusMessage(): string | undefined {
     switch (this.result.status) {
       case 'missing':
-        return `No board found at ${this.result.path}. Has TermQ been run yet? If you use a debug build, set termq.profile to "debug".`;
+        return undefined;
       case 'error':
         return this.result.message;
       case 'ok':
