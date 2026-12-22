@@ -87,10 +87,12 @@ struct FactoriesSidebarTab: View {
 
     @ViewBuilder
     private func rows(_ factory: Factory) -> some View {
-        FactoryRow(factory: factory, showsLanes: expanded(factory.id))
-            .opacity(factory.isScratch ? 0.55 : 1)
-            .tag(FactoryStore.Selection(factory: factory.id))
-            .contextMenu { WheelhousePathMenuItems(path: factory.path) }
+        FactoryRow(
+            factory: factory, showsLanes: expanded(factory.id), others: store.versions(of: factory).count - 1
+        )
+        .opacity(factory.isScratch ? 0.55 : 1)
+        .tag(FactoryStore.Selection(factory: factory.id))
+        .contextMenu { WheelhousePathMenuItems(path: factory.path) }
         if !collapsed.contains(factory.id) {
             // Identified by what selecting it selects: two factories can have
             // lanes of the same name, and the list must not take them for one.
@@ -115,6 +117,8 @@ struct FactoriesSidebarTab: View {
 struct FactoryRow: View {
     let factory: Factory
     @Binding var showsLanes: Bool
+    /// How many other branches have a different version.
+    let others: Int
 
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
@@ -149,10 +153,11 @@ struct FactoryRow: View {
                         .help(Strings.Factories.worksOn)
                 }
             }
-            if let branch = factory.branch {
+            if let branch = others > 0 ? factory.onBranch : factory.branch {
                 HStack(spacing: 3) {
                     Image(systemName: "arrow.triangle.branch").font(.system(size: 9))
                     Text(branch).font(.system(size: 10)).lineLimit(1).truncationMode(.middle)
+                    if others > 0 { Text(verbatim: "+\(others)").font(.system(size: 10)) }
                 }
                 .foregroundColor(.secondary)
                 .help(factory.path)

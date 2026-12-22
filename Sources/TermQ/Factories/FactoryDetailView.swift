@@ -82,6 +82,14 @@ struct FactoryDetailView: View {
             Text(factory.displayName).font(.title).fontWeight(.bold)
             Spacer()
             Button {
+                Task { await store.reload() }
+            } label: {
+                Image(systemName: "arrow.clockwise")
+            }
+            .help(Strings.Factories.refreshHelp)
+            .accessibilityLabel(Strings.Factories.refreshHelp)
+            .disabled(store.isLoading)
+            Button {
                 NSWorkspace.shared.selectFile(nil, inFileViewerRootedAtPath: factory.configPath)
             } label: {
                 Label(Strings.Harnesses.revealInFinder, systemImage: "folder")
@@ -101,9 +109,44 @@ struct FactoryDetailView: View {
         FactoryFields {
             FactoryField(Strings.Factories.worksOn, factory.repos.map(FactoryText.shortRepo))
             FactoryField(Strings.RemotePRs.runHarnessLabel, factory.harnessNames)
-            FactoryField(Strings.Sidebar.checkoutBranchLabel, [factory.branch])
+            branchRow
             FactoryField(Strings.Harnesses.detailPath, [factory.path], monospaced: true)
         }
+    }
+
+    /// The branch being looked at, with the others to pick from.
+    @ViewBuilder
+    private var branchRow: some View {
+        let versions = store.versions(of: factory)
+        if versions.count < 2 {
+            FactoryField(Strings.Sidebar.checkoutBranchLabel, [factory.onBranch])
+        } else {
+            GridRow {
+                Text(Strings.Sidebar.checkoutBranchLabel)
+                    .foregroundColor(.secondary)
+                    .frame(width: 170, alignment: .trailing)
+                Picker(
+                    Strings.Sidebar.checkoutBranchLabel,
+                    selection: Binding(
+                        get: { factory.id },
+                        set: { id in versions.first { $0.id == id }.map(store.show) })
+                ) {
+                    ForEach(versions) { version in
+                        Text(verbatim: branchTitle(version)).tag(version.id)
+                    }
+                }
+                .labelsHidden()
+                .fixedSize()
+            }
+        }
+    }
+
+    private func branchTitle(_ version: Factory) -> String {
+        var notes: [String] = []
+        if store.isRunByYnf(version) { notes.append(Strings.Factories.ynfRunsThis) }
+        if version.isScratch { notes.append(Strings.Factories.scratchCopy) }
+        let branch = version.onBranch ?? version.path
+        return notes.isEmpty ? branch : "\(branch) (\(notes.joined(separator: ", ")))"
     }
 
     private func problemView(_ problem: FactoryProblem) -> some View {
