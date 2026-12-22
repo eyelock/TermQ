@@ -38,6 +38,11 @@ extension Strings {
         static var remove: String { localized("factories.edit.remove") }
         static var editNotices: String { localized("factories.edit.notices") }
         static var editInFile: String { localized("factories.edit.inFile") }
+        /// The plain name of a lane setting, by the key `lanes.yaml` gives it.
+        static func fieldName(_ key: String) -> String {
+            // The same setting, wherever the lane keeps it.
+            localized("factories.field.\(key == "run.executor" ? "executor" : key)")
+        }
         static var ynfRunsThis: String { localized("factories.branch.ynf") }
         static var scratchCopy: String { localized("factories.branch.scratch") }
         static var runNow: String { localized("factories.run.now") }
