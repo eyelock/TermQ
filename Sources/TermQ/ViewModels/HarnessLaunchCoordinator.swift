@@ -622,6 +622,16 @@ final class HarnessLaunchCoordinator {
         harnessRepo.selectedHarnessId = nil
     }
 
+    /// Closes an open harness without bringing its terminal back, and returns
+    /// that terminal for whoever takes its place.
+    func closeHarnessForFactory() -> UUID? {
+        guard harnessRepo.selectedHarnessId != nil else { return nil }
+        let card = cardBeforeHarness?.id
+        seatDetailContext = nil
+        clearAllSelection()
+        return card
+    }
+
     /// Called when the repo's `selectedHarnessId` transitions from nil to
     /// a value — captures the previously-selected card so dismiss can
     /// restore it.

@@ -228,7 +228,8 @@ struct ContentView: View {
             }
             .modifier(
                 FactorySelectionModifier(
-                    store: factoryStore, board: viewModel, selectedTab: sidebarState.selectedTab)
+                    store: factoryStore, board: viewModel, selectedTab: sidebarState.selectedTab,
+                    closeHarness: launchCoordinator.closeHarnessForFactory)
             )
             .onChange(of: harnessRepo.harnesses.count) { _, count in
                 guard count > 0 else { return }

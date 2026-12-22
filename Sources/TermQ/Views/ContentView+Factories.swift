@@ -11,20 +11,27 @@ extension ContentView {
     }
 }
 
-/// Keeps a factory's details and the terminals from being open at once: opening
-/// a factory sets the terminal aside, and closing it brings the terminal back.
+/// Keeps a factory's details, a harness's and the terminals from being open at
+/// once: opening a factory sets the terminal aside, and closing it brings the
+/// terminal back. Leaving the tab closes it too, until the tab is shown again.
 struct FactorySelectionModifier: ViewModifier {
     @ObservedObject var store: FactoryStore
     @ObservedObject var board: BoardViewModel
     let selectedTab: SidebarTab
+    /// Closes an open harness, and returns the terminal it had set aside.
+    let closeHarness: () -> UUID?
 
     func body(content: Content) -> some View {
         content
-            .onChange(of: store.selection) { _, selected in
+            .onChange(of: store.selection) { old, selected in
                 if selected != nil {
-                    guard let card = board.selectedCard else { return }
-                    store.cardBeforeFactory = card.id
-                    board.deselectCard()
+                    let beforeHarness = closeHarness()
+                    if let card = board.selectedCard {
+                        store.cardBeforeFactory = card.id
+                        board.deselectCard()
+                    } else if old == nil {
+                        store.cardBeforeFactory = beforeHarness
+                    }
                 } else {
                     if board.selectedCard == nil, let id = store.cardBeforeFactory,
                         let card = board.allTerminals.first(where: { $0.id == id && $0.deletedAt == nil })
@@ -34,11 +41,16 @@ struct FactorySelectionModifier: ViewModifier {
                     store.cardBeforeFactory = nil
                 }
             }
-            .onChange(of: board.selectedCard?.id) { _, card in
-                if card != nil { store.selection = nil }
+            .onChange(of: board.selectedCard?.id) {
+                // The live value: opening a factory may just have closed it.
+                if board.selectedCard != nil { store.selection = nil }
             }
-            .onChange(of: selectedTab) { _, tab in
-                if tab != .factories { store.selection = nil }
+            .onChange(of: selectedTab) { old, tab in
+                if tab == .factories {
+                    Task { await store.tabShown() }
+                } else if old == .factories {
+                    store.tabLeft()
+                }
             }
     }
 }
