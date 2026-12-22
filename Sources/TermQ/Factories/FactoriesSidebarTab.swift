@@ -9,7 +9,7 @@ struct FactoriesSidebarTab: View {
     @State private var collapsed: Set<String> = []
 
     private var repositories: [FactoryStore.Repository] {
-        worktreeViewModel.repositories.map { .init(name: $0.name, path: $0.path) }
+        worktreeViewModel.repositories.map { .init(name: $0.name, path: $0.path, worktreeFolder: $0.worktreeBasePath) }
     }
 
     var body: some View {
@@ -88,11 +88,13 @@ struct FactoriesSidebarTab: View {
     @ViewBuilder
     private func rows(_ factory: Factory) -> some View {
         FactoryRow(factory: factory, showsLanes: expanded(factory.id))
+            .opacity(factory.isScratch ? 0.55 : 1)
             .tag(FactoryStore.Selection(factory: factory.id))
             .contextMenu { WheelhousePathMenuItems(path: factory.path) }
         if !collapsed.contains(factory.id) {
             ForEach(factory.lanes) { lane in
                 FactoryLaneRow(lane: lane)
+                    .opacity(factory.isScratch ? 0.55 : 1)
                     .tag(FactoryStore.Selection(factory: factory.id, lane: lane.name))
                     .contextMenu { WheelhousePathMenuItems(path: factory.path) }
             }
@@ -151,6 +153,7 @@ struct FactoryRow: View {
                     Text(branch).font(.system(size: 10)).lineLimit(1).truncationMode(.middle)
                 }
                 .foregroundColor(.secondary)
+                .help(factory.path)
             }
         }
         .padding(.vertical, 2)

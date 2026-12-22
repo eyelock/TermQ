@@ -9,6 +9,8 @@ final class FactoryStore: ObservableObject {
     struct Repository: Equatable, Sendable {
         let name: String
         let path: String
+        /// The folder chosen for its worktrees, when it isn't the default.
+        var worktreeFolder: String?
     }
 
     /// One repository's factories. Repositories without any have no group.
@@ -93,7 +95,7 @@ final class FactoryStore: ObservableObject {
         return await withTaskGroup(of: (Int, Group).self) { tasks in
             for (index, repository) in unique.enumerated() {
                 tasks.addTask(priority: .userInitiated) {
-                    let worktrees = await worktrees(of: repository.path, excluding: added)
+                    let worktrees = await worktrees(of: repository, excluding: added)
                     let factories = FactoryLoader.discover(repoPath: repository.path, worktrees: worktrees)
                     return (index, Group(repository: repository, factories: factories))
                 }
@@ -107,13 +109,21 @@ final class FactoryStore: ObservableObject {
     /// The other worktrees of a repository's main checkout. A worktree added as
     /// a repository itself is listed there, and has none of its own.
     nonisolated private static func worktrees(
-        of path: String, excluding added: Set<String>
+        of repository: Repository, excluding added: Set<String>
     ) async -> [FactoryLoader.Worktree] {
-        guard let all = try? await GitServiceShared.listWorktrees(repoPath: path),
-            let main = all.first(where: \.isMainWorktree), resolved(main.path) == resolved(path)
+        guard let all = try? await GitServiceShared.listWorktrees(repoPath: repository.path),
+            let main = all.first(where: \.isMainWorktree), resolved(main.path) == resolved(repository.path)
         else { return [] }
+        // The folder TermQ puts worktrees in, chosen or by default.
+        let own = [repository.path + "/.worktrees", repository.worktreeFolder].compactMap { $0 }.filter { !$0.isEmpty }
+            .map { resolved($0) + "/" }
         return all.filter { !$0.isMainWorktree && !added.contains(resolved($0.path)) }
-            .map { .init(path: $0.path, branch: $0.branch ?? $0.commitHash) }
+            .map { worktree in
+                let path = resolved(worktree.path)
+                return .init(
+                    path: worktree.path, branch: worktree.branch ?? worktree.commitHash,
+                    isScratch: !own.contains(where: path.hasPrefix))
+            }
     }
 
     nonisolated private static func resolved(_ path: String) -> String {
