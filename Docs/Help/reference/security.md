@@ -20,7 +20,7 @@ This is **enabled by default**. Disable it in **Settings > Data & Security > All
 
 TermQ supports a URL scheme (`termq://`) that allows external tools to interact with your board. To prevent malicious scripts from injecting commands into your AI workflows, TermQ requires confirmation before any external process can modify `llmPrompt` or `llmNextAction`.
 
-This protection is **enabled by default**. Configure in **Settings > Data & Security > Confirm External LLM Modifications**.
+This protection is **enabled by default**. Configure in **Settings > Data & Security > Require Confirmation for CLI/MCP LLM Prompt Modifications**.
 
 ## Queued Actions permission model
 
@@ -74,4 +74,4 @@ These are standard requirements for any macOS terminal emulator. TermQ runs with
 | Allow Queued Actions | Terminal editor > Terminal tab > Security | Off |
 | Enable Queued Actions | Settings > Data & Security | Off |
 | Allow OSC 52 Clipboard | Settings > Data & Security | On |
-| Confirm External Modifications | Settings > Data & Security | On |
+| Require Confirmation for CLI/MCP LLM Prompt Modifications | Settings > Data & Security | On |

@@ -49,7 +49,7 @@ Install YNH via its documented method (Homebrew, release binary, `go install`), 
 
 When YNH is installed and ready, the harness list appears.
 
-> **Where TermQ looks:** `PATH`, then common fallbacks (`/opt/homebrew/bin`, `/usr/local/bin`, `~/go/bin`). If yours is elsewhere, set a custom path in Settings → YNH Harness Toolchain.
+> **Where TermQ looks:** `PATH`, then common fallbacks (`/opt/homebrew/bin`, `/usr/local/bin`, `~/go/bin`). If yours is elsewhere, set a custom path in Settings → Harnesses → YNH Harness Toolchain.
 
 ---
 
@@ -75,7 +75,7 @@ Click **Install** on any row. TermQ opens a transient terminal running `ynh inst
 
 > **Empty registries section?** Add a registry first — click the **globe** button in the Harnesses sidebar header. See §3 for a walk-through.
 
-> **Manage your sources without leaving the picker:** click the **gear** icon next to the search field to open the Manage Sources sheet — a quick alternative to Settings → External Sources.
+> **Manage your sources without leaving the picker:** click the **gear** icon next to the search field to open the Manage Sources sheet — a quick alternative to Settings → External Sources (marketplaces) and Settings → Harnesses (ynh registries).
 
 ### Git URL tab
 
@@ -106,6 +106,12 @@ The pane is split into sections:
 - **Composition** — resolved hooks, MCP servers, profiles, and focuses after `ynd compose` merges includes
 - **Dependencies** — other harnesses this one includes, delegates to, or picks from
 - **Manifest** — the raw manifest (`plugin.json`), collapsible, copyable
+
+### Profiles and focuses
+
+Click a profile card to expand it and see what it carries: its includes (URL, ref, subpath, picks and resolution), hooks and MCP servers.
+
+To copy a focus to another harness, right-click it (or use its **…** menu) and choose **Copy Focus**. On the other harness, choose **Paste Focus** and adjust the name and profile before adding it. A profile the target harness doesn't have is dropped.
 
 ### Source badges
 
@@ -161,17 +167,27 @@ Click **Launch** on any harness row in the sidebar (or the Launch button in the 
 
 ![Launch Sheet](../Images/harness-launch-sheet.png)
 
-Fields:
+The same sheet is used wherever you launch from: a harness, a worktree, a pull request, a card or a Wheelhouse seat. Some fields appear only where they apply.
 
+- **Harness** — which harness to run. Fixed for a Wheelhouse seat.
 - **Vendor** — which AI client to launch under (Claude, Cursor, etc.). The default is taken from the harness's `default_vendor`, or the worktree link if one exists.
-- **Focus** — optionally narrow the launch to a specific profile within the harness. Mutually exclusive with Prompt.
+- **Focus** — one of the prompts the harness defines, with the profile it uses.
+- **Profile** — pick one for an ad-hoc launch. With a focus chosen, the focus decides it.
 - **Working Directory** — where the vendor client runs. Pre-filled when launched from a worktree context.
-- **Prompt** — optional text sent directly to the client on launch. Mutually exclusive with Focus.
 - **Backend** — direct shell or tmux session (see [Persistent Sessions](persistent-sessions.md)).
+- **Resume previous session** — carry on the last conversation instead of starting fresh. Claude only continues the session that card started.
+- **Stay interactive after run** — on by default; the agent answers, then stays open for follow-ups. Shown for vendors that support it.
+- **Focus prompt** — text sent to the client on launch. With a focus chosen, **Customize** lets you edit its prompt.
+
+Menus offer the same three choices everywhere: **Quick Launch ‹harness›** (no sheet), **Launch ‹harness›…** (this sheet) and **Launch with Focus ▸** (a focus, no sheet).
 
 Click **Launch**. TermQ creates a new transient terminal card running `ynh run \<harness\> …` and immediately focuses it.
 
 > **Local model backends (e.g. Ollama):** the Vendor picker isn't limited to Claude, Cursor, and Codex — if you've configured a local model backend in YNH's `~/.ynh/config.json` (see YNH's [Local Model Backends](https://github.com/eyelock/ynh/blob/develop/docs/vendors.md#local-model-backends) docs), it shows up here too, alongside your other vendors, as an entry like "Claude Code (ollama · qwen3)". Selecting it launches the same vendor CLI redirected at your local model server instead of its cloud API — no TermQ configuration needed; the picker is populated entirely from `ynh vendors --format json`. Response quality then depends on the local model, not on TermQ or YNH.
+
+### Resuming a session when a card reopens
+
+A harness card can continue its previous conversation each time you reopen it. Open **Edit Terminal → Prompts** and switch **Resume Previous LLM Session** on or off. It is on for cards the launcher creates, and off for cards that already existed. It is greyed out unless the card's vendor reports that it can resume.
 
 ---
 

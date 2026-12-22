@@ -159,7 +159,7 @@
           "id": "reference/configuration",
           "title": "Configuration & Data",
           "icon": "gearshape",
-          "keywords": ["config", "settings", "data", "storage", "json", "backup", "preferences", "wheelhouses", "integrations", "git & stacks"]
+          "keywords": ["memory", "memory report", "config", "settings", "data", "storage", "json", "backup", "preferences", "wheelhouses", "integrations", "git & stacks"]
         },
         {
           "id": "reference/security",
