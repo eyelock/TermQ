@@ -2,7 +2,7 @@
 
 > **Beta.** The Wheelhouses tab is new and still changing. It is off by default; turn it on in Settings when you want to try it.
 
-A **Wheelhouse** is a team of AI agents run as named, long-lived **seats** — a desk you talk to, crew you design and review with, standing roles that run on their own, and workers that build one piece of work at a time. The idea comes from Steve Yegge's [Wheelhouse pattern](https://yegge.ai/essays/the-shape-of-things-to-come/); the [`wheelhouse` plugin](https://github.com/eyelock/assistants) builds one out of [YNH](https://github.com/eyelock/ynh) harnesses, with its work in Beads and its memory in ynm.
+A **Wheelhouse** is a team of AI agents run as named, long-lived **seats** — a desk you talk to, crew you design and review with, standing roles that run on their own, and workers that build one piece of work at a time. The idea comes from Steve Yegge's [Wheelhouse pattern](https://yegge.ai/essays/the-shape-of-things-to-come/); the [`wheelhouse` plugin](https://github.com/eyelock/assistants/tree/develop/plugins/wheelhouse) builds one out of [YNH](https://github.com/eyelock/ynh) harnesses, with its work in Beads and its memory in ynm.
 
 The Wheelhouses tab lets you run one from TermQ: every seat at a glance, two or three of them side by side, and the ones that need you brought to the front.
 

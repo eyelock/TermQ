@@ -62,7 +62,7 @@ Each harness can provide:
 
 ## Wheelhouses (Beta)
 
-Run a team of AI agents as named seats: a few side by side, the ones that need you brought to the front, and an inbox for what they ask of you. See the [Wheelhouses guide](./Docs/Help/tutorials/wheelhouses.md).
+Run a team of AI agents as named seats: a few side by side, the ones that need you brought to the front, and an inbox for what they ask of you. The [`wheelhouse` plugin](https://github.com/eyelock/assistants/tree/develop/plugins/wheelhouse) builds one for you out of [YNH](https://github.com/eyelock/ynh) harnesses. See the [Wheelhouses guide](./Docs/Help/tutorials/wheelhouses.md).
 
 ![A Wheelhouse with three seats side by side](./Docs/Help/Images/wheelhouse-stage.png)
 
