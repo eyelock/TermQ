@@ -22,7 +22,18 @@ The Repositories sidebar surfaces your git repos and worktrees alongside their a
 
 ![Repositories & Worktrees](./Docs/Help/Images/worktree-sidebar-overview.png)
 
-It also shows your open pull requests, lists the ones waiting on you, and manages stacked branches with [git-spice](https://abhinav.github.io/git-spice/) or GitHub's `gh stack`.
+It also manages stacked branches with [git-spice](https://abhinav.github.io/git-spice/) or GitHub's `gh stack`.
+
+## Pull Requests
+
+The same sidebar follows your pull requests without leaving the terminal:
+
+- **Remote** — the open pull requests of each repository, with draft, review and checked-out status
+- **Attention** — every review requested from you across GitHub, in one list
+- **Checkout** — turn any pull request into a worktree
+- **Launch a harness** — start an assistant on a pull request, checked out or not, with a ready-made focus or your own prompt
+
+See the [Remote PRs guide](./Docs/Help/tutorials/remote-prs.md).
 
 ## AI Integration
 
@@ -52,6 +63,8 @@ Each harness can provide:
 ## Wheelhouses (Beta)
 
 Run a team of AI agents as named seats: a few side by side, the ones that need you brought to the front, and an inbox for what they ask of you. See the [Wheelhouses guide](./Docs/Help/tutorials/wheelhouses.md).
+
+![A Wheelhouse with three seats side by side](./Docs/Help/Images/wheelhouse-stage.png)
 
 ## Installation
 
