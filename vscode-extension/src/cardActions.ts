@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as vscode from 'vscode';
 import { tagValue, termqEnvironment } from './cardRules';
 import { heldBy, runningFor, type Running } from './running';
-import { hasResume, withoutResume } from './launch';
+import { commandFor, hasResume, settingsFrom, withoutResume } from './launch';
 import { pickLaunch } from './launchPicker';
 import { isYnhRun, removePrompt, resumeCommand } from './resume';
 import * as ynh from './ynh';
@@ -364,6 +364,23 @@ export async function launchHarness(card: Card, profile: string, registry: Termi
   if (!command) {
     return;
   }
+  await startTerminal(card, profile, registry, { wantNew: true, extraSession: true, command });
+}
+
+/** Start the card's harness with one focus or profile in place of its own. */
+export async function launchWith(
+  card: Card,
+  profile: string,
+  registry: TerminalRegistry,
+  choice: { focus?: string; profile?: string }
+): Promise<void> {
+  // ynh takes a moment to list a session, so a second click would not see it.
+  if (isStarting(card)) {
+    void vscode.window.showInformationMessage(`"${card.title}" is still starting.`);
+    return;
+  }
+  const settings = settingsFrom(resolveInitCommand(card, autorunEnabled(profile)));
+  const command = commandFor({ ...settings, focus: undefined, profile: undefined, ...choice }, settings);
   await startTerminal(card, profile, registry, { wantNew: true, extraSession: true, command });
 }
 

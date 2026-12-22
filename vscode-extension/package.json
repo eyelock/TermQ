@@ -131,10 +131,36 @@
         "title": "New Card in TermQ",
         "category": "TermQ",
         "icon": "$(add)"
+      },
+      {
+        "command": "termq.showChanges",
+        "title": "Show Changes",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.openHarnessFiles",
+        "title": "Open Harness Files",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.openBoard",
+        "title": "Open Board",
+        "category": "TermQ",
+        "icon": "$(layout)"
+      },
+      {
+        "command": "termq.launchOption",
+        "title": "Launch Option",
+        "category": "TermQ"
       }
     ],
     "menus": {
       "view/title": [
+        {
+          "command": "termq.openBoard",
+          "when": "view == termq.board",
+          "group": "navigation@0"
+        },
         {
           "command": "termq.newCard",
           "when": "view == termq.board",
@@ -201,6 +227,22 @@
           "command": "termq.copyPath",
           "when": "view == termq.board && viewItem == termqCard",
           "group": "3_path@2"
+        },
+        {
+          "command": "termq.showChanges",
+          "when": "view == termq.board && viewItem == termqCard",
+          "group": "1_open@4"
+        },
+        {
+          "command": "termq.openHarnessFiles",
+          "when": "view == termq.board && viewItem == termqCard",
+          "group": "3_path@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "termq.launchOption",
+          "when": "false"
         }
       ]
     },
@@ -297,5 +339,9 @@
       "supported": false,
       "description": "Requires local filesystem access to TermQ's data directory."
     }
-  }
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onUri"
+  ]
 }

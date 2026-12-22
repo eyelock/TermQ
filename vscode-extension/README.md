@@ -67,6 +67,15 @@ starting from the card's own settings. Nothing is saved to the card, and a run
 with a different harness, vendor, focus or profile leaves the card's resumable
 session alone. **New Terminal Here** opens a shell in the card's folder.
 
+**On the board.** Cards for folders this window has open are coloured, and the
+TermQ icon counts the cards waiting on you. **Show Changes** opens a card's
+uncommitted changes as diffs. **Open Harness Files** adds a local harness's
+folder to the window; installed copies are left alone.
+
+Expand a harness card to see its focuses and profiles; clicking one launches
+with it. **Open Board** (the icon above the list) shows the columns side by side
+in an editor tab: click a card to open it, drag it to move it.
+
 **New cards.** **+** on the board asks for a folder and a name, then creates the
 card in TermQ and brings it forward, where you set up the rest.
 
