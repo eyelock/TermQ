@@ -1732,6 +1732,14 @@
 "factories.lane.outcomes" = "כשריצה מסתיימת";
 "factories.lane.labels" = "תוויות הכרטיס";
 "factories.unreadable %@" = "TermQ לא יכול לקרוא את %@";
+"factories.lane.group.picks.up" = "אוסף";
+"factories.lane.group.does.the.work" = "מבצע את העבודה";
+"factories.lane.group.limits" = "מגבלות";
+"factories.lane.group.happens.next" = "מה קורה אחר כך";
+"factories.lane.existing.pull.requests" = "בקשות משיכה קיימות";
+"factories.lane.vendor.from.harness %@" = "%@, מה־harness שלו";
+"factories.issue.key.without.vendor %@" = "%@ מעביר מפתח בלי לציין ספק";
+"factories.issue.same.search %@" = "למסלולים האלה יש אותו חיפוש: %@";
 "settings.factories.enable.tab" = "הצג את לשונית מפעלים בסרגל הצד";
 "settings.factories.enable.tab.help" = "מוסיף לשונית מפעלים שמפרטת את המפעלים במאגרים שלך ואת המסלולים שלהם";
 "marketplace.browse.help" = "עיון בשווקים";

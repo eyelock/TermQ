@@ -1734,6 +1734,14 @@
 "factories.lane.outcomes" = "Khi một lượt chạy kết thúc";
 "factories.lane.labels" = "Nhãn phiếu";
 "factories.unreadable %@" = "TermQ không thể đọc %@";
+"factories.lane.group.picks.up" = "Tiếp nhận";
+"factories.lane.group.does.the.work" = "Thực hiện công việc";
+"factories.lane.group.limits" = "Giới hạn";
+"factories.lane.group.happens.next" = "Điều gì xảy ra tiếp theo";
+"factories.lane.existing.pull.requests" = "Pull request hiện có";
+"factories.lane.vendor.from.harness %@" = "%@, từ harness của nó";
+"factories.issue.key.without.vendor %@" = "%@ chuyển khóa mà không nêu nhà cung cấp";
+"factories.issue.same.search %@" = "Các làn này có cùng tìm kiếm: %@";
 "settings.factories.enable.tab" = "Hiện tab Nhà máy trên thanh bên";
 "settings.factories.enable.tab.help" = "Thêm tab Nhà máy liệt kê các nhà máy trong kho lưu trữ của bạn và các làn của chúng";
 "marketplace.browse.help" = "Duyệt chợ ứng dụng";

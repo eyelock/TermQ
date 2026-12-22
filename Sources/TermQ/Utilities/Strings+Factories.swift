@@ -29,6 +29,18 @@ extension Strings {
         static var protectedPaths: String { localized("factories.lane.paths.protected") }
         static var outcomes: String { localized("factories.lane.outcomes") }
         static var labels: String { localized("factories.lane.labels") }
+        static var picksUp: String { localized("factories.lane.group.picks.up") }
+        static var doesTheWork: String { localized("factories.lane.group.does.the.work") }
+        static var limits: String { localized("factories.lane.group.limits") }
+        static var happensNext: String { localized("factories.lane.group.happens.next") }
+        static var existingPullRequests: String { localized("factories.lane.existing.pull.requests") }
+        static func vendorFromHarness(_ vendor: String) -> String {
+            localized("factories.lane.vendor.from.harness %@", vendor)
+        }
+        static func keyWithoutVendor(_ lane: String) -> String {
+            localized("factories.issue.key.without.vendor %@", lane)
+        }
+        static func sameSearch(_ lanes: String) -> String { localized("factories.issue.same.search %@", lanes) }
         static func unreadable(_ file: String) -> String { localized("factories.unreadable %@", file) }
     }
 }

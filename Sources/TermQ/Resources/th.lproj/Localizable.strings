@@ -1733,6 +1733,14 @@
 "factories.lane.outcomes" = "เมื่อการทำงานสิ้นสุด";
 "factories.lane.labels" = "ป้ายกำกับทิกเก็ต";
 "factories.unreadable %@" = "TermQ อ่าน %@ ไม่ได้";
+"factories.lane.group.picks.up" = "รับงานจาก";
+"factories.lane.group.does.the.work" = "ผู้ทำงาน";
+"factories.lane.group.limits" = "ขีดจำกัด";
+"factories.lane.group.happens.next" = "สิ่งที่เกิดขึ้นต่อไป";
+"factories.lane.existing.pull.requests" = "Pull request ที่มีอยู่";
+"factories.lane.vendor.from.harness %@" = "%@ จาก harness";
+"factories.issue.key.without.vendor %@" = "%@ ส่งคีย์โดยไม่ระบุผู้จำหน่าย";
+"factories.issue.same.search %@" = "เลนเหล่านี้มีการค้นหาเดียวกัน: %@";
 "settings.factories.enable.tab" = "แสดงแท็บโรงงานในแถบด้านข้าง";
 "settings.factories.enable.tab.help" = "เพิ่มแท็บโรงงานที่แสดงรายการโรงงานในคลังเก็บโค้ดของคุณและเลนของโรงงาน";
 "marketplace.browse.help" = "เรียกดูมาร์เก็ตเพลส";

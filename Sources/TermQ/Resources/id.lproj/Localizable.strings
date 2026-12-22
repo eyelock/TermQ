@@ -1726,6 +1726,14 @@
 "factories.lane.outcomes" = "Saat proses berakhir";
 "factories.lane.labels" = "Label tiket";
 "factories.unreadable %@" = "TermQ tidak dapat membaca %@";
+"factories.lane.group.picks.up" = "Mengambil";
+"factories.lane.group.does.the.work" = "Mengerjakan";
+"factories.lane.group.limits" = "Batas";
+"factories.lane.group.happens.next" = "Yang terjadi selanjutnya";
+"factories.lane.existing.pull.requests" = "Pull request yang sudah ada";
+"factories.lane.vendor.from.harness %@" = "%@, dari harness-nya";
+"factories.issue.key.without.vendor %@" = "%@ meneruskan kunci tanpa menyebutkan vendor";
+"factories.issue.same.search %@" = "Jalur ini memiliki pencarian yang sama: %@";
 "settings.factories.enable.tab" = "Tampilkan tab Pabrik di bilah sisi";
 "settings.factories.enable.tab.help" = "Menambahkan tab Pabrik yang mencantumkan pabrik di repositori Anda beserta jalurnya";
 "marketplace.browse.help" = "Jelajahi marketplace";

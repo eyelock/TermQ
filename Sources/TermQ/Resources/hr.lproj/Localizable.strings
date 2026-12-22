@@ -1732,6 +1732,14 @@
 "factories.lane.outcomes" = "Kad izvođenje završi";
 "factories.lane.labels" = "Oznake tiketa";
 "factories.unreadable %@" = "TermQ ne može pročitati %@";
+"factories.lane.group.picks.up" = "Preuzima";
+"factories.lane.group.does.the.work" = "Obavlja posao";
+"factories.lane.group.limits" = "Ograničenja";
+"factories.lane.group.happens.next" = "Što slijedi";
+"factories.lane.existing.pull.requests" = "Postojeći pull requestovi";
+"factories.lane.vendor.from.harness %@" = "%@, iz njezina harnessa";
+"factories.issue.key.without.vendor %@" = "%@ prosljeđuje ključ bez navođenja dobavljača";
+"factories.issue.same.search %@" = "Ove trake imaju isto pretraživanje: %@";
 "settings.factories.enable.tab" = "Prikaži karticu Tvornice u bočnoj traci";
 "settings.factories.enable.tab.help" = "Dodaje karticu Tvornice koja navodi tvornice u tvojim repozitorijima i njihove trake";
 "marketplace.browse.help" = "Pregledaj tržišta";

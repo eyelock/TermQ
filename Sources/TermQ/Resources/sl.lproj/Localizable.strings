@@ -1733,6 +1733,14 @@
 "factories.lane.outcomes" = "Ko se zagon konča";
 "factories.lane.labels" = "Oznake zahtevka";
 "factories.unreadable %@" = "TermQ ne more prebrati %@";
+"factories.lane.group.picks.up" = "Prevzame";
+"factories.lane.group.does.the.work" = "Opravi delo";
+"factories.lane.group.limits" = "Omejitve";
+"factories.lane.group.happens.next" = "Kaj sledi";
+"factories.lane.existing.pull.requests" = "Obstoječi pull requesti";
+"factories.lane.vendor.from.harness %@" = "%@, iz njenega harnessa";
+"factories.issue.key.without.vendor %@" = "%@ posreduje ključ brez navedbe ponudnika";
+"factories.issue.same.search %@" = "Te linije imajo enako iskanje: %@";
 "settings.factories.enable.tab" = "Pokaži zavihek Tovarne v stranski vrstici";
 "settings.factories.enable.tab.help" = "Doda zavihek Tovarne s seznamom tovarn v vaših repozitorijih in njihovih linij";
 "marketplace.browse.help" = "Prebrskaj tržnice";

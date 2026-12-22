@@ -1726,6 +1726,14 @@
 "factories.lane.outcomes" = "Quan acaba una execució";
 "factories.lane.labels" = "Etiquetes del tiquet";
 "factories.unreadable %@" = "TermQ no pot llegir %@";
+"factories.lane.group.picks.up" = "Recull";
+"factories.lane.group.does.the.work" = "Fa la feina";
+"factories.lane.group.limits" = "Límits";
+"factories.lane.group.happens.next" = "Què passa després";
+"factories.lane.existing.pull.requests" = "Pull requests existents";
+"factories.lane.vendor.from.harness %@" = "%@, del seu harness";
+"factories.issue.key.without.vendor %@" = "%@ passa una clau sense indicar cap proveïdor";
+"factories.issue.same.search %@" = "Aquests carrils tenen la mateixa cerca: %@";
 "settings.factories.enable.tab" = "Mostra la pestanya Fàbriques a la barra lateral";
 "settings.factories.enable.tab.help" = "Afegeix una pestanya Fàbriques que llista les fàbriques dels teus repositoris i els seus carrils";
 "marketplace.browse.help" = "Explora els mercats";

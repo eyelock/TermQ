@@ -1732,6 +1732,14 @@
 "factories.lane.outcomes" = "Amikor egy futás véget ér";
 "factories.lane.labels" = "Jegycímkék";
 "factories.unreadable %@" = "A TermQ nem tudja olvasni: %@";
+"factories.lane.group.picks.up" = "Mit vesz fel";
+"factories.lane.group.does.the.work" = "Ki végzi a munkát";
+"factories.lane.group.limits" = "Korlátok";
+"factories.lane.group.happens.next" = "Mi történik ezután";
+"factories.lane.existing.pull.requests" = "Meglévő pull requestek";
+"factories.lane.vendor.from.harness %@" = "%@, a harnessből";
+"factories.issue.key.without.vendor %@" = "%@ kulcsot ad át szállító megnevezése nélkül";
+"factories.issue.same.search %@" = "Ezeknek a sávoknak azonos a keresése: %@";
 "settings.factories.enable.tab" = "Gyárak oldalsáv-lapjának megjelenítése";
 "settings.factories.enable.tab.help" = "Hozzáad egy Gyárak lapot, amely felsorolja a tárolóid gyárait és azok sávjait";
 "marketplace.browse.help" = "Piacterek böngészése";

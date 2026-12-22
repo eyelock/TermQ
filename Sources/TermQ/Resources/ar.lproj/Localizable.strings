@@ -1726,6 +1726,14 @@
 "factories.lane.outcomes" = "عند انتهاء التشغيل";
 "factories.lane.labels" = "تسميات التذاكر";
 "factories.unreadable %@" = "يتعذر على TermQ قراءة %@";
+"factories.lane.group.picks.up" = "يلتقط";
+"factories.lane.group.does.the.work" = "ينفّذ العمل";
+"factories.lane.group.limits" = "الحدود";
+"factories.lane.group.happens.next" = "ما يحدث بعد ذلك";
+"factories.lane.existing.pull.requests" = "طلبات السحب الموجودة";
+"factories.lane.vendor.from.harness %@" = "%@، من الـ harness الخاص به";
+"factories.issue.key.without.vendor %@" = "يمرّر %@ مفتاحًا دون تحديد المورّد";
+"factories.issue.same.search %@" = "لهذه المسارات البحث نفسه: %@";
 "settings.factories.enable.tab" = "إظهار تبويب المصانع في الشريط الجانبي";
 "settings.factories.enable.tab.help" = "يضيف تبويب المصانع الذي يسرد المصانع في مستودعاتك ومساراتها";
 "marketplace.browse.help" = "تصفح الأسواق";

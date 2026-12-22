@@ -1726,6 +1726,14 @@
 "factories.lane.outcomes" = "Când se termină o rulare";
 "factories.lane.labels" = "Etichetele tichetului";
 "factories.unreadable %@" = "TermQ nu poate citi %@";
+"factories.lane.group.picks.up" = "Preia";
+"factories.lane.group.does.the.work" = "Face munca";
+"factories.lane.group.limits" = "Limite";
+"factories.lane.group.happens.next" = "Ce urmează";
+"factories.lane.existing.pull.requests" = "Pull request-uri existente";
+"factories.lane.vendor.from.harness %@" = "%@, din harness-ul ei";
+"factories.issue.key.without.vendor %@" = "%@ transmite o cheie fără a numi un furnizor";
+"factories.issue.same.search %@" = "Aceste benzi au aceeași căutare: %@";
 "settings.factories.enable.tab" = "Afișează fila Fabrici în bara laterală";
 "settings.factories.enable.tab.help" = "Adaugă o filă Fabrici care listează fabricile din depozitele tale și benzile lor";
 "marketplace.browse.help" = "Răsfoiește piețele";

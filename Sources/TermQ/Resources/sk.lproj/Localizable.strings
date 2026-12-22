@@ -1726,6 +1726,14 @@
 "factories.lane.outcomes" = "Keď sa beh skončí";
 "factories.lane.labels" = "Štítky tiketu";
 "factories.unreadable %@" = "TermQ nemôže prečítať %@";
+"factories.lane.group.picks.up" = "Preberá";
+"factories.lane.group.does.the.work" = "Vykonáva prácu";
+"factories.lane.group.limits" = "Limity";
+"factories.lane.group.happens.next" = "Čo sa stane potom";
+"factories.lane.existing.pull.requests" = "Existujúce pull requesty";
+"factories.lane.vendor.from.harness %@" = "%@, z jej harnessu";
+"factories.issue.key.without.vendor %@" = "%@ odovzdáva kľúč bez uvedenia dodávateľa";
+"factories.issue.same.search %@" = "Tieto linky majú rovnaké vyhľadávanie: %@";
 "settings.factories.enable.tab" = "Zobraziť kartu Továrne v bočnom paneli";
 "settings.factories.enable.tab.help" = "Pridá kartu Továrne so zoznamom tovární vo vašich repozitároch a ich liniek";
 "marketplace.browse.help" = "Prehľadávať trhoviská";

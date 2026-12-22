@@ -4,7 +4,7 @@ import Foundation
 /// `factory.yaml` and `lanes.yaml`, and what they say. TermQ only reads it.
 struct Factory: Equatable, Sendable, Identifiable {
     /// The factory's folder name, or the repository's when it is at the root.
-    let name: String
+    var name: String
     /// The folder holding the factory (not its config folder).
     let path: String
     /// `path` relative to the repository; `"."` at the root.
@@ -13,20 +13,89 @@ struct Factory: Equatable, Sendable, Identifiable {
     let configPath: String
     /// Repositories the factory works on, as `factory.yaml` lists them.
     var repos: [String] = []
-    /// The name of the harness kept beside the factory, if there is one.
-    var harness: String?
+    /// The harness kept beside the factory, if there is one.
+    var harness: FactoryHarness?
+    /// The branch of the worktree it was found in, when the repository's own
+    /// checkout doesn't have it.
+    var branch: String?
     var lanes: [FactoryLane] = []
     /// Files that are there but could not be read.
     var problems: [FactoryProblem] = []
 
     var id: String { configPath }
 
+    /// Whether it is the same factory with the same contents, wherever it is.
+    func saysTheSame(as other: Factory) -> Bool {
+        relativePath == other.relativePath && repos == other.repos && harness == other.harness
+            && lanes == other.lanes && problems == other.problems
+    }
+
     /// The harnesses the factory uses: the one beside it, then any a lane names.
     var harnessNames: [String] {
-        var names = [harness].compactMap { $0 }
-        for name in lanes.compactMap(\.harness) where !names.contains(name) { names.append(name) }
+        var names = [harness?.name].compactMap { $0 }
+        for name in lanes.compactMap(harnessName(of:)) where !names.contains(name) { names.append(name) }
         return names
     }
+}
+
+struct FactoryHarness: Equatable, Sendable, Decodable {
+    let name: String
+    let description: String?
+    let defaultVendor: String?
+
+    enum CodingKeys: String, CodingKey {
+        case name, description
+        case defaultVendor = "default_vendor"
+    }
+}
+
+/// Something in a factory's files worth a look before it runs.
+enum FactoryIssue: Equatable, Sendable, Hashable {
+    case unreadable(file: String)
+    /// The lane hands the agent a key without saying which vendor it is for.
+    case keyWithoutVendor(lane: String)
+    /// Lanes that are on and have the same search, so go for the same work.
+    case sameSearch(lanes: [String])
+}
+
+extension Factory {
+    var issues: [FactoryIssue] {
+        let unreadable = problems.map { FactoryIssue.unreadable(file: $0.file) }
+        let keys = lanes.filter(\.passesKeyWithoutVendor).map { FactoryIssue.keyWithoutVendor(lane: $0.name) }
+        var searches: [String: [String]] = [:]
+        for lane in lanes where lane.enabled {
+            for query in Set(lane.intake.map(\.query)) where !query.isEmpty {
+                searches["\(lane.adopts) \(query)", default: []].append(lane.name)
+            }
+        }
+        let shared = Set(searches.values.filter { $0.count > 1 })
+            .sorted { $0.joined() < $1.joined() }
+            .map { FactoryIssue.sameSearch(lanes: $0) }
+        return unreadable + keys + shared
+    }
+
+    /// The vendor a lane runs, from the lane or else the harness beside it.
+    func vendor(of lane: FactoryLane) -> String? {
+        guard lane.usesYnh else { return nil }
+        return lane.vendor ?? (usesOwnHarness(lane) ? harness?.defaultVendor : nil)
+    }
+
+    /// The harness a lane runs, by name where it is the one beside the factory.
+    func harnessName(of lane: FactoryLane) -> String? {
+        usesOwnHarness(lane) ? harness?.name ?? lane.harness : lane.harness
+    }
+
+    /// `.` is the harness at the top of the repository, so it is the one beside
+    /// a factory only when the factory is there too.
+    private func usesOwnHarness(_ lane: FactoryLane) -> Bool {
+        lane.harness == nil || (lane.harness == "." && relativePath == ".")
+    }
+
+    /// Every vendor its lanes run, by name.
+    var vendors: [String] { Set(lanes.compactMap(vendor(of:))).sorted() }
+
+    /// Every ticket system its lanes read, by name.
+    var sources: [String] { Set(lanes.flatMap(\.intake).map(\.source.system)).sorted() }
 }
 
 struct FactoryProblem: Equatable, Sendable, Identifiable {
@@ -45,6 +114,15 @@ struct FactoryLane: Equatable, Sendable, Identifiable {
             case githubWebhook = "GitHub webhook"
             case jiraWebhook = "JIRA webhook"
             case topic = "Topic"
+
+            /// The system behind it, whichever way work arrives from there.
+            var system: String {
+                switch self {
+                case .github, .githubWebhook: return Source.github.rawValue
+                case .jira, .jiraWebhook: return Source.jira.rawValue
+                case .topic: return rawValue
+                }
+            }
         }
 
         let source: Source
@@ -95,6 +173,8 @@ struct FactoryLane: Equatable, Sendable, Identifiable {
 
     let name: String
     let enabled: Bool
+    /// Whether it takes over pull requests that exist, rather than tickets.
+    var adopts = false
     var intake: [Intake] = []
     var executor: String
     var image: String?
@@ -120,4 +200,8 @@ struct FactoryLane: Equatable, Sendable, Identifiable {
     var labels: [LabelChange] = []
 
     var id: String { name }
+
+    var passesKeyWithoutVendor: Bool {
+        usesYnh && vendor == nil && env.contains { $0.hasSuffix("_API_KEY") }
+    }
 }

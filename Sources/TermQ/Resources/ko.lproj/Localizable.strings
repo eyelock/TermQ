@@ -1733,6 +1733,14 @@
 "factories.lane.outcomes" = "실행이 끝나면";
 "factories.lane.labels" = "티켓 레이블";
 "factories.unreadable %@" = "TermQ가 %@을(를) 읽을 수 없습니다";
+"factories.lane.group.picks.up" = "가져오는 작업";
+"factories.lane.group.does.the.work" = "작업 수행";
+"factories.lane.group.limits" = "제한";
+"factories.lane.group.happens.next" = "다음 단계";
+"factories.lane.existing.pull.requests" = "기존 풀 리퀘스트";
+"factories.lane.vendor.from.harness %@" = "%@(하네스 설정)";
+"factories.issue.key.without.vendor %@" = "%@ 레인이 공급업체를 지정하지 않고 키를 전달합니다";
+"factories.issue.same.search %@" = "다음 레인의 검색이 같습니다: %@";
 "settings.factories.enable.tab" = "팩토리 사이드바 탭 보기";
 "settings.factories.enable.tab.help" = "저장소의 팩토리와 레인을 나열하는 팩토리 탭을 추가합니다";
 "marketplace.browse.help" = "마켓플레이스 둘러보기";

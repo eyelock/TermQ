@@ -108,7 +108,9 @@ struct ContentView: View {
                 if harnessRepo.selectedHarness != nil {
                     harnessDetailView()
                 } else if let factory = shownFactory {
-                    FactoryDetailView(factory: factory, onDismiss: { factoryStore.selectedId = nil })
+                    FactoryDetailView(
+                        factory: factory, lane: factoryStore.selection?.lane,
+                        onDismiss: { factoryStore.selection = nil })
                 } else if showsWheelhouseStage {
                     WheelhouseStageView(onSeatAction: seatAction)
                 } else if let selectedCard = selectedNonSeatCard {

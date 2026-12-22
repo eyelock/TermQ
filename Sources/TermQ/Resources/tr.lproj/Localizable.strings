@@ -1733,6 +1733,14 @@
 "factories.lane.outcomes" = "Bir çalıştırma bittiğinde";
 "factories.lane.labels" = "Bilet etiketleri";
 "factories.unreadable %@" = "TermQ %@ dosyasını okuyamıyor";
+"factories.lane.group.picks.up" = "Ne alır";
+"factories.lane.group.does.the.work" = "İşi kim yapar";
+"factories.lane.group.limits" = "Sınırlar";
+"factories.lane.group.happens.next" = "Sonra ne olur";
+"factories.lane.existing.pull.requests" = "Mevcut pull request'ler";
+"factories.lane.vendor.from.harness %@" = "%@, harness'ından";
+"factories.issue.key.without.vendor %@" = "%@ satıcı belirtmeden anahtar iletiyor";
+"factories.issue.same.search %@" = "Bu hatların araması aynı: %@";
 "settings.factories.enable.tab" = "Fabrikalar kenar çubuğu sekmesini göster";
 "settings.factories.enable.tab.help" = "Depolarınızdaki fabrikaları ve hatlarını listeleyen bir Fabrikalar sekmesi ekler";
 "marketplace.browse.help" = "Pazar yerlerine göz at";

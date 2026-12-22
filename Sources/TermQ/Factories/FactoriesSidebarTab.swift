@@ -67,30 +67,36 @@ struct FactoriesSidebarTab: View {
     }
 
     private var list: some View {
-        List(selection: $store.selectedId) {
+        List(selection: $store.selection) {
             ForEach(store.groups) { group in
                 DisclosureGroup(isExpanded: expanded(group.id)) {
-                    ForEach(group.factories) { factory in
-                        FactoryRow(factory: factory)
-                            .tag(factory.id)
-                            .contextMenu {
-                                Button {
-                                    NSWorkspace.shared.selectFile(nil, inFileViewerRootedAtPath: factory.path)
-                                } label: {
-                                    Label(Strings.Harnesses.revealInFinder, systemImage: "folder")
-                                }
-                            }
-                    }
+                    ForEach(group.factories) { factory in rows(factory) }
                 } label: {
-                    Label(group.repository.name, systemImage: SidebarTab.repositories.icon)
+                    Label(group.repository.name, systemImage: SidebarTab.factories.icon)
                         .font(.caption)
                         .fontWeight(.semibold)
                         .foregroundColor(.secondary)
+                        .textCase(.uppercase)
                         .help(group.repository.path)
+                        .contextMenu { WheelhousePathMenuItems(path: group.repository.path) }
                 }
             }
         }
         .listStyle(.sidebar)
+    }
+
+    @ViewBuilder
+    private func rows(_ factory: Factory) -> some View {
+        FactoryRow(factory: factory, showsLanes: expanded(factory.id))
+            .tag(FactoryStore.Selection(factory: factory.id))
+            .contextMenu { WheelhousePathMenuItems(path: factory.path) }
+        if !collapsed.contains(factory.id) {
+            ForEach(factory.lanes) { lane in
+                FactoryLaneRow(lane: lane)
+                    .tag(FactoryStore.Selection(factory: factory.id, lane: lane.name))
+                    .contextMenu { WheelhousePathMenuItems(path: factory.path) }
+            }
+        }
     }
 
     private func expanded(_ id: String) -> Binding<Bool> {
@@ -100,61 +106,112 @@ struct FactoriesSidebarTab: View {
     }
 }
 
-/// A factory in the list: what it works on, its harness, and its lanes.
+/// A factory in the list, laid out like a harness: its name, what it is for,
+/// and what it runs on.
 struct FactoryRow: View {
     let factory: Factory
+    @Binding var showsLanes: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 6) {
+        VStack(alignment: .leading, spacing: 3) {
+            HStack(alignment: .firstTextBaseline) {
                 Text(factory.name)
-                    .font(.subheadline)
-                    .fontWeight(.medium)
+                    .font(.system(.body, weight: .medium))
                     .lineLimit(1)
-                if !factory.problems.isEmpty {
+                if !factory.issues.isEmpty {
                     Image(systemName: "exclamationmark.triangle.fill")
-                        .imageScale(.small)
-                        .foregroundColor(.orange)
-                        .help(factory.problems.map { Strings.Factories.unreadable($0.file) }.joined(separator: "\n"))
+                        .font(.system(size: 9))
+                        .foregroundColor(.yellow)
+                        .help(factory.issues.map(FactoryText.issue).joined(separator: "\n"))
+                        .accessibilityLabel(factory.issues.map(FactoryText.issue).joined(separator: ". "))
+                }
+                Spacer()
+                if !factory.lanes.isEmpty { lanesToggle }
+            }
+            if let description = factory.harness?.description, !description.isEmpty {
+                Text(description)
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                    .lineLimit(2)
+            }
+            HStack(spacing: 6) {
+                ForEach(factory.vendors, id: \.self) { badge($0, Color.purple.opacity(0.7), .white) }
+                ForEach(factory.sources, id: \.self) { badge($0, Color.secondary.opacity(0.15), .primary) }
+                if !factory.repos.isEmpty {
+                    Text(verbatim: "→ " + factory.repos.map(FactoryText.shortRepo).joined(separator: ", "))
+                        .font(.system(size: 10))
+                        .foregroundColor(.secondary)
+                        .lineLimit(1)
+                        .help(Strings.Factories.worksOn)
                 }
             }
-            if !factory.repos.isEmpty {
-                detail(Strings.Factories.worksOn, factory.repos.map(FactoryText.shortRepo).joined(separator: ", "))
+            if let branch = factory.branch {
+                HStack(spacing: 3) {
+                    Image(systemName: "arrow.triangle.branch").font(.system(size: 9))
+                    Text(branch).font(.system(size: 10)).lineLimit(1).truncationMode(.middle)
+                }
+                .foregroundColor(.secondary)
             }
-            if !factory.harnessNames.isEmpty {
-                detail(Strings.RemotePRs.runHarnessLabel, factory.harnessNames.joined(separator: ", "))
-            }
-            ForEach(factory.lanes) { lane in laneLine(lane) }
         }
-        .padding(.vertical, 3)
-        .help(factory.path)
+        .padding(.vertical, 2)
     }
 
-    private func detail(_ label: String, _ value: String) -> some View {
-        (Text(label).foregroundColor(.secondary) + Text(verbatim: "  \(value)"))
+    /// The number of lanes; clicking it shows or hides them.
+    private var lanesToggle: some View {
+        Button {
+            showsLanes.toggle()
+        } label: {
+            HStack(spacing: 3) {
+                Text(verbatim: "\(factory.lanes.count)")
+                Image(systemName: showsLanes ? "chevron.down" : "chevron.right").imageScale(.small)
+            }
             .font(.caption)
-            .lineLimit(1)
-            .truncationMode(.tail)
+            .foregroundColor(.secondary)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .help(Strings.Factories.lanes)
+        .accessibilityLabel("\(Strings.Factories.lanes) \(factory.lanes.count)")
     }
 
-    private func laneLine(_ lane: FactoryLane) -> some View {
+    private func badge(_ text: String, _ background: Color, _ foreground: Color) -> some View {
+        Text(verbatim: text)
+            .font(.system(size: 10, weight: .medium))
+            .padding(.horizontal, 5)
+            .padding(.vertical, 1)
+            .background(background)
+            .foregroundColor(foreground)
+            .clipShape(Capsule())
+    }
+}
+
+/// One lane under its factory: its name, whether it is on, and its search.
+struct FactoryLaneRow: View {
+    let lane: FactoryLane
+
+    var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
             FactoryLaneDot(enabled: lane.enabled)
             VStack(alignment: .leading, spacing: 1) {
                 HStack(spacing: 6) {
-                    Text(lane.name).lineLimit(1)
+                    Text(lane.name).font(.callout).lineLimit(1)
                     Spacer(minLength: 4)
                     Text(lane.enabled ? Strings.Factories.laneOn : Strings.Factories.laneOff)
                         .foregroundColor(.secondary)
                 }
                 ForEach(Array(lane.intake.enumerated()), id: \.offset) { _, intake in
-                    Text(verbatim: [intake.shortQuery, intake.every].compactMap { $0 }.joined(separator: " · "))
-                        .foregroundColor(.secondary)
-                        .lineLimit(1)
+                    HStack(spacing: 4) {
+                        Image(systemName: lane.adopts ? "arrow.triangle.pull" : "ticket").imageScale(.small)
+                        Text(verbatim: [intake.shortQuery, intake.every].compactMap { $0 }.joined(separator: " · "))
+                            .lineLimit(1)
+                    }
+                    .foregroundColor(.secondary)
+                    .help(intake.query)
                 }
             }
         }
         .font(.caption)
+        .padding(.leading, 12)
         .accessibilityElement(children: .combine)
     }
 }
@@ -172,6 +229,14 @@ struct FactoryLaneDot: View {
 }
 
 enum FactoryText {
+    static func issue(_ issue: FactoryIssue) -> String {
+        switch issue {
+        case .unreadable(let file): return Strings.Factories.unreadable(file)
+        case .keyWithoutVendor(let lane): return Strings.Factories.keyWithoutVendor(lane)
+        case .sameSearch(let lanes): return Strings.Factories.sameSearch(lanes.joined(separator: ", "))
+        }
+    }
+
     /// `github.com/owner/name` as `owner/name`; other hosts stay in full.
     static func shortRepo(_ repo: String) -> String {
         let host = "github.com/"

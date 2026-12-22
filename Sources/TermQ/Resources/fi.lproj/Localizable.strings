@@ -1732,6 +1732,14 @@
 "factories.lane.outcomes" = "Kun ajo päättyy";
 "factories.lane.labels" = "Tiketin tunnisteet";
 "factories.unreadable %@" = "TermQ ei voi lukea tiedostoa %@";
+"factories.lane.group.picks.up" = "Poimii";
+"factories.lane.group.does.the.work" = "Tekee työn";
+"factories.lane.group.limits" = "Rajat";
+"factories.lane.group.happens.next" = "Mitä tapahtuu seuraavaksi";
+"factories.lane.existing.pull.requests" = "Olemassa olevat pull requestit";
+"factories.lane.vendor.from.harness %@" = "%@, sen harnessista";
+"factories.issue.key.without.vendor %@" = "%@ välittää avaimen nimeämättä toimittajaa";
+"factories.issue.same.search %@" = "Näillä linjoilla on sama haku: %@";
 "settings.factories.enable.tab" = "Näytä Tehtaat-välilehti sivupalkissa";
 "settings.factories.enable.tab.help" = "Lisää Tehtaat-välilehden, jossa luetellaan tietovarastojesi tehtaat ja niiden linjat";
 "marketplace.browse.help" = "Selaa markkinapaikkoja";

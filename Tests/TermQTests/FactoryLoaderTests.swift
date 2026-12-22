@@ -58,9 +58,12 @@ final class FactoryLoaderTests: XCTestCase {
 
     func test_harnessBesideTheFactory_isNamed() throws {
         try write("version: 1", to: "factories/docs/.agents/factory/factory.yaml")
-        try write(#"{"name": "docs-worker"}"#, to: "factories/docs/.agents/harness/plugin.json")
+        try write(
+            #"{"name": "docs-worker", "description": "Fixes docs", "default_vendor": "codex"}"#,
+            to: "factories/docs/.agents/harness/plugin.json")
         let factory = try XCTUnwrap(FactoryLoader.discover(repoPath: repo.path).first)
         XCTAssertEqual(factory.harnessNames, ["docs-worker"])
+        XCTAssertEqual(factory.harness?.description, "Fixes docs")
     }
 
     // MARK: - Lanes
@@ -190,6 +193,69 @@ final class FactoryLoaderTests: XCTestCase {
         XCTAssertEqual(both.vendor, "codex")
     }
 
+    /// The lane's own vendor, else the default of the harness beside it. A
+    /// lane that names another harness gets no guess.
+    func test_vendorsAndSources_areGatheredFromTheLanes() throws {
+        try write(#"{"name": "h", "default_vendor": "codex"}"#, to: ".agents/harness/plugin.json")
+        try write(
+            """
+            lanes:
+              a: { intake: [{ github.webhook: {} }], run: { ynh: { focus: x } } }
+              b: { kind: adopt, intake: [{ github.search: q }], run: { ynh: { vendor: claude } } }
+              c: { intake: [{ jira.search: q }], run: { ynh: { harness: local/other } } }
+              d: { run: { command: { argv: [x] } } }
+            """, to: ".agents/factory/lanes.yaml")
+        let factory = try XCTUnwrap(FactoryLoader.discover(repoPath: repo.path).first)
+        XCTAssertEqual(factory.vendors, ["claude", "codex"])
+        XCTAssertEqual(factory.sources, ["GitHub", "JIRA"])
+        XCTAssertEqual(factory.lanes.map(factory.vendor(of:)), ["codex", "claude", nil, nil])
+        XCTAssertEqual(factory.lanes.map(\.adopts), [false, true, false, false])
+    }
+
+    /// `.` is the harness at the top of the repository a lane works on.
+    func test_dotHarness_isTheOneBesideOnlyForARootFactory() throws {
+        for folder in ["", "factories/a/"] {
+            try write(#"{"name": "h", "default_vendor": "codex"}"#, to: "\(folder).agents/harness/plugin.json")
+            try write(
+                "lanes:\n  a: { run: { ynh: { harness: . } } }", to: "\(folder).agents/factory/lanes.yaml")
+        }
+        let found = FactoryLoader.discover(repoPath: repo.path)
+        XCTAssertEqual(found.map { $0.harnessName(of: $0.lanes[0]) }, ["h", "."])
+        XCTAssertEqual(found.map(\.vendors), [["codex"], []])
+        XCTAssertEqual(found.map(\.harnessNames), [["h"], ["h", "."]])
+    }
+
+    // MARK: - Issues
+
+    func test_keyWithoutAVendor_isAnIssue() throws {
+        try write(
+            """
+            lanes:
+              bad: { run: { env: [SOME_API_KEY], ynh: { focus: x } } }
+              named: { run: { env: [SOME_API_KEY], ynh: { vendor: codex } } }
+              plain: { run: { env: [HTTPS_PROXY, GITHUB_TOKEN], ynh: { focus: x } } }
+              command: { run: { env: [SOME_API_KEY], command: { argv: [x] } } }
+            """, to: ".agents/factory/lanes.yaml")
+        let factory = try XCTUnwrap(FactoryLoader.discover(repoPath: repo.path).first)
+        XCTAssertEqual(factory.issues, [.keyWithoutVendor(lane: "bad")])
+    }
+
+    /// Only lanes that are on, and take the same kind of work, get in each
+    /// other's way.
+    func test_sameSearch_isAnIssueBetweenLanesThatAreOn() throws {
+        try write(
+            """
+            lanes:
+              a: { intake: [{ github.search: q }] }
+              b: { intake: [{ github.search: q }] }
+              off: { enabled: false, intake: [{ github.search: q }] }
+              adopts: { kind: adopt, intake: [{ github.search: q }] }
+              other: { intake: [{ github.search: z }] }
+            """, to: ".agents/factory/lanes.yaml")
+        let factory = try XCTUnwrap(FactoryLoader.discover(repoPath: repo.path).first)
+        XCTAssertEqual(factory.issues, [.sameSearch(lanes: ["a", "b"])])
+    }
+
     // MARK: - Broken files
 
     func test_brokenFile_isReportedAndTheRestStillLoads() throws {
@@ -201,10 +267,77 @@ final class FactoryLoaderTests: XCTestCase {
         XCTAssertTrue(try XCTUnwrap(factory.problems.first).reason.contains("line 2"), factory.problems[0].reason)
     }
 
+    func test_brokenHarness_isReported() throws {
+        try write("repos: [o/r]", to: ".agents/factory/factory.yaml")
+        try write("{", to: ".agents/harness/plugin.json")
+        let factory = try XCTUnwrap(FactoryLoader.discover(repoPath: repo.path).first)
+        XCTAssertNil(factory.harness)
+        XCTAssertEqual(factory.issues, [.unreadable(file: "plugin.json")])
+    }
+
     func test_wrongType_saysWhere() throws {
         try write("lanes:\n  a: { attempts: many }", to: ".agents/factory/lanes.yaml")
         let problem = try XCTUnwrap(FactoryLoader.discover(repoPath: repo.path).first?.problems.first)
         XCTAssertTrue(problem.reason.contains("lanes.a.attempts"), problem.reason)
+    }
+
+    // MARK: - Worktrees
+
+    func test_worktrees_addOnlyWhatTheCheckoutLacks() throws {
+        for folder in ["main/factories/a", "tree/factories/a", "tree/factories/b"] {
+            try write("version: 1", to: "\(folder)/.agents/factory/lanes.yaml")
+        }
+        let found = FactoryLoader.discover(
+            repoPath: repo.appendingPathComponent("main").path,
+            worktrees: [.init(path: repo.appendingPathComponent("tree").path, branch: "feat/b")])
+        XCTAssertEqual(found.map(\.relativePath), ["factories/a", "factories/b"])
+        XCTAssertEqual(found.map(\.branch), [nil, "feat/b"])
+    }
+
+    func test_worktrees_sameContentsAreListedOnce_andARootOneIsNamedAfterTheRepository() throws {
+        for (tree, repos) in [("one", "a/b"), ("two", "a/b"), ("three", "a/c")] {
+            try write("repos: [\(repos)]", to: "\(tree)/.agents/factory/factory.yaml")
+        }
+        let found = FactoryLoader.discover(
+            repoPath: repo.appendingPathComponent("main").path,
+            worktrees: ["one", "two", "three"].map {
+                .init(path: repo.appendingPathComponent($0).path, branch: $0)
+            })
+        XCTAssertEqual(found.map(\.branch), ["one", "three"])
+        XCTAssertEqual(found.map(\.name), ["main", "main"])
+    }
+
+    /// A worktree added as a repository is listed there, not under its main
+    /// checkout as well.
+    @MainActor
+    func test_store_readsWorktrees_unlessAddedThemselves() async throws {
+        let main = repo.appendingPathComponent("main").path
+        let tree = repo.appendingPathComponent("tree").path
+        for arguments in [
+            ["init", "-q", main],
+            [
+                "-C", main, "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false",
+                "commit", "-q", "--allow-empty", "-m", "x",
+            ],
+            ["-C", main, "worktree", "add", "-q", "-b", "feat/x", tree],
+        ] {
+            let git = Process()
+            git.executableURL = URL(fileURLWithPath: "/usr/bin/git")
+            git.arguments = arguments
+            try git.run()
+            git.waitUntilExit()
+            XCTAssertEqual(git.terminationStatus, 0)
+        }
+        try write("version: 1", to: "tree/factories/a/.agents/factory/lanes.yaml")
+
+        let store = FactoryStore()
+        await store.refresh(repositories: [.init(name: "Main", path: main)])
+        XCTAssertEqual(store.groups.map(\.repository.name), ["Main"])
+        XCTAssertEqual(store.groups.first?.factories.map(\.branch), ["feat/x"])
+
+        await store.refresh(repositories: [.init(name: "Main", path: main), .init(name: "Tree", path: tree)])
+        XCTAssertEqual(store.groups.map(\.repository.name), ["Tree"])
+        XCTAssertEqual(store.groups.first?.factories.map(\.branch), [nil])
     }
 
     // MARK: - Store
@@ -214,9 +347,9 @@ final class FactoryLoaderTests: XCTestCase {
     func test_closeToBoard_forgetsTheTerminalSetAside() {
         let store = FactoryStore()
         store.cardBeforeFactory = UUID()
-        store.selectedId = "x"
+        store.selection = .init(factory: "x")
         store.closeToBoard()
-        XCTAssertNil(store.selectedId)
+        XCTAssertNil(store.selection)
         XCTAssertNil(store.cardBeforeFactory)
     }
 
@@ -231,14 +364,15 @@ final class FactoryLoaderTests: XCTestCase {
         ]
         await store.refresh(repositories: added)
         XCTAssertEqual(store.groups.map(\.repository.name), ["One"])
-        store.selectedId = store.groups.first?.factories.first?.id
+        store.selection = store.groups.first?.factories.first.map { .init(factory: $0.id, lane: "gone") }
         XCTAssertEqual(store.selected?.name, "a")
 
         await store.refresh(repositories: added)
-        XCTAssertNotNil(store.selectedId)
+        XCTAssertNotNil(store.selection)
+        XCTAssertNil(store.selection?.lane, "a lane that is gone is no longer picked")
         try FileManager.default.removeItem(at: repo.appendingPathComponent("factories"))
         await store.refresh(repositories: added)
-        XCTAssertNil(store.selectedId)
+        XCTAssertNil(store.selection)
         XCTAssertEqual(store.groups, [])
     }
 }

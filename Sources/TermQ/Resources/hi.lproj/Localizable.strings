@@ -1732,6 +1732,14 @@
 "factories.lane.outcomes" = "रन समाप्त होने पर";
 "factories.lane.labels" = "टिकट लेबल";
 "factories.unreadable %@" = "TermQ %@ नहीं पढ़ सकता";
+"factories.lane.group.picks.up" = "क्या उठाती है";
+"factories.lane.group.does.the.work" = "काम कौन करता है";
+"factories.lane.group.limits" = "सीमाएँ";
+"factories.lane.group.happens.next" = "आगे क्या होता है";
+"factories.lane.existing.pull.requests" = "मौजूदा पुल रिक्वेस्ट";
+"factories.lane.vendor.from.harness %@" = "%@, इसके हार्नेस से";
+"factories.issue.key.without.vendor %@" = "%@ विक्रेता बताए बिना कुंजी भेजती है";
+"factories.issue.same.search %@" = "इन लेन की खोज एक जैसी है: %@";
 "settings.factories.enable.tab" = "फ़ैक्टरियाँ साइडबार टैब दिखाएँ";
 "settings.factories.enable.tab.help" = "एक फ़ैक्टरियाँ टैब जोड़ता है जो आपकी रिपॉज़िटरी की फ़ैक्टरियाँ और उनकी लेन सूचीबद्ध करता है";
 "marketplace.browse.help" = "मार्केटप्लेस ब्राउज़ करें";

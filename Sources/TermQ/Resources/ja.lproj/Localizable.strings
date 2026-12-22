@@ -1726,6 +1726,14 @@
 "factories.lane.outcomes" = "実行が終わったとき";
 "factories.lane.labels" = "チケットのラベル";
 "factories.unreadable %@" = "TermQ は %@ を読み込めません";
+"factories.lane.group.picks.up" = "受け取るもの";
+"factories.lane.group.does.the.work" = "作業の担当";
+"factories.lane.group.limits" = "制限";
+"factories.lane.group.happens.next" = "次に起こること";
+"factories.lane.existing.pull.requests" = "既存のプルリクエスト";
+"factories.lane.vendor.from.harness %@" = "%@(ハーネスの設定)";
+"factories.issue.key.without.vendor %@" = "%@ はベンダーを指定せずにキーを渡しています";
+"factories.issue.same.search %@" = "次のレーンは検索条件が同じです: %@";
 "settings.factories.enable.tab" = "ファクトリーサイドバータブを表示";
 "settings.factories.enable.tab.help" = "リポジトリ内のファクトリーとそのレーンを一覧表示するファクトリータブを追加します";
 "marketplace.browse.help" = "マーケットプレイスを見る";

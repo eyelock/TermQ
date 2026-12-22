@@ -1731,6 +1731,14 @@
 "factories.lane.outcomes" = "Quando uma execução termina";
 "factories.lane.labels" = "Etiquetas do ticket";
 "factories.unreadable %@" = "O TermQ não consegue ler %@";
+"factories.lane.group.picks.up" = "Recebe";
+"factories.lane.group.does.the.work" = "Faz o trabalho";
+"factories.lane.group.limits" = "Limites";
+"factories.lane.group.happens.next" = "O que acontece a seguir";
+"factories.lane.existing.pull.requests" = "Pull requests existentes";
+"factories.lane.vendor.from.harness %@" = "%@, do respetivo harness";
+"factories.issue.key.without.vendor %@" = "%@ passa uma chave sem indicar um fornecedor";
+"factories.issue.same.search %@" = "Estas faixas têm a mesma pesquisa: %@";
 "settings.factories.enable.tab" = "Mostrar o separador Fábricas na barra lateral";
 "settings.factories.enable.tab.help" = "Adiciona um separador Fábricas listando as fábricas nos seus repositórios e as respetivas faixas";
 "marketplace.browse.help" = "Explorar marketplaces";

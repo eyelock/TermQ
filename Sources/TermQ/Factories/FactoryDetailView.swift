@@ -5,26 +5,54 @@ import SwiftUI
 /// are edited in the repository.
 struct FactoryDetailView: View {
     let factory: Factory
+    /// The lane picked in the list, brought into view.
+    let lane: String?
     let onDismiss: () -> Void
 
     var body: some View {
+        ScrollViewReader { proxy in
+            content
+                .onAppear { show(lane, in: proxy) }
+                .onChange(of: lane) { _, lane in show(lane, in: proxy) }
+        }
+        .id(factory.id)
+    }
+
+    private func show(_ lane: String?, in proxy: ScrollViewProxy) {
+        if let lane { withAnimation { proxy.scrollTo(lane, anchor: .top) } }
+    }
+
+    private var content: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 header
+                if let description = factory.harness?.description { Text(description).foregroundColor(.secondary) }
                 ForEach(factory.problems) { problem in problemView(problem) }
+                ForEach(warnings, id: \.self) { issue in
+                    Label(FactoryText.issue(issue), systemImage: "exclamationmark.triangle.fill")
+                        .foregroundColor(.orange)
+                }
                 summary
                 Divider()
                 Text(Strings.Factories.lanes).font(.title2).fontWeight(.semibold)
                 if factory.lanes.isEmpty {
                     Text(Strings.Factories.noLanes).foregroundColor(.secondary)
                 }
-                ForEach(factory.lanes) { lane in FactoryLaneView(lane: lane) }
+                ForEach(factory.lanes) { lane in
+                    FactoryLaneView(factory: factory, lane: lane, isSelected: lane.name == self.lane)
+                        .id(lane.name)
+                }
             }
             .padding(24)
             .frame(maxWidth: 820, alignment: .leading)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .background(Color(nsColor: .textBackgroundColor))
+    }
+
+    /// The issues not already shown in full as a problem.
+    private var warnings: [FactoryIssue] {
+        factory.issues.filter { if case .unreadable = $0 { false } else { true } }
     }
 
     private var header: some View {
@@ -54,6 +82,7 @@ struct FactoryDetailView: View {
         FactoryFields {
             FactoryField(Strings.Factories.worksOn, factory.repos.map(FactoryText.shortRepo))
             FactoryField(Strings.RemotePRs.runHarnessLabel, factory.harnessNames)
+            FactoryField(Strings.Sidebar.checkoutBranchLabel, [factory.branch])
             FactoryField(Strings.Harnesses.detailPath, [factory.path], monospaced: true)
         }
     }
@@ -73,11 +102,14 @@ struct FactoryDetailView: View {
     }
 }
 
+/// One lane, in the order work moves through it.
 private struct FactoryLaneView: View {
+    let factory: Factory
     let lane: FactoryLane
+    let isSelected: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 8) {
                 FactoryLaneDot(enabled: lane.enabled)
                 Text(lane.name).font(.headline)
@@ -85,11 +117,16 @@ private struct FactoryLaneView: View {
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
-            FactoryFields {
-                FactoryField(Strings.Factories.tickets, lane.intake.map(intakeLine), monospaced: true)
+            group(Strings.Factories.picksUp, lane.adopts ? "arrow.triangle.pull" : "ticket") {
                 FactoryField(
-                    Strings.RemotePRs.runVendorLabel,
-                    lane.usesYnh ? [lane.vendor ?? Strings.Factories.vendorUnset] : [])
+                    lane.adopts ? Strings.Factories.existingPullRequests : Strings.Factories.tickets,
+                    lane.intake.map(intakeLine), monospaced: true)
+            }
+            group(Strings.Factories.doesTheWork, "puzzlepiece.extension") {
+                if lane.usesYnh {
+                    FactoryField(Strings.RemotePRs.runHarnessLabel, [factory.harnessName(of: lane)])
+                    FactoryField(Strings.RemotePRs.runVendorLabel, [vendorText])
+                }
                 FactoryField(Strings.Factories.model, [lane.model])
                 FactoryField(Strings.RemotePRs.runFocusLabel, [lane.focus])
                 FactoryField(Strings.RemotePRs.runProfileLabel, [lane.profile])
@@ -98,29 +135,48 @@ private struct FactoryLaneView: View {
                 FactoryField(Strings.Factories.environment, lane.env, monospaced: true)
                 FactoryField(
                     Strings.Factories.network,
-                    lane.allowedHosts.isEmpty ? [Strings.Factories.networkModelOnly] : lane.allowedHosts)
+                    lane.allowedHosts.isEmpty
+                        ? [lane.usesYnh ? Strings.Factories.networkModelOnly : nil] : lane.allowedHosts)
             }
-            Divider()
-            FactoryFields {
+            group(Strings.Factories.limits, "gauge.with.dots.needle.33percent") {
+                FactoryField(Strings.Factories.budgets, lane.budgets, monospaced: true)
                 FactoryField(Strings.Factories.attempts, ["\(lane.attempts)"])
                 FactoryField(Strings.Factories.openProposals, [lane.maxOpenProposals.map { "\($0)" }])
-                FactoryField(Strings.Factories.budgets, lane.budgets, monospaced: true)
                 FactoryField(Strings.Factories.allowedPaths, lane.allowedPaths, monospaced: true)
                 FactoryField(Strings.Factories.protectedPaths, lane.protectedPaths, monospaced: true)
             }
-            Divider()
-            FactoryFields {
-                FactoryField(
-                    Strings.Factories.pullRequests, [lane.draft ? Strings.Actions.draft : Strings.Factories.ready])
+            group(Strings.Factories.happensNext, "arrow.turn.down.right") {
                 FactoryField(
                     Strings.Factories.outcomes, lane.outcomes.map { "\($0.name) → \($0.reaction)" }, monospaced: true)
+                if !lane.adopts {
+                    FactoryField(
+                        Strings.Factories.pullRequests, [lane.draft ? Strings.Actions.draft : Strings.Factories.ready])
+                }
                 FactoryField(Strings.Factories.labels, lane.labels.map(labelLine), monospaced: true)
             }
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 10))
-        .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.secondary.opacity(0.2)))
+        .overlay(
+            RoundedRectangle(cornerRadius: 10)
+                .stroke(isSelected ? Color.accentColor : Color.secondary.opacity(0.2)))
+    }
+
+    /// What the lane says, else what its harness would use, else that neither does.
+    private var vendorText: String {
+        if let vendor = lane.vendor { return vendor }
+        return factory.vendor(of: lane).map(Strings.Factories.vendorFromHarness) ?? Strings.Factories.vendorUnset
+    }
+
+    private func group<Fields: View>(
+        _ title: String, _ icon: String, @ViewBuilder fields: () -> Fields
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Divider()
+            Label(title, systemImage: icon).font(.subheadline).fontWeight(.semibold)
+            FactoryFields(content: fields)
+        }
     }
 
     private func intakeLine(_ intake: FactoryLane.Intake) -> String {

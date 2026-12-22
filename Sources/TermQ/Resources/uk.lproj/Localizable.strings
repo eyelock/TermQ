@@ -1733,6 +1733,14 @@
 "factories.lane.outcomes" = "Коли запуск завершується";
 "factories.lane.labels" = "Мітки тікета";
 "factories.unreadable %@" = "TermQ не може прочитати %@";
+"factories.lane.group.picks.up" = "Що бере";
+"factories.lane.group.does.the.work" = "Хто виконує";
+"factories.lane.group.limits" = "Обмеження";
+"factories.lane.group.happens.next" = "Що далі";
+"factories.lane.existing.pull.requests" = "Наявні пул-реквести";
+"factories.lane.vendor.from.harness %@" = "%@, з її harness";
+"factories.issue.key.without.vendor %@" = "%@ передає ключ без зазначення постачальника";
+"factories.issue.same.search %@" = "Ці лінії мають однаковий пошук: %@";
 "settings.factories.enable.tab" = "Показати вкладку «Фабрики» на бічній панелі";
 "settings.factories.enable.tab.help" = "Додає вкладку «Фабрики» зі списком фабрик у ваших репозиторіях та їхніх ліній";
 "marketplace.browse.help" = "Огляд маркетплейсів";

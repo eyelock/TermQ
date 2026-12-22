@@ -1731,6 +1731,14 @@
 "factories.lane.outcomes" = "Wanneer een run eindigt";
 "factories.lane.labels" = "Ticketlabels";
 "factories.unreadable %@" = "TermQ kan %@ niet lezen";
+"factories.lane.group.picks.up" = "Pakt op";
+"factories.lane.group.does.the.work" = "Doet het werk";
+"factories.lane.group.limits" = "Limieten";
+"factories.lane.group.happens.next" = "Wat er daarna gebeurt";
+"factories.lane.existing.pull.requests" = "Bestaande pull requests";
+"factories.lane.vendor.from.harness %@" = "%@, uit de harness";
+"factories.issue.key.without.vendor %@" = "%@ geeft een sleutel door zonder een leverancier te noemen";
+"factories.issue.same.search %@" = "Deze banen hebben dezelfde zoekopdracht: %@";
 "settings.factories.enable.tab" = "Fabrieken-tabblad in de navigatiekolom tonen";
 "settings.factories.enable.tab.help" = "Voegt een Fabrieken-tabblad toe met de fabrieken in je repositories en hun banen";
 "marketplace.browse.help" = "Marktplaatsen bekijken";

@@ -1726,6 +1726,14 @@
 "factories.lane.outcomes" = "執行結束時";
 "factories.lane.labels" = "工單標籤";
 "factories.unreadable %@" = "TermQ 無法讀取 %@";
+"factories.lane.group.picks.up" = "接收內容";
+"factories.lane.group.does.the.work" = "執行工作";
+"factories.lane.group.limits" = "限制";
+"factories.lane.group.happens.next" = "後續動作";
+"factories.lane.existing.pull.requests" = "現有的拉取請求";
+"factories.lane.vendor.from.harness %@" = "%@(來自其 Harness)";
+"factories.issue.key.without.vendor %@" = "%@ 傳遞了金鑰但未指定供應商";
+"factories.issue.same.search %@" = "這些通道的搜尋條件相同:%@";
 "settings.factories.enable.tab" = "顯示工廠側邊欄分頁";
 "settings.factories.enable.tab.help" = "加入一個工廠分頁，列出你儲存庫中的工廠及其通道";
 "marketplace.browse.help" = "瀏覽市集";

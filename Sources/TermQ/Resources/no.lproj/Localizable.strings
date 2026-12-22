@@ -1731,6 +1731,14 @@
 "factories.lane.outcomes" = "Når en kjøring avsluttes";
 "factories.lane.labels" = "Saksetiketter";
 "factories.unreadable %@" = "TermQ kan ikke lese %@";
+"factories.lane.group.picks.up" = "Plukker opp";
+"factories.lane.group.does.the.work" = "Gjør arbeidet";
+"factories.lane.group.limits" = "Grenser";
+"factories.lane.group.happens.next" = "Hva skjer videre";
+"factories.lane.existing.pull.requests" = "Eksisterende pull requests";
+"factories.lane.vendor.from.harness %@" = "%@, fra harnessen";
+"factories.issue.key.without.vendor %@" = "%@ sender en nøkkel uten å oppgi leverandør";
+"factories.issue.same.search %@" = "Disse banene har samme søk: %@";
 "settings.factories.enable.tab" = "Vis Fabrikker-fanen i sidefeltet";
 "settings.factories.enable.tab.help" = "Legger til en Fabrikker-fane som viser fabrikkene i repositoriene dine og banene deres";
 "marketplace.browse.help" = "Bla gjennom markedsplasser";

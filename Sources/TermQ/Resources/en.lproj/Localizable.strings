@@ -1721,6 +1721,14 @@
 "factories.lane.outcomes" = "When a run ends";
 "factories.lane.labels" = "Ticket labels";
 "factories.unreadable %@" = "TermQ can't read %@";
+"factories.lane.group.picks.up" = "Picks up";
+"factories.lane.group.does.the.work" = "Does the work";
+"factories.lane.group.limits" = "Limits";
+"factories.lane.group.happens.next" = "What happens next";
+"factories.lane.existing.pull.requests" = "Existing pull requests";
+"factories.lane.vendor.from.harness %@" = "%@, from its harness";
+"factories.issue.key.without.vendor %@" = "%@ passes a key without naming a vendor";
+"factories.issue.same.search %@" = "These lanes have the same search: %@";
 "settings.factories.enable.tab" = "Show Factories sidebar tab";
 "settings.factories.enable.tab.help" = "Adds a Factories tab listing the factories in your repositories and their lanes";
 "marketplace.browse.help" = "Browse marketplaces";

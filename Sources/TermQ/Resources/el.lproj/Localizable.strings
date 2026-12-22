@@ -1726,6 +1726,14 @@
 "factories.lane.outcomes" = "Όταν τελειώνει μια εκτέλεση";
 "factories.lane.labels" = "Ετικέτες δελτίου";
 "factories.unreadable %@" = "Το TermQ δεν μπορεί να διαβάσει το %@";
+"factories.lane.group.picks.up" = "Παραλαμβάνει";
+"factories.lane.group.does.the.work" = "Εκτελεί την εργασία";
+"factories.lane.group.limits" = "Όρια";
+"factories.lane.group.happens.next" = "Τι γίνεται μετά";
+"factories.lane.existing.pull.requests" = "Υπάρχοντα pull requests";
+"factories.lane.vendor.from.harness %@" = "%@, από το harness της";
+"factories.issue.key.without.vendor %@" = "Η %@ περνά ένα κλειδί χωρίς να ορίζει πάροχο";
+"factories.issue.same.search %@" = "Αυτές οι λωρίδες έχουν την ίδια αναζήτηση: %@";
 "settings.factories.enable.tab" = "Εμφάνιση καρτέλας Εργοστάσια στην πλαϊνή στήλη";
 "settings.factories.enable.tab.help" = "Προσθέτει μια καρτέλα Εργοστάσια με τα εργοστάσια στα αποθετήριά σας και τις λωρίδες τους";
 "marketplace.browse.help" = "Περιήγηση στις αγορές";
