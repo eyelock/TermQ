@@ -81,6 +81,17 @@ final class FactoryLaneFormTests: XCTestCase {
         XCTAssertEqual(form.changes, [.set(["lanes", "a", "run", "executor"], .string("docker"))])
     }
 
+    /// Read from the source file, as tests can't load the app's strings.
+    func test_everySetting_hasAPlainName() throws {
+        let strings = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appendingPathComponent("../../Sources/TermQ/Resources/en.lproj/Localizable.strings").standardizedFileURL
+        let named = try XCTUnwrap(NSDictionary(contentsOf: strings) as? [String: String])
+        // `run.executor` is named as `executor` is.
+        for key in FactoryLaneField.all.map(\.name) + ["github.search", "jira.search", "every"] {
+            XCTAssertNotNil(named["factories.field.\(key)"], key)
+        }
+    }
+
     /// The changes reach ynf on standard input.
     func test_theCommandRunner_passesInput() async throws {
         let result = try await CommandRunner.run(executable: "/bin/cat", arguments: [], input: Data("hi".utf8))

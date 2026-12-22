@@ -110,13 +110,18 @@ struct FactoryLaneEditor: View {
             ForEach(form.searches) { search in
                 let binding = searchBinding(search)
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    label(search.key ?? "intake")
+                    label(search.key ?? "intake", named: search.key != nil)
                     TextField("", text: binding.query, axis: .vertical)
+                        .lineLimit(1...6)
+                        // Grows to show the whole query.
+                        .fixedSize(horizontal: false, vertical: true)
                         .disabled(search.key == nil)
-                    Text(verbatim: "every").font(.system(.caption, design: .monospaced))
+                        .accessibilityLabel(search.key.map(Strings.Factories.fieldName) ?? "intake")
+                    Text(Strings.Factories.fieldName("every")).font(.callout).fixedSize()
                     TextField("", text: binding.every)
                         .frame(width: 60)
                         .disabled(search.key == nil)
+                        .accessibilityLabel(Strings.Factories.fieldName("every"))
                     Button {
                         self.form?.searches.removeAll { $0.id == search.id }
                     } label: {
@@ -158,7 +163,7 @@ struct FactoryLaneEditor: View {
             VStack(alignment: .leading, spacing: 2) {
                 switch field.kind {
                 case .choice(let choices):
-                    Picker(field.name, selection: text) {
+                    Picker(Strings.Factories.fieldName(field.name), selection: text) {
                         Text(verbatim: inherited.isEmpty ? "—" : "— (\(inherited))").tag("")
                         // A value this list doesn't know is still shown.
                         ForEach(
@@ -172,7 +177,7 @@ struct FactoryLaneEditor: View {
                         .font(.system(.body, design: .monospaced))
                         .frame(height: CGFloat(max(2, text.wrappedValue.split(separator: "\n").count + 1)) * 17)
                         .overlay(RoundedRectangle(cornerRadius: 5).stroke(Color.secondary.opacity(0.3)))
-                        .accessibilityLabel(field.name)
+                        .accessibilityLabel(Strings.Factories.fieldName(field.name))
                         .disabled(form.isLocked(field))
                     if form.isLocked(field) {
                         Text(Strings.Factories.editInFile).font(.caption).foregroundColor(.orange)
@@ -181,7 +186,7 @@ struct FactoryLaneEditor: View {
                         Text(verbatim: inherited).font(.caption).foregroundColor(.secondary)
                     }
                 case .text, .value:
-                    TextField(field.name, text: text, prompt: Text(verbatim: inherited))
+                    TextField(Strings.Factories.fieldName(field.name), text: text, prompt: Text(verbatim: inherited))
                         .labelsHidden()
                         .textFieldStyle(.roundedBorder)
                         .font(.system(.body, design: .monospaced))
@@ -191,11 +196,15 @@ struct FactoryLaneEditor: View {
         }
     }
 
-    private func label(_ name: String) -> some View {
-        Text(verbatim: name)
-            .font(.system(.caption, design: .monospaced))
-            .foregroundColor(.secondary)
-            .frame(width: 200, alignment: .trailing)
+    /// A setting's name, over the key `lanes.yaml` gives it.
+    private func label(_ key: String, named: Bool = true) -> some View {
+        VStack(alignment: .trailing, spacing: 1) {
+            if named { Text(Strings.Factories.fieldName(key)).multilineTextAlignment(.trailing) }
+            Text(verbatim: key)
+                .font(.system(.caption2, design: .monospaced))
+                .foregroundColor(.secondary)
+        }
+        .frame(width: 220, alignment: .trailing)
     }
 
     private func title(_ section: FactoryLaneField.Section) -> String {
