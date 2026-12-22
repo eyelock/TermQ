@@ -64,6 +64,8 @@ The [YNH](https://github.com/eyelock/ynh) toolchain: whether it was found and it
 
 The [ynf](https://github.com/eyelock/ynf) factory tool: whether it was found, its version and its path.
 
+**Show Factories sidebar tab** adds a tab listing the factories in your repositories. TermQ looks for one at the top of each repository you've added and in each folder under `factories/`, reading the files in your checkout as they are. A factory shows the repositories it works on, its harness, and its lanes with the tickets each one looks for. Click it for the rest: vendor, limits, the paths it can change and what happens when a run ends. TermQ only reads these files; it doesn't start runs.
+
 ### Wheelhouses
 
 | Setting | Description |
@@ -72,9 +74,9 @@ The [ynf](https://github.com/eyelock/ynf) factory tool: whether it was found, it
 | **Inbox name for any human** / **Your own inbox name** | The names whose beads make up your Wheelhouse inbox, along with the name each Wheelhouse uses for you in its `inbox` beads |
 | **Quick Terminal placement** | **Split** (the default) opens a seat's Quick Terminals in a panel beneath it; **Staged** gives each its own place on the stage |
 
-### External Sources
+### Marketplaces
 
-Plugin marketplaces for the [Marketplace browser](../tutorials/marketplace-browser.md), whether to refresh them automatically, and the default folder for authored harnesses.
+Plugin marketplaces: [browse, add, refresh and remove them](../tutorials/marketplace-browser.md), whether to refresh them automatically, and the default folder for authored harnesses.
 
 ### Data & Security
 

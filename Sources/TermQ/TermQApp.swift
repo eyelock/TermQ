@@ -61,7 +61,7 @@ struct TermQApp: App {
             // small.
             WorkspaceCommands(openSettings: openSettings)
 
-            // View menu — ⌃⌘R/H/M/W pick a sidebar tab.
+            // View menu — ⌃⌘R/H/T/W pick a sidebar tab.
             SidebarTabCommands()
 
             // TermQ has nothing to print; dropping File > Print frees ⌘P for
@@ -376,22 +376,27 @@ struct WorkspaceCommands: Commands {
             }
 
             // Marketplaces — manage plugin marketplaces. Add / refresh /
-            // restore route through the sidebar tab to reuse its fetch logic.
+            // restore are carried out by Settings' Marketplaces section.
             Menu(Strings.Menu.workspaceMarketplaces) {
                 Button(Strings.Menu.addMarketplace) {
-                    SidebarMenuCoordinator.shared.request(.addMarketplace, on: .marketplaces)
+                    SidebarMenuCoordinator.shared.requestInMarketplaces(.addMarketplace)
+                    openSettings()
                 }
                 Button(Strings.Menu.refreshAll) {
-                    SidebarMenuCoordinator.shared.request(.refreshMarketplaces, on: .marketplaces)
+                    SidebarMenuCoordinator.shared.requestInMarketplaces(.refreshMarketplaces)
+                    openSettings()
                 }
                 Button(Strings.Menu.restoreDefaults) {
-                    SidebarMenuCoordinator.shared.request(.restoreDefaultMarketplaces, on: .marketplaces)
+                    SidebarMenuCoordinator.shared.requestInMarketplaces(.restoreDefaultMarketplaces)
+                    openSettings()
                 }
                 Divider()
                 Button(Strings.Menu.marketplaceSettings) {
-                    SettingsCoordinator.shared.openSettings(tab: .marketplaces)
+                    MarketplaceStore.shared.preselectedHarnessTarget = nil
+                    SidebarMenuCoordinator.shared.requestInMarketplaces()
                     openSettings()
                 }
+                .keyboardShortcut("m", modifiers: [.command, .control])
             }
 
             Divider()

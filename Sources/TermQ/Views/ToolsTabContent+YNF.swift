@@ -31,6 +31,9 @@ extension ToolsTabContent {
 
                 Divider()
 
+                Toggle(Strings.Settings.Ynf.enableTab, isOn: $factoryTabEnabled)
+                    .help(Strings.Settings.Ynf.enableTabHelp)
+
                 ynfDetails
 
                 HStack {

@@ -28,15 +28,15 @@ On first launch, TermQ automatically adds two default marketplaces:
 - **Claude Plugins Official** (`github.com/anthropics/claude-plugins-official`) — Anthropic's curated catalogue
 - **eyelock assistants** (`github.com/eyelock/assistants`) — community plugins for TermQ and YNH workflows
 
-These are fetched in the background immediately after being added. If you remove them and want them back, open the **Marketplaces** sidebar tab and click **Restore Defaults** — it re-adds any defaults that are missing without duplicating ones you still have.
+These are fetched in the background immediately after being added. If you remove them and want them back, open **Settings** (**⌘,**) → **Marketplaces** and click **Restore Defaults** — it re-adds any defaults that are missing without duplicating ones you still have.
 
-The Marketplaces sidebar header has two buttons: **+** (add a new marketplace) and **↺** (refresh all). Use **↺** to manually re-fetch all marketplace indices at once.
+Three ways to get there: **⌃⌘M** from anywhere, the shopfront button at the top of the **Harnesses** tab, or **Workspace → Marketplaces**. The **↺** button beside the section title re-fetches every marketplace at once.
 
 ---
 
 ## 3 — Adding a custom marketplace
 
-Click **+** in the Marketplaces sidebar header, or open **Settings** (**⌘,**) → **External Sources**.
+Open **Settings** (**⌘,**) → **Marketplaces** and click **Add Marketplace**.
 
 The **Add Marketplace** sheet has two tabs:
 
@@ -47,15 +47,13 @@ Click **Add**. TermQ stores the marketplace in its own config (under `~/Library/
 
 > **Known marketplaces:** If TermQ recognises the URL you pasted in Custom tab, it auto-fills the vendor and a friendly display name.
 
-The settings row updates once the fetch completes, showing the last-fetched timestamp and the configured ref pin (or "latest (unpinned)" if you didn't supply one). If the fetch fails (bad URL, no network), the row shows the error inline.
+The row updates once the fetch completes, showing how many plugins it has and when it was fetched, with a pin if you chose a ref. If the fetch fails (bad URL, no network), the row shows the error inline.
 
 ---
 
 ## 4 — Browsing the marketplace
 
-The marketplace browser lives in the **Sidebar** under the Marketplaces section. Select a marketplace from the list to open its plugin catalogue.
-
-![Marketplace browser](../Images/marketplace-browser.png)
+Marketplaces are listed in **Settings → Marketplaces**, grouped by where they come from. Click one to open its plugin catalogue.
 
 The browser shows all plugins from the index. Use the search field to filter by name, category, or tag. Each row displays:
 - Plugin name and version
@@ -69,28 +67,13 @@ Click a plugin to open the detail pane, which shows the full description, tags, 
 
 ---
 
-## 5 — Context menus
+## 5 — Context menu
 
-Right-clicking anywhere in the Marketplaces sidebar gives you quick access to the most common actions without opening any sheets.
-
-### Group headers (DEFAULT, GITHUB: X)
-
-Right-click a disclosure group header to see:
-
-![Marketplace group context menu](../Images/marketplace-group-context-menu.png)
-
-- **Settings…** — opens **Settings → External Sources** directly, so you can add or remove marketplaces (ynh registries are under **Settings → Harnesses**) without hunting through the menus
-- **Open in Browser** *(GitHub groups only)* — opens the GitHub organisation page for that group in your default browser
-
-### Marketplace rows
-
-Right-click any marketplace row for per-marketplace actions:
-
-![Marketplace row context menu](../Images/marketplace-row-context-menu.png)
+Right-click a marketplace for more:
 
 - **Refresh** — re-fetches the marketplace index immediately
-- **Open in Browser** — opens the specific marketplace repository in your browser
-- **Remove** — removes the marketplace from TermQ (destructive; use Settings to re-add)
+- **Open in Browser** — opens the marketplace repository in your browser. A local marketplace has **Reveal in Finder** and **Open in Terminal** instead
+- **Remove** — removes the marketplace from TermQ, after asking
 
 ---
 

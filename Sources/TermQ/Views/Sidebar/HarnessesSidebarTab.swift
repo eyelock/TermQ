@@ -143,6 +143,17 @@ struct HarnessesSidebarTab: View {
             Spacer()
 
             Button {
+                MarketplaceStore.shared.preselectedHarnessTarget = nil
+                SidebarMenuCoordinator.shared.requestInMarketplaces()
+                openSettings()
+            } label: {
+                Image(systemName: "storefront")
+                    .imageScale(.medium)
+            }
+            .buttonStyle(.plain)
+            .help(Strings.Marketplace.browseHelp)
+
+            Button {
                 showAddMarketplace = true
             } label: {
                 Image(systemName: "globe")

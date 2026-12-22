@@ -843,7 +843,6 @@
 "harnesses.add.registry.toolbar.help" = "Aggiungi un registro YNH";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "Mercati";
 "settings.tab.git.and.stacks" = "Git e impilamento";
 "settings.tab.integrations" = "Integrazioni";
 "settings.marketplaces.section.list" = "Mercati configurati";
@@ -861,9 +860,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "Marketplace";
-"marketplace.add.help" = "Aggiungi marketplace";
 "marketplace.empty" = "Nessun marketplace ancora";
-"marketplace.add.button" = "Aggiungi marketplace";
 "marketplace.row.refresh.help" = "Aggiorna marketplace";
 "marketplace.row.refresh" = "Aggiorna";
 "marketplace.row.remove" = "Rimuovi";
@@ -1161,7 +1158,6 @@
 "harnesses.include.add.button" = "Aggiungi inclusione…";
 "harnesses.include.add.edit.existing" = "Modifica";
 "harnesses.include.add.search.placeholder" = "Cerca plugin…";
-"harnesses.include.add.no.marketplaces" = "Nessun marketplace configurato. Usa la scheda Marketplace per aggiungerne uno.";
 "harnesses.include.add.no.matches" = "Nessun plugin corrisponde.";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1818,3 +1814,33 @@
 "wheelhouse.insight.kind.procedural.purpose" = "Come fare le cose";
 "wheelhouse.insight.kind.reflective.purpose" = "Cosa ha imparato dalle sessioni passate";
 "wheelhouse.insight.kind.reference.purpose" = "Dove trovare le cose";
+// MARK: - Factories
+"factories.empty" = "Nessuna fabbrica trovata";
+"factories.empty.hint" = "TermQ cerca nella radice di ogni repository aggiunto e nella sua cartella factories.";
+"factories.refresh.help" = "Cerca di nuovo le fabbriche";
+"factories.works.on" = "Lavora su";
+"factories.lanes" = "Corsie";
+"factories.lanes.none" = "Questa fabbrica non ha corsie.";
+"factories.lane.on" = "Attiva";
+"factories.lane.off" = "Disattivata";
+"factories.lane.tickets" = "Ticket";
+"factories.lane.every %@" = "Controllato ogni %@";
+"factories.lane.vendor.unset" = "Non impostato in questa corsia";
+"factories.lane.model" = "Modello";
+"factories.lane.runs.in" = "Eseguito in";
+"factories.lane.environment" = "Variabili d'ambiente";
+"factories.lane.network" = "Accesso alla rete";
+"factories.lane.network.model.only" = "Solo l'API del modello";
+"factories.lane.attempts" = "Tentativi";
+"factories.lane.open.proposals" = "Limite di pull request aperte";
+"factories.lane.budgets" = "Budget";
+"factories.lane.pull.requests" = "Le pull request si aprono come";
+"factories.lane.pull.requests.ready" = "Pronta per la revisione";
+"factories.lane.paths.allowed" = "Può modificare";
+"factories.lane.paths.protected" = "Non può modificare";
+"factories.lane.outcomes" = "Al termine di un'esecuzione";
+"factories.lane.labels" = "Etichette del ticket";
+"factories.unreadable %@" = "TermQ non riesce a leggere %@";
+"settings.factories.enable.tab" = "Mostra la scheda Fabbriche nella barra laterale";
+"settings.factories.enable.tab.help" = "Aggiunge una scheda Fabbriche che elenca le fabbriche nei tuoi repository e le loro corsie";
+"marketplace.browse.help" = "Sfoglia i marketplace";

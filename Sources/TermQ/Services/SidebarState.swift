@@ -1,40 +1,44 @@
 import Foundation
 
-/// The three top-level tabs in the sidebar. Promoted out of `SidebarView` so
+/// The top-level tabs in the sidebar. Promoted out of `SidebarView` so
 /// that other views (HarnessWizardSheet, HarnessDetailView, etc.) can drive
 /// the selection through `SidebarState` without needing the View itself.
 enum SidebarTab: String, CaseIterable, Sendable {
     case repositories
     case harnesses
-    case marketplaces
+    case factories
     case wheelhouses
 
     var icon: String {
         switch self {
         case .repositories: return "shippingbox"
         case .harnesses: return "puzzlepiece.extension"
-        case .marketplaces: return "storefront"
+        case .factories: return "gearshape.2"
         case .wheelhouses: return "steeringwheel"
         }
     }
 
-    /// The letter that, with ⌃⌘, selects this tab: its name's first letter.
+    /// The letter that, with ⌃⌘, selects this tab: its name's first letter,
+    /// except Factories, as ⌃⌘F is Wheelhouse focus mode.
     var shortcutKey: Character {
         switch self {
         case .repositories: return "r"
         case .harnesses: return "h"
-        case .marketplaces: return "m"
+        case .factories: return "t"
         case .wheelhouses: return "w"
         }
     }
 
-    /// Whether the tab is shown for the enabled features: Harnesses and
-    /// Marketplaces need the Harnesses tab on and ynh present, Wheelhouses its
-    /// own tab on.
-    func isAvailable(harnessTabEnabled: Bool, ynhMissing: Bool, wheelhouseTabEnabled: Bool) -> Bool {
+    /// Whether the tab is shown for the enabled features: Harnesses
+    /// needs its tab on and ynh present, Factories and Wheelhouses their own
+    /// tab on. Factories are read from files, so that tab works without ynf.
+    func isAvailable(
+        harnessTabEnabled: Bool, ynhMissing: Bool, factoryTabEnabled: Bool, wheelhouseTabEnabled: Bool
+    ) -> Bool {
         switch self {
         case .repositories: return true
-        case .harnesses, .marketplaces: return harnessTabEnabled && !ynhMissing
+        case .harnesses: return harnessTabEnabled && !ynhMissing
+        case .factories: return factoryTabEnabled
         case .wheelhouses: return wheelhouseTabEnabled
         }
     }
@@ -43,7 +47,7 @@ enum SidebarTab: String, CaseIterable, Sendable {
         switch self {
         case .repositories: return "Repositories"
         case .harnesses: return "Harnesses"
-        case .marketplaces: return "Marketplaces"
+        case .factories: return "Factories"
         case .wheelhouses: return "Wheelhouses"
         }
     }
@@ -76,7 +80,7 @@ final class SidebarState: ObservableObject {
     }
 
     /// Selects `tab` and shows the sidebar if it was collapsed: what the
-    /// ⌃⌘R/H/M/W shortcuts do.
+    /// ⌃⌘R/H/T/W shortcuts do.
     func reveal(_ tab: SidebarTab) {
         defaults.set(false, forKey: Self.sidebarCollapsedKey)
         selectedTab = tab

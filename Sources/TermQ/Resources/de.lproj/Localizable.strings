@@ -843,7 +843,6 @@
 "harnesses.add.registry.toolbar.help" = "YNH-Registry hinzufügen";
 
 // MARK: - Settings — Marketplaces tab
-"settings.tab.marketplaces" = "Marktplätze";
 "settings.tab.git.and.stacks" = "Git & Stapel";
 "settings.tab.integrations" = "Integrationen";
 "settings.marketplaces.section.list" = "Konfigurierte Marktplätze";
@@ -861,9 +860,7 @@
 
 // MARK: - Marketplace sidebar tab
 "marketplace.title" = "Marktplätze";
-"marketplace.add.help" = "Marktplatz hinzufügen";
 "marketplace.empty" = "Noch keine Marktplätze";
-"marketplace.add.button" = "Marktplatz hinzufügen";
 "marketplace.row.refresh.help" = "Marktplatz aktualisieren";
 "marketplace.row.refresh" = "Aktualisieren";
 "marketplace.row.remove" = "Entfernen";
@@ -1818,3 +1815,33 @@
 "wheelhouse.insight.kind.procedural.purpose" = "Wie man Dinge macht";
 "wheelhouse.insight.kind.reflective.purpose" = "Was es aus früheren Sitzungen gelernt hat";
 "wheelhouse.insight.kind.reference.purpose" = "Wo man Dinge findet";
+// MARK: - Factories
+"factories.empty" = "Keine Fabriken gefunden";
+"factories.empty.hint" = "TermQ sucht auf der obersten Ebene jedes hinzugefügten Repositorys und in dessen Ordner factories.";
+"factories.refresh.help" = "Erneut nach Fabriken suchen";
+"factories.works.on" = "Arbeitet an";
+"factories.lanes" = "Lanes";
+"factories.lanes.none" = "Diese Fabrik hat keine Lanes.";
+"factories.lane.on" = "Ein";
+"factories.lane.off" = "Aus";
+"factories.lane.tickets" = "Tickets";
+"factories.lane.every %@" = "Alle %@ geprüft";
+"factories.lane.vendor.unset" = "In dieser Lane nicht festgelegt";
+"factories.lane.model" = "Modell";
+"factories.lane.runs.in" = "Läuft in";
+"factories.lane.environment" = "Umgebungsvariablen";
+"factories.lane.network" = "Netzwerkzugriff";
+"factories.lane.network.model.only" = "Nur die API des Modells";
+"factories.lane.attempts" = "Versuche";
+"factories.lane.open.proposals" = "Limit für offene Pull Requests";
+"factories.lane.budgets" = "Budget";
+"factories.lane.pull.requests" = "Pull Requests werden geöffnet als";
+"factories.lane.pull.requests.ready" = "Bereit zum Review";
+"factories.lane.paths.allowed" = "Darf ändern";
+"factories.lane.paths.protected" = "Darf nicht ändern";
+"factories.lane.outcomes" = "Wenn ein Lauf endet";
+"factories.lane.labels" = "Ticket-Labels";
+"factories.unreadable %@" = "TermQ kann %@ nicht lesen";
+"settings.factories.enable.tab" = "Fabriken-Seitenleisten-Tab anzeigen";
+"settings.factories.enable.tab.help" = "Fügt einen Fabriken-Tab hinzu, der die Fabriken in deinen Repositories und ihre Lanes auflistet";
+"marketplace.browse.help" = "Marktplätze durchsuchen";
