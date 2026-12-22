@@ -290,8 +290,9 @@ final class FactoryLoaderTests: XCTestCase {
         let found = FactoryLoader.discover(
             repoPath: repo.appendingPathComponent("main").path,
             worktrees: [.init(path: repo.appendingPathComponent("tree").path, branch: "feat/b")])
-        XCTAssertEqual(found.map(\.relativePath), ["factories/a", "factories/b"])
-        XCTAssertEqual(found.map(\.branch), [nil, "feat/b"])
+        let listed = Factory.distinct(found, preferring: [])
+        XCTAssertEqual(listed.map(\.relativePath), ["factories/a", "factories/b"])
+        XCTAssertEqual(listed.map(\.branch), [nil, "feat/b"])
     }
 
     func test_worktrees_sameContentsAreListedOnce_andARootOneIsNamedAfterTheRepository() throws {
@@ -303,8 +304,10 @@ final class FactoryLoaderTests: XCTestCase {
             worktrees: ["one", "two", "three"].map {
                 .init(path: repo.appendingPathComponent($0).path, branch: $0)
             })
-        XCTAssertEqual(found.map(\.branch), ["one", "three"])
-        XCTAssertEqual(found.map(\.name), ["main", "main"])
+        XCTAssertEqual(Factory.distinct(found, preferring: []).map(\.branch), ["one", "three"])
+        XCTAssertEqual(
+            Factory.distinct(found, preferring: [{ $0.branch == "two" }]).map(\.branch), ["two", "three"])
+        XCTAssertEqual(found.map(\.name), ["main", "main", "main"])
     }
 
     func test_lanesOfTheSameName_areDifferentRows() throws {
@@ -326,12 +329,13 @@ final class FactoryLoaderTests: XCTestCase {
             worktrees: ["scratch", "other", "mine"].map {
                 .init(path: repo.appendingPathComponent($0).path, branch: $0, isScratch: $0 != "mine")
             })
-        XCTAssertEqual(found.map(\.branch), ["mine", "other"])
-        XCTAssertEqual(found.map(\.isScratch), [false, true])
+        let listed = Factory.distinct(found, preferring: [])
+        XCTAssertEqual(listed.map(\.branch), ["mine", "other"])
+        XCTAssertEqual(listed.map(\.isScratch), [false, true])
     }
 
-    /// A worktree added as a repository is listed there, not under its main
-    /// checkout as well.
+    /// A worktree added as a repository is another version under its main
+    /// checkout, not a repository of its own.
     @MainActor
     func test_store_readsWorktrees_unlessAddedThemselves() async throws {
         let main = repo.appendingPathComponent("main").path
@@ -357,7 +361,7 @@ final class FactoryLoaderTests: XCTestCase {
         }
         try write("version: 1", to: "tree/factories/a/.agents/factory/lanes.yaml")
 
-        let store = FactoryStore(ynf: { nil })
+        let store = FactoryStore(ynf: { nil }, target: { nil })
         await store.refresh(repositories: [.init(name: "Main", path: main)])
         XCTAssertEqual(store.groups.map(\.repository.name), ["Main"])
         XCTAssertEqual(store.groups.first?.factories.map(\.branch), ["feat/x"])
@@ -375,11 +379,66 @@ final class FactoryLoaderTests: XCTestCase {
         for copy in [own, agent] { try FileManager.default.removeItem(atPath: copy + "/factories") }
 
         await store.refresh(repositories: [.init(name: "Main", path: main), .init(name: "Tree", path: tree)])
-        XCTAssertEqual(store.groups.map(\.repository.name), ["Tree"])
-        XCTAssertEqual(store.groups.first?.factories.map(\.branch), [nil])
+        XCTAssertEqual(store.groups.map(\.repository.name), ["Main"])
+        XCTAssertEqual(store.groups.first?.factories.map(\.branch), ["feat/x"])
+        XCTAssertEqual(store.groups.first?.factories.map(\.isScratch), [false], "added, so theirs")
     }
 
     // MARK: - Store
+
+    /// One entry, showing the version ynf runs until another is picked.
+    @MainActor
+    func test_store_listsAFactoryOnce_andSwitchesBetweenItsVersions() async throws {
+        let main = repo.appendingPathComponent("main").path
+        let tree = repo.appendingPathComponent("tree").path
+        try FileManager.default.createDirectory(atPath: main, withIntermediateDirectories: true)
+        try write("repos: [a/b]", to: "main/factories/a/.agents/factory/factory.yaml")
+        for arguments in [
+            ["init", "-q", "-b", "main", main],
+            [
+                "-C", main, "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false",
+                "commit", "-q", "--allow-empty", "-m", "x",
+            ],
+            ["-C", main, "worktree", "add", "-q", "-b", "feat/x", tree],
+        ] {
+            let git = Process()
+            git.executableURL = URL(fileURLWithPath: "/usr/bin/git")
+            git.arguments = arguments
+            try git.run()
+            git.waitUntilExit()
+            XCTAssertEqual(git.terminationStatus, 0)
+        }
+        try write("repos: [a/c]", to: "tree/factories/a/.agents/factory/factory.yaml")
+
+        let target = FactoryYnfTarget(repo: "owner/main", path: "factories/a", ref: "feat/x")
+        let store = FactoryStore(ynf: { nil }, target: { target })
+        await store.refresh(repositories: [.init(name: "Main", path: main)])
+        let shown = try XCTUnwrap(store.groups.first?.factories)
+        XCTAssertEqual(shown.map(\.onBranch), ["feat/x"])
+        XCTAssertTrue(store.isRunByYnf(shown[0]))
+        let versions = store.versions(of: shown[0])
+        XCTAssertEqual(versions.map(\.onBranch), ["main", "feat/x"])
+
+        store.selection = .init(factory: shown[0].id)
+        store.show(versions[0])
+        XCTAssertEqual(store.selected?.repos, ["a/b"])
+        await store.reload()
+        XCTAssertEqual(store.selected?.repos, ["a/b"], "the pick is kept")
+
+        // Copies that come to say the same, then differ again, don't move it.
+        try write("repos: [a/b]", to: "tree/factories/a/.agents/factory/factory.yaml")
+        await store.reload()
+        XCTAssertEqual(store.selected?.onBranch, "main")
+        XCTAssertEqual(store.versions(of: try XCTUnwrap(store.selected)).count, 1)
+        try write("repos: [a/d]", to: "tree/factories/a/.agents/factory/factory.yaml")
+        await store.reload()
+        XCTAssertEqual(store.selected?.onBranch, "main")
+    }
+
+    func test_ynfTarget_isReadFromItsConfig() throws {
+        try write("factory:\n  repo: o/n\n  path: factories/a\n  ref: b\n", to: ".ynf/config.yaml")
+        XCTAssertEqual(FactoryYnfTarget.read(home: repo), .init(repo: "o/n", path: "factories/a", ref: "b"))
+    }
 
     /// Back to board must not bring back the terminal set aside for a factory.
     @MainActor

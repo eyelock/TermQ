@@ -25,23 +25,19 @@ enum FactoryLoader {
         return [load(folder: root, relativePath: ".")].compactMap { $0 } + nested
     }
 
-    /// The factories in a repository's checkout, then those only its worktrees
-    /// have, marked with their branch. One the checkout has too isn't repeated,
-    /// nor is one that says the same in several worktrees. Scratch copies are last.
+    /// Every copy of the factories in a repository: its checkout's, then the
+    /// worktrees', marked with their branch. Scratch copies are last.
     static func discover(repoPath: String, worktrees: [Worktree]) -> [Factory] {
-        let own = discover(repoPath: repoPath)
-        let known = Set(own.map(\.relativePath))
-        var added: [Factory] = []
+        var found = discover(repoPath: repoPath)
         for worktree in worktrees.filter({ !$0.isScratch }) + worktrees.filter(\.isScratch) {
-            for var factory in discover(repoPath: worktree.path) where !known.contains(factory.relativePath) {
-                guard !added.contains(where: { $0.saysTheSame(as: factory) }) else { continue }
+            for var factory in discover(repoPath: worktree.path) {
                 if factory.relativePath == "." { factory.name = URL(fileURLWithPath: repoPath).lastPathComponent }
                 factory.branch = worktree.branch
                 factory.isScratch = worktree.isScratch
-                added.append(factory)
+                found.append(factory)
             }
         }
-        return own + added
+        return found
     }
 
     struct Worktree: Equatable, Sendable {

@@ -1740,6 +1740,8 @@
 "factories.run.retry" = "Cuba lagi";
 "factories.run.retry.help" = "Mengembalikan tiket kepada sedia untuk sapuan seterusnya";
 "factories.run.log" = "Tunjukkan log";
+"factories.branch.ynf" = "ynf menjalankan ini";
+"factories.branch.scratch" = "salinan sementara";
 "factories.run.now" = "Jalankan";
 "factories.run.source" = "Menjalankan apa yang ynf ditetapkan untuk baca, yang mungkin berbeza daripada fail ini";
 "factories.run.variables.missing %@" = "Tidak ditetapkan dalam Tetapan → Persekitaran: %@";

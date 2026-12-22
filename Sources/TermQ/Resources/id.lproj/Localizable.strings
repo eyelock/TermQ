@@ -1735,6 +1735,8 @@
 "factories.run.retry" = "Coba lagi";
 "factories.run.retry.help" = "Mengembalikan tiket ke siap untuk sapuan berikutnya";
 "factories.run.log" = "Tampilkan log";
+"factories.branch.ynf" = "ynf menjalankan ini";
+"factories.branch.scratch" = "salinan sementara";
 "factories.run.now" = "Jalankan";
 "factories.run.source" = "Menjalankan apa yang disetel untuk dibaca ynf, yang bisa berbeda dari berkas ini";
 "factories.run.variables.missing %@" = "Belum diatur di Pengaturan → Lingkungan: %@";

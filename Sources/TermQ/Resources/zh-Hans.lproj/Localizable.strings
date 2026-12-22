@@ -1737,6 +1737,8 @@
 "factories.run.retry" = "重试";
 "factories.run.retry.help" = "将工单恢复为就绪状态,等待下一次扫描";
 "factories.run.log" = "显示日志";
+"factories.branch.ynf" = "ynf 运行此版本";
+"factories.branch.scratch" = "临时副本";
 "factories.run.now" = "运行";
 "factories.run.source" = "运行 ynf 被设置读取的内容,可能与这些文件不同";
 "factories.run.variables.missing %@" = "未在“设置 → 环境”中设置:%@";

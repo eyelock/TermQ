@@ -1735,6 +1735,8 @@
 "factories.run.retry" = "Skúsiť znova";
 "factories.run.retry.help" = "Vráti tiket medzi pripravené pre ďalší prechod";
 "factories.run.log" = "Zobraziť protokol";
+"factories.branch.ynf" = "túto spúšťa ynf";
+"factories.branch.scratch" = "pracovná kópia";
 "factories.run.now" = "Spustiť";
 "factories.run.source" = "Spustí to, čo má ynf nastavené čítať; môže sa líšiť od týchto súborov";
 "factories.run.variables.missing %@" = "Nenastavené v Nastavenia → Prostredie: %@";

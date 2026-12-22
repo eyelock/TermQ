@@ -1741,6 +1741,8 @@
 "factories.run.retry" = "Réessayer";
 "factories.run.retry.help" = "Remet le ticket à l’état prêt pour le prochain passage";
 "factories.run.log" = "Afficher le journal";
+"factories.branch.ynf" = "ynf exécute celle-ci";
+"factories.branch.scratch" = "copie temporaire";
 "factories.run.now" = "Exécuter";
 "factories.run.source" = "Exécute ce que ynf est réglé pour lire, qui peut différer de ces fichiers";
 "factories.run.variables.missing %@" = "Non défini dans Réglages → Environnement : %@";

@@ -24,6 +24,8 @@ struct Factory: Equatable, Sendable, Identifiable {
     /// Whether that worktree is kept outside the repository's own worktree
     /// folder, as an agent's scratch copy is.
     var isScratch = false
+    /// The branch of the repository's own checkout, when this is in it.
+    var checkoutBranch: String?
     var lanes: [FactoryLane] = []
     /// The fingerprint of `lanes.yaml` as ynf showed it, when ynf can edit it.
     var lanesFingerprint: String?
@@ -34,6 +36,9 @@ struct Factory: Equatable, Sendable, Identifiable {
 
     var displayName: String { title ?? name }
 
+    /// The branch it is on, wherever it is.
+    var onBranch: String? { branch ?? checkoutBranch }
+
     /// The vendor ynf starts for an agent lane that names none, whatever the
     /// harness says.
     static let ynfDefaultVendor = "claude"
@@ -43,6 +48,22 @@ struct Factory: Equatable, Sendable, Identifiable {
         relativePath == other.relativePath && title == other.title && summary == other.summary
             && repos == other.repos && harness == other.harness
             && lanes == other.lanes && problems == other.problems
+    }
+
+    /// One of each set of copies that say the same: the first of them that
+    /// `preferred` names, else the first, in the order given.
+    static func distinct(_ copies: [Factory], preferring preferred: [(Factory) -> Bool]) -> [Factory] {
+        var sets: [[Factory]] = []
+        for copy in copies {
+            if let index = sets.firstIndex(where: { $0[0].saysTheSame(as: copy) }) {
+                sets[index].append(copy)
+            } else {
+                sets.append([copy])
+            }
+        }
+        return sets.map { set in
+            preferred.lazy.compactMap { set.first(where: $0) }.first ?? set[0]
+        }
     }
 
     /// The harnesses the factory uses: the one beside it, then any a lane names.

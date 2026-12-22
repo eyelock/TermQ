@@ -1740,6 +1740,8 @@
 "factories.run.retry" = "Prøv igjen";
 "factories.run.retry.help" = "Setter saken tilbake til klar for neste gjennomgang";
 "factories.run.log" = "Vis logg";
+"factories.branch.ynf" = "ynf kjører denne";
+"factories.branch.scratch" = "kladdekopi";
 "factories.run.now" = "Kjør";
 "factories.run.source" = "Kjører det ynf er satt til å lese, som kan avvike fra disse filene";
 "factories.run.variables.missing %@" = "Ikke angitt i Innstillinger → Miljø: %@";

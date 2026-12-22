@@ -1735,6 +1735,8 @@
 "factories.run.retry" = "Νέα προσπάθεια";
 "factories.run.retry.help" = "Επαναφέρει το ticket σε έτοιμο για το επόμενο πέρασμα";
 "factories.run.log" = "Εμφάνιση καταγραφής";
+"factories.branch.ynf" = "το ynf εκτελεί αυτή";
+"factories.branch.scratch" = "πρόχειρο αντίγραφο";
 "factories.run.now" = "Εκτέλεση";
 "factories.run.source" = "Εκτελεί ό,τι έχει ρυθμιστεί να διαβάζει το ynf, που μπορεί να διαφέρει από αυτά τα αρχεία";
 "factories.run.variables.missing %@" = "Δεν έχει οριστεί στις Ρυθμίσεις → Περιβάλλον: %@";

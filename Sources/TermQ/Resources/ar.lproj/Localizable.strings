@@ -1735,6 +1735,8 @@
 "factories.run.retry" = "إعادة المحاولة";
 "factories.run.retry.help" = "يعيد التذكرة إلى حالة الجاهزية للمسح التالي";
 "factories.run.log" = "عرض السجل";
+"factories.branch.ynf" = "هذا ما يشغّله ynf";
+"factories.branch.scratch" = "نسخة مؤقتة";
 "factories.run.now" = "تشغيل";
 "factories.run.source" = "يشغّل ما ضُبط ynf على قراءته، وقد يختلف عن هذه الملفات";
 "factories.run.variables.missing %@" = "غير مضبوط في الإعدادات ← البيئة: %@";

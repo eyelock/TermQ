@@ -1735,6 +1735,8 @@
 "factories.run.retry" = "Wiederholen";
 "factories.run.retry.help" = "Setzt das Ticket für den nächsten Durchlauf wieder auf bereit";
 "factories.run.log" = "Protokoll anzeigen";
+"factories.branch.ynf" = "ynf führt diese aus";
+"factories.branch.scratch" = "Arbeitskopie";
 "factories.run.now" = "Ausführen";
 "factories.run.source" = "Führt aus, was ynf zu lesen eingestellt ist; das kann von diesen Dateien abweichen";
 "factories.run.variables.missing %@" = "Nicht gesetzt unter Einstellungen → Umgebung: %@";

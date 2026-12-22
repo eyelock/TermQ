@@ -1742,6 +1742,8 @@
 "factories.run.retry" = "Повторити";
 "factories.run.retry.help" = "Повертає задачу в стан готовності для наступного проходу";
 "factories.run.log" = "Показати журнал";
+"factories.branch.ynf" = "ynf запускає цю";
+"factories.branch.scratch" = "чорнова копія";
 "factories.run.now" = "Запустити";
 "factories.run.source" = "Запускає те, що ynf налаштовано читати; це може відрізнятися від цих файлів";
 "factories.run.variables.missing %@" = "Не задано в Параметри → Середовище: %@";

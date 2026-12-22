@@ -1735,6 +1735,8 @@
 "factories.run.retry" = "再試行";
 "factories.run.retry.help" = "次の処理に向けてチケットを準備完了に戻します";
 "factories.run.log" = "ログを表示";
+"factories.branch.ynf" = "ynf が実行";
+"factories.branch.scratch" = "作業用コピー";
 "factories.run.now" = "実行";
 "factories.run.source" = "ynf が読み込むよう設定された内容を実行します。これらのファイルと異なる場合があります";
 "factories.run.variables.missing %@" = "設定 → 環境で未設定: %@";

@@ -1740,6 +1740,8 @@
 "factories.run.retry" = "Ponów";
 "factories.run.retry.help" = "Przywraca zgłoszenie do stanu gotowego na następny przebieg";
 "factories.run.log" = "Pokaż dziennik";
+"factories.branch.ynf" = "ynf uruchamia tę";
+"factories.branch.scratch" = "kopia robocza";
 "factories.run.now" = "Uruchom";
 "factories.run.source" = "Uruchamia to, co ynf ma czytać; może się to różnić od tych plików";
 "factories.run.variables.missing %@" = "Nieustawione w Ustawienia → Środowisko: %@";

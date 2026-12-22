@@ -1741,6 +1741,8 @@
 "factories.run.retry" = "Újra";
 "factories.run.retry.help" = "A jegyet visszaállítja készre a következő körhöz";
 "factories.run.log" = "Napló megjelenítése";
+"factories.branch.ynf" = "a ynf ezt futtatja";
+"factories.branch.scratch" = "ideiglenes másolat";
 "factories.run.now" = "Futtatás";
 "factories.run.source" = "Azt futtatja, amit a ynf olvasásra be van állítva, ez eltérhet ezektől a fájloktól";
 "factories.run.variables.missing %@" = "Nincs beállítva itt: Beállítások → Környezet: %@";

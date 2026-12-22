@@ -21,7 +21,15 @@ final class FactoryStore: ObservableObject {
         var id: String { repository.path }
     }
 
+    /// One entry per factory, each the version being looked at.
     @Published private(set) var groups: [Group] = []
+    /// Every version found, one group per repository.
+    private var found: [Group] = []
+    /// The version picked for a factory, by repository and folder.
+    private var picked: [String: Factory.ID] = [:]
+    /// The factory ynf is set to run.
+    @Published private(set) var target: FactoryYnfTarget?
+    private let readTarget: () -> FactoryYnfTarget?
     @Published private(set) var isLoading = false
     /// A row in the list: a factory, or one of its lanes.
     struct Selection: Hashable, Sendable {
@@ -62,8 +70,12 @@ final class FactoryStore: ObservableObject {
     /// The installed ynf, when it can show a factory's files.
     private let ynf: @MainActor () async -> FactoryYnf?
 
-    init(ynf: @escaping @MainActor () async -> FactoryYnf? = FactoryStore.installedYnf) {
+    init(
+        ynf: @escaping @MainActor () async -> FactoryYnf? = FactoryStore.installedYnf,
+        target: @escaping () -> FactoryYnfTarget? = { FactoryYnfTarget.read() }
+    ) {
         self.ynf = ynf
+        readTarget = target
     }
 
     static func installedYnf() async -> FactoryYnf? {
@@ -114,7 +126,7 @@ final class FactoryStore: ObservableObject {
         isLoading = true
         let tool = await ynf()
         async let listed = Self.runs(with: tool)
-        let found = await Self.scan(repositories, ynf: tool)
+        let scanned = await Self.scan(repositories, ynf: tool)
         let latest = await listed
         guard current == generation else { return false }
         switch latest {
@@ -124,7 +136,11 @@ final class FactoryStore: ObservableObject {
         case .failure(let failure): runsFailure = failure.message
         }
         isLoading = false
-        if found != groups { groups = found }
+        // What is open stays on screen, whatever has changed around it.
+        if let selected { pick(selected) }
+        found = scanned
+        target = readTarget()
+        showPicked()
         if let selected {
             if let lane = selection?.lane, !selected.lanes.contains(where: { $0.name == lane }) {
                 selection?.lane = nil
@@ -133,6 +149,66 @@ final class FactoryStore: ObservableObject {
             selection = nil
         }
         return true
+    }
+
+    /// Reads everything again, from the repositories last given.
+    func reload() async {
+        await refresh(repositories: repositories)
+    }
+
+    /// The same factory on each branch that says something different.
+    func versions(of factory: Factory) -> [Factory] {
+        for group in found where group.factories.contains(where: { $0.id == factory.id }) {
+            // The one on screen stands for its copies, then the one ynf runs.
+            return Factory.distinct(
+                group.factories.filter { $0.relativePath == factory.relativePath },
+                preferring: [
+                    { $0.id == factory.id }, { self.target?.runs($0, in: group.repository.path) == true },
+                ])
+        }
+        return [factory]
+    }
+
+    func isRunByYnf(_ factory: Factory) -> Bool {
+        found.contains { group in
+            group.factories.contains { $0.id == factory.id }
+                && target?.runs(factory, in: group.repository.path) == true
+        }
+    }
+
+    /// Looks at another branch's version of the factory that is open.
+    func show(_ version: Factory) {
+        pick(version)
+        showPicked()
+        selection = Selection(factory: version.id, lane: selection?.lane)
+    }
+
+    private func pick(_ version: Factory) {
+        for group in found where group.factories.contains(where: { $0.id == version.id }) {
+            picked[group.repository.path + "|" + version.relativePath] = version.id
+        }
+    }
+
+    /// The picked version of each factory, else the one ynf runs, else the
+    /// first, which is the checkout's.
+    private func showPicked() {
+        let shown = found.map { group in
+            var order: [String] = []
+            var versions: [String: [Factory]] = [:]
+            for factory in group.factories {
+                if versions[factory.relativePath] == nil { order.append(factory.relativePath) }
+                versions[factory.relativePath, default: []].append(factory)
+            }
+            let factories = order.compactMap { path -> Factory? in
+                let all = versions[path] ?? []
+                let choice = picked[group.repository.path + "|" + path]
+                return all.first { $0.id == choice }
+                    ?? all.first { target?.runs($0, in: group.repository.path) == true }
+                    ?? all.first
+            }
+            return Group(repository: group.repository, factories: factories)
+        }
+        if shown != groups { groups = shown }
     }
 
     /// Turns a lane on or off, then reads the factories again, also after a
@@ -204,12 +280,28 @@ final class FactoryStore: ObservableObject {
         return await withTaskGroup(of: (Int, Group).self) { tasks in
             for (index, repository) in unique.enumerated() {
                 tasks.addTask(priority: .userInitiated) {
-                    let worktrees = await worktrees(of: repository, excluding: added)
-                    var factories = FactoryLoader.discover(repoPath: repository.path, worktrees: worktrees)
+                    let all = (try? await GitServiceShared.listWorktrees(repoPath: repository.path)) ?? []
+                    let main = all.first(where: \.isMainWorktree)
+                    var factories: [Factory] = []
+                    // A worktree added as a repository is part of its main
+                    // checkout's entry, when that is added too.
+                    let path = resolved(repository.path)
+                    if let main, resolved(main.path) != path, added.contains(resolved(main.path)),
+                        all.contains(where: { resolved($0.path) == path })
+                    {
+                        return (index, Group(repository: repository, factories: []))
+                    }
+                    let isMain = main.map { resolved($0.path) == path } ?? false
+                    factories = FactoryLoader.discover(
+                        repoPath: repository.path,
+                        worktrees: isMain ? worktrees(all, of: repository, added: added) : [])
                     if let ynf {
                         for index in factories.indices {
                             factories[index] = await FactoryYnfReader.read(factories[index], with: ynf)
                         }
+                    }
+                    for index in factories.indices where factories[index].branch == nil {
+                        factories[index].checkoutBranch = all.first { resolved($0.path) == path }?.branch
                     }
                     return (index, Group(repository: repository, factories: factories))
                 }
@@ -220,23 +312,19 @@ final class FactoryStore: ObservableObject {
         }
     }
 
-    /// The other worktrees of a repository's main checkout. A worktree added as
-    /// a repository itself is listed there, and has none of its own.
+    /// The other worktrees of a repository's main checkout.
     nonisolated private static func worktrees(
-        of repository: Repository, excluding added: Set<String>
-    ) async -> [FactoryLoader.Worktree] {
-        guard let all = try? await GitServiceShared.listWorktrees(repoPath: repository.path),
-            let main = all.first(where: \.isMainWorktree), resolved(main.path) == resolved(repository.path)
-        else { return [] }
+        _ all: [GitWorktree], of repository: Repository, added: Set<String>
+    ) -> [FactoryLoader.Worktree] {
         // The folder TermQ puts worktrees in, chosen or by default.
         let own = [repository.path + "/.worktrees", repository.worktreeFolder].compactMap { $0 }.filter { !$0.isEmpty }
             .map { resolved($0) + "/" }
-        return all.filter { !$0.isMainWorktree && !added.contains(resolved($0.path)) }
+        return all.filter { !$0.isMainWorktree }
             .map { worktree in
                 let path = resolved(worktree.path)
                 return .init(
                     path: worktree.path, branch: worktree.branch ?? worktree.commitHash,
-                    isScratch: !own.contains(where: path.hasPrefix))
+                    isScratch: !added.contains(path) && !own.contains(where: path.hasPrefix))
             }
     }
 

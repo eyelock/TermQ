@@ -26,6 +26,8 @@ extension Strings {
         static var retryHelp: String { localized("factories.run.retry.help") }
         static var showLog: String { localized("factories.run.log") }
         static var retryFailed: String { localized("factories.run.retry.failed") }
+        static var ynfRunsThis: String { localized("factories.branch.ynf") }
+        static var scratchCopy: String { localized("factories.branch.scratch") }
         static var runNow: String { localized("factories.run.now") }
         static var runSource: String { localized("factories.run.source") }
         static func missingVariables(_ names: String) -> String {

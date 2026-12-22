@@ -1734,6 +1734,8 @@
 "factories.run.retry" = "Retry";
 "factories.run.retry.help" = "Puts the ticket back to ready, for the next sweep";
 "factories.run.log" = "Show log";
+"factories.branch.ynf" = "ynf runs this";
+"factories.branch.scratch" = "scratch copy";
 "factories.run.now" = "Run";
 "factories.run.source" = "Runs what your ynf is set to read, which may differ from these files";
 "factories.run.variables.missing %@" = "Not set in Settings → Environment: %@";

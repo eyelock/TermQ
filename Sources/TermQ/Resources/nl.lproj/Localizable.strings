@@ -1740,6 +1740,8 @@
 "factories.run.retry" = "Opnieuw proberen";
 "factories.run.retry.help" = "Zet het ticket terug op klaar voor de volgende ronde";
 "factories.run.log" = "Logboek tonen";
+"factories.branch.ynf" = "ynf voert deze uit";
+"factories.branch.scratch" = "kladkopie";
 "factories.run.now" = "Uitvoeren";
 "factories.run.source" = "Voert uit wat ynf moet lezen; dat kan van deze bestanden afwijken";
 "factories.run.variables.missing %@" = "Niet ingesteld in Instellingen → Omgeving: %@";
