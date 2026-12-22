@@ -44,7 +44,6 @@ struct FactoryDetailView: View {
                 }
             }
             .padding(24)
-            .frame(maxWidth: 820, alignment: .leading)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .background(Color(nsColor: .textBackgroundColor))

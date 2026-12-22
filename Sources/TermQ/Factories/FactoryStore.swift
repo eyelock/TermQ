@@ -33,6 +33,10 @@ final class FactoryStore: ObservableObject {
     /// The terminal set aside while a factory's details are open.
     var cardBeforeFactory: UUID?
 
+    /// What was open when the Factories tab was left, to open again on return.
+    private var openOnReturn: Selection?
+    private var isTabShown = true
+
     private var generation = 0
 
     var selected: Factory? {
@@ -43,7 +47,25 @@ final class FactoryStore: ObservableObject {
     /// Closes the details without going back to the terminal set aside for them.
     func closeToBoard() {
         cardBeforeFactory = nil
+        openOnReturn = nil
         selection = nil
+    }
+
+    /// Closes the details while another tab is shown.
+    func tabLeft() {
+        isTabShown = false
+        openOnReturn = selection
+        selection = nil
+    }
+
+    /// Opens the details that were open when the tab was left. Waits a turn, as
+    /// leaving the Wheelhouse stage first puts its own terminal back.
+    func tabShown() async {
+        isTabShown = true
+        await Task.yield()
+        guard isTabShown, selection == nil, let last = openOnReturn else { return }
+        openOnReturn = nil
+        if groups.contains(where: { $0.factories.contains { $0.id == last.factory } }) { selection = last }
     }
 
     /// Reads the factories again. The latest call wins when several overlap.
