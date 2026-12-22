@@ -1735,6 +1735,16 @@
 "factories.run.retry" = "Coba lagi";
 "factories.run.retry.help" = "Mengembalikan tiket ke siap untuk sapuan berikutnya";
 "factories.run.log" = "Tampilkan log";
+"factories.edit.inFile" = "Ada entri yang tidak muat dalam satu baris; edit di berkas.";
+"factories.edit.button" = "Edit";
+"factories.edit.title %@" = "Edit %@";
+"factories.edit.hint" = "Kosongkan pengaturan untuk mewarisinya; abu-abu menunjukkan yang berlaku. Daftar berisi satu entri per baris.";
+"factories.edit.search.add" = "Tambah pencarian";
+"factories.edit.search.remove" = "Hapus pencarian";
+"factories.edit.lane.remove" = "Hapus jalur…";
+"factories.edit.lane.remove.confirm %@" = "Hapus %@ dari lanes.yaml?";
+"factories.edit.remove" = "Hapus";
+"factories.edit.notices" = "Disimpan, dengan catatan dari ynf";
 "factories.branch.ynf" = "ynf menjalankan ini";
 "factories.branch.scratch" = "salinan sementara";
 "factories.run.now" = "Jalankan";

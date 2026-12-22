@@ -1741,6 +1741,16 @@
 "factories.run.retry" = "Újra";
 "factories.run.retry.help" = "A jegyet visszaállítja készre a következő körhöz";
 "factories.run.log" = "Napló megjelenítése";
+"factories.edit.inFile" = "Olyan elemeket tartalmaz, amelyek nem férnek egy sorba; a fájlban szerkessze.";
+"factories.edit.button" = "Szerkesztés";
+"factories.edit.title %@" = "%@ szerkesztése";
+"factories.edit.hint" = "Az üresen hagyott beállítás öröklődik; szürkén az érvényes érték látszik. A listákban soronként egy elem.";
+"factories.edit.search.add" = "Keresés hozzáadása";
+"factories.edit.search.remove" = "Keresés eltávolítása";
+"factories.edit.lane.remove" = "Sáv eltávolítása…";
+"factories.edit.lane.remove.confirm %@" = "Eltávolítja a(z) %@ elemet a lanes.yaml fájlból?";
+"factories.edit.remove" = "Eltávolítás";
+"factories.edit.notices" = "Mentve, a ynf megjegyzéseivel";
 "factories.branch.ynf" = "a ynf ezt futtatja";
 "factories.branch.scratch" = "ideiglenes másolat";
 "factories.run.now" = "Futtatás";

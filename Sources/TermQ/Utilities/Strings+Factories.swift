@@ -26,6 +26,18 @@ extension Strings {
         static var retryHelp: String { localized("factories.run.retry.help") }
         static var showLog: String { localized("factories.run.log") }
         static var retryFailed: String { localized("factories.run.retry.failed") }
+        static var editLane: String { localized("factories.edit.button") }
+        static func editTitle(_ lane: String) -> String { localized("factories.edit.title %@", lane) }
+        static var editHint: String { localized("factories.edit.hint") }
+        static var addSearch: String { localized("factories.edit.search.add") }
+        static var removeSearch: String { localized("factories.edit.search.remove") }
+        static var removeLane: String { localized("factories.edit.lane.remove") }
+        static func removeLaneConfirm(_ lane: String) -> String {
+            localized("factories.edit.lane.remove.confirm %@", lane)
+        }
+        static var remove: String { localized("factories.edit.remove") }
+        static var editNotices: String { localized("factories.edit.notices") }
+        static var editInFile: String { localized("factories.edit.inFile") }
         static var ynfRunsThis: String { localized("factories.branch.ynf") }
         static var scratchCopy: String { localized("factories.branch.scratch") }
         static var runNow: String { localized("factories.run.now") }

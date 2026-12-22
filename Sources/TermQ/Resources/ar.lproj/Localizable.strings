@@ -1735,6 +1735,16 @@
 "factories.run.retry" = "إعادة المحاولة";
 "factories.run.retry.help" = "يعيد التذكرة إلى حالة الجاهزية للمسح التالي";
 "factories.run.log" = "عرض السجل";
+"factories.edit.inFile" = "يحتوي على عناصر لا تتسع في سطر واحد؛ حرّره في الملف.";
+"factories.edit.button" = "تحرير";
+"factories.edit.title %@" = "تحرير %@";
+"factories.edit.hint" = "اترك الإعداد فارغًا ليُورَث؛ يظهر بالرمادي ما ينطبق. القوائم عنصر في كل سطر.";
+"factories.edit.search.add" = "إضافة بحث";
+"factories.edit.search.remove" = "إزالة البحث";
+"factories.edit.lane.remove" = "إزالة المسار…";
+"factories.edit.lane.remove.confirm %@" = "إزالة %@ من lanes.yaml؟";
+"factories.edit.remove" = "إزالة";
+"factories.edit.notices" = "تم الحفظ، مع ملاحظات من ynf";
 "factories.branch.ynf" = "هذا ما يشغّله ynf";
 "factories.branch.scratch" = "نسخة مؤقتة";
 "factories.run.now" = "تشغيل";

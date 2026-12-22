@@ -1735,6 +1735,16 @@
 "factories.run.retry" = "Torna-ho a provar";
 "factories.run.retry.help" = "Torna el tiquet a preparat per a la propera passada";
 "factories.run.log" = "Mostra el registre";
+"factories.edit.inFile" = "Té entrades que no caben en una línia; editeu-lo al fitxer.";
+"factories.edit.button" = "Edita";
+"factories.edit.title %@" = "Edita %@";
+"factories.edit.hint" = "Deixa buit un paràmetre per heretar-lo; en gris es mostra el que s'aplica. A les llistes, una entrada per línia.";
+"factories.edit.search.add" = "Afegeix una cerca";
+"factories.edit.search.remove" = "Elimina la cerca";
+"factories.edit.lane.remove" = "Elimina el carril…";
+"factories.edit.lane.remove.confirm %@" = "Voleu eliminar %@ de lanes.yaml?";
+"factories.edit.remove" = "Elimina";
+"factories.edit.notices" = "Desat, amb notes de ynf";
 "factories.branch.ynf" = "ynf executa aquesta";
 "factories.branch.scratch" = "còpia temporal";
 "factories.run.now" = "Executa";

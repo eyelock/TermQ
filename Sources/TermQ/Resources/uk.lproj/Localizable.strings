@@ -1742,6 +1742,16 @@
 "factories.run.retry" = "Повторити";
 "factories.run.retry.help" = "Повертає задачу в стан готовності для наступного проходу";
 "factories.run.log" = "Показати журнал";
+"factories.edit.inFile" = "Є записи, що не вміщуються в один рядок; змініть у файлі.";
+"factories.edit.button" = "Редагувати";
+"factories.edit.title %@" = "Редагувати %@";
+"factories.edit.hint" = "Порожнє налаштування успадковується; сірим показано, що діє. У списках по одному запису в рядку.";
+"factories.edit.search.add" = "Додати пошук";
+"factories.edit.search.remove" = "Вилучити пошук";
+"factories.edit.lane.remove" = "Вилучити доріжку…";
+"factories.edit.lane.remove.confirm %@" = "Вилучити %@ з lanes.yaml?";
+"factories.edit.remove" = "Вилучити";
+"factories.edit.notices" = "Збережено, є примітки ynf";
 "factories.branch.ynf" = "ynf запускає цю";
 "factories.branch.scratch" = "чорнова копія";
 "factories.run.now" = "Запустити";

@@ -1743,6 +1743,16 @@
 "factories.run.retry" = "Thử lại";
 "factories.run.retry.help" = "Đưa phiếu về trạng thái sẵn sàng cho lượt quét tiếp theo";
 "factories.run.log" = "Hiện nhật ký";
+"factories.edit.inFile" = "Có mục không nằm gọn trên một dòng; hãy sửa trong tệp.";
+"factories.edit.button" = "Sửa";
+"factories.edit.title %@" = "Sửa %@";
+"factories.edit.hint" = "Để trống một cài đặt để kế thừa; chữ xám là giá trị đang áp dụng. Danh sách mỗi dòng một mục.";
+"factories.edit.search.add" = "Thêm tìm kiếm";
+"factories.edit.search.remove" = "Xóa tìm kiếm";
+"factories.edit.lane.remove" = "Xóa làn…";
+"factories.edit.lane.remove.confirm %@" = "Xóa %@ khỏi lanes.yaml?";
+"factories.edit.remove" = "Xóa";
+"factories.edit.notices" = "Đã lưu, kèm ghi chú từ ynf";
 "factories.branch.ynf" = "ynf chạy bản này";
 "factories.branch.scratch" = "bản sao tạm";
 "factories.run.now" = "Chạy";

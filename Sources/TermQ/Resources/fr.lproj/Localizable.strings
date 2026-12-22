@@ -1741,6 +1741,16 @@
 "factories.run.retry" = "Réessayer";
 "factories.run.retry.help" = "Remet le ticket à l’état prêt pour le prochain passage";
 "factories.run.log" = "Afficher le journal";
+"factories.edit.inFile" = "Contient des entrées qui ne tiennent pas sur une ligne ; modifiez-le dans le fichier.";
+"factories.edit.button" = "Modifier";
+"factories.edit.title %@" = "Modifier %@";
+"factories.edit.hint" = "Laissez un réglage vide pour l’hériter ; en gris, ce qui s’applique. Dans les listes, une entrée par ligne.";
+"factories.edit.search.add" = "Ajouter une recherche";
+"factories.edit.search.remove" = "Supprimer la recherche";
+"factories.edit.lane.remove" = "Supprimer la voie…";
+"factories.edit.lane.remove.confirm %@" = "Supprimer %@ de lanes.yaml ?";
+"factories.edit.remove" = "Supprimer";
+"factories.edit.notices" = "Enregistré, avec des remarques de ynf";
 "factories.branch.ynf" = "ynf exécute celle-ci";
 "factories.branch.scratch" = "copie temporaire";
 "factories.run.now" = "Exécuter";

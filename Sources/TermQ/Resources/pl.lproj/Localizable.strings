@@ -1740,6 +1740,16 @@
 "factories.run.retry" = "Ponów";
 "factories.run.retry.help" = "Przywraca zgłoszenie do stanu gotowego na następny przebieg";
 "factories.run.log" = "Pokaż dziennik";
+"factories.edit.inFile" = "Ma wpisy, które nie mieszczą się w wierszu; edytuj w pliku.";
+"factories.edit.button" = "Edytuj";
+"factories.edit.title %@" = "Edytuj %@";
+"factories.edit.hint" = "Puste ustawienie jest dziedziczone; na szaro widać, co obowiązuje. W listach jeden wpis w wierszu.";
+"factories.edit.search.add" = "Dodaj wyszukiwanie";
+"factories.edit.search.remove" = "Usuń wyszukiwanie";
+"factories.edit.lane.remove" = "Usuń tor…";
+"factories.edit.lane.remove.confirm %@" = "Usunąć %@ z lanes.yaml?";
+"factories.edit.remove" = "Usuń";
+"factories.edit.notices" = "Zapisano, z uwagami ynf";
 "factories.branch.ynf" = "ynf uruchamia tę";
 "factories.branch.scratch" = "kopia robocza";
 "factories.run.now" = "Uruchom";

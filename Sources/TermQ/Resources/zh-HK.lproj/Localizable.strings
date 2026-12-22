@@ -1735,6 +1735,16 @@
 "factories.run.retry" = "重試";
 "factories.run.retry.help" = "將工單恢復為就緒狀態,等待下一次掃描";
 "factories.run.log" = "顯示記錄";
+"factories.edit.inFile" = "含有無法寫在一行的項目,請在檔案中編輯。";
+"factories.edit.button" = "編輯";
+"factories.edit.title %@" = "編輯 %@";
+"factories.edit.hint" = "留空即繼承;灰色顯示實際生效的值。清單每行一項。";
+"factories.edit.search.add" = "加入搜尋";
+"factories.edit.search.remove" = "移除搜尋";
+"factories.edit.lane.remove" = "移除泳道…";
+"factories.edit.lane.remove.confirm %@" = "要從 lanes.yaml 移除 %@ 嗎?";
+"factories.edit.remove" = "移除";
+"factories.edit.notices" = "已儲存,ynf 附有說明";
 "factories.branch.ynf" = "ynf 執行此版本";
 "factories.branch.scratch" = "暫時副本";
 "factories.run.now" = "執行";

@@ -1735,6 +1735,16 @@
 "factories.run.retry" = "Νέα προσπάθεια";
 "factories.run.retry.help" = "Επαναφέρει το ticket σε έτοιμο για το επόμενο πέρασμα";
 "factories.run.log" = "Εμφάνιση καταγραφής";
+"factories.edit.inFile" = "Έχει καταχωρίσεις που δεν χωρούν σε μία γραμμή· επεξεργαστείτε το στο αρχείο.";
+"factories.edit.button" = "Επεξεργασία";
+"factories.edit.title %@" = "Επεξεργασία %@";
+"factories.edit.hint" = "Αφήστε κενή μια ρύθμιση για να κληρονομηθεί· με γκρι φαίνεται τι ισχύει. Στις λίστες, μία καταχώριση ανά γραμμή.";
+"factories.edit.search.add" = "Προσθήκη αναζήτησης";
+"factories.edit.search.remove" = "Αφαίρεση αναζήτησης";
+"factories.edit.lane.remove" = "Αφαίρεση λωρίδας…";
+"factories.edit.lane.remove.confirm %@" = "Αφαίρεση του %@ από το lanes.yaml;";
+"factories.edit.remove" = "Αφαίρεση";
+"factories.edit.notices" = "Αποθηκεύτηκε, με σημειώσεις από το ynf";
 "factories.branch.ynf" = "το ynf εκτελεί αυτή";
 "factories.branch.scratch" = "πρόχειρο αντίγραφο";
 "factories.run.now" = "Εκτέλεση";

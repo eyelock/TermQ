@@ -1741,6 +1741,16 @@
 "factories.run.retry" = "Yritä uudelleen";
 "factories.run.retry.help" = "Palauttaa tiketin valmiiksi seuraavaa läpikäyntiä varten";
 "factories.run.log" = "Näytä loki";
+"factories.edit.inFile" = "Sisältää merkintöjä, jotka eivät mahdu yhdelle riville; muokkaa tiedostossa.";
+"factories.edit.button" = "Muokkaa";
+"factories.edit.title %@" = "Muokkaa: %@";
+"factories.edit.hint" = "Jätä asetus tyhjäksi periäksesi sen; harmaalla näkyy voimassa oleva. Luetteloissa yksi merkintä riviä kohti.";
+"factories.edit.search.add" = "Lisää haku";
+"factories.edit.search.remove" = "Poista haku";
+"factories.edit.lane.remove" = "Poista kaista…";
+"factories.edit.lane.remove.confirm %@" = "Poistetaanko %@ tiedostosta lanes.yaml?";
+"factories.edit.remove" = "Poista";
+"factories.edit.notices" = "Tallennettu, ynf:n huomautuksin";
 "factories.branch.ynf" = "ynf suorittaa tämän";
 "factories.branch.scratch" = "tilapäiskopio";
 "factories.run.now" = "Suorita";

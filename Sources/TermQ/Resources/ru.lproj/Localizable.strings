@@ -1735,6 +1735,16 @@
 "factories.run.retry" = "Повторить";
 "factories.run.retry.help" = "Возвращает задачу в состояние готовности для следующего прохода";
 "factories.run.log" = "Показать журнал";
+"factories.edit.inFile" = "Есть записи, не помещающиеся в одну строку; измените в файле.";
+"factories.edit.button" = "Изменить";
+"factories.edit.title %@" = "Изменить %@";
+"factories.edit.hint" = "Пустая настройка наследуется; серым показано, что действует. В списках по одной записи в строке.";
+"factories.edit.search.add" = "Добавить поиск";
+"factories.edit.search.remove" = "Удалить поиск";
+"factories.edit.lane.remove" = "Удалить дорожку…";
+"factories.edit.lane.remove.confirm %@" = "Удалить %@ из lanes.yaml?";
+"factories.edit.remove" = "Удалить";
+"factories.edit.notices" = "Сохранено, есть замечания ynf";
 "factories.branch.ynf" = "ynf запускает эту";
 "factories.branch.scratch" = "черновая копия";
 "factories.run.now" = "Запустить";

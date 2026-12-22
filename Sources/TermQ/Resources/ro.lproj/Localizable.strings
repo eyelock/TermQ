@@ -1735,6 +1735,16 @@
 "factories.run.retry" = "Reîncearcă";
 "factories.run.retry.help" = "Readuce tichetul la gata pentru următoarea trecere";
 "factories.run.log" = "Arată jurnalul";
+"factories.edit.inFile" = "Are intrări care nu încap pe o linie; editați în fișier.";
+"factories.edit.button" = "Editează";
+"factories.edit.title %@" = "Editează %@";
+"factories.edit.hint" = "Lăsați goală o setare pentru a o moșteni; cu gri apare ce se aplică. În liste, o intrare pe linie.";
+"factories.edit.search.add" = "Adaugă căutare";
+"factories.edit.search.remove" = "Elimină căutarea";
+"factories.edit.lane.remove" = "Elimină banda…";
+"factories.edit.lane.remove.confirm %@" = "Eliminați %@ din lanes.yaml?";
+"factories.edit.remove" = "Elimină";
+"factories.edit.notices" = "Salvat, cu note de la ynf";
 "factories.branch.ynf" = "ynf o rulează pe aceasta";
 "factories.branch.scratch" = "copie temporară";
 "factories.run.now" = "Rulează";

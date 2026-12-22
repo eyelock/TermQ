@@ -1742,6 +1742,16 @@
 "factories.run.retry" = "Försök igen";
 "factories.run.retry.help" = "Sätter tillbaka ärendet som redo för nästa genomgång";
 "factories.run.log" = "Visa logg";
+"factories.edit.inFile" = "Har poster som inte ryms på en rad; redigera i filen.";
+"factories.edit.button" = "Redigera";
+"factories.edit.title %@" = "Redigera %@";
+"factories.edit.hint" = "Lämna en inställning tom för att ärva den; grått visar vad som gäller. Listor har en post per rad.";
+"factories.edit.search.add" = "Lägg till sökning";
+"factories.edit.search.remove" = "Ta bort sökning";
+"factories.edit.lane.remove" = "Ta bort bana…";
+"factories.edit.lane.remove.confirm %@" = "Ta bort %@ från lanes.yaml?";
+"factories.edit.remove" = "Ta bort";
+"factories.edit.notices" = "Sparat, med anmärkningar från ynf";
 "factories.branch.ynf" = "ynf kör denna";
 "factories.branch.scratch" = "tillfällig kopia";
 "factories.run.now" = "Kör";

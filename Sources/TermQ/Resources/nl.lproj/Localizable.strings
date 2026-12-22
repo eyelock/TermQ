@@ -1740,6 +1740,16 @@
 "factories.run.retry" = "Opnieuw proberen";
 "factories.run.retry.help" = "Zet het ticket terug op klaar voor de volgende ronde";
 "factories.run.log" = "Logboek tonen";
+"factories.edit.inFile" = "Bevat items die niet op één regel passen; wijzig in het bestand.";
+"factories.edit.button" = "Wijzig";
+"factories.edit.title %@" = "%@ wijzigen";
+"factories.edit.hint" = "Laat een instelling leeg om die te erven; grijs toont wat geldt. Lijsten hebben één item per regel.";
+"factories.edit.search.add" = "Voeg zoekopdracht toe";
+"factories.edit.search.remove" = "Verwijder zoekopdracht";
+"factories.edit.lane.remove" = "Verwijder baan…";
+"factories.edit.lane.remove.confirm %@" = "%@ uit lanes.yaml verwijderen?";
+"factories.edit.remove" = "Verwijder";
+"factories.edit.notices" = "Bewaard, met opmerkingen van ynf";
 "factories.branch.ynf" = "ynf voert deze uit";
 "factories.branch.scratch" = "kladkopie";
 "factories.run.now" = "Uitvoeren";

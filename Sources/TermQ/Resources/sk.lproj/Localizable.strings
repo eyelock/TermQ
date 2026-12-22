@@ -1735,6 +1735,16 @@
 "factories.run.retry" = "Skúsiť znova";
 "factories.run.retry.help" = "Vráti tiket medzi pripravené pre ďalší prechod";
 "factories.run.log" = "Zobraziť protokol";
+"factories.edit.inFile" = "Obsahuje položky, ktoré sa nezmestia na riadok; upravte ich v súbore.";
+"factories.edit.button" = "Upraviť";
+"factories.edit.title %@" = "Upraviť %@";
+"factories.edit.hint" = "Prázdne nastavenie sa zdedí; sivou je vidieť, čo platí. V zoznamoch jedna položka na riadok.";
+"factories.edit.search.add" = "Pridať hľadanie";
+"factories.edit.search.remove" = "Odstrániť hľadanie";
+"factories.edit.lane.remove" = "Odstrániť dráhu…";
+"factories.edit.lane.remove.confirm %@" = "Odstrániť %@ z lanes.yaml?";
+"factories.edit.remove" = "Odstrániť";
+"factories.edit.notices" = "Uložené, s poznámkami od ynf";
 "factories.branch.ynf" = "túto spúšťa ynf";
 "factories.branch.scratch" = "pracovná kópia";
 "factories.run.now" = "Spustiť";

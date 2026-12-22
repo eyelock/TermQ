@@ -1735,6 +1735,16 @@
 "factories.run.retry" = "Wiederholen";
 "factories.run.retry.help" = "Setzt das Ticket für den nächsten Durchlauf wieder auf bereit";
 "factories.run.log" = "Protokoll anzeigen";
+"factories.edit.inFile" = "Enthält Einträge, die nicht in eine Zeile passen; in der Datei bearbeiten.";
+"factories.edit.button" = "Bearbeiten";
+"factories.edit.title %@" = "%@ bearbeiten";
+"factories.edit.hint" = "Leere Einstellungen werden geerbt; grau steht, was gilt. In Listen ein Eintrag pro Zeile.";
+"factories.edit.search.add" = "Suche hinzufügen";
+"factories.edit.search.remove" = "Suche entfernen";
+"factories.edit.lane.remove" = "Spur entfernen…";
+"factories.edit.lane.remove.confirm %@" = "%@ aus lanes.yaml entfernen?";
+"factories.edit.remove" = "Entfernen";
+"factories.edit.notices" = "Gesichert, mit Hinweisen von ynf";
 "factories.branch.ynf" = "ynf führt diese aus";
 "factories.branch.scratch" = "Arbeitskopie";
 "factories.run.now" = "Ausführen";

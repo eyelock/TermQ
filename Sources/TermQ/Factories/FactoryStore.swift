@@ -231,6 +231,25 @@ final class FactoryStore: ObservableObject {
         while await !refresh(repositories: repositories) {}
     }
 
+    func form(lane: String, in factory: Factory) async throws -> FactoryLaneForm {
+        try await FactoryYnfReader.form(lane: lane, in: factory, with: try await editingYnf())
+    }
+
+    /// Saves a lane's changes, returns ynf's notes on them and reads again.
+    func save(_ changes: [FactoryChange], fingerprint: String, in factory: Factory) async throws -> [String] {
+        let ynf = try await editingYnf()
+        let notices = try await FactoryYnfReader.edit(changes, fingerprint: fingerprint, in: factory, with: ynf)
+        while await !refresh(repositories: repositories) {}
+        return notices
+    }
+
+    private func editingYnf() async throws -> FactoryYnf {
+        guard let ynf = await ynf(), ynf.canEdit else {
+            throw FactoryYnfReader.EditFailure(reason: "no_ynf", message: "")
+        }
+        return ynf
+    }
+
     func retry(_ run: FactoryRun) async {
         guard retrying.insert(run.key).inserted else { return }
         defer { retrying.remove(run.key) }

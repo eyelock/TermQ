@@ -1742,6 +1742,16 @@
 "factories.run.retry" = "다시 시도";
 "factories.run.retry.help" = "다음 처리를 위해 티켓을 준비 상태로 되돌립니다";
 "factories.run.log" = "로그 보기";
+"factories.edit.inFile" = "한 줄에 담을 수 없는 항목이 있습니다. 파일에서 편집하세요.";
+"factories.edit.button" = "편집";
+"factories.edit.title %@" = "%@ 편집";
+"factories.edit.hint" = "설정을 비워 두면 상속됩니다. 적용되는 값은 회색으로 표시됩니다. 목록은 한 줄에 한 항목입니다.";
+"factories.edit.search.add" = "검색 추가";
+"factories.edit.search.remove" = "검색 제거";
+"factories.edit.lane.remove" = "레인 제거…";
+"factories.edit.lane.remove.confirm %@" = "lanes.yaml에서 %@을(를) 제거할까요?";
+"factories.edit.remove" = "제거";
+"factories.edit.notices" = "저장됨, ynf의 참고 사항이 있습니다";
 "factories.branch.ynf" = "ynf가 실행";
 "factories.branch.scratch" = "임시 사본";
 "factories.run.now" = "실행";

@@ -1741,6 +1741,16 @@
 "factories.run.retry" = "ניסיון חוזר";
 "factories.run.retry.help" = "מחזיר את הכרטיס למצב מוכן לסריקה הבאה";
 "factories.run.log" = "הצגת היומן";
+"factories.edit.inFile" = "יש פריטים שלא נכנסים בשורה אחת; ערכו בקובץ.";
+"factories.edit.button" = "עריכה";
+"factories.edit.title %@" = "עריכת %@";
+"factories.edit.hint" = "השאירו הגדרה ריקה כדי לרשת אותה; באפור מוצג מה שחל. ברשימות, פריט אחד בכל שורה.";
+"factories.edit.search.add" = "הוספת חיפוש";
+"factories.edit.search.remove" = "הסרת חיפוש";
+"factories.edit.lane.remove" = "הסרת נתיב…";
+"factories.edit.lane.remove.confirm %@" = "להסיר את %@ מ־lanes.yaml?";
+"factories.edit.remove" = "הסרה";
+"factories.edit.notices" = "נשמר, עם הערות מ־ynf";
 "factories.branch.ynf" = "ynf מריץ את זו";
 "factories.branch.scratch" = "עותק זמני";
 "factories.run.now" = "הרצה";

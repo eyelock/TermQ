@@ -1742,6 +1742,16 @@
 "factories.run.retry" = "ลองอีกครั้ง";
 "factories.run.retry.help" = "ตั้งตั๋วกลับเป็นพร้อมสำหรับรอบถัดไป";
 "factories.run.log" = "แสดงบันทึก";
+"factories.edit.inFile" = "มีรายการที่ใส่ในบรรทัดเดียวไม่ได้ ให้แก้ในไฟล์";
+"factories.edit.button" = "แก้ไข";
+"factories.edit.title %@" = "แก้ไข %@";
+"factories.edit.hint" = "เว้นว่างไว้เพื่อสืบทอดค่า สีเทาแสดงค่าที่มีผล รายการใส่บรรทัดละหนึ่งค่า";
+"factories.edit.search.add" = "เพิ่มการค้นหา";
+"factories.edit.search.remove" = "ลบการค้นหา";
+"factories.edit.lane.remove" = "ลบเลน…";
+"factories.edit.lane.remove.confirm %@" = "ลบ %@ ออกจาก lanes.yaml หรือไม่";
+"factories.edit.remove" = "ลบ";
+"factories.edit.notices" = "บันทึกแล้ว มีหมายเหตุจาก ynf";
 "factories.branch.ynf" = "ynf รันอันนี้";
 "factories.branch.scratch" = "สำเนาชั่วคราว";
 "factories.run.now" = "รัน";

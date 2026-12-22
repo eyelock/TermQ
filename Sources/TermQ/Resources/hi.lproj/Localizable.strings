@@ -1741,6 +1741,16 @@
 "factories.run.retry" = "फिर कोशिश करें";
 "factories.run.retry.help" = "अगले स्वीप के लिए टिकट को तैयार स्थिति में लौटाता है";
 "factories.run.log" = "लॉग दिखाएँ";
+"factories.edit.inFile" = "इसमें ऐसी प्रविष्टियाँ हैं जो एक पंक्ति में नहीं आतीं; इसे फ़ाइल में संपादित करें।";
+"factories.edit.button" = "संपादित करें";
+"factories.edit.title %@" = "%@ संपादित करें";
+"factories.edit.hint" = "विरासत में लेने के लिए सेटिंग खाली छोड़ें; धूसर में लागू मान दिखता है। सूचियों में हर पंक्ति में एक प्रविष्टि।";
+"factories.edit.search.add" = "खोज जोड़ें";
+"factories.edit.search.remove" = "खोज हटाएँ";
+"factories.edit.lane.remove" = "लेन हटाएँ…";
+"factories.edit.lane.remove.confirm %@" = "lanes.yaml से %@ हटाएँ?";
+"factories.edit.remove" = "हटाएँ";
+"factories.edit.notices" = "सहेजा गया, ynf की टिप्पणियों के साथ";
 "factories.branch.ynf" = "ynf इसे चलाता है";
 "factories.branch.scratch" = "अस्थायी प्रति";
 "factories.run.now" = "चलाएँ";

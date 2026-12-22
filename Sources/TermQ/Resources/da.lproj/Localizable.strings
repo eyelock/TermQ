@@ -1735,6 +1735,16 @@
 "factories.run.retry" = "Prøv igen";
 "factories.run.retry.help" = "Sætter sagen tilbage til klar til næste gennemløb";
 "factories.run.log" = "Vis log";
+"factories.edit.inFile" = "Har poster, der ikke kan stå på én linje; rediger i filen.";
+"factories.edit.button" = "Rediger";
+"factories.edit.title %@" = "Rediger %@";
+"factories.edit.hint" = "Lad en indstilling være tom for at arve den; gråt viser, hvad der gælder. Lister har én post pr. linje.";
+"factories.edit.search.add" = "Tilføj søgning";
+"factories.edit.search.remove" = "Fjern søgning";
+"factories.edit.lane.remove" = "Fjern bane…";
+"factories.edit.lane.remove.confirm %@" = "Fjern %@ fra lanes.yaml?";
+"factories.edit.remove" = "Fjern";
+"factories.edit.notices" = "Gemt, med bemærkninger fra ynf";
 "factories.branch.ynf" = "ynf kører denne";
 "factories.branch.scratch" = "kladdekopi";
 "factories.run.now" = "Kør";

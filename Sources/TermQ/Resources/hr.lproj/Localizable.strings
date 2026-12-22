@@ -1741,6 +1741,16 @@
 "factories.run.retry" = "Pokušaj ponovno";
 "factories.run.retry.help" = "Vraća zadatak u stanje spremno za sljedeći prolaz";
 "factories.run.log" = "Prikaži zapisnik";
+"factories.edit.inFile" = "Sadrži unose koji ne stanu u jedan redak; uredite ih u datoteci.";
+"factories.edit.button" = "Uredi";
+"factories.edit.title %@" = "Uredi %@";
+"factories.edit.hint" = "Ostavite postavku praznom da se naslijedi; sivo pokazuje što vrijedi. U popisima jedan unos po retku.";
+"factories.edit.search.add" = "Dodaj pretragu";
+"factories.edit.search.remove" = "Ukloni pretragu";
+"factories.edit.lane.remove" = "Ukloni traku…";
+"factories.edit.lane.remove.confirm %@" = "Ukloniti %@ iz lanes.yaml?";
+"factories.edit.remove" = "Ukloni";
+"factories.edit.notices" = "Spremljeno, uz napomene iz ynf";
 "factories.branch.ynf" = "ynf pokreće ovu";
 "factories.branch.scratch" = "privremena kopija";
 "factories.run.now" = "Pokreni";

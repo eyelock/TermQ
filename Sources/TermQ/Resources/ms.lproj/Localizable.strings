@@ -1740,6 +1740,16 @@
 "factories.run.retry" = "Cuba lagi";
 "factories.run.retry.help" = "Mengembalikan tiket kepada sedia untuk sapuan seterusnya";
 "factories.run.log" = "Tunjukkan log";
+"factories.edit.inFile" = "Ada entri yang tidak muat dalam satu baris; edit dalam fail.";
+"factories.edit.button" = "Edit";
+"factories.edit.title %@" = "Edit %@";
+"factories.edit.hint" = "Biarkan tetapan kosong untuk mewarisinya; kelabu menunjukkan yang terpakai. Senarai mengambil satu entri setiap baris.";
+"factories.edit.search.add" = "Tambah carian";
+"factories.edit.search.remove" = "Buang carian";
+"factories.edit.lane.remove" = "Buang lorong…";
+"factories.edit.lane.remove.confirm %@" = "Buang %@ daripada lanes.yaml?";
+"factories.edit.remove" = "Buang";
+"factories.edit.notices" = "Disimpan, dengan nota daripada ynf";
 "factories.branch.ynf" = "ynf menjalankan ini";
 "factories.branch.scratch" = "salinan sementara";
 "factories.run.now" = "Jalankan";

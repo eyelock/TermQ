@@ -1735,6 +1735,16 @@
 "factories.run.retry" = "再試行";
 "factories.run.retry.help" = "次の処理に向けてチケットを準備完了に戻します";
 "factories.run.log" = "ログを表示";
+"factories.edit.inFile" = "1 行に収まらない項目があるため、ファイルで編集してください。";
+"factories.edit.button" = "編集";
+"factories.edit.title %@" = "%@ を編集";
+"factories.edit.hint" = "空欄の設定は継承されます。適用される値は灰色で表示されます。リストは 1 行に 1 項目です。";
+"factories.edit.search.add" = "検索を追加";
+"factories.edit.search.remove" = "検索を削除";
+"factories.edit.lane.remove" = "レーンを削除…";
+"factories.edit.lane.remove.confirm %@" = "lanes.yaml から %@ を削除しますか?";
+"factories.edit.remove" = "削除";
+"factories.edit.notices" = "保存しました。ynf からの注記があります";
 "factories.branch.ynf" = "ynf が実行";
 "factories.branch.scratch" = "作業用コピー";
 "factories.run.now" = "実行";

@@ -1737,6 +1737,16 @@
 "factories.run.retry" = "重试";
 "factories.run.retry.help" = "将工单恢复为就绪状态,等待下一次扫描";
 "factories.run.log" = "显示日志";
+"factories.edit.inFile" = "含有无法写在一行的条目,请在文件中编辑。";
+"factories.edit.button" = "编辑";
+"factories.edit.title %@" = "编辑 %@";
+"factories.edit.hint" = "留空则继承;灰色显示实际生效的值。列表每行一项。";
+"factories.edit.search.add" = "添加搜索";
+"factories.edit.search.remove" = "移除搜索";
+"factories.edit.lane.remove" = "移除泳道…";
+"factories.edit.lane.remove.confirm %@" = "要从 lanes.yaml 中移除 %@ 吗?";
+"factories.edit.remove" = "移除";
+"factories.edit.notices" = "已存储,ynf 附有说明";
 "factories.branch.ynf" = "ynf 运行此版本";
 "factories.branch.scratch" = "临时副本";
 "factories.run.now" = "运行";

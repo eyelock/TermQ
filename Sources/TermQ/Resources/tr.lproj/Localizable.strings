@@ -1742,6 +1742,16 @@
 "factories.run.retry" = "Yeniden dene";
 "factories.run.retry.help" = "İş kaydını bir sonraki tarama için hazır durumuna döndürür";
 "factories.run.log" = "Günlüğü göster";
+"factories.edit.inFile" = "Tek satıra sığmayan girdiler var; dosyada düzenleyin.";
+"factories.edit.button" = "Düzenle";
+"factories.edit.title %@" = "%@ öğesini düzenle";
+"factories.edit.hint" = "Devralmak için ayarı boş bırakın; gri olan geçerli değerdir. Listelerde her satıra bir girdi.";
+"factories.edit.search.add" = "Arama ekle";
+"factories.edit.search.remove" = "Aramayı kaldır";
+"factories.edit.lane.remove" = "Şeridi kaldır…";
+"factories.edit.lane.remove.confirm %@" = "%@ lanes.yaml dosyasından kaldırılsın mı?";
+"factories.edit.remove" = "Kaldır";
+"factories.edit.notices" = "Kaydedildi, ynf notlarıyla";
 "factories.branch.ynf" = "ynf bunu çalıştırır";
 "factories.branch.scratch" = "geçici kopya";
 "factories.run.now" = "Çalıştır";

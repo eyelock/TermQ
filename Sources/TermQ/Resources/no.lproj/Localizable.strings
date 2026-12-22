@@ -1740,6 +1740,16 @@
 "factories.run.retry" = "Prøv igjen";
 "factories.run.retry.help" = "Setter saken tilbake til klar for neste gjennomgang";
 "factories.run.log" = "Vis logg";
+"factories.edit.inFile" = "Har oppføringer som ikke får plass på én linje; rediger i filen.";
+"factories.edit.button" = "Rediger";
+"factories.edit.title %@" = "Rediger %@";
+"factories.edit.hint" = "La en innstilling stå tom for å arve den; grått viser hva som gjelder. Lister har én oppføring per linje.";
+"factories.edit.search.add" = "Legg til søk";
+"factories.edit.search.remove" = "Fjern søk";
+"factories.edit.lane.remove" = "Fjern bane…";
+"factories.edit.lane.remove.confirm %@" = "Fjerne %@ fra lanes.yaml?";
+"factories.edit.remove" = "Fjern";
+"factories.edit.notices" = "Arkivert, med merknader fra ynf";
 "factories.branch.ynf" = "ynf kjører denne";
 "factories.branch.scratch" = "kladdekopi";
 "factories.run.now" = "Kjør";
