@@ -332,7 +332,6 @@
 "settings.cli.uninstall" = "Deinstaliraj";
 "settings.cli.installed" = "Instalirano";
 "settings.cli.not.installed" = "Nije instalirano";
-"settings.cli.usage" = "Korištenje:";
 "settings.cli.location" = "Lokacija";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";

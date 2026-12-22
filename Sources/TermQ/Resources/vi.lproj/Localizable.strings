@@ -333,7 +333,6 @@
 "settings.cli.uninstall" = "Gỡ cài đặt";
 "settings.cli.installed" = "Đã cài đặt";
 "settings.cli.not.installed" = "Chưa cài đặt";
-"settings.cli.usage" = "Cách dùng:";
 "settings.cli.location" = "Vị trí";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";

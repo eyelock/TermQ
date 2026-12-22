@@ -326,13 +326,12 @@
 // Settings - CLI section
 "settings.section.cli" = "Línia de comandes";
 "settings.cli.title" = "Eina CLI";
-"settings.cli.description" = "L'eina de línia de comandes termqclicli us permet obrir terminals des del vostre shell.";
+"settings.cli.description" = "L'eina de línia de comandes termqcli us permet obrir terminals des del vostre shell.";
 "settings.cli.path" = "Ubicació d'instal·lació";
 "settings.cli.install" = "Instal·lar CLI";
 "settings.cli.uninstall" = "Desinstal·lar";
 "settings.cli.installed" = "Instal·lat";
 "settings.cli.not.installed" = "No instal·lat";
-"settings.cli.usage" = "Ús:";
 "settings.cli.location" = "Ubicació";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";

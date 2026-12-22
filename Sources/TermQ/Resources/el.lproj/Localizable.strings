@@ -332,7 +332,6 @@
 "settings.cli.uninstall" = "Απεγκατάσταση";
 "settings.cli.installed" = "Εγκατεστημένο";
 "settings.cli.not.installed" = "Δεν έχει εγκατασταθεί";
-"settings.cli.usage" = "Χρήση:";
 "settings.cli.location" = "Θέση";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";

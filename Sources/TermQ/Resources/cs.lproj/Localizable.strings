@@ -326,13 +326,12 @@
 // Settings - CLI section
 "settings.section.cli" = "Příkazový řádek";
 "settings.cli.title" = "Nástroj CLI";
-"settings.cli.description" = "Nástroj příkazového řádku termqclicli umožňuje otevírat terminály z shellu.";
+"settings.cli.description" = "Nástroj příkazového řádku termqcli umožňuje otevírat terminály z shellu.";
 "settings.cli.path" = "Umístění instalace";
 "settings.cli.install" = "Nainstalovat CLI";
 "settings.cli.uninstall" = "Odinstalovat";
 "settings.cli.installed" = "Nainstalováno";
 "settings.cli.not.installed" = "Nenainstalováno";
-"settings.cli.usage" = "Použití:";
 "settings.cli.location" = "Umístění";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";

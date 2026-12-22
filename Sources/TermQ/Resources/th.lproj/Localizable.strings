@@ -333,7 +333,6 @@
 "settings.cli.uninstall" = "ถอนการติดตั้ง";
 "settings.cli.installed" = "ติดตั้งแล้ว";
 "settings.cli.not.installed" = "ยังไม่ได้ติดตั้ง";
-"settings.cli.usage" = "การใช้งาน:";
 "settings.cli.location" = "ตำแหน่ง";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";

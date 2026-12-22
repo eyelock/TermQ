@@ -331,7 +331,6 @@
 "settings.cli.uninstall" = "Copot";
 "settings.cli.installed" = "Terinstal";
 "settings.cli.not.installed" = "Belum terinstal";
-"settings.cli.usage" = "Penggunaan:";
 "settings.cli.location" = "Lokasi";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";

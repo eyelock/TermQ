@@ -140,13 +140,7 @@ public enum WheelhouseInbox {
     /// Runs `bd ready` with `arguments` in `root`; nil when it fails or outlasts
     /// `WheelhousePoll.readTimeout`.
     private static func ready(_ bd: String, root: String, _ arguments: [String]) async -> Data? {
-        guard
-            let result = try? await StackProcessRunner.run(
-                bd, WheelhousePoll.readArguments(["ready"] + arguments + ["--json"]), cwd: root,
-                env: ToolEnvironment.environment(for: bd), timeout: WheelhousePoll.readTimeout, terminateOnCancel: true),
-            result.exitCode == 0
-        else { return nil }
-        return Data(result.stdout.utf8)
+        await WheelhousePoll.read(bd, ["ready"] + arguments + ["--json"], root: root)
     }
 
     /// The names `root`'s own inbox beads are assigned to, other than its

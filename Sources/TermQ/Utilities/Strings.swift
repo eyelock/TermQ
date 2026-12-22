@@ -593,7 +593,6 @@ enum Strings {
         static var cliUninstall: String { localized("settings.cli.uninstall") }
         static var cliInstalled: String { localized("settings.cli.installed") }
         static var cliNotInstalled: String { localized("settings.cli.not.installed") }
-        static var cliUsage: String { localized("settings.cli.usage") }
         static var cliLocation: String { localized("settings.cli.location") }
         static var enableTerminalAutorun: String { localized("settings.enable.terminal.autorun") }
         static var enableTerminalAutorunHelp: String { localized("settings.enable.terminal.autorun.help") }

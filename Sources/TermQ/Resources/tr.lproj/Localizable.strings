@@ -333,7 +333,6 @@
 "settings.cli.uninstall" = "Kaldır";
 "settings.cli.installed" = "Yüklü";
 "settings.cli.not.installed" = "Yüklü değil";
-"settings.cli.usage" = "Kullanım:";
 "settings.cli.location" = "Konum";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
