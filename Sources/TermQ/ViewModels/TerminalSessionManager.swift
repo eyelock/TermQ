@@ -63,6 +63,8 @@ class TerminalSessionManager: ObservableObject {
         var isRunning: Bool = true
         var currentDirectory: String?
         var lastActivityTime: Date = Date()
+        /// When the session started: a just-started one is still launching.
+        let startedAt: Date = Date()
         var pendingRestart: Bool = false
         var controlModeSession: TmuxControlModeSession?  // Control mode for tmux panes
         var activePaneId: String?  // Currently active pane ID for input routing
@@ -432,22 +434,18 @@ class TerminalSessionManager: ObservableObject {
             if hasNextActionToken && hadNextAction {
                 card.llmNextAction = ""
                 boardViewModelProvider().updateCard(card)
+                // The queued action was just consumed into the prompt and
+                // cleared from the card. Resuming would drop or strip that
+                // prompt, losing the action, so this launch starts cold.
+                if card.resumeOverrideForNextLaunch == nil {
+                    card.resumeOverrideForNextLaunch = false
+                }
             }
         } else {
             initCmd = tokenizer.replace(initCmd, with: .init(prompt: "", nextAction: ""))
         }
 
-        let backend = effectiveBackend(for: card)
-
-        if backend == .tmuxControl {
-            sendInitCommandViaControlMode(cardId: card.id, command: initCmd)
-        } else {
-            // Direct or tmux-attach: send text directly to the terminal.
-            let delay: Double = backend == .tmuxAttach ? 0.8 : 0.5
-            DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
-                terminal.send(txt: initCmd + "\n")
-            }
-        }
+        dispatchInitCommand(initCmd, to: terminal, for: card, backend: effectiveBackend(for: card))
     }
 
     /// Check if a session exists and is running
@@ -771,7 +769,10 @@ public enum PaneDirection: Sendable {
     case up, down, left, right
 }
 
-/// Delegate to handle terminal process events
+/// Delegate to handle terminal process events. `LocalProcessTerminalViewDelegate`
+/// is `@MainActor` in SwiftTerm 2.x; the view marshals process events onto the
+/// main actor before calling it.
+@MainActor
 class SessionDelegate: NSObject, LocalProcessTerminalViewDelegate {
     let cardId: UUID
     weak var manager: TerminalSessionManager?

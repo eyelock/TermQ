@@ -80,7 +80,7 @@
 "toolbar.back.help" = "Back to board (Escape)";
 "toolbar.move.to" = "Move to column";
 "toolbar.new.quick" = "Quick Terminal";
-"toolbar.new.quick.help" = "Quick new terminal (⌘T)";
+"toolbar.new.quick.help" = "Quick Terminal (⌘T)";
 "toolbar.edit" = "Edit";
 "toolbar.edit.help" = "Edit terminal details (⌘E)";
 "toolbar.pin" = "Pin";
@@ -91,17 +91,13 @@
 "toolbar.delete.help" = "Delete terminal";
 "toolbar.add" = "Add";
 "toolbar.add.help" = "Add new terminal or column";
-"toolbar.open.terminal.app" = "Open in Terminal";
 "toolbar.open.terminal.app.help" = "Open in Terminal.app";
-"toolbar.new.terminal" = "New Terminal";
 "toolbar.new.column" = "New Column";
 "toolbar.bin.count %lld" = "Bin (%lld)";
 "toolbar.open.terminals.help" = "Open Terminals";
 
 // MARK: - Menu Commands
 "menu.help" = "TermQ Help";
-"menu.new.terminal.quick" = "Quick New Terminal";
-"menu.new.terminal" = "New Terminal...";
 "menu.new.terminal.dialog" = "New Terminal";
 "menu.new.column" = "New Column";
 "menu.back" = "Back to Board";
@@ -152,7 +148,6 @@
 "menu.show.bin" = "Show Bin";
 
 // MARK: - Command Palette
-"command.palette.new.terminal" = "New Terminal";
 "command.palette.new.column" = "New Column";
 "command.palette.toggle.zoom" = "Toggle Zoom Mode";
 "command.palette.find" = "Find in Terminal";
@@ -220,6 +215,9 @@
 "editor.allow.osc.clipboard.help" = "Allow this terminal to access the system clipboard via OSC 52 escape sequences";
 "editor.confirm.external.modifications" = "Require Confirmation for CLI/MCP LLM Prompt Modifications";
 "editor.confirm.external.modifications.help" = "When disabled, CLI/MCP commands can modify this terminal's LLM prompts without confirmation";
+"editor.auto.resume.session" = "Resume Previous LLM Session";
+"editor.auto.resume.session.help" = "Relaunching this terminal continues the previous LLM session instead of starting a new one";
+"editor.auto.resume.session.unavailable" = "Only available for harness terminals whose LLM CLI can resume sessions";
 "editor.disabled.globally" = "Disabled globally";
 
 // Editor - Security section
@@ -311,7 +309,6 @@
 // MARK: - Settings
 "settings.title" = "Settings";
 "settings.tab.general" = "General";
-"settings.tab.tools" = "Tools";
 "settings.tab.data.and.security" = "Data & Security";
 
 // Settings - Terminal section
@@ -376,13 +373,12 @@
 // Settings - CLI section
 "settings.section.cli" = "Command Line";
 "settings.cli.title" = "CLI Tool";
-"settings.cli.description" = "The termqclicli command-line tool lets you open terminals from your shell.";
+"settings.cli.description" = "The termqcli command-line tool lets you open terminals from your shell.";
 "settings.cli.path" = "Install Location";
 "settings.cli.install" = "Install CLI";
 "settings.cli.uninstall" = "Uninstall";
 "settings.cli.installed" = "Installed";
 "settings.cli.not.installed" = "Not installed";
-"settings.cli.usage" = "Usage:";
 "settings.cli.location" = "Location";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
@@ -447,16 +443,15 @@
 "settings.gh.status.signed.in.as %@" = "Signed in as %@";
 "settings.gh.auth.hint" = "Run `gh auth login` in a terminal to sign in.";
 
-"settings.gitspice.section" = "git-spice";
 "settings.gitspice.title" = "git-spice";
 "settings.gitspice.description" = "Powers stacked branches and stacked PRs in the sidebar.";
-"settings.gitspice.version" = "Version:";
-"settings.gitspice.path" = "Path:";
+"settings.stacking.version" = "Version:";
+"settings.stacking.path" = "Path:";
 "settings.gitspice.info" = "Stacked-branch features in the sidebar depend on a working git-spice installation. It reuses the gh CLI's authentication.";
 "settings.gitspice.not.installed.description" = "git-spice enables stacked branches and stacked PRs. Without it, TermQ shows only plain worktrees.";
 "settings.gitspice.install.hint" = "Install using Homebrew:";
-"settings.gitspice.check.again" = "Check Again";
-"settings.gitspice.status.unusable %@" = "Detected but unusable: %@";
+"settings.stacking.check.again" = "Check Again";
+"settings.stacking.status.unusable %@" = "Detected but unusable: %@";
 
 // Settings - Environment tab
 "settings.tab.environment" = "Environment";
@@ -510,6 +505,8 @@
 
 // MARK: - Settings — Marketplaces tab
 "settings.tab.marketplaces" = "External Sources";
+"settings.tab.git.and.stacks" = "Git & Stacks";
+"settings.tab.integrations" = "Integrations";
 "settings.github.feed.cap.label" = "PRs per repository";
 "settings.github.feed.cap.help" = "Maximum number of pull requests shown per repository in the Remote sidebar. Checked-out PRs are always included.";
 "settings.marketplaces.section.list" = "Configured Marketplaces";
@@ -665,7 +662,7 @@
 "sidebar.worktrees.refresh" = "Refresh worktrees";
 "sidebar.worktree.new" = "New Worktree";
 "sidebar.worktree.new.terminal" = "Quick Terminal";
-"sidebar.worktree.create.terminal" = "Create Terminal…";
+"sidebar.worktree.create.terminal" = "New Terminal…";
 "sidebar.worktree.terminals.badge.help" = "Click for quick links to open terminals";
 "sidebar.worktree.open.in.terminal" = "Reveal in Terminal";
 "sidebar.worktree.reveal.in.finder" = "Reveal in Finder";
@@ -678,7 +675,6 @@
 "sidebar.worktree.set.harness" = "Set Harness…";
 "sidebar.worktree.clear.harness" = "Clear Harness";
 "sidebar.worktree.linked.harness %@" = "Harness: %@";
-"sidebar.worktree.launch.harness %@" = "Launch %@";
 
 // Remove worktree (clean)
 "sidebar.remove.worktree" = "Remove Worktree";
@@ -773,6 +769,7 @@
 "harnesses.quarantine.drop" = "Drop…";
 "harnesses.group.github %@" = "GitHub: %@";
 "harnesses.group.registry %@" = "Marketplace: %@";
+"harnesses.group.wheelhouse %@" = "Wheelhouse: %@";
 
 // Marketplace — sidebar groups
 "marketplace.group.default" = "Default";
@@ -878,21 +875,24 @@
 "harnesses.manifest.edit.description" = "Description";
 "harnesses.manifest.edit.description.hint" = "Shown in the harness list and detail header. Leave empty to omit.";
 "harnesses.manifest.edit.save" = "Save Changes";
+"harnesses.layout.legacy %@" = "Uses the legacy .ynh-plugin/ layout, which YNH 0.14+ refuses. Run: ynd migrate %@";
+"harnesses.layout.both" = "Has both .agents/harness/ and .ynh-plugin/, which YNH 0.14+ refuses. Remove the .ynh-plugin/ directory.";
 
 // Harnesses — launch
 "harnesses.launch.title" = "Launch Harness";
-"harnesses.launch.vendor" = "Vendor";
+"launch.quick %@" = "Quick Launch %@";
+"launch.sheet %@" = "Launch %@…";
+"launch.sheet.any" = "Launch Harness…";
+"launch.sheet.short" = "Launch…";
+"launch.with.focus" = "Launch with Focus";
 "harnesses.launch.vendor.unavailable" = "(not installed)";
 "harnesses.launch.vendor.default" = "Default (%@)";
-"harnesses.launch.focus" = "Focus";
-"harnesses.launch.focus.none" = "None";
 "harnesses.launch.working.directory" = "Working Directory";
 "harnesses.launch.browse" = "Browse…";
-"harnesses.launch.prompt" = "Prompt";
-"harnesses.launch.prompt.placeholder" = "Optional prompt to pass to the agent…";
+"harnesses.launch.resume" = "Resume previous session";
+"harnesses.launch.resume.help" = "Continues a previous session instead of starting fresh. Claude only continues the session this card started, so a new card starts fresh; other vendors continue the most recent session in the working directory.";
 "harnesses.launch.button" = "Launch";
 "harnesses.launch.help" = "Launch this harness in a new terminal";
-"harnesses.launch.cancel" = "Cancel";
 "harnesses.launch.backend" = "Backend";
 "harnesses.linked.worktrees" = "Linked Worktrees";
 "harnesses.linked.worktrees.none" = "No worktrees are linked to this harness.";
@@ -979,7 +979,6 @@
 "harnesses.delete.local.message" = "This will uninstall the harness from YNH and permanently delete its files. This action cannot be undone.";
 "harnesses.delete.local.confirm" = "Delete Harness";
 "harnesses.more.actions.help" = "More actions";
-"harnesses.copy.run.command" = "Copy Run Command";
 "harnesses.export.button" = "Export as Marketplace…";
 "harnesses.ynh.documentation" = "YNH Documentation";
 "harnesses.add.registry.title" = "Add YNH Marketplace";
@@ -1038,6 +1037,10 @@
 "marketplace.add.section.vendor" = "Vendor";
 "marketplace.add.section.ref" = "Ref";
 "marketplace.add.ref.placeholder" = "Branch, tag, or commit SHA (optional)";
+"marketplace.add.folder.placeholder" = "Folder within the repository (optional, blank = top level)";
+"marketplace.add.import.copilot" = "Import from Copilot CLI";
+"marketplace.add.import.copilot.help" = "Add the marketplaces configured in GitHub Copilot CLI (~/.copilot/settings.json)";
+"marketplace.add.imported.copilot %lld" = "Imported %lld";
 "marketplace.row.pinned.help %@" = "Pinned to %@";
 "marketplace.detail.last.fetched %@" = "Last fetched %@";
 "marketplace.detail.search.placeholder" = "Search plugins…";
@@ -1052,6 +1055,7 @@
 "marketplace.plugin.no.artifacts" = "No artifacts enumerated for this plugin.";
 "marketplace.plugin.no.artifacts.hint" = "All plugin contents will be included.";
 "marketplace.plugin.artifacts.unavailable %@" = "Artifacts unavailable: %@";
+"marketplace.plugin.unsupported %@" = "Unsupported content type: %@. This can't be added to a harness.";
 
 // MARK: - Harness Include Picker
 "marketplace.picker.step.artifacts" = "Artifacts";
@@ -1212,11 +1216,23 @@
 "diagnostics.export.title" = "TermQ Diagnostics Report";
 "diagnostics.export.footer" = "Filed via TermQ built-in diagnostics.";
 
+// MARK: - Memory Report
+"menu.memory.report" = "Memory Report…";
+"memory.report.window.title" = "Memory Report";
+"memory.report.collecting" = "Collecting memory information…";
+"memory.report.analysing" = "Analysing memory…";
+"memory.report.pause.notice" = "TermQ may pause for a few seconds while its memory is analysed.";
+"memory.report.ready" = "Memory report ready";
+"memory.report.summary %@ %@ %lld" = "Using %1$@ (peak %2$@) with %3$lld terminal sessions in memory.";
+"memory.report.privacy" = "The report contains only sizes, counts and object type names: no terminal output, titles, paths or commands.";
+"memory.report.copy" = "Copy to Clipboard";
+"memory.report.copied" = "Copied";
+"memory.report.save" = "Save…";
+
 // MARK: - Remote PRs
 "remote.prs.mode.local" = "Local";
 "remote.prs.mode.remote" = "Remote";
 "remote.prs.linked.pr %lld" = "PR #%lld";
-"remote.prs.run.with.focus" = "Run with Focus…";
 "remote.prs.open.pr.on.remote" = "Open PR on Remote";
 "remote.prs.show.in.remote" = "Show in Remote";
 "remote.prs.show.in.local" = "Show in Local";
@@ -1226,7 +1242,14 @@
 "remote.prs.badge.draft" = "draft";
 "remote.prs.badge.checked.out" = "checked out";
 "remote.prs.copy.url" = "Copy PR URL";
-"remote.prs.checkout.as.worktree" = "Checkout as Worktree";
+"remote.prs.checkout.as.worktree" = "Checkout this PR";
+"remote.prs.remove.review.checkout" = "Remove Review Checkout";
+"remote.prs.remove.review.checkout.title" = "Remove this review checkout?";
+"remote.prs.remove.review.checkout.dirty" = "It has changes or commits that aren't in the pull request. Removing it deletes them.";
+"remote.prs.carry.failed %@ %@" = "Checked out, but the review checkout's changes didn't apply, so they are still in %@. %@";
+"remote.prs.review.kept.changed %@" = "Checked out. %@ changed while it was being copied, so it was kept.";
+"remote.prs.review.kept.commits %@" = "Checked out. %@ has commits that aren't in the pull request, so it was kept.";
+"remote.prs.review.kept.in.use %@" = "%@ is open in a terminal, so it was kept.";
 "remote.prs.no.github.remote" = "— no GitHub remote —";
 "remote.prs.gh.missing.title" = "gh CLI not found";
 "remote.prs.gh.missing.message" = "Install the GitHub CLI to use Remote mode.";
@@ -1245,7 +1268,6 @@
 "remote.prs.force.update.confirm" = "Force Update Anyway";
 "remote.prs.force.update.cancel" = "Cancel";
 "remote.prs.run.loading.detail" = "Loading harness details…";
-"remote.prs.run.sheet.title" = "Run with Focus";
 "remote.prs.run.harness.label" = "Harness";
 "remote.prs.run.focus.label" = "Focus";
 "remote.prs.run.focus.none" = "(none — ad-hoc prompt)";
@@ -1258,11 +1280,8 @@
 "remote.prs.run.interactive.label" = "Stay interactive after run";
 "remote.prs.run.interactive.help" = "The agent will respond to the initial focus, then remain open for follow-up questions.";
 "remote.prs.run.refresh.detail" = "Reload harness focuses and profiles from disk";
-"remote.prs.run.run" = "Run";
 "remote.prs.run.cancel" = "Cancel";
 "remote.prs.copy.branch.name" = "Copy Branch Name";
-"remote.prs.quick.launch.focus" = "Quick Launch Focus";
-"remote.prs.run.focus.item %@" = "Run %@";
 "remote.prs.set.default.focus" = "Set Default Focus…";
 "remote.prs.default.focus.set %@" = "Default Focus: %@";
 "remote.prs.clear.default.focus" = "Clear Default Focus";
@@ -1280,6 +1299,11 @@
 "remote.prs.prune.remove" = "Remove";
 "remote.prs.prune.reason.dirty" = "uncommitted changes";
 "remote.prs.prune.reason.ahead" = "unpushed commits";
+"remote.prs.prune.reason.pr.open" = "PR still open";
+"remote.prs.prune.reason.pr.closed" = "PR closed";
+"remote.prs.prune.reason.in.use" = "open in a terminal";
+"remote.prs.prune.reason.orphan" = "folder left behind";
+"remote.prs.prune.failed %@" = "Couldn't remove: %@";
 
 // MARK: - Harness detail — empty states
 "harnesses.detail.no.includes" = "No includes";
@@ -1306,6 +1330,14 @@
 "harnesses.focus.add.confirm" = "Add";
 "harnesses.focus.save" = "Save";
 "harnesses.focus.cancel" = "Cancel";
+
+// MARK: - Focus copy and paste between harnesses
+"harnesses.focus.copy.button" = "Copy Focus";
+"harnesses.focus.paste.button %@" = "Paste Focus \"%@\"";
+
+// MARK: - Profile card — inline details
+"harnesses.profile.details.show" = "Show Details";
+"harnesses.profile.details.hide" = "Hide Details";
 
 // MARK: - Profile editor — section header buttons
 "harnesses.profile.add.button" = "Add Profile";
@@ -1446,7 +1478,220 @@
 "stacks.new.stack.first.branch.filled.hint" = "This branch is created stacked on top of the integration branch, not on the base branch directly.";
 "stacks.new.stack.integration.note" = "Creates an empty integration branch off the base as the stack's root — it never carries code of its own. Stacked branches build on top of it instead of the base, and their pull requests chain into it. Once everything's merged into the integration branch, it's PR'd into the base as one consolidated change — instead of each stacked branch merging into the base individually.";
 "stacks.new.stack.name.exists %@" = "%@ already exists — choose another name.";
-"settings.gitspice.new.stack.mode" = "New Stack starts as:";
-"settings.gitspice.new.stack.mode.help" = "Which mode the New Stack sheet pre-selects — the sheet always offers both.";
-"settings.gitspice.hide.stacked.worktrees" = "Hide stacked worktrees from WORKTREES section";
-"settings.gitspice.hide.stacked.worktrees.help" = "Worktrees whose branch belongs to a tracked stack are already listed under STACKS — hide them from the WORKTREES section to avoid the duplicate listing.";
+"settings.stacking.new.stack.mode" = "New Stack starts as:";
+"settings.stacking.new.stack.mode.help" = "Which mode the New Stack sheet pre-selects — the sheet always offers both.";
+"settings.stacking.hide.stacked.worktrees" = "Hide stacked worktrees from WORKTREES section";
+"settings.stacking.hide.stacked.worktrees.help" = "Worktrees whose branch belongs to a tracked stack are already listed under STACKS — hide them from the WORKTREES section to avoid the duplicate listing.";
+
+/* Stacked pull requests — provider-neutral settings and actions */
+"settings.stacking.section" = "Stacked Pull Requests";
+"settings.stacking.preferred" = "Preferred backend:";
+"settings.stacking.preferred.help" = "Only used for repositories neither backend has claimed yet. A repository already tracked by one tool always stays with it.";
+"settings.stacking.preferred.automatic" = "Automatic";
+"settings.ghstack.title" = "GitHub Stacked PRs";
+"settings.ghstack.description" = "GitHub's native stacked pull requests, via the gh CLI.";
+"settings.ghstack.info" = "Stacks are tracked separately in each worktree. Uses the gh CLI's authentication.";
+"settings.ghstack.not.installed.description" = "The gh stack extension enables stacked branches and stacked PRs using GitHub's own stacks.";
+"settings.ghstack.install.hint" = "Install the gh CLI extension:";
+"settings.ghstack.needs.gh.cli" = "Install and authenticate the gh CLI first — this extension builds on it.";
+"stacks.untrack.stack" = "Untrack Stack";
+"stacks.untrack.stack.title" = "Untrack Stack?";
+"stacks.untrack.stack.message %ld %@" = "TermQ will stop tracking these %ld branches as a stack: %@\n\nNo branch is deleted and no work is lost.";
+"stacks.untrack.stack.confirm" = "Untrack";
+"stacks.untrack.stack.done" = "Stack untracked. Every branch was left in place.";
+"stacks.sync.confirm.title" = "Sync and Force-Push?";
+"stacks.sync.confirm.message %ld %@" = "Syncing force-pushes %ld branches and updates the stack on GitHub: %@\n\nAnyone else working on these branches will need to reset.";
+"stacks.sync.confirm.button" = "Sync and Push";
+
+/* Stacked pull requests — forge-level stack operations */
+"stacks.merge.stack" = "Merge Stack…";
+"stacks.merge.stack.title" = "Merge Stack?";
+"stacks.merge.stack.message %ld" = "Merges %ld pull requests into the base branch.";
+"stacks.merge.stack.confirm %ld" = "Merge %ld PRs";
+"stacks.merge.stack.method %@" = "Merge method: %@ (this repository's default)";
+"stacks.merge.stack.irreversible" = "This cannot be undone from TermQ.";
+"stacks.merge.stack.done %ld" = "Merged %ld pull requests.";
+"stacks.merge.stack.loading" = "Checking review and CI state…";
+"stacks.merge.stack.not.submitted" = "This stack has not been submitted to GitHub yet.";
+"stacks.merge.blocked.draft" = "Draft";
+"stacks.merge.blocked.closed" = "Closed";
+"stacks.merge.blocked.merged" = "Already merged";
+"stacks.merge.blocked.by %@" = "%@ blocks everything above it, so the whole stack cannot be merged from here. Open it on GitHub to merge up to that point.";
+"stacks.merge.open.on.github" = "Open Stack on GitHub";
+"stacks.review.approved" = "Approved";
+"stacks.review.changes.requested" = "Changes requested";
+"stacks.review.required" = "Review required";
+"stacks.checks.passing" = "Checks pass";
+"stacks.checks.failing" = "Checks failing";
+"stacks.checks.pending" = "Checks running";
+"stacks.link.stack" = "Link PRs into a Stack…";
+"stacks.link.stack.title" = "Link PRs into a Stack";
+"stacks.link.stack.will.create %ld" = "Creates %ld new pull requests on GitHub.";
+"stacks.link.stack.existing" = "existing";
+"stacks.link.stack.new" = "will create a PR";
+"stacks.link.stack.confirm %ld" = "Link %ld branches";
+"stacks.link.stack.done" = "Branches linked into a stack.";
+"stacks.checkout.stack %ld" = "Check Out Whole Stack (%ld branches)";
+"stacks.checkout.stack.done %ld" = "Checked out %ld stacked branches.";
+
+// MARK: - Wheelhouses sidebar tab
+"wheelhouse.title" = "Wheelhouses";
+"wheelhouse.all" = "All Wheelhouses";
+"wheelhouse.refresh.help" = "Re-read the Wheelhouse rosters";
+"wheelhouse.empty.title" = "No Wheelhouses found";
+"wheelhouse.empty.message" = "A Wheelhouse is a repository with skills/roster/assets/roster.json. Add one in the Repositories tab and it appears here.";
+"wheelhouse.seat.count %ld" = "%ld seats";
+"wheelhouse.load.failed %@" = "Couldn't read the roster of %@";
+"wheelhouse.reveal.in.finder" = "Reveal Harness in Finder";
+"wheelhouse.copy.command" = "Copy Launch Command";
+"wheelhouse.add" = "Add Wheelhouse…";
+"wheelhouse.add.panel.message" = "Choose a Wheelhouse repository: a folder with skills/roster/assets/roster.json";
+"wheelhouse.add.path.placeholder" = "Paste a folder path, such as ~/Workspace/ynw";
+"wheelhouse.add.choose.folder" = "Choose Folder…";
+"wheelhouse.add.button" = "Add";
+"wheelhouse.add.no.folder %@" = "There's no folder at %@";
+"wheelhouse.add.failed.title" = "Couldn't add the Wheelhouse";
+"wheelhouse.not.a.wheelhouse %@" = "%@ isn't a Wheelhouse: it has no skills/roster/assets/roster.json.";
+"wheelhouse.group.desk" = "Desk";
+"wheelhouse.group.crew" = "Crew";
+"wheelhouse.group.standing" = "Standing";
+"wheelhouse.group.workers" = "Workers";
+"wheelhouse.group.other" = "Other";
+"wheelhouse.group.desk.hint" = "you talk to it, it hands out work";
+"wheelhouse.group.crew.hint" = "you talk to these";
+"wheelhouse.group.standing.hint" = "run on their own";
+"wheelhouse.group.workers.hint" = "build one bead each";
+"wheelhouse.role.desk" = "Desk";
+"wheelhouse.role.designer" = "Designer";
+"wheelhouse.role.reviewer" = "Reviewer";
+"wheelhouse.role.dispatcher" = "Dispatcher";
+"wheelhouse.role.ci.watcher" = "PR & CI watch";
+"wheelhouse.role.releaser" = "Releaser";
+"wheelhouse.role.verifier" = "Verifier";
+"wheelhouse.role.programme.manager" = "Roadmap";
+"wheelhouse.role.tutor" = "Tutor";
+"wheelhouse.role.builder" = "Builder";
+"wheelhouse.role.builder.any" = "Builder · any";
+"wheelhouse.work.unavailable" = "Work graph unavailable (bd not found or failed)";
+"wheelhouse.unborn.help" = "Never seated: this seat hasn't had its first session";
+"wheelhouse.waiting.on %@" = "waiting on %@";
+"wheelhouse.show.terminal" = "Show Terminal";
+"wheelhouse.status.idle" = "idle";
+"wheelhouse.working.help" = "Working: checked in on a bead in the last 20 minutes, though it has no terminal of its own running";
+"wheelhouse.stop.session" = "Stop Session…";
+"wheelhouse.stop.session.started" = "Stop Session: %@…";
+"wheelhouse.stop.confirm.title" = "Stop %@'s session?";
+"wheelhouse.stop.confirm.message" = "ynh tells it to finish its step, then ends it if it has not finished after %d seconds. Anything unsaved in it is lost. Launch the seat again to reconnect.";
+"wheelhouse.stop.confirm.button" = "Stop Session";
+"wheelhouse.stop.failed" = "Could not stop the session: %@";
+"wheelhouse.connected.help" = "Connected, idle: ynh can reach it and nothing is running";
+"wheelhouse.background.help" = "In the background: ynh has a session open for it, with no terminal here";
+"wheelhouse.background.started.by.help" = "In the background, started by %@";
+"wheelhouse.pin" = "Keep on Stage";
+"wheelhouse.keep.on.stage" = "Keep on Stage";
+"wheelhouse.seat.harness.title %@ %@" = "%1$@'s harness, a seat of %2$@";
+"wheelhouse.seat.harness.running %@" = "%1$@ is running. Changes here apply on its next session: ask %1$@ to hand off, then restart it.";
+"wheelhouse.seat.harness.handing.off %@" = "Asked %1$@ to hand off. When it has written its notes, restart it: it wakes on its notes and the edited harness.";
+"wheelhouse.step.handoff %@" = "① Ask %@ to Hand Off";
+"wheelhouse.step.restart %@" = "② Restart %@";
+"wheelhouse.seat.harness.idle %@" = "Changes here apply the next time %@ starts. Launch opens it on the stage.";
+"wheelhouse.restart.seat %@" = "Restart %@";
+"wheelhouse.restart.seat.help" = "Start the seat's next session on the edited harness; it wakes on its handoff notes";
+"wheelhouse.unpin" = "Unpin";
+"wheelhouse.stage.title" = "Stage";
+"wheelhouse.focus.enter" = "Focus";
+"wheelhouse.focus.exit" = "Exit Focus";
+"wheelhouse.focus.help" = "Wheelhouse focus: hide everything but this Wheelhouse (⌃⌘F)";
+"wheelhouse.bring.on.stage" = "Bring onto the stage";
+"wheelhouse.take.off.stage" = "Take off the stage";
+"wheelhouse.zoom.terminal" = "Zoom Terminal";
+"wheelhouse.exit.zoom" = "Exit Zoom";
+"wheelhouse.smart.close.help" = "Close: a seat still running leaves the stage and keeps running; one that has stopped is closed";
+"wheelhouse.show.quick.terminals" = "Show Quick Terminals";
+"wheelhouse.hide.quick.terminals" = "Hide Quick Terminals";
+"wheelhouse.install" = "Install";
+"wheelhouse.needs.first %@ %@" = "%1$@ (needs %2$@ first)";
+"wheelhouse.action.required" = "Action required";
+"wheelhouse.action.required.help" = "Click the seat to see how to fix it.";
+"wheelhouse.fix.title %@" = "%@ needs attention";
+"wheelhouse.fix.all.clear" = "Nothing is stopping this seat now.";
+"wheelhouse.issue.not.installed" = "Not installed";
+"wheelhouse.issue.not.installed.detail %@" = "ynh has no harness named %@. Install it from the seat's folder in the Wheelhouse.";
+"wheelhouse.issue.not.committed %@" = "Delegates not committed: %@";
+"wheelhouse.issue.not.committed.detail" = "ynh reads these delegates from git, so this seat can't start until they're committed.";
+"wheelhouse.issue.missing %@" = "Delegates missing: %@";
+"wheelhouse.issue.missing.detail" = "The seat's harness names delegate folders that don't exist in the Wheelhouse.";
+"wheelhouse.issue.launch.failed" = "Last launch failed";
+"wheelhouse.copy.commit.command" = "Copy Commit Command";
+"wheelhouse.try.again" = "Try Again";
+"wheelhouse.open.anyway" = "Open Anyway";
+"wheelhouse.needs.you" = "Needs you";
+"wheelhouse.nobody.waiting" = "nobody waiting";
+"wheelhouse.more.waiting %ld" = "+%ld more";
+"wheelhouse.rang.the.bell" = "rang the bell";
+"wheelhouse.just.now" = "now";
+"wheelhouse.seat.actions" = "Seat actions";
+"wheelhouse.stage.empty.title" = "The stage is empty";
+"wheelhouse.stage.empty.message" = "Click the desk or a crew seat to bring it here. Pin up to three side by side; seats that need you appear above.";
+"wheelhouse.action.birth" = "Birth (first session)";
+"wheelhouse.action.handoff" = "Hand Off";
+"wheelhouse.action.close.terminal" = "Close Terminal";
+"wheelhouse.action.harness.details" = "Harness Details…";
+"wheelhouse.action.ask.focus" = "Ask to focus on";
+"settings.wheelhouse.enable.tab" = "Show Wheelhouses sidebar tab";
+"settings.wheelhouse.enable.tab.help" = "Adds a Wheelhouses tab listing the seats of every Wheelhouse in your repositories";
+"settings.wheelhouse.quick.terminal.placement" = "Quick Terminal placement";
+"settings.wheelhouse.quick.terminal.placement.help" = "Staged: each Quick Terminal takes its own place on the stage. Split: a seat's Quick Terminals open in a panel beneath the seat.";
+"settings.wheelhouse.placement.staged" = "Staged";
+"settings.wheelhouse.placement.split" = "Split";
+"settings.wheelhouse.inbox.human.name" = "Inbox name for any human";
+"settings.wheelhouse.inbox.human.name.help" = "The name a Wheelhouse assigns beads to when any human can act on them. Ready beads for this name appear in your inbox.";
+"settings.wheelhouse.inbox.own.name" = "Your own inbox name";
+"settings.wheelhouse.inbox.own.name.help" = "The name a Wheelhouse assigns beads to when they are for you in particular. Leave empty if it has none.";
+"wheelhouse.quick.terminal.title %ld" = "Terminal %ld";
+"wheelhouse.quick.terminal.help %ld %@" = "Quick Terminal %ld for %@: click to bring it on stage";
+"wheelhouse.inbox.title" = "Inbox";
+"wheelhouse.inbox.help %@" = "Beads waiting on you: ready, and assigned to %@";
+"wheelhouse.inbox.empty" = "Nothing waiting on you";
+"wheelhouse.inbox.unavailable" = "The inbox could not be read with bd";
+"wheelhouse.inbox.for %@" = "for %@";
+"wheelhouse.inbox.from %@" = "from %@";
+"wheelhouse.inbox.unblocks %ld" = "unblocks %ld";
+"wheelhouse.inbox.open.link" = "Open Link";
+"wheelhouse.inbox.copy.id" = "Copy Bead ID";
+"wheelhouse.inbox.send.to" = "Send to";
+"wheelhouse.inbox.send.prompt %@ %@" = "Let's look at bead %@ from my inbox: %@";
+"wheelhouse.inbox.show.details" = "Show details";
+"wheelhouse.inbox.hide.details" = "Hide details";
+"wheelhouse.inbox.comment" = "Comment…";
+"wheelhouse.inbox.close" = "Close…";
+"wheelhouse.inbox.comment.button" = "Add Comment";
+"wheelhouse.inbox.close.button" = "Close Bead";
+"wheelhouse.inbox.comment.placeholder" = "Your comment, such as the answer to a decision";
+"wheelhouse.inbox.close.placeholder" = "Reason for closing (optional)";
+"wheelhouse.inbox.respond.failed" = "bd couldn't update the bead";
+"wheelhouse.inbox.refresh.help" = "Read the inbox again";
+"wheelhouse.inbox.filter.all" = "All";
+"wheelhouse.inbox.filter.help %@" = "Show only %@ beads";
+"wheelhouse.inbox.sent.to %@" = "sent to %@";
+
+// MARK: - Actions (reviews waiting on the human)
+"actions.mode" = "Attention";
+"actions.termq.only" = "Only TermQ's repositories";
+"actions.empty" = "No pull requests are waiting on your review.";
+"actions.load.failed %@" = "Couldn't load your review requests: %@";
+"actions.draft" = "Draft";
+"actions.copy.link" = "Copy Link";
+"actions.truncated %ld" = "Showing the first %ld; some may be missing.";
+"actions.wait.today" = "Today";
+"actions.wait.this.week" = "This week";
+"actions.wait.this.month" = "This month";
+"actions.wait.older" = "Older";
+
+// MARK: - Attention — menus
+"actions.loading.pr" = "Loading pull request…";
+"actions.checkout.adding.repository" = "Checkout this PR…";
+"actions.clone.here" = "Clone Here";
+"actions.choose.clone.folder %@" = "Choose the folder to clone %@ into. It will be added to TermQ.";
+"actions.pr.not.found %lld" = "Pull request #%lld isn't open in that repository.";
+"actions.folder.not.repository %@ %@" = "%@ isn't a clone of %@, so it wasn't added. Choose another folder.";

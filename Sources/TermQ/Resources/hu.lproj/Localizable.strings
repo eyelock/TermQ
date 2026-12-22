@@ -81,7 +81,7 @@
 "toolbar.back.help" = "Vissza a táblához (Escape)";
 "toolbar.move.to" = "Áthelyezés oszlopba";
 "toolbar.new.quick" = "Gyors terminál";
-"toolbar.new.quick.help" = "Új gyors terminál (⌘T)";
+"toolbar.new.quick.help" = "Gyors terminál (⌘T)";
 "toolbar.edit" = "Szerkesztés";
 "toolbar.edit.help" = "Terminál részleteinek szerkesztése (⌘E)";
 "toolbar.pin" = "Rögzítés";
@@ -92,16 +92,12 @@
 "toolbar.delete.help" = "Terminál törlése";
 "toolbar.add" = "Hozzáadás";
 "toolbar.add.help" = "Új terminál vagy oszlop hozzáadása";
-"toolbar.open.terminal.app" = "Megnyitás a Terminálban";
 "toolbar.open.terminal.app.help" = "Megnyitás a Terminal.app-ban";
-"toolbar.new.terminal" = "Új terminál";
 "toolbar.new.column" = "Új oszlop";
 "toolbar.bin.count %lld" = "Kuka (%lld)";
 
 // MARK: - Menu Commands
 "menu.help" = "TermQ Help";
-"menu.new.terminal.quick" = "Új gyors terminál";
-"menu.new.terminal" = "Új terminál...";
 "menu.new.terminal.dialog" = "Új terminál";
 "menu.new.column" = "Új oszlop";
 "menu.back" = "Vissza a táblához";
@@ -153,7 +149,6 @@
 
 
 // MARK: - Command Palette
-"command.palette.new.terminal" = "New Terminal";
 "command.palette.new.column" = "New Column";
 "command.palette.toggle.zoom" = "Toggle Zoom Mode";
 "command.palette.find" = "Find in Terminal";
@@ -222,6 +217,9 @@
 "editor.allow.osc.clipboard.help" = "Engedélyezze ennek a terminálnak a rendszer vágólapjának elérését OSC 52 escape szekvenciákon keresztül";
 "editor.confirm.external.modifications" = "Require Confirmation for CLI/MCP LLM Prompt Modifications";
 "editor.confirm.external.modifications.help" = "When disabled, CLI/MCP commands can modify this terminal's LLM prompts without confirmation";
+"editor.auto.resume.session" = "Előző LLM-munkamenet folytatása";
+"editor.auto.resume.session.help" = "A terminál újraindításakor az előző LLM-munkamenet folytatódik, nem új indul";
+"editor.auto.resume.session.unavailable" = "Csak olyan meghajtó-terminálokhoz érhető el, amelyek LLM parancssora támogatja a munkamenetek folytatását";
 "editor.disabled.globally" = "Globálisan letiltva";
 
 // Editor - Security section
@@ -282,7 +280,6 @@
 // MARK: - Settings
 "settings.title" = "Beállítások";
 "settings.tab.general" = "Általános";
-"settings.tab.tools" = "Eszközök";
 
 // Settings - Terminal section
 "settings.section.terminal" = "Terminál";
@@ -335,7 +332,6 @@
 "settings.cli.uninstall" = "Eltávolítás";
 "settings.cli.installed" = "Telepítve";
 "settings.cli.not.installed" = "Nincs telepítve";
-"settings.cli.usage" = "Használat:";
 "settings.cli.location" = "Hely";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
@@ -624,7 +620,7 @@
 "sidebar.worktree.main.badge" = "main";
 "sidebar.worktrees.refresh" = "Munkakönyvtárak frissítése";
 "sidebar.worktree.new" = "Új munkakönyvtár";
-"sidebar.worktree.new.terminal" = "Új Terminal";
+"sidebar.worktree.new.terminal" = "Gyors terminál";
 "sidebar.worktree.terminals.badge.help" = "Kattintson a terminálok megnyitásához szükséges gyorshivatkozásokért";
 "sidebar.worktree.open.in.terminal" = "Megnyitás Terminálban";
 "sidebar.worktree.reveal.in.finder" = "Megjelenítés Finderben";
@@ -636,7 +632,6 @@
 "sidebar.worktree.set.harness" = "Harness beállítása…";
 "sidebar.worktree.clear.harness" = "Harness törlése";
 "sidebar.worktree.linked.harness %@" = "Harness: %@";
-"sidebar.worktree.launch.harness %@" = "Indítás: %@";
 "sidebar.remove.worktree" = "Munkakönyvtár eltávolítása";
 "sidebar.remove.worktree.title" = "Eltávolítja a munkakönyvtárat?";
 "sidebar.remove.worktree.confirm" = "Eltávolítás";
@@ -734,18 +729,19 @@
 
 // Harnesses — launch
 "harnesses.launch.title" = "Harness indítása";
-"harnesses.launch.vendor" = "Szállító";
+"launch.quick %@" = "Gyors indítás: %@";
+"launch.sheet %@" = "%@ indítása…";
+"launch.sheet.any" = "Harness indítása…";
+"launch.sheet.short" = "Indítás…";
+"launch.with.focus" = "Indítás fókusszal";
 "harnesses.launch.vendor.unavailable" = "(nincs telepítve)";
 "harnesses.launch.vendor.default" = "Alapértelmezett (%@)";
-"harnesses.launch.focus" = "Fókusz";
-"harnesses.launch.focus.none" = "Nincs";
 "harnesses.launch.working.directory" = "Munkakönyvtár";
 "harnesses.launch.browse" = "Tallózás…";
-"harnesses.launch.prompt" = "Kérdés";
-"harnesses.launch.prompt.placeholder" = "Nem kötelező kérdés az ügynöknek…";
+"harnesses.launch.resume" = "Előző munkamenet folytatása";
+"harnesses.launch.resume.help" = "Egy korábbi munkamenetet folytat az újrakezdés helyett. A Claude csak azt a munkamenetet folytatja, amelyet ez a kártya indított, így egy új kártya elölről kezdi; a többi szolgáltató a munkakönyvtár legutóbbi munkamenetét folytatja.";
 "harnesses.launch.button" = "Indítás";
 "harnesses.launch.help" = "Harness indítása új terminálban";
-"harnesses.launch.cancel" = "Mégse";
 "harnesses.launch.backend" = "Backend";
 
 "harnesses.linked.worktrees" = "Kapcsolódó worktree-k";
@@ -776,7 +772,7 @@
 
 "common.clear" = "Törlés";
 
-"sidebar.worktree.create.terminal" = "Terminal létrehozása…";
+"sidebar.worktree.create.terminal" = "Új terminál…";
 
 "sidebar.worktree.copy.pathname" = "Másolás elérési útként";
 
@@ -847,7 +843,6 @@
 "harnesses.delete.local.message" = "Ez eltávolítja a harnesst a YNH-ból és véglegesen törli a fájljait. Ez a művelet nem vonható vissza.";
 "harnesses.delete.local.confirm" = "Harness törlése";
 "harnesses.more.actions.help" = "További műveletek";
-"harnesses.copy.run.command" = "Futtatási parancs másolása";
 "harnesses.ynh.documentation" = "YNH-dokumentáció";
 
 "harnesses.add.registry.title" = "YNH-beállításjegyzék hozzáadása";
@@ -859,6 +854,8 @@
 
 // MARK: - Settings — Marketplaces tab
 "settings.tab.marketplaces" = "Piacterek";
+"settings.tab.git.and.stacks" = "Git és verem";
+"settings.tab.integrations" = "Integrációk";
 "settings.marketplaces.section.list" = "Beállított piacterek";
 "settings.marketplaces.empty" = "Még nem lett piactér hozzáadva.";
 "settings.marketplaces.add" = "Piactér hozzáadása…";
@@ -910,6 +907,7 @@
 "marketplace.plugin.no.artifacts" = "Ehhez a bővítményhez nincsenek összetevők felsorolva.";
 "marketplace.plugin.no.artifacts.hint" = "A bővítmény teljes tartalma bele lesz foglalva.";
 "marketplace.plugin.artifacts.unavailable %@" = "Az összetevők nem érhetők el: %@";
+"marketplace.plugin.unsupported %@" = "Nem támogatott tartalomtípus: %@. Nem adható hozzá a harnesshez.";
 "marketplace.picker.step.artifacts" = "Összetevők";
 "marketplace.picker.step.harness" = "Harness";
 "marketplace.picker.step.apply" = "Alkalmazás";
@@ -974,6 +972,19 @@
 "diagnostics.export.title" = "TermQ Diagnosztikai jelentés";
 "diagnostics.export.footer" = "Beküldve a TermQ beépített diagnosztikájával.";
 
+// MARK: - Memory Report
+"menu.memory.report" = "Memóriajelentés…";
+"memory.report.window.title" = "Memóriajelentés";
+"memory.report.collecting" = "Memóriaadatok gyűjtése…";
+"memory.report.analysing" = "Memória elemzése…";
+"memory.report.pause.notice" = "A TermQ néhány másodpercre megállhat, amíg a memóriát elemzi.";
+"memory.report.ready" = "A memóriajelentés elkészült";
+"memory.report.summary %@ %@ %lld" = "%1$@ használatban (csúcs: %2$@), %3$lld terminálmunkamenet van a memóriában.";
+"memory.report.privacy" = "A jelentés csak méreteket, darabszámokat és objektumtípusok nevét tartalmazza: nincs benne terminálkimenet, cím, elérési út vagy parancs.";
+"memory.report.copy" = "Másolás a vágólapra";
+"memory.report.copied" = "Másolva";
+"memory.report.save" = "Mentés…";
+
 // MARK: - Harness Duplicate (added sync)
 "harness.duplicate.button" = "Duplikálás";
 "harness.duplicate.installing" = "Másolat telepítése…";
@@ -993,6 +1004,7 @@
 "harnesses.quarantine.drop" = "Eltávolítás…";
 "harnesses.group.menu.settings" = "Beállítások…";
 "harnesses.group.registry %@" = "Registry: %@";
+"harnesses.group.wheelhouse %@" = "Wheelhouse: %@";
 "harnesses.install.browsing" = "Elérhető harness-ek betöltése…";
 "harnesses.install.git.ref" = "Ref";
 "harnesses.install.git.ref.placeholder" = "Branch, tag vagy commit SHA (opcionális)";
@@ -1008,6 +1020,10 @@
 
 // MARK: - Marketplace (added sync)
 "marketplace.add.ref.placeholder" = "Branch, tag vagy commit SHA (opcionális)";
+"marketplace.add.folder.placeholder" = "Mappa a tárolón belül (nem kötelező, üres = legfelső szint)";
+"marketplace.add.import.copilot" = "Importálás a Copilot CLI-ből";
+"marketplace.add.import.copilot.help" = "A GitHub Copilot CLI-ben beállított marketplace-ek hozzáadása (~/.copilot/settings.json)";
+"marketplace.add.imported.copilot %lld" = "Importálva: %lld";
 "marketplace.add.section.ref" = "Ref";
 "marketplace.refresh.all.help" = "Összes marketplace frissítése";
 "marketplace.restore.defaults" = "Alapértelmezések visszaállítása";
@@ -1182,6 +1198,8 @@
 "harnesses.manifest.edit.description" = "Leírás";
 "harnesses.manifest.edit.description.hint" = "Megjelenik a harness listában és a részletek fejlécében. Hagyja üresen az elhagyáshoz.";
 "harnesses.manifest.edit.save" = "Változtatások mentése";
+"harnesses.layout.legacy %@" = "A régi .ynh-plugin/ elrendezést használja, amelyet a YNH 0.14+ elutasít. Futtassa: ynd migrate %@";
+"harnesses.layout.both" = "A .agents/harness/ és a .ynh-plugin/ is megvan, amit a YNH 0.14+ elutasít. Törölje a .ynh-plugin/ könyvtárat.";
 
 // MARK: - Harnesses — unversioned drift (added sync)
 "harnesses.unversioned.drift.include.tooltip %@ %@" = "Upstream commit megváltozott: %@ → %@";
@@ -1231,6 +1249,14 @@
 "harnesses.focus.add.confirm" = "Hozzáadás";
 "harnesses.focus.save" = "Mentés";
 "harnesses.focus.cancel" = "Mégse";
+
+// MARK: - Focus copy and paste between harnesses
+"harnesses.focus.copy.button" = "Fókusz másolása";
+"harnesses.focus.paste.button %@" = "Fókusz beillesztése: „%@”";
+
+// MARK: - Profile card — inline details
+"harnesses.profile.details.show" = "Részletek megjelenítése";
+"harnesses.profile.details.hide" = "Részletek elrejtése";
 
 // MARK: - Profile editor — section header buttons
 "harnesses.profile.add.button" = "Profil hozzáadása";
@@ -1284,7 +1310,7 @@
 "remote.prs.badge.draft" = "vázlat";
 "remote.prs.badge.review" = "felülvizsgálat";
 "remote.prs.checking.out %lld" = "PR #%lld kivétele…";
-"remote.prs.checkout.as.worktree" = "Kivétel worktree-ként";
+"remote.prs.checkout.as.worktree" = "PR kivétele";
 "remote.prs.checkout.toast %@" = "Kivéve %@-ként.";
 "remote.prs.clear.default.focus" = "Alapértelmezett fókusz törlése";
 "remote.prs.copy.branch.name" = "Ágnév másolása";
@@ -1320,10 +1346,8 @@
 "remote.prs.prune.reason.ahead" = "el nem küldött commit-ok";
 "remote.prs.prune.reason.dirty" = "el nem mentett változtatások";
 "remote.prs.prune.remove" = "Eltávolítás";
-"remote.prs.quick.launch.focus" = "Fókusz gyors indítása";
 "remote.prs.run.cancel" = "Mégse";
 "remote.prs.run.customize" = "Testreszabás";
-"remote.prs.run.focus.item %@" = "%@ futtatása";
 "remote.prs.run.focus.label" = "Fókusz";
 "remote.prs.run.focus.none" = "(nincs — ad hoc parancssor)";
 "remote.prs.run.harness.label" = "Harness";
@@ -1334,11 +1358,8 @@
 "remote.prs.run.profile.label" = "Profil";
 "remote.prs.run.prompt.label" = "Fókusz parancssora";
 "remote.prs.run.refresh.detail" = "Harness fókuszok és profilok újratöltése lemezről";
-"remote.prs.run.run" = "Futtatás";
-"remote.prs.run.sheet.title" = "Futtatás fókusszal";
 "remote.prs.run.vendor.default" = "Harness alapértelmezett";
 "remote.prs.run.vendor.label" = "Szállító";
-"remote.prs.run.with.focus" = "Futtatás fókusszal…";
 "remote.prs.set.default.focus" = "Alapértelmezett fókusz beállítása…";
 "remote.prs.show.in.local" = "Megjelenítés helyileg";
 "remote.prs.show.in.remote" = "Megjelenítés Remote-on";
@@ -1349,16 +1370,15 @@
 "settings.github.feed.cap.label" = "PR-ek tárházonként";
 
 // MARK: - Stacks
-"settings.gitspice.section" = "git-spice";
 "settings.gitspice.title" = "git-spice";
 "settings.gitspice.description" = "Az egymásra épülő ágakat és egymásra épülő PR-eket biztosítja az oldalsávban.";
-"settings.gitspice.version" = "Verzió:";
-"settings.gitspice.path" = "Elérési út:";
+"settings.stacking.version" = "Verzió:";
+"settings.stacking.path" = "Elérési út:";
 "settings.gitspice.info" = "Az oldalsáv egymásra épülő ág funkciói működő git-spice telepítést igényelnek. Ugyanazt a hitelesítést használja, mint a gh CLI.";
 "settings.gitspice.not.installed.description" = "A git-spice lehetővé teszi az egymásra épülő ágakat és PR-eket. Nélküle a TermQ csak egyszerű munkakönyvtárakat jelenít meg.";
 "settings.gitspice.install.hint" = "Telepítés Homebrew-val:";
-"settings.gitspice.check.again" = "Ellenőrzés újra";
-"settings.gitspice.status.unusable %@" = "Észlelve, de nem használható: %@";
+"settings.stacking.check.again" = "Ellenőrzés újra";
+"settings.stacking.status.unusable %@" = "Észlelve, de nem használható: %@";
 "stacks.enable" = "Verem engedélyezése…";
 "stacks.enable.help" = "E tároló ágainak követése veremként a git-spice segítségével";
 "stacks.enable.failed %@" = "Nem sikerült engedélyezni a vermet: %@";
@@ -1451,7 +1471,238 @@
 "stacks.new.stack.first.branch.filled.hint" = "Ez az ág az integrációs ág tetejére kerül a verembe, nem közvetlenül az alapág fölé.";
 "stacks.new.stack.integration.note" = "Létrehoz egy üres integrációs ágat az alapágból a verem gyökereként — soha nem hordoz saját kódot. A verem ágai erre épülnek az alapág helyett, és a pull requestjeik ebbe láncolódnak. Amint minden egyesült az integrációs ágba, egyetlen összevont változásként kerül pull requestbe az alapágba — ahelyett, hogy minden verem ág külön-külön egyesülne az alapággal.";
 "stacks.new.stack.name.exists %@" = "A(z) %@ már létezik — válasszon másik nevet.";
-"settings.gitspice.new.stack.mode" = "Az Új Verem indítási módja:";
-"settings.gitspice.new.stack.mode.help" = "Melyik módot választja ki előre az Új Verem lap — a lap mindig mindkettőt felkínálja.";
-"settings.gitspice.hide.stacked.worktrees" = "Verem ágak elrejtése a Munkakönyvtárak szakaszból";
-"settings.gitspice.hide.stacked.worktrees.help" = "Azok a munkakönyvtárak, amelyek ága egy követett veremhez tartozik, már megjelennek a Vermek alatt — rejtse el őket a Munkakönyvtárak szakaszból, hogy elkerülje a duplikált listázást.";
+"settings.stacking.new.stack.mode" = "Az Új Verem indítási módja:";
+"settings.stacking.new.stack.mode.help" = "Melyik módot választja ki előre az Új Verem lap — a lap mindig mindkettőt felkínálja.";
+"settings.stacking.hide.stacked.worktrees" = "Verem ágak elrejtése a Munkakönyvtárak szakaszból";
+"settings.stacking.hide.stacked.worktrees.help" = "Azok a munkakönyvtárak, amelyek ága egy követett veremhez tartozik, már megjelennek a Vermek alatt — rejtse el őket a Munkakönyvtárak szakaszból, hogy elkerülje a duplikált listázást.";
+
+/* Stacked pull requests — provider-neutral settings and actions */
+"settings.stacking.section" = "Egymásra épülő pull requestek";
+"settings.stacking.preferred" = "Előnyben részesített háttér:";
+"settings.stacking.preferred.help" = "Csak olyan tárolóknál számít, amelyeket még egyik háttér sem vett át. Az a tároló, amelyet már egy eszköz kezel, mindig annál marad.";
+"settings.stacking.preferred.automatic" = "Automatikus";
+"settings.ghstack.title" = "GitHub egymásra épülő PR-ek";
+"settings.ghstack.description" = "A GitHub beépített egymásra épülő pull requestjei a gh CLI-n keresztül.";
+"settings.ghstack.info" = "A vermeket minden worktree külön követi. A gh CLI hitelesítését használja.";
+"settings.ghstack.not.installed.description" = "A gh stack bővítmény egymásra épülő ágakat és PR-eket tesz lehetővé a GitHub saját vermeivel.";
+"settings.ghstack.install.hint" = "Telepítsd a gh CLI bővítményt:";
+"settings.ghstack.needs.gh.cli" = "Először telepítsd és hitelesítsd a gh CLI-t — ez a bővítmény arra épül.";
+"stacks.untrack.stack" = "Verem követésének leállítása";
+"stacks.untrack.stack.title" = "Leállítod a verem követését?";
+"stacks.untrack.stack.message %ld %@" = "A TermQ nem követi tovább ezt a(z) %ld ágat veremként: %@\n\nEgyetlen ág sem törlődik, és semmilyen munka nem vész el.";
+"stacks.untrack.stack.confirm" = "Követés leállítása";
+"stacks.untrack.stack.done" = "A verem követése leállt. Minden ág a helyén maradt.";
+"stacks.sync.confirm.title" = "Szinkronizálás kényszerített push-sal?";
+"stacks.sync.confirm.message %ld %@" = "A szinkronizálás %ld ágat kényszerítve push-ol, és frissíti a vermet a GitHubon: %@\n\nMindenki másnak, aki ezeken az ágakon dolgozik, vissza kell állítania őket.";
+"stacks.sync.confirm.button" = "Szinkronizálás és küldés";
+
+/* Stacked pull requests — forge-level stack operations */
+"stacks.merge.stack" = "Verem egyesítése…";
+"stacks.merge.stack.title" = "Egyesíted a vermet?";
+"stacks.merge.stack.message %ld" = "%ld pull requestet egyesít az alapágba.";
+"stacks.merge.stack.confirm %ld" = "%ld PR egyesítése";
+"stacks.merge.stack.method %@" = "Egyesítési mód: %@ (a tároló alapértelmezése)";
+"stacks.merge.stack.irreversible" = "Ezt a TermQ-ból nem lehet visszavonni.";
+"stacks.merge.stack.done %ld" = "%ld pull request egyesítve.";
+"stacks.merge.stack.loading" = "Ellenőrzések és CI-állapot lekérése…";
+"stacks.merge.stack.not.submitted" = "Ezt a vermet még nem küldted el a GitHubra.";
+"stacks.merge.blocked.draft" = "Vázlat";
+"stacks.merge.blocked.closed" = "Lezárt";
+"stacks.merge.blocked.merged" = "Már egyesítve";
+"stacks.merge.blocked.by %@" = "%@ blokkol mindent felette, ezért az egész verem innen nem egyesíthető. Nyisd meg a GitHubon, és egyesíts addig a pontig.";
+"stacks.merge.open.on.github" = "Verem megnyitása a GitHubon";
+"stacks.review.approved" = "Jóváhagyva";
+"stacks.review.changes.requested" = "Módosítás kérve";
+"stacks.review.required" = "Átnézés szükséges";
+"stacks.checks.passing" = "Ellenőrzések rendben";
+"stacks.checks.failing" = "Ellenőrzések elbuknak";
+"stacks.checks.pending" = "Ellenőrzések futnak";
+"stacks.link.stack" = "PR-ek verembe kapcsolása…";
+"stacks.link.stack.title" = "PR-ek verembe kapcsolása";
+"stacks.link.stack.will.create %ld" = "%ld új pull requestet hoz létre a GitHubon.";
+"stacks.link.stack.existing" = "meglévő";
+"stacks.link.stack.new" = "PR-t hoz létre";
+"stacks.link.stack.confirm %ld" = "%ld ág összekapcsolása";
+"stacks.link.stack.done" = "Az ágak verembe kapcsolva.";
+"stacks.checkout.stack %ld" = "Teljes verem kicsekkolása (%ld ág)";
+"stacks.checkout.stack.done %ld" = "%ld veremág kicsekkolva.";
+
+// MARK: - Wheelhouses sidebar tab
+"wheelhouse.title" = "Wheelhouse-ok";
+"wheelhouse.all" = "Összes Wheelhouse";
+"wheelhouse.refresh.help" = "Wheelhouse-rosterek újraolvasása";
+"wheelhouse.empty.title" = "Nem található Wheelhouse";
+"wheelhouse.empty.message" = "A Wheelhouse egy skills/roster/assets/roster.json fájlt tartalmazó tároló. Add hozzá a Tárolók lapon, és itt meg fog jelenni.";
+"wheelhouse.seat.count %ld" = "%ld hely";
+"wheelhouse.load.failed %@" = "A(z) %@ rosterét nem sikerült beolvasni";
+"wheelhouse.reveal.in.finder" = "Harness megjelenítése a Finderben";
+"wheelhouse.copy.command" = "Indítóparancs másolása";
+"wheelhouse.add" = "Wheelhouse hozzáadása…";
+"wheelhouse.add.panel.message" = "Válassz egy Wheelhouse-tárolót: egy skills/roster/assets/roster.json fájlt tartalmazó mappát";
+"wheelhouse.add.path.placeholder" = "Illessz be egy mappaútvonalat, például ~/Workspace/ynw";
+"wheelhouse.add.choose.folder" = "Mappa kiválasztása…";
+"wheelhouse.add.button" = "Hozzáadás";
+"wheelhouse.add.no.folder %@" = "Nincs mappa itt: %@";
+"wheelhouse.add.failed.title" = "A Wheelhouse hozzáadása nem sikerült";
+"wheelhouse.not.a.wheelhouse %@" = "A(z) %@ nem Wheelhouse: nincs benne skills/roster/assets/roster.json.";
+"wheelhouse.group.desk" = "Desk";
+"wheelhouse.group.crew" = "Crew";
+"wheelhouse.group.standing" = "Standing";
+"wheelhouse.group.workers" = "Workers";
+"wheelhouse.group.other" = "Egyéb";
+"wheelhouse.group.desk.hint" = "te beszélsz vele, ő osztja ki a munkát";
+"wheelhouse.group.crew.hint" = "te beszélsz ezekkel";
+"wheelhouse.group.standing.hint" = "önállóan futnak";
+"wheelhouse.group.workers.hint" = "egyenként egy beadet építenek";
+"wheelhouse.role.desk" = "Desk";
+"wheelhouse.role.designer" = "Tervező";
+"wheelhouse.role.reviewer" = "Felülvizsgáló";
+"wheelhouse.role.dispatcher" = "Diszpécser";
+"wheelhouse.role.ci.watcher" = "PR- és CI-figyelés";
+"wheelhouse.role.releaser" = "Releaser";
+"wheelhouse.role.verifier" = "Ellenőrző";
+"wheelhouse.role.programme.manager" = "Roadmap";
+"wheelhouse.role.tutor" = "Tutor";
+"wheelhouse.role.builder" = "Builder";
+"wheelhouse.role.builder.any" = "Builder · bármely";
+"wheelhouse.work.unavailable" = "A munkagráf nem érhető el (a bd nem található vagy hibázott)";
+"wheelhouse.unborn.help" = "Soha nem foglalt: ennek a helynek még nem volt első munkamenete";
+"wheelhouse.waiting.on %@" = "várakozik: %@";
+"wheelhouse.show.terminal" = "Terminál megjelenítése";
+"wheelhouse.status.idle" = "tétlen";
+"wheelhouse.working.help" = "Dolgozik: az elmúlt 20 percben bejelentkezett egy beadnél, bár nincs saját futó terminálja";
+"wheelhouse.stop.session" = "Munkamenet leállítása…";
+"wheelhouse.stop.session.started" = "Munkamenet leállítása: %@…";
+"wheelhouse.stop.confirm.title" = "Leállítja %@ munkamenetét?";
+"wheelhouse.stop.confirm.message" = "Az ynh megkéri, hogy fejezze be az aktuális lépést, majd %d másodperc után leállítja, ha még nem végzett. Minden mentetlen adat elvész. Az újracsatlakozáshoz indítsa újra a helyet.";
+"wheelhouse.stop.confirm.button" = "Munkamenet leállítása";
+"wheelhouse.stop.failed" = "Nem sikerült leállítani a munkamenetet: %@";
+"wheelhouse.connected.help" = "Csatlakozva, tétlen: az ynh eléri, és semmi sem fut";
+"wheelhouse.background.help" = "Háttérben: az ynh megnyitott hozzá egy munkamenetet, de itt nincs terminál";
+"wheelhouse.background.started.by.help" = "Háttérben, indította: %@";
+"wheelhouse.pin" = "Maradjon a színpadon";
+"wheelhouse.keep.on.stage" = "Maradjon a színpadon";
+"wheelhouse.seat.harness.title %@ %@" = "%1$@ harnessje, a(z) %2$@ egyik helye";
+"wheelhouse.seat.harness.running %@" = "%1$@ fut. Az itteni módosítások a következő munkamenettől érvényesek: kérd meg %1$@-t az átadásra, majd indítsd újra.";
+"wheelhouse.seat.harness.handing.off %@" = "%1$@ átadásra lett kérve. Ha megírta a jegyzeteit, indítsd újra: a jegyzeteivel és a szerkesztett harnesszel ébred.";
+"wheelhouse.step.handoff %@" = "① %@ megkérése Hand Offra";
+"wheelhouse.step.restart %@" = "② %@ újraindítása";
+"wheelhouse.seat.harness.idle %@" = "Az itteni módosítások a(z) %@ következő indításakor lépnek életbe. Az indítás a színpadon nyitja meg.";
+"wheelhouse.restart.seat %@" = "%@ újraindítása";
+"wheelhouse.restart.seat.help" = "A hely következő munkamenetének indítása a szerkesztett harnesszel; az átadási jegyzeteivel ébred";
+"wheelhouse.unpin" = "Rögzítés feloldása";
+"wheelhouse.stage.title" = "Színpad";
+"wheelhouse.focus.enter" = "Fókusz";
+"wheelhouse.focus.exit" = "Kilépés a fókuszból";
+"wheelhouse.focus.help" = "Wheelhouse-fókusz: minden elrejtése, kivéve ezt a Wheelhouse-t (⌃⌘F)";
+"wheelhouse.bring.on.stage" = "Színpadra hozás";
+"wheelhouse.take.off.stage" = "Levétel a színpadról";
+"wheelhouse.zoom.terminal" = "Terminál nagyítása";
+"wheelhouse.exit.zoom" = "Kilépés a nagyításból";
+"wheelhouse.smart.close.help" = "Bezárás: a még futó hely lekerül a színpadról, és tovább fut; a leállt hely bezárul";
+"wheelhouse.show.quick.terminals" = "Gyors terminálok megjelenítése";
+"wheelhouse.hide.quick.terminals" = "Gyors terminálok elrejtése";
+"wheelhouse.install" = "Telepítés";
+"wheelhouse.needs.first %@ %@" = "%1$@ (előbb ez kell: %2$@)";
+"wheelhouse.action.required" = "Művelet szükséges";
+"wheelhouse.action.required.help" = "Kattints a helyre, hogy lásd, hogyan javíthatod.";
+"wheelhouse.fix.title %@" = "A(z) %@ figyelmet igényel";
+"wheelhouse.fix.all.clear" = "Mostantól semmi sem akadályozza ezt a helyet.";
+"wheelhouse.issue.not.installed" = "Nincs telepítve";
+"wheelhouse.issue.not.installed.detail %@" = "Az ynh-nak nincs %@ nevű harnesse. Telepítsd a hely mappájából a Wheelhouse-ban.";
+"wheelhouse.issue.not.committed %@" = "Nem commitolt delegáltak: %@";
+"wheelhouse.issue.not.committed.detail" = "Az ynh ezeket a delegáltakat gitből olvassa, ezért ez a hely nem indulhat el, amíg nincsenek commitolva.";
+"wheelhouse.issue.missing %@" = "Hiányzó delegáltak: %@";
+"wheelhouse.issue.missing.detail" = "A hely harnesse olyan delegáltmappákat nevez meg, amelyek nem léteznek a Wheelhouse-ban.";
+"wheelhouse.issue.launch.failed" = "Az utolsó indítás sikertelen";
+"wheelhouse.copy.commit.command" = "Commit parancs másolása";
+"wheelhouse.try.again" = "Újrapróbálás";
+"wheelhouse.open.anyway" = "Megnyitás mégis";
+"wheelhouse.needs.you" = "Szüksége van rád";
+"wheelhouse.nobody.waiting" = "senki sem vár";
+"wheelhouse.more.waiting %ld" = "+%ld további";
+"wheelhouse.rang.the.bell" = "csengetett";
+"wheelhouse.just.now" = "most";
+"wheelhouse.seat.actions" = "Hely műveletei";
+"wheelhouse.stage.empty.title" = "A színpad üres";
+"wheelhouse.stage.empty.message" = "Kattints a deskre vagy egy crew-helyre, hogy ide hozd. Legfeljebb hármat rögzíthetsz egymás mellett; a rád váró helyek fent jelennek meg.";
+"wheelhouse.action.birth" = "Születés (első munkamenet)";
+"wheelhouse.action.handoff" = "Hand Off";
+"wheelhouse.action.close.terminal" = "Terminál bezárása";
+"wheelhouse.action.harness.details" = "Harness részletei…";
+"wheelhouse.action.ask.focus" = "Kérés a következőre fókuszálásra";
+"settings.wheelhouse.enable.tab" = "Wheelhouse-ok oldalsáv-lapjának megjelenítése";
+"settings.wheelhouse.enable.tab.help" = "Hozzáad egy Wheelhouse-ok lapot, amely felsorolja a tárolóid minden Wheelhouse-ának helyeit";
+"settings.wheelhouse.quick.terminal.placement" = "Gyors terminál elhelyezése";
+"settings.wheelhouse.quick.terminal.placement.help" = "Színpadon: minden gyors terminál saját helyet kap a színpadon. Osztott: egy hely gyors termináljai a hely alatti panelen nyílnak meg.";
+"settings.wheelhouse.placement.staged" = "Színpadon";
+"settings.wheelhouse.placement.split" = "Osztott";
+"settings.wheelhouse.inbox.human.name" = "Postafiók neve bármely ember számára";
+"settings.wheelhouse.inbox.human.name.help" = "Az a név, amelyhez a Wheelhouse beadeket rendel, ha bármely ember elvégezheti őket. Az ehhez a névhez tartozó kész beadek megjelennek a postafiókodban.";
+"settings.wheelhouse.inbox.own.name" = "Saját postafiókneved";
+"settings.wheelhouse.inbox.own.name.help" = "Az a név, amelyhez a Wheelhouse beadeket rendel, ha azok kifejezetten neked szólnak. Hagyd üresen, ha nincs.";
+"wheelhouse.quick.terminal.title %ld" = "Terminál %ld";
+"wheelhouse.quick.terminal.help %ld %@" = "%ld. gyors terminál ehhez: %@. Kattints, hogy színpadra hozd";
+"wheelhouse.inbox.title" = "Postafiók";
+"wheelhouse.inbox.help %@" = "Rád váró beadek: készek és ehhez rendeltek: %@";
+"wheelhouse.inbox.empty" = "Semmi sem vár rád";
+"wheelhouse.inbox.unavailable" = "A postafiókot nem sikerült beolvasni a bd-vel";
+"wheelhouse.inbox.for %@" = "ennek: %@";
+"wheelhouse.inbox.from %@" = "tőle: %@";
+"wheelhouse.inbox.unblocks %ld" = "feloldja: %ld";
+"wheelhouse.inbox.open.link" = "Hivatkozás megnyitása";
+"wheelhouse.inbox.copy.id" = "Bead azonosító másolása";
+"wheelhouse.inbox.send.to" = "Küldés ide";
+"wheelhouse.inbox.send.prompt %@ %@" = "Nézzük meg a(z) %@ beadet a postafiókomból: %@";
+"wheelhouse.inbox.show.details" = "Részletek megjelenítése";
+"wheelhouse.inbox.hide.details" = "Részletek elrejtése";
+"wheelhouse.inbox.comment" = "Hozzászólás…";
+"wheelhouse.inbox.close" = "Lezárás…";
+"wheelhouse.inbox.comment.button" = "Hozzászólás hozzáadása";
+"wheelhouse.inbox.close.button" = "Bead lezárása";
+"wheelhouse.inbox.comment.placeholder" = "A hozzászólásod, például egy döntésre adott válasz";
+"wheelhouse.inbox.close.placeholder" = "A lezárás oka (nem kötelező)";
+"wheelhouse.inbox.respond.failed" = "A bd nem tudta frissíteni a beadet";
+"wheelhouse.inbox.refresh.help" = "A postafiók újraolvasása";
+"wheelhouse.inbox.filter.all" = "Mind";
+"wheelhouse.inbox.filter.help %@" = "Csak a(z) %@ beadek megjelenítése";
+"wheelhouse.inbox.sent.to %@" = "elküldve: %@";
+
+// MARK: - Actions (reviews waiting on the human)
+"actions.mode" = "Figyelem";
+"actions.termq.only" = "Csak a TermQ tárolói";
+"actions.empty" = "Nincs felülvizsgálatra váró PR.";
+"actions.load.failed %@" = "Nem sikerült betölteni a felülvizsgálati kéréseket: %@";
+"actions.draft" = "Vázlat";
+"actions.copy.link" = "Hivatkozás másolása";
+"actions.truncated %ld" = "Az első %ld látható; néhány hiányozhat.";
+"actions.wait.today" = "Ma";
+"actions.wait.this.week" = "Ezen a héten";
+"actions.wait.this.month" = "Ebben a hónapban";
+"actions.wait.older" = "Régebbi";
+
+// MARK: - Review checkouts — prune reasons
+"remote.prs.prune.reason.pr.open" = "A PR még nyitott";
+"remote.prs.prune.reason.pr.closed" = "A PR lezárva";
+"remote.prs.prune.reason.in.use" = "terminálban nyitva";
+"remote.prs.prune.reason.orphan" = "ottmaradt mappa";
+"remote.prs.prune.failed %@" = "Nem sikerült eltávolítani: %@";
+
+// MARK: - Review checkouts — menu
+"remote.prs.remove.review.checkout" = "Áttekintési másolat eltávolítása";
+"remote.prs.remove.review.checkout.title" = "Eltávolítja ezt az áttekintési másolatot?";
+"remote.prs.remove.review.checkout.dirty" = "Olyan módosításokat vagy commitokat tartalmaz, amelyek nincsenek a pull requestben. Az eltávolítás törli őket.";
+
+// MARK: - Review checkouts — checkout notes
+"remote.prs.carry.failed %@ %@" = "Kivéve, de az áttekintési másolat módosításait nem sikerült alkalmazni, így még mindig itt vannak: %@. %@";
+"remote.prs.review.kept.changed %@" = "Kivéve. %@ megváltozott másolás közben, ezért megmaradt.";
+"remote.prs.review.kept.commits %@" = "Kivéve. %@ olyan commitokat tartalmaz, amelyek nincsenek a pull requestben, ezért megmaradt.";
+"remote.prs.review.kept.in.use %@" = "%@ meg van nyitva egy terminálban, ezért megmaradt.";
+
+// MARK: - Attention — menus
+"actions.loading.pr" = "Pull request betöltése…";
+"actions.checkout.adding.repository" = "PR kivétele…";
+"actions.clone.here" = "Klónozás ide";
+"actions.choose.clone.folder %@" = "Válassza ki a mappát, ahová a(z) %@ klónozva lesz. Hozzáadjuk a TermQ-hoz.";
+"actions.pr.not.found %lld" = "A(z) #%lld pull request nincs nyitva abban a tárolóban.";
+"actions.folder.not.repository %@ %@" = "%@ nem a(z) %@ klónja, ezért nem lett hozzáadva. Válasszon másik mappát.";

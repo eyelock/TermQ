@@ -1,4 +1,5 @@
 import Foundation
+import TermQShared
 
 extension Strings {
     enum RemotePRs {
@@ -12,7 +13,6 @@ extension Strings {
         }
 
         // MARK: - Worktree context menu additions
-        static var runWithFocus: String { localized("remote.prs.run.with.focus") }
         static var openPROnRemote: String { localized("remote.prs.open.pr.on.remote") }
         static var showInRemote: String { localized("remote.prs.show.in.remote") }
         static var showInLocal: String { localized("remote.prs.show.in.local") }
@@ -27,6 +27,21 @@ extension Strings {
         // MARK: - PR row context menus
         static var copyPRURL: String { localized("remote.prs.copy.url") }
         static var checkoutAsWorktree: String { localized("remote.prs.checkout.as.worktree") }
+        static var removeReviewCheckout: String { localized("remote.prs.remove.review.checkout") }
+        static var removeReviewCheckoutTitle: String { localized("remote.prs.remove.review.checkout.title") }
+        static var removeReviewCheckoutDirty: String { localized("remote.prs.remove.review.checkout.dirty") }
+        static func carryFailed(_ folder: String, _ reason: String) -> String {
+            String(format: localized("remote.prs.carry.failed %@ %@"), folder, reason)
+        }
+        static func reviewKeptChanged(_ folder: String) -> String {
+            String(format: localized("remote.prs.review.kept.changed %@"), folder)
+        }
+        static func reviewKeptCommits(_ folder: String) -> String {
+            String(format: localized("remote.prs.review.kept.commits %@"), folder)
+        }
+        static func reviewKeptInUse(_ folder: String) -> String {
+            String(format: localized("remote.prs.review.kept.in.use %@"), folder)
+        }
         static var noGitHubRemote: String { localized("remote.prs.no.github.remote") }
 
         // MARK: - GhCli probe states
@@ -62,7 +77,6 @@ extension Strings {
 
         // MARK: - Run with Focus sheet
         static var runLoadingDetail: String { localized("remote.prs.run.loading.detail") }
-        static var runSheetTitle: String { localized("remote.prs.run.sheet.title") }
         static var runHarnessLabel: String { localized("remote.prs.run.harness.label") }
         static var runVendorLabel: String { localized("remote.prs.run.vendor.label") }
         static var runVendorDefault: String { localized("remote.prs.run.vendor.default") }
@@ -72,7 +86,6 @@ extension Strings {
         static var runProfileHarnessDefault: String { localized("remote.prs.run.profile.default") }
         static var runPromptLabel: String { localized("remote.prs.run.prompt.label") }
         static var runCustomize: String { localized("remote.prs.run.customize") }
-        static var runRun: String { localized("remote.prs.run.run") }
         static var runCancel: String { localized("remote.prs.run.cancel") }
         static var runInteractiveLabel: String { localized("remote.prs.run.interactive.label") }
         static var runInteractiveHelp: String { localized("remote.prs.run.interactive.help") }
@@ -80,10 +93,6 @@ extension Strings {
 
         // MARK: - PR row context menu additions
         static var copyBranchName: String { localized("remote.prs.copy.branch.name") }
-        static var quickLaunchFocus: String { localized("remote.prs.quick.launch.focus") }
-        static func runFocusItem(_ name: String) -> String {
-            String(format: localized("remote.prs.run.focus.item %@"), name)
-        }
         static var setDefaultFocus: String { localized("remote.prs.set.default.focus") }
         static func defaultFocusSet(_ name: String) -> String {
             String(format: localized("remote.prs.default.focus.set %@"), name)
@@ -115,5 +124,47 @@ extension Strings {
         static var pruneRemove: String { localized("remote.prs.prune.remove") }
         static var pruneReasonDirty: String { localized("remote.prs.prune.reason.dirty") }
         static var pruneReasonAhead: String { localized("remote.prs.prune.reason.ahead") }
+        static var pruneReasonPROpen: String { localized("remote.prs.prune.reason.pr.open") }
+        static var pruneReasonPRClosed: String { localized("remote.prs.prune.reason.pr.closed") }
+        static var pruneReasonInUse: String { localized("remote.prs.prune.reason.in.use") }
+        static var pruneReasonOrphan: String { localized("remote.prs.prune.reason.orphan") }
+        static func pruneFailed(_ names: String) -> String {
+            String(format: localized("remote.prs.prune.failed %@"), names)
+        }
+    }
+}
+
+// MARK: - Actions (reviews waiting on the human)
+
+extension Strings {
+    enum Actions {
+        static var mode: String { localized("actions.mode") }
+        static var termqOnly: String { localized("actions.termq.only") }
+        static var loadingPR: String { localized("actions.loading.pr") }
+        static var checkoutAddingRepository: String { localized("actions.checkout.adding.repository") }
+        static var cloneHere: String { localized("actions.clone.here") }
+        static func chooseCloneFolder(_ repository: String) -> String {
+            String(format: localized("actions.choose.clone.folder %@"), repository)
+        }
+        static func folderIsNotRepository(_ path: String, _ repository: String) -> String {
+            String(format: localized("actions.folder.not.repository %@ %@"), path, repository)
+        }
+        static func prNotFound(_ number: Int) -> String {
+            String(format: localized("actions.pr.not.found %lld"), number)
+        }
+        static var empty: String { localized("actions.empty") }
+        static func loadFailed(_ reason: String) -> String { localized("actions.load.failed %@", reason) }
+        static var draft: String { localized("actions.draft") }
+        static var copyLink: String { localized("actions.copy.link") }
+        static func truncated(_ limit: Int) -> String { localized("actions.truncated %ld", limit) }
+
+        static func waitTitle(_ wait: ReviewWait) -> String {
+            switch wait {
+            case .today: return localized("actions.wait.today")
+            case .thisWeek: return localized("actions.wait.this.week")
+            case .thisMonth: return localized("actions.wait.this.month")
+            case .older: return localized("actions.wait.older")
+            }
+        }
     }
 }

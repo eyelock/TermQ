@@ -41,14 +41,16 @@ struct ToolsTabContent: View {
         }.count
     }
 
+    var parts: Set<Part> = Set(Part.allCases)
+
     var body: some View {
-        statusSection
-        mcpSection
-        cliSection
-        tmuxSection
-        ghSection
-        gitSpiceSection
-        ynhSection
+        if parts.contains(.status) { statusSection }
+        if parts.contains(.mcp) { mcpSection }
+        if parts.contains(.cli) { cliSection }
+        if parts.contains(.tmux) { tmuxSection }
+        if parts.contains(.gh) { ghSection }
+        if parts.contains(.stackProviders) { stackProvidersSection }
+        if parts.contains(.ynh) { ynhSection }
     }
 }
 
@@ -97,9 +99,11 @@ extension ToolsTabContent {
 
             StatusIndicator(
                 icon: "square.stack.3d.up",
-                label: Strings.Settings.GitSpice.title,
-                status: gitSpiceStatusIndicator,
-                message: gitSpiceStatusMessage
+                // Feature-level, not tool-level: the summary row says whether stacking
+                // works at all, and either backend can be the one making it work.
+                label: Strings.Settings.Stacking.section,
+                status: stackingStatusIndicator,
+                message: stackingStatusMessage
             )
 
             StatusIndicator(
@@ -290,13 +294,6 @@ extension ToolsTabContent {
     @ViewBuilder
     func cliInstalledContent(location: InstallLocation) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(Strings.Settings.cliUsage)
-                .font(.system(.caption, design: .monospaced))
-                .foregroundColor(.secondary)
-                .textSelection(.enabled)
-
-            Divider()
-
             PathInputField(
                 label: "Install Path",
                 path: $cliInstallPath,

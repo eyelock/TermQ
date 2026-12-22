@@ -79,7 +79,7 @@ Right-click a disclosure group header to see:
 
 ![Marketplace group context menu](../Images/marketplace-group-context-menu.png)
 
-- **Settings…** — opens **Settings → External Sources** directly, so you can add or remove marketplaces and registries without hunting through the menus
+- **Settings…** — opens **Settings → External Sources** directly, so you can add or remove marketplaces (ynh registries are under **Settings → Harnesses**) without hunting through the menus
 - **Open in Browser** *(GitHub groups only)* — opens the GitHub organisation page for that group in your default browser
 
 ### Marketplace rows

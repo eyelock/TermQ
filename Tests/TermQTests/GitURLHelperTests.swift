@@ -33,6 +33,84 @@ final class GitURLHelperTests: XCTestCase {
         )
     }
 
+    // MARK: - browserURL
+
+    func test_browserURL_noScheme() {
+        XCTAssertEqual(
+            GitURLHelper.browserURL(for: "github.com/eyelock/assistants")?.absoluteString,
+            "https://github.com/eyelock/assistants")
+    }
+
+    func test_browserURL_https_doesNotDoubleScheme() {
+        XCTAssertEqual(
+            GitURLHelper.browserURL(for: "https://github.com/eyelock/assistants", path: "skills/dev")?.absoluteString,
+            "https://github.com/eyelock/assistants/tree/HEAD/skills/dev")
+    }
+
+    func test_browserURL_scpStyleSSH() {
+        XCTAssertEqual(
+            GitURLHelper.browserURL(for: "git@github.com:eyelock/assistants.git")?.absoluteString,
+            "https://github.com/eyelock/assistants")
+    }
+
+    func test_browserURL_sshScheme() {
+        XCTAssertEqual(
+            GitURLHelper.browserURL(for: "ssh://git@github.com/eyelock/assistants.git")?.absoluteString,
+            "https://github.com/eyelock/assistants")
+    }
+
+    func test_browserURL_localPath_returnsNil() {
+        XCTAssertNil(GitURLHelper.browserURL(for: "/Users/x/repo"))
+        XCTAssertNil(GitURLHelper.browserURL(for: "./repo"))
+        XCTAssertNil(GitURLHelper.browserURL(for: "~/repo"))
+    }
+
+    func test_browserURL_withAndWithoutScheme_matchExactly() {
+        let expected = "https://github.com/eyelock/assistants"
+        for source in [
+            "github.com/eyelock/assistants",
+            "https://github.com/eyelock/assistants",
+            "http://github.com/eyelock/assistants",
+            "HTTPS://github.com/eyelock/assistants",
+            "https://github.com/eyelock/assistants.git",
+            "https://github.com/eyelock/assistants/",
+            "https://github.com/eyelock/assistants.git/",
+            "github.com/eyelock/assistants.git",
+            "git@github.com:eyelock/assistants",
+            "github.com:eyelock/assistants",
+            "git://github.com/eyelock/assistants",
+            "  https://github.com/eyelock/assistants  ",
+        ] {
+            XCTAssertEqual(GitURLHelper.browserURL(for: source)?.absoluteString, expected, source)
+        }
+    }
+
+    func test_browserURL_sshWithPort_dropsPort() {
+        XCTAssertEqual(
+            GitURLHelper.browserURL(for: "ssh://git@github.com:22/eyelock/assistants.git")?.absoluteString,
+            "https://github.com/eyelock/assistants")
+    }
+
+    func test_browserURL_scpStyle_withPath() {
+        XCTAssertEqual(
+            GitURLHelper.browserURL(for: "git@github.com:eyelock/assistants.git", path: "plugins/gitflow")?
+                .absoluteString,
+            "https://github.com/eyelock/assistants/tree/HEAD/plugins/gitflow")
+    }
+
+    func test_browserURL_atSignInPath_isKept() {
+        XCTAssertEqual(
+            GitURLHelper.browserURL(for: "https://github.com/org/repo@v1")?.absoluteString,
+            "https://github.com/org/repo@v1")
+    }
+
+    func test_browserURL_emptyOrUnsupported_returnsNil() {
+        XCTAssertNil(GitURLHelper.browserURL(for: ""))
+        XCTAssertNil(GitURLHelper.browserURL(for: "https://"))
+        XCTAssertNil(GitURLHelper.browserURL(for: "file:///x/repo"))
+        XCTAssertNil(GitURLHelper.browserURL(for: "FILE:///x/repo"))
+    }
+
     // MARK: - repoOwner
 
     func test_repoOwner_https_returnsOrg() {

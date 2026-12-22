@@ -10,11 +10,16 @@ struct WorktreeSidebarView: View {
     var onAutoLaunchHarness: ((String, String, String?) -> Void)?
     var onRunWithFocus: ((HarnessLaunchConfig) -> Void)?
     @ObservedObject var boardVM: BoardViewModel = .shared
+    @ObservedObject var reviewRequests: ReviewRequestService = .shared
+    @ObservedObject var reviewClones: ReviewCloneService = .shared
     @ObservedObject var harnessRepository: HarnessRepository = .shared
     @ObservedObject var ynhPersistence: YNHPersistence = .shared
     @ObservedObject var ynhDetector: YNHDetector = .shared
     @ObservedObject private var editorRegistry: EditorRegistry = .shared
     @ObservedObject var prService: GitHubPRService = .shared
+    /// Stacks as the FORGE sees them — needed because the local stack graph can only
+    /// describe stacks this machine already tracks.
+    @ObservedObject var remoteStackDiscovery: RemoteStackDiscoveryService = .shared
     @ObservedObject var ghProbe: GhCliProbe = .shared
     @ObservedObject var stackService: StackService = .shared
     @ObservedObject private var menuCoordinator: SidebarMenuCoordinator = .shared
@@ -63,6 +68,21 @@ struct WorktreeSidebarView: View {
     @State var newStackContext: NewStackContext?
     @State var pendingDestroyStack: (ObservableRepository, StackGroup)?
     @State var isShowingDestroyStackAlert = false
+    /// Stack to drop from tracking, with the worktree the command runs in. Separate
+    /// state from `pendingDestroyStack` on purpose — the two actions look alike and
+    /// have opposite blast radius, and sharing a slot invites confirming the wrong one.
+    @State var pendingUntrackStack: (ObservableRepository, GitWorktree, StackGroup)?
+    @State var isShowingUntrackStackAlert = false
+    /// Sync awaiting confirmation because the provider's sync force-pushes every branch
+    /// and rewrites the stack on the remote. Carries the branch names so the alert can
+    /// name exactly what gets pushed.
+    @State var pendingSyncStack: (ObservableRepository, GitWorktree, [String])?
+    @State var isShowingSyncConfirmAlert = false
+    /// Stack awaiting the merge confirmation sheet. A sheet rather than an alert because
+    /// it fetches per-PR review and check state before offering the action at all.
+    @State var mergeStackContext: MergeStackContext?
+    /// Branches awaiting the link confirmation sheet.
+    @State var linkStackContext: LinkStackContext?
     /// Worktree row to scroll into view — set by the Stacks section's jump indicator,
     /// consumed by the ScrollViewReader wrapping the repo list.
     @State var stackJumpTargetWorktreeID: String?
@@ -74,7 +94,17 @@ struct WorktreeSidebarView: View {
         VStack(spacing: 0) {
             header
             Divider()
-            if viewModel.displayedRepositories.isEmpty { emptyState } else { repoList }
+            if sidebarMode == .actions {
+                ReviewActionsView(
+                    repositoryPaths: viewModel.repositories.map(\.path),
+                    focusedRequestId: focusedAttentionRequestId,
+                    rowMenu: { attentionMenu($0) },
+                    onRequestsChanged: { await attentionRequestsChanged($0) })
+            } else if viewModel.displayedRepositories.isEmpty {
+                emptyState
+            } else {
+                repoList
+            }
         }
         .overlay(alignment: .bottom) {
             if let toast = pendingToast {
@@ -105,6 +135,24 @@ struct WorktreeSidebarView: View {
                 scope: ctx.scope, viewModel: viewModel,
                 onComplete: { created, updated in
                     showStackToast(Strings.Stacks.submitDone(created, updated))
+                })
+        }
+        .sheet(item: $mergeStackContext) { ctx in
+            MergeStackSheet(
+                repo: ctx.repo, worktree: ctx.worktree, group: ctx.group, viewModel: viewModel,
+                readinessService: .shared,
+                onComplete: { count in showStackToast(Strings.Stacks.mergeStackDone(count)) })
+        }
+        .sheet(item: $linkStackContext) { ctx in
+            LinkStackSheet(
+                repo: ctx.repo, worktree: ctx.worktree, branches: ctx.branches, base: ctx.base,
+                viewModel: viewModel,
+                onComplete: {
+                    // Link registers the stack on the forge and writes NO local tracking,
+                    // so without rediscovery the sidebar would look entirely unchanged
+                    // after a successful link.
+                    Task { await rediscoverRemoteStacks(for: ctx.repo) }
+                    showStackToast(Strings.Stacks.linkStackDone)
                 })
         }
         .sheet(item: $showEditRepoFor) { repo in EditRepositorySheet(repo: repo, viewModel: viewModel) }
@@ -172,6 +220,38 @@ struct WorktreeSidebarView: View {
             Button(Strings.Sidebar.cancelButton, role: .cancel) { pendingDestroyStack = nil }
         } message: {
             if let (_, group) = pendingDestroyStack { Text(destroyStackAlertMessage(for: group)) }
+        }
+        .alert(Strings.Stacks.untrackStackTitle, isPresented: $isShowingUntrackStackAlert) {
+            // Not destructive: no branch is deleted, so this is a plain default button
+            // rather than the red one Destroy Stack gets.
+            Button(Strings.Stacks.untrackStackConfirm) {
+                if let (repo, worktree, _) = pendingUntrackStack {
+                    Task { await untrackStack(worktree: worktree, repo: repo) }
+                    pendingUntrackStack = nil
+                }
+            }
+            Button(Strings.Sidebar.cancelButton, role: .cancel) { pendingUntrackStack = nil }
+        } message: {
+            if let (_, _, group) = pendingUntrackStack {
+                Text(
+                    Strings.Stacks.untrackStackMessage(
+                        group.branches.count, group.branches.map(\.name).joined(separator: ", ")))
+            }
+        }
+        .alert(Strings.Stacks.syncConfirmTitle, isPresented: $isShowingSyncConfirmAlert) {
+            Button(Strings.Stacks.syncConfirmButton) {
+                if let (repo, worktree, _) = pendingSyncStack {
+                    Task { await syncStackRepo(worktree: worktree, repo: repo) }
+                    pendingSyncStack = nil
+                }
+            }
+            Button(Strings.Sidebar.cancelButton, role: .cancel) { pendingSyncStack = nil }
+        } message: {
+            if let (_, _, branches) = pendingSyncStack {
+                Text(
+                    Strings.Stacks.syncConfirmMessage(
+                        branches.count, branches.joined(separator: ", ")))
+            }
         }
         .alert(Strings.Sidebar.deleteBranchTitle, isPresented: $isShowingDeleteBranchAlert) {
             Button(Strings.Sidebar.deleteBranchConfirm, role: .destructive) {
@@ -251,9 +331,13 @@ struct WorktreeSidebarView: View {
                 .help(Strings.Sidebar.addButtonHelp)
 
                 Button {
-                    viewModel.refresh()
+                    // Actions has no worktrees to rescan.
+                    if sidebarMode != .actions { viewModel.refresh() }
                     if sidebarMode == .remote {
                         Task { await prService.refreshAll(force: true) }
+                    }
+                    if sidebarMode == .actions, case .ready(let ghPath, let login) = ghProbe.status {
+                        ReviewRequestService.shared.refresh(ghPath: ghPath, login: login, force: true)
                     }
                 } label: {
                     Image(systemName: "arrow.clockwise")
@@ -269,10 +353,15 @@ struct WorktreeSidebarView: View {
                 Picker("", selection: $sidebarMode) {
                     Text(Strings.RemotePRs.modeLocal).tag(SidebarMode.local)
                     Text(Strings.RemotePRs.modeRemote).tag(SidebarMode.remote)
+                    Text(Strings.Actions.mode).tag(SidebarMode.actions)
                 }
                 .pickerStyle(.segmented)
                 .padding(.horizontal, 12)
                 .padding(.bottom, 8)
+                .onChange(of: ghProbe.status) { _, status in
+                    // Without gh the picker goes, so don't strand a gh-only mode.
+                    if status == .missing { sidebarMode = .local }
+                }
                 .onChange(of: sidebarMode) { _, newMode in
                     if newMode == .remote {
                         for repo in viewModel.repositories {
@@ -313,11 +402,10 @@ struct WorktreeSidebarView: View {
             repoLabel(repo)
                 .contextMenu {
                     if let harnessName = ynhPersistence.repoDefaultHarness(for: repo.path) {
-                        Button {
-                            onLaunchHarness?(harnessName, repo.path, nil)
-                        } label: {
-                            Label(Strings.Sidebar.launchHarness(harnessName), systemImage: "play.fill")
-                        }
+                        LaunchMenuItems(
+                            name: harnessName,
+                            quickLaunch: { onAutoLaunchHarness?(harnessName, repo.path, nil) },
+                            openSheet: { onLaunchHarness?(harnessName, repo.path, nil) })
                         Divider()
                     }
 
@@ -379,6 +467,9 @@ struct WorktreeSidebarView: View {
             localWorktreeContent(for: repo)
         case .remote:
             remoteWorktreeContent(for: repo)
+        case .actions:
+            // Actions replaces the repository list; no repo rows are built.
+            EmptyView()
         }
     }
 
@@ -654,13 +745,13 @@ extension WorktreeSidebarView {
         Button {
             boardVM.newTerminal(at: worktree.path, branch: worktree.branch, repoName: orgRepoName(repoPath: repo.path))
         } label: {
-            Label(Strings.Sidebar.newTerminal, systemImage: "terminal")
+            Label(Strings.Sidebar.newTerminal, systemImage: LaunchMenuIcon.quickTerminal)
         }
         Button {
             boardVM.addTerminal(
                 workingDirectory: worktree.path, branch: worktree.branch, repoName: orgRepoName(repoPath: repo.path))
         } label: {
-            Label(Strings.Sidebar.createTerminal, systemImage: "plus.rectangle")
+            Label(Strings.Sidebar.createTerminal, systemImage: LaunchMenuIcon.newTerminal)
         }
 
         Divider()
@@ -701,18 +792,7 @@ extension WorktreeSidebarView {
 
     @ViewBuilder
     func worktreeContextMenu(_ worktree: GitWorktree, repo: ObservableRepository) -> some View {
-        let effectiveHarness =
-            ynhPersistence.harness(for: worktree.path) ?? ynhPersistence.repoDefaultHarness(for: repo.path)
-
-        // Group 0: Harness actions
-        if let harnessName = effectiveHarness {
-            Button {
-                onLaunchHarness?(harnessName, worktree.path, worktree.branch)
-            } label: {
-                Label(Strings.Sidebar.launchHarness(harnessName), systemImage: "play.fill")
-            }
-        }
-        // Groups 0b–2 are shared with the stack group-header menu (delegated to the
+        // Groups 0–2 (launch, terminals, reveal) are shared with the stack group-header menu (delegated to the
         // anchoring worktree) — one implementation, two menus.
         worktreeConvenienceMenuItems(worktree, repo: repo)
 
@@ -924,7 +1004,8 @@ extension WorktreeSidebarView {
             }
             if case .ready = ghProbe.status {
                 let (closed, focus) = await viewModel.collectPRPruneCandidates(
-                    repo: repo, prService: prService)
+                    repo: repo, prService: prService,
+                    cardDirectories: boardVM.board.activeCards.map(\.workingDirectory))
                 candidate.closedPRCandidates = closed
                 candidate.focusCandidates = focus
             }

@@ -80,7 +80,7 @@
 "toolbar.back.help" = "Înapoi la tablă (Escape)";
 "toolbar.move.to" = "Mutare în coloană";
 "toolbar.new.quick" = "Terminal rapid";
-"toolbar.new.quick.help" = "Terminal rapid nou (⌘T)";
+"toolbar.new.quick.help" = "Terminal rapid (⌘T)";
 "toolbar.edit" = "Editare";
 "toolbar.edit.help" = "Editare detalii terminal (⌘E)";
 "toolbar.pin" = "Fixare";
@@ -91,16 +91,12 @@
 "toolbar.delete.help" = "Ștergere terminal";
 "toolbar.add" = "Adăugare";
 "toolbar.add.help" = "Adăugare terminal sau coloană nouă";
-"toolbar.open.terminal.app" = "Deschidere în Terminal";
 "toolbar.open.terminal.app.help" = "Deschidere în Terminal.app";
-"toolbar.new.terminal" = "Terminal nou";
 "toolbar.new.column" = "Coloană nouă";
 "toolbar.bin.count %lld" = "Coș de gunoi (%lld)";
 
 // MARK: - Menu Commands
 "menu.help" = "TermQ Help";
-"menu.new.terminal.quick" = "Terminal rapid nou";
-"menu.new.terminal" = "Terminal nou...";
 "menu.new.terminal.dialog" = "Terminal nou";
 "menu.new.column" = "Coloană nouă";
 "menu.back" = "Înapoi la tablă";
@@ -152,7 +148,6 @@
 
 
 // MARK: - Command Palette
-"command.palette.new.terminal" = "New Terminal";
 "command.palette.new.column" = "New Column";
 "command.palette.toggle.zoom" = "Toggle Zoom Mode";
 "command.palette.find" = "Find in Terminal";
@@ -221,6 +216,9 @@
 "editor.allow.osc.clipboard.help" = "Permite acestui terminal să acceseze clipboard-ul sistemului prin secvențe de escape OSC 52";
 "editor.confirm.external.modifications" = "Require Confirmation for CLI/MCP LLM Prompt Modifications";
 "editor.confirm.external.modifications.help" = "When disabled, CLI/MCP commands can modify this terminal's LLM prompts without confirmation";
+"editor.auto.resume.session" = "Reia sesiunea LLM anterioară";
+"editor.auto.resume.session.help" = "La relansarea acestui terminal continuă sesiunea LLM anterioară în loc să înceapă una nouă";
+"editor.auto.resume.session.unavailable" = "Disponibil doar pentru terminalele de set a căror interfață LLM poate relua sesiuni";
 "editor.disabled.globally" = "Dezactivat global";
 
 // Editor - Security section
@@ -281,7 +279,6 @@
 // MARK: - Settings
 "settings.title" = "Setări";
 "settings.tab.general" = "General";
-"settings.tab.tools" = "Instrumente";
 
 // Settings - Terminal section
 "settings.section.terminal" = "Terminal";
@@ -334,7 +331,6 @@
 "settings.cli.uninstall" = "Dezinstalare";
 "settings.cli.installed" = "Instalat";
 "settings.cli.not.installed" = "Neinstalat";
-"settings.cli.usage" = "Utilizare:";
 "settings.cli.location" = "Locație";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
@@ -623,7 +619,7 @@
 "sidebar.worktrees.refresh" = "Reîmprospătează arborii de lucru";
 "sidebar.worktree.new" = "Arbore de lucru nou";
 "sidebar.worktree.new.terminal" = "Terminal rapid";
-"sidebar.worktree.create.terminal" = "Creează Terminal…";
+"sidebar.worktree.create.terminal" = "Terminal nou…";
 "sidebar.worktree.terminals.badge.help" = "Faceți clic pentru linkuri rapide pentru a deschide terminale";
 "sidebar.worktree.open.in.terminal" = "Afișează în Terminal";
 "sidebar.worktree.reveal.in.finder" = "Dezvăluie în Finder";
@@ -636,7 +632,6 @@
 "sidebar.worktree.set.harness" = "Setează harness…";
 "sidebar.worktree.clear.harness" = "Eliberează harness";
 "sidebar.worktree.linked.harness %@" = "Harness: %@";
-"sidebar.worktree.launch.harness %@" = "Lansează %@";
 "sidebar.remove.worktree" = "Șterge arborele de lucru";
 "sidebar.remove.worktree.title" = "Ștergeți arborele de lucru?";
 "sidebar.remove.worktree.confirm" = "Șterge";
@@ -744,18 +739,19 @@
 
 // Harnesses — launch
 "harnesses.launch.title" = "Lansare harness";
-"harnesses.launch.vendor" = "Furnizor";
+"launch.quick %@" = "Lansare rapidă %@";
+"launch.sheet %@" = "Lansare %@…";
+"launch.sheet.any" = "Lansare harness…";
+"launch.sheet.short" = "Lansare…";
+"launch.with.focus" = "Lansare cu focus";
 "harnesses.launch.vendor.unavailable" = "(neinstalat)";
 "harnesses.launch.vendor.default" = "Implicit (%@)";
-"harnesses.launch.focus" = "Focus";
-"harnesses.launch.focus.none" = "Niciunul";
 "harnesses.launch.working.directory" = "Director de lucru";
 "harnesses.launch.browse" = "Răsfoire…";
-"harnesses.launch.prompt" = "Prompt";
-"harnesses.launch.prompt.placeholder" = "Prompt opțional pentru agent…";
+"harnesses.launch.resume" = "Reia sesiunea anterioară";
+"harnesses.launch.resume.help" = "Continuă o sesiune anterioară în loc să înceapă de la zero. Claude continuă doar sesiunea pornită de acest card, așa că un card nou începe de la zero; ceilalți furnizori continuă cea mai recentă sesiune din directorul de lucru.";
 "harnesses.launch.button" = "Lansare";
 "harnesses.launch.help" = "Lansează acest harness într-un terminal nou";
-"harnesses.launch.cancel" = "Anulare";
 "harnesses.launch.backend" = "Backend";
 
 "harnesses.linked.worktrees" = "Worktree-uri legate";
@@ -841,7 +837,6 @@
 "harnesses.delete.local.message" = "Aceasta va dezinstala harness-ul din YNH și va șterge definitiv fișierele sale. Această acțiune nu poate fi anulată.";
 "harnesses.delete.local.confirm" = "Șterge harness";
 "harnesses.more.actions.help" = "Mai multe acțiuni";
-"harnesses.copy.run.command" = "Copiați comanda de rulare";
 "harnesses.ynh.documentation" = "Documentație YNH";
 
 "harnesses.add.registry.title" = "Adăugare registru YNH";
@@ -853,6 +848,8 @@
 
 // MARK: - Settings — Marketplaces tab
 "settings.tab.marketplaces" = "Piețe";
+"settings.tab.git.and.stacks" = "Git și stivuire";
+"settings.tab.integrations" = "Integrări";
 "settings.marketplaces.section.list" = "Piețe configurate";
 "settings.marketplaces.empty" = "Nu a fost adăugată nicio piață încă.";
 "settings.marketplaces.add" = "Adaugă piață…";
@@ -904,6 +901,7 @@
 "marketplace.plugin.no.artifacts" = "Niciun artefact enumerat pentru acest plugin.";
 "marketplace.plugin.no.artifacts.hint" = "Tot conținutul pluginului va fi inclus.";
 "marketplace.plugin.artifacts.unavailable %@" = "Artefacte indisponibile: %@";
+"marketplace.plugin.unsupported %@" = "Tip de conținut neacceptat: %@. Nu poate fi adăugat la un harness.";
 "marketplace.picker.step.artifacts" = "Artefacte";
 "marketplace.picker.step.harness" = "Harness";
 "marketplace.picker.step.apply" = "Aplică";
@@ -968,6 +966,19 @@
 "diagnostics.export.title" = "Raport diagnostic TermQ";
 "diagnostics.export.footer" = "Depus prin diagnosticele integrate TermQ.";
 
+// MARK: - Memory Report
+"menu.memory.report" = "Raport de memorie…";
+"memory.report.window.title" = "Raport de memorie";
+"memory.report.collecting" = "Se colectează informații despre memorie…";
+"memory.report.analysing" = "Se analizează memoria…";
+"memory.report.pause.notice" = "TermQ se poate bloca câteva secunde în timp ce memoria este analizată.";
+"memory.report.ready" = "Raportul de memorie este gata";
+"memory.report.summary %@ %@ %lld" = "Se utilizează %1$@ (maxim %2$@) cu %3$lld sesiuni de terminal în memorie.";
+"memory.report.privacy" = "Raportul conține doar dimensiuni, numere și nume de tipuri de obiecte: fără ieșire de terminal, titluri, căi sau comenzi.";
+"memory.report.copy" = "Copiază în clipboard";
+"memory.report.copied" = "Copiat";
+"memory.report.save" = "Salvare…";
+
 // MARK: - Harness Duplicate (added sync)
 "harness.duplicate.button" = "Duplica";
 "harness.duplicate.installing" = "Se instalează duplicatul…";
@@ -987,6 +998,7 @@
 "harnesses.quarantine.drop" = "Eliminare…";
 "harnesses.group.menu.settings" = "Setări…";
 "harnesses.group.registry %@" = "Registru: %@";
+"harnesses.group.wheelhouse %@" = "Wheelhouse: %@";
 "harnesses.install.browsing" = "Se încarcă harness-urile disponibile…";
 "harnesses.install.git.ref" = "Ref";
 "harnesses.install.git.ref.placeholder" = "Ramură, tag sau SHA commit (opțional)";
@@ -1002,6 +1014,10 @@
 
 // MARK: - Marketplace (added sync)
 "marketplace.add.ref.placeholder" = "Ramură, tag sau SHA commit (opțional)";
+"marketplace.add.folder.placeholder" = "Dosar în depozit (opțional, gol = nivelul superior)";
+"marketplace.add.import.copilot" = "Importă din Copilot CLI";
+"marketplace.add.import.copilot.help" = "Adaugă marketplace-urile configurate în GitHub Copilot CLI (~/.copilot/settings.json)";
+"marketplace.add.imported.copilot %lld" = "Importate: %lld";
 "marketplace.add.section.ref" = "Ref";
 "marketplace.refresh.all.help" = "Reîmprospătează toate marketplace-urile";
 "marketplace.restore.defaults" = "Restaurează valorile implicite";
@@ -1176,6 +1192,8 @@
 "harnesses.manifest.edit.description" = "Descriere";
 "harnesses.manifest.edit.description.hint" = "Afișat în lista de harness-uri și în antetul detaliilor. Lăsați gol pentru a omite.";
 "harnesses.manifest.edit.save" = "Salvați modificările";
+"harnesses.layout.legacy %@" = "Folosește structura veche .ynh-plugin/, pe care YNH 0.14+ o refuză. Rulează: ynd migrate %@";
+"harnesses.layout.both" = "Are atât .agents/harness/, cât și .ynh-plugin/, ceea ce YNH 0.14+ refuză. Șterge directorul .ynh-plugin/.";
 
 // MARK: - Harnesses — unversioned drift (added sync)
 "harnesses.unversioned.drift.include.tooltip %@ %@" = "Commit upstream modificat: %@ → %@";
@@ -1225,6 +1243,14 @@
 "harnesses.focus.add.confirm" = "Adaugă";
 "harnesses.focus.save" = "Salvează";
 "harnesses.focus.cancel" = "Anulează";
+
+// MARK: - Focus copy and paste between harnesses
+"harnesses.focus.copy.button" = "Copiază focus";
+"harnesses.focus.paste.button %@" = "Lipește focus „%@”";
+
+// MARK: - Profile card — inline details
+"harnesses.profile.details.show" = "Afișează detaliile";
+"harnesses.profile.details.hide" = "Ascunde detaliile";
 
 // MARK: - Profile editor — section header buttons
 "harnesses.profile.add.button" = "Adaugă profil";
@@ -1278,7 +1304,7 @@
 "remote.prs.badge.draft" = "ciornă";
 "remote.prs.badge.review" = "revizuire";
 "remote.prs.checking.out %lld" = "Extragere PR #%lld…";
-"remote.prs.checkout.as.worktree" = "Extrage ca worktree";
+"remote.prs.checkout.as.worktree" = "Extrage acest PR";
 "remote.prs.checkout.toast %@" = "Extras ca %@.";
 "remote.prs.clear.default.focus" = "Șterge focusul implicit";
 "remote.prs.copy.branch.name" = "Copiază numele ramificației";
@@ -1314,10 +1340,8 @@
 "remote.prs.prune.reason.ahead" = "commit-uri netrimise";
 "remote.prs.prune.reason.dirty" = "modificări neconfirmate";
 "remote.prs.prune.remove" = "Elimină";
-"remote.prs.quick.launch.focus" = "Lansare rapidă focus";
 "remote.prs.run.cancel" = "Anulează";
 "remote.prs.run.customize" = "Personalizează";
-"remote.prs.run.focus.item %@" = "Rulează %@";
 "remote.prs.run.focus.label" = "Focus";
 "remote.prs.run.focus.none" = "(niciunul — prompt ad hoc)";
 "remote.prs.run.harness.label" = "Harness";
@@ -1328,11 +1352,8 @@
 "remote.prs.run.profile.label" = "Profil";
 "remote.prs.run.prompt.label" = "Prompt focus";
 "remote.prs.run.refresh.detail" = "Reîncarcă focusurile și profilurile Harness de pe disc";
-"remote.prs.run.run" = "Rulează";
-"remote.prs.run.sheet.title" = "Rulează cu focus";
 "remote.prs.run.vendor.default" = "Implicit Harness";
 "remote.prs.run.vendor.label" = "Furnizor";
-"remote.prs.run.with.focus" = "Rulează cu focus…";
 "remote.prs.set.default.focus" = "Setează focusul implicit…";
 "remote.prs.show.in.local" = "Arată local";
 "remote.prs.show.in.remote" = "Arată pe Remote";
@@ -1343,16 +1364,15 @@
 "settings.github.feed.cap.label" = "PR-uri pe depozit";
 
 // MARK: - Stacks
-"settings.gitspice.section" = "git-spice";
 "settings.gitspice.title" = "git-spice";
 "settings.gitspice.description" = "Activează ramurile stivuite și PR-urile stivuite în bara laterală.";
-"settings.gitspice.version" = "Versiune:";
-"settings.gitspice.path" = "Cale:";
+"settings.stacking.version" = "Versiune:";
+"settings.stacking.path" = "Cale:";
 "settings.gitspice.info" = "Funcțiile de ramuri stivuite din bara laterală depind de o instalare funcțională de git-spice. Reutilizează autentificarea CLI-ului gh.";
 "settings.gitspice.not.installed.description" = "git-spice activează ramurile stivuite și PR-urile stivuite. Fără el, TermQ afișează doar worktree-uri simple.";
 "settings.gitspice.install.hint" = "Instalează cu Homebrew:";
-"settings.gitspice.check.again" = "Verifică din nou";
-"settings.gitspice.status.unusable %@" = "Detectat, dar inutilizabil: %@";
+"settings.stacking.check.again" = "Verifică din nou";
+"settings.stacking.status.unusable %@" = "Detectat, dar inutilizabil: %@";
 "stacks.enable" = "Activează stivuirea…";
 "stacks.enable.help" = "Urmărește ramurile acestui depozit ca o stivă cu git-spice";
 "stacks.enable.failed %@" = "Stivuirea nu a putut fi activată: %@";
@@ -1445,7 +1465,238 @@
 "stacks.new.stack.first.branch.filled.hint" = "Această ramură este creată stivuită deasupra ramurii de integrare, nu direct deasupra ramurii de bază.";
 "stacks.new.stack.integration.note" = "Creează o ramură de integrare goală din bază ca rădăcină a stivei — nu poartă niciodată cod propriu. Ramurile din stivă se construiesc pe ea în loc de bază, iar pull request-urile lor se înlănțuie în ea. Odată ce totul este îmbinat în ramura de integrare, aceasta este trimisă ca un singur pull request consolidat către bază — în loc ca fiecare ramură din stivă să fie îmbinată individual în bază.";
 "stacks.new.stack.name.exists %@" = "%@ există deja — alege alt nume.";
-"settings.gitspice.new.stack.mode" = "Stivă Nouă începe ca:";
-"settings.gitspice.new.stack.mode.help" = "Ce mod preselectează foaia Stivă Nouă — foaia oferă întotdeauna ambele.";
-"settings.gitspice.hide.stacked.worktrees" = "Ascunde worktree-urile din stivă din secțiunea Worktree-uri";
-"settings.gitspice.hide.stacked.worktrees.help" = "Worktree-urile a căror ramură aparține unei stive urmărite sunt deja listate în Stive — ascunde-le din secțiunea Worktree-uri pentru a evita listarea duplicată.";
+"settings.stacking.new.stack.mode" = "Stivă Nouă începe ca:";
+"settings.stacking.new.stack.mode.help" = "Ce mod preselectează foaia Stivă Nouă — foaia oferă întotdeauna ambele.";
+"settings.stacking.hide.stacked.worktrees" = "Ascunde worktree-urile din stivă din secțiunea Worktree-uri";
+"settings.stacking.hide.stacked.worktrees.help" = "Worktree-urile a căror ramură aparține unei stive urmărite sunt deja listate în Stive — ascunde-le din secțiunea Worktree-uri pentru a evita listarea duplicată.";
+
+/* Stacked pull requests — provider-neutral settings and actions */
+"settings.stacking.section" = "Pull request-uri stivuite";
+"settings.stacking.preferred" = "Backend preferat:";
+"settings.stacking.preferred.help" = "Se folosește doar pentru depozitele pe care niciun backend nu le-a revendicat încă. Un depozit gestionat deja de un instrument rămâne mereu la acesta.";
+"settings.stacking.preferred.automatic" = "Automat";
+"settings.ghstack.title" = "PR-uri stivuite GitHub";
+"settings.ghstack.description" = "Pull request-urile stivuite native GitHub, prin CLI-ul gh.";
+"settings.ghstack.info" = "Stivele sunt urmărite separat în fiecare worktree. Folosește autentificarea CLI-ului gh.";
+"settings.ghstack.not.installed.description" = "Extensia gh stack activează ramuri și PR-uri stivuite folosind stivele proprii GitHub.";
+"settings.ghstack.install.hint" = "Instalează extensia CLI-ului gh:";
+"settings.ghstack.needs.gh.cli" = "Instalează și autentifică mai întâi CLI-ul gh — această extensie se bazează pe el.";
+"stacks.untrack.stack" = "Nu mai urmări stiva";
+"stacks.untrack.stack.title" = "Nu mai urmărești stiva?";
+"stacks.untrack.stack.message %ld %@" = "TermQ va înceta să urmărească aceste %ld ramuri ca stivă: %@\n\nNicio ramură nu este ștearsă și nicio muncă nu se pierde.";
+"stacks.untrack.stack.confirm" = "Nu mai urmări";
+"stacks.untrack.stack.done" = "Stiva nu mai este urmărită. Toate ramurile au rămas la locul lor.";
+"stacks.sync.confirm.title" = "Sincronizezi cu push forțat?";
+"stacks.sync.confirm.message %ld %@" = "Sincronizarea forțează push-ul a %ld ramuri și actualizează stiva pe GitHub: %@\n\nOricine altcineva lucrează pe aceste ramuri va trebui să le reseteze.";
+"stacks.sync.confirm.button" = "Sincronizează și trimite";
+
+/* Stacked pull requests — forge-level stack operations */
+"stacks.merge.stack" = "Îmbină stiva…";
+"stacks.merge.stack.title" = "Îmbini stiva?";
+"stacks.merge.stack.message %ld" = "Îmbină %ld pull request-uri în ramura de bază.";
+"stacks.merge.stack.confirm %ld" = "Îmbină %ld PR-uri";
+"stacks.merge.stack.method %@" = "Metodă de îmbinare: %@ (implicita acestui depozit)";
+"stacks.merge.stack.irreversible" = "Asta nu poate fi anulată din TermQ.";
+"stacks.merge.stack.done %ld" = "%ld pull request-uri îmbinate.";
+"stacks.merge.stack.loading" = "Se verifică recenziile și starea CI…";
+"stacks.merge.stack.not.submitted" = "Această stivă nu a fost încă trimisă pe GitHub.";
+"stacks.merge.blocked.draft" = "Ciornă";
+"stacks.merge.blocked.closed" = "Închis";
+"stacks.merge.blocked.merged" = "Deja îmbinat";
+"stacks.merge.blocked.by %@" = "%@ blochează tot ce e deasupra, așa că stiva întreagă nu poate fi îmbinată de aici. Deschide-o pe GitHub ca să îmbini până în acel punct.";
+"stacks.merge.open.on.github" = "Deschide stiva pe GitHub";
+"stacks.review.approved" = "Aprobat";
+"stacks.review.changes.requested" = "Modificări cerute";
+"stacks.review.required" = "Recenzie necesară";
+"stacks.checks.passing" = "Verificări trecute";
+"stacks.checks.failing" = "Verificări eșuate";
+"stacks.checks.pending" = "Verificări în curs";
+"stacks.link.stack" = "Leagă PR-uri într-o stivă…";
+"stacks.link.stack.title" = "Leagă PR-uri într-o stivă";
+"stacks.link.stack.will.create %ld" = "Creează %ld pull request-uri noi pe GitHub.";
+"stacks.link.stack.existing" = "existent";
+"stacks.link.stack.new" = "va crea un PR";
+"stacks.link.stack.confirm %ld" = "Leagă %ld ramuri";
+"stacks.link.stack.done" = "Ramuri legate într-o stivă.";
+"stacks.checkout.stack %ld" = "Extrage toată stiva (%ld ramuri)";
+"stacks.checkout.stack.done %ld" = "S-au extras %ld ramuri din stivă.";
+
+// MARK: - Wheelhouses sidebar tab
+"wheelhouse.title" = "Wheelhouses";
+"wheelhouse.all" = "Toate Wheelhouses";
+"wheelhouse.refresh.help" = "Reciteşte rosterele Wheelhouses";
+"wheelhouse.empty.title" = "Nu s-a găsit niciun Wheelhouse";
+"wheelhouse.empty.message" = "Un Wheelhouse este un depozit cu skills/roster/assets/roster.json. Adaugă unul în fila Depozite și va apărea aici.";
+"wheelhouse.seat.count %ld" = "%ld locuri";
+"wheelhouse.load.failed %@" = "Nu s-a putut citi rosterul pentru %@";
+"wheelhouse.reveal.in.finder" = "Arată harness în Finder";
+"wheelhouse.copy.command" = "Copiază comanda de lansare";
+"wheelhouse.add" = "Adaugă Wheelhouse…";
+"wheelhouse.add.panel.message" = "Alege un depozit Wheelhouse: un dosar cu skills/roster/assets/roster.json";
+"wheelhouse.add.path.placeholder" = "Lipește calea unui dosar, de exemplu ~/Workspace/ynw";
+"wheelhouse.add.choose.folder" = "Alege dosarul…";
+"wheelhouse.add.button" = "Adaugă";
+"wheelhouse.add.no.folder %@" = "Nu există niciun dosar la %@";
+"wheelhouse.add.failed.title" = "Nu s-a putut adăuga Wheelhouse";
+"wheelhouse.not.a.wheelhouse %@" = "%@ nu este un Wheelhouse: nu are skills/roster/assets/roster.json.";
+"wheelhouse.group.desk" = "Desk";
+"wheelhouse.group.crew" = "Crew";
+"wheelhouse.group.standing" = "Standing";
+"wheelhouse.group.workers" = "Workers";
+"wheelhouse.group.other" = "Altele";
+"wheelhouse.group.desk.hint" = "tu vorbești cu el, el împarte munca";
+"wheelhouse.group.crew.hint" = "tu vorbești cu aceștia";
+"wheelhouse.group.standing.hint" = "rulează de unii singuri";
+"wheelhouse.group.workers.hint" = "fiecare construiește câte un bead";
+"wheelhouse.role.desk" = "Desk";
+"wheelhouse.role.designer" = "Designer";
+"wheelhouse.role.reviewer" = "Recenzent";
+"wheelhouse.role.dispatcher" = "Dispecer";
+"wheelhouse.role.ci.watcher" = "Monitorizare PR și CI";
+"wheelhouse.role.releaser" = "Releaser";
+"wheelhouse.role.verifier" = "Verificator";
+"wheelhouse.role.programme.manager" = "Roadmap";
+"wheelhouse.role.tutor" = "Tutore";
+"wheelhouse.role.builder" = "Builder";
+"wheelhouse.role.builder.any" = "Builder · oricare";
+"wheelhouse.work.unavailable" = "Graful de lucru nu este disponibil (bd nu a fost găsit sau a eșuat)";
+"wheelhouse.unborn.help" = "Niciodată ocupat: acest loc nu a avut încă prima sesiune";
+"wheelhouse.waiting.on %@" = "așteaptă după %@";
+"wheelhouse.show.terminal" = "Arată terminalul";
+"wheelhouse.status.idle" = "inactiv";
+"wheelhouse.working.help" = "Lucrează: a raportat activitate pe un bead în ultimele 20 de minute, deși nu are un terminal propriu pornit";
+"wheelhouse.stop.session" = "Oprește sesiunea…";
+"wheelhouse.stop.session.started" = "Oprește sesiunea: %@…";
+"wheelhouse.stop.confirm.title" = "Oprești sesiunea lui %@?";
+"wheelhouse.stop.confirm.message" = "ynh îi cere să-și termine pasul, apoi o încheie dacă nu a terminat după %d secunde. Tot ce nu a fost salvat se pierde. Lansează din nou locul pentru a te reconecta.";
+"wheelhouse.stop.confirm.button" = "Oprește sesiunea";
+"wheelhouse.stop.failed" = "Nu s-a putut opri sesiunea: %@";
+"wheelhouse.connected.help" = "Conectat, inactiv: ynh îl poate contacta și nu rulează nimic";
+"wheelhouse.background.help" = "În fundal: ynh are o sesiune deschisă pentru el, fără terminal aici";
+"wheelhouse.background.started.by.help" = "În fundal, pornit de %@";
+"wheelhouse.pin" = "Păstrează pe scenă";
+"wheelhouse.keep.on.stage" = "Păstrează pe scenă";
+"wheelhouse.seat.harness.title %@ %@" = "Harness-ul lui %1$@, un loc al %2$@";
+"wheelhouse.seat.harness.running %@" = "%1$@ rulează. Modificările de aici se aplică la următoarea sesiune: cere-i lui %1$@ să predea ștafeta, apoi repornește-l.";
+"wheelhouse.seat.harness.handing.off %@" = "I s-a cerut lui %1$@ să predea ștafeta. Când și-a scris notițele, repornește-l: se trezește cu notițele și cu harness-ul editat.";
+"wheelhouse.step.handoff %@" = "① Cere-i lui %@ un Hand Off";
+"wheelhouse.step.restart %@" = "② Repornește %@";
+"wheelhouse.seat.harness.idle %@" = "Modificările de aici se aplică la următoarea pornire a lui %@. Lansarea îl deschide pe scenă.";
+"wheelhouse.restart.seat %@" = "Repornește %@";
+"wheelhouse.restart.seat.help" = "Pornește următoarea sesiune a locului cu harness-ul editat; se trezește cu notițele de predare";
+"wheelhouse.unpin" = "Anulează fixarea";
+"wheelhouse.stage.title" = "Scenă";
+"wheelhouse.focus.enter" = "Focalizare";
+"wheelhouse.focus.exit" = "Ieși din focalizare";
+"wheelhouse.focus.help" = "Focalizare Wheelhouse: ascunde tot în afară de acest Wheelhouse (⌃⌘F)";
+"wheelhouse.bring.on.stage" = "Adu pe scenă";
+"wheelhouse.take.off.stage" = "Scoate de pe scenă";
+"wheelhouse.zoom.terminal" = "Mărește terminalul";
+"wheelhouse.exit.zoom" = "Ieși din zoom";
+"wheelhouse.smart.close.help" = "Închide: un loc care încă rulează părăsește scena și continuă să ruleze; unul oprit se închide";
+"wheelhouse.show.quick.terminals" = "Afișează terminalele rapide";
+"wheelhouse.hide.quick.terminals" = "Ascunde terminalele rapide";
+"wheelhouse.install" = "Instalare";
+"wheelhouse.needs.first %@ %@" = "%1$@ (necesită mai întâi %2$@)";
+"wheelhouse.action.required" = "Acțiune necesară";
+"wheelhouse.action.required.help" = "Fă clic pe loc pentru a vedea cum se remediază.";
+"wheelhouse.fix.title %@" = "%@ necesită atenție";
+"wheelhouse.fix.all.clear" = "Nimic nu mai împiedică acest loc.";
+"wheelhouse.issue.not.installed" = "Neinstalat";
+"wheelhouse.issue.not.installed.detail %@" = "ynh nu are niciun harness numit %@. Instalează-l din dosarul locului din Wheelhouse.";
+"wheelhouse.issue.not.committed %@" = "Delegați fără commit: %@";
+"wheelhouse.issue.not.committed.detail" = "ynh citește acești delegați din git, așa că acest loc nu poate porni până nu se face commit.";
+"wheelhouse.issue.missing %@" = "Delegați lipsă: %@";
+"wheelhouse.issue.missing.detail" = "Harness-ul locului indică dosare de delegați care nu există în Wheelhouse.";
+"wheelhouse.issue.launch.failed" = "Ultima lansare a eșuat";
+"wheelhouse.copy.commit.command" = "Copiază comanda de commit";
+"wheelhouse.try.again" = "Încearcă din nou";
+"wheelhouse.open.anyway" = "Deschide oricum";
+"wheelhouse.needs.you" = "Are nevoie de tine";
+"wheelhouse.nobody.waiting" = "nimeni nu așteaptă";
+"wheelhouse.more.waiting %ld" = "încă +%ld";
+"wheelhouse.rang.the.bell" = "a sunat clopoțelul";
+"wheelhouse.just.now" = "acum";
+"wheelhouse.seat.actions" = "Acțiuni loc";
+"wheelhouse.stage.empty.title" = "Scena este goală";
+"wheelhouse.stage.empty.message" = "Fă clic pe desk sau pe un loc din crew ca să-l aduci aici. Fixează până la trei alăturat; locurile care au nevoie de tine apar deasupra.";
+"wheelhouse.action.birth" = "Naștere (prima sesiune)";
+"wheelhouse.action.handoff" = "Hand Off";
+"wheelhouse.action.close.terminal" = "Închide terminalul";
+"wheelhouse.action.harness.details" = "Detalii harness…";
+"wheelhouse.action.ask.focus" = "Cere să se concentreze pe";
+"settings.wheelhouse.enable.tab" = "Afișează fila Wheelhouses în bara laterală";
+"settings.wheelhouse.enable.tab.help" = "Adaugă o filă Wheelhouses care listează locurile fiecărui Wheelhouse din depozitele tale";
+"settings.wheelhouse.quick.terminal.placement" = "Poziționarea terminalului rapid";
+"settings.wheelhouse.quick.terminal.placement.help" = "Pe scenă: fiecare terminal rapid ocupă propriul loc pe scenă. Împărțit: terminalele rapide ale unui loc se deschid într-un panou sub loc.";
+"settings.wheelhouse.placement.staged" = "Pe scenă";
+"settings.wheelhouse.placement.split" = "Împărțit";
+"settings.wheelhouse.inbox.human.name" = "Numele căsuței de intrare pentru orice om";
+"settings.wheelhouse.inbox.human.name.help" = "Numele căruia un Wheelhouse îi atribuie beads atunci când orice om se poate ocupa de ele. Beads gata pentru acest nume apar în căsuța ta de intrare.";
+"settings.wheelhouse.inbox.own.name" = "Propriul tău nume de căsuță de intrare";
+"settings.wheelhouse.inbox.own.name.help" = "Numele căruia un Wheelhouse îi atribuie beads atunci când sunt pentru tine în mod special. Lasă gol dacă nu ai unul.";
+"wheelhouse.quick.terminal.title %ld" = "Terminal %ld";
+"wheelhouse.quick.terminal.help %ld %@" = "Terminal rapid %ld pentru %@: dă clic pentru a-l aduce pe scenă";
+"wheelhouse.inbox.title" = "Căsuță de intrare";
+"wheelhouse.inbox.help %@" = "Beads care te așteaptă: gata și atribuite lui %@";
+"wheelhouse.inbox.empty" = "Nimic nu te așteaptă";
+"wheelhouse.inbox.unavailable" = "Căsuța de intrare nu a putut fi citită cu bd";
+"wheelhouse.inbox.for %@" = "pentru %@";
+"wheelhouse.inbox.from %@" = "de la %@";
+"wheelhouse.inbox.unblocks %ld" = "deblochează %ld";
+"wheelhouse.inbox.open.link" = "Deschide linkul";
+"wheelhouse.inbox.copy.id" = "Copiază ID-ul bead-ului";
+"wheelhouse.inbox.send.to" = "Trimite către";
+"wheelhouse.inbox.send.prompt %@ %@" = "Să ne uităm la bead-ul %@ din căsuța mea de intrare: %@";
+"wheelhouse.inbox.show.details" = "Arată detaliile";
+"wheelhouse.inbox.hide.details" = "Ascunde detaliile";
+"wheelhouse.inbox.comment" = "Comentează…";
+"wheelhouse.inbox.close" = "Închide…";
+"wheelhouse.inbox.comment.button" = "Adaugă comentariu";
+"wheelhouse.inbox.close.button" = "Închide bead-ul";
+"wheelhouse.inbox.comment.placeholder" = "Comentariul tău, de exemplu răspunsul la o decizie";
+"wheelhouse.inbox.close.placeholder" = "Motivul închiderii (opțional)";
+"wheelhouse.inbox.respond.failed" = "bd nu a putut actualiza bead-ul";
+"wheelhouse.inbox.refresh.help" = "Citește din nou căsuța de intrare";
+"wheelhouse.inbox.filter.all" = "Toate";
+"wheelhouse.inbox.filter.help %@" = "Afișează doar bead-urile de tip %@";
+"wheelhouse.inbox.sent.to %@" = "trimis către %@";
+
+// MARK: - Actions (reviews waiting on the human)
+"actions.mode" = "AtenÈie";
+"actions.termq.only" = "Doar depozitele TermQ";
+"actions.empty" = "Niciun PR nu așteaptă revizuirea ta.";
+"actions.load.failed %@" = "Nu s-au putut încărca cererile tale de revizuire: %@";
+"actions.draft" = "Ciornă";
+"actions.copy.link" = "Copiază linkul";
+"actions.truncated %ld" = "Se afișează primele %ld; unele pot lipsi.";
+"actions.wait.today" = "Astăzi";
+"actions.wait.this.week" = "Săptămâna aceasta";
+"actions.wait.this.month" = "Luna aceasta";
+"actions.wait.older" = "Mai vechi";
+
+// MARK: - Review checkouts — prune reasons
+"remote.prs.prune.reason.pr.open" = "PR încă deschis";
+"remote.prs.prune.reason.pr.closed" = "PR închis";
+"remote.prs.prune.reason.in.use" = "deschis într-un terminal";
+"remote.prs.prune.reason.orphan" = "dosar rămas";
+"remote.prs.prune.failed %@" = "Nu s-a putut elimina: %@";
+
+// MARK: - Review checkouts — menu
+"remote.prs.remove.review.checkout" = "Elimină copia de revizuire";
+"remote.prs.remove.review.checkout.title" = "Elimini această copie de revizuire?";
+"remote.prs.remove.review.checkout.dirty" = "Are modificări sau commituri care nu sunt în pull request. Eliminarea le va șterge.";
+
+// MARK: - Review checkouts — checkout notes
+"remote.prs.carry.failed %@ %@" = "Extras, dar modificările din copia de revizuire nu au putut fi aplicate, așa că sunt încă în %@. %@";
+"remote.prs.review.kept.changed %@" = "Extras. %@ s-a modificat în timpul copierii, așa că a fost păstrată.";
+"remote.prs.review.kept.commits %@" = "Extras. %@ are commituri care nu sunt în pull request, așa că a fost păstrată.";
+"remote.prs.review.kept.in.use %@" = "%@ este deschisă într-un terminal, așa că a fost păstrată.";
+
+// MARK: - Attention — menus
+"actions.loading.pr" = "Se încarcă pull request-ul…";
+"actions.checkout.adding.repository" = "Extrage acest PR…";
+"actions.clone.here" = "Clonează aici";
+"actions.choose.clone.folder %@" = "Alege dosarul în care să fie clonat %@. Va fi adăugat în TermQ.";
+"actions.pr.not.found %lld" = "Pull request-ul #%lld nu este deschis în acel depozit.";
+"actions.folder.not.repository %@ %@" = "%@ nu este o clonă a %@, așa că nu a fost adăugat. Alege alt dosar.";

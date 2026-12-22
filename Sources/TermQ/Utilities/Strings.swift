@@ -119,6 +119,38 @@ private let userStringsCache: [String: String]? = {
     return nil
 }()
 
+/// The preferred language's `.lproj` as a real bundle, plus the keys it defines
+/// in `Localizable.stringsdict`.
+///
+/// `userStringsCache` cannot serve plural keys. A `.stringsdict` entry holds one
+/// form per plural category and choosing between them is the language's grammar
+/// — "1 gałąź" / "2 gałęzie" / "5 gałęzi" — not a dictionary lookup. Foundation
+/// already implements those rules, so plural keys go through a bundle instead.
+///
+/// Only keys present in the `.stringsdict` are routed here; everything else
+/// keeps using the parsed cache, so this changes nothing for the non-plural keys.
+private let userPluralBundle: (bundle: Bundle, keys: Set<String>)? = {
+    let preferredLanguage = UserDefaults.standard.string(forKey: "preferredLanguage") ?? ""
+    guard !preferredLanguage.isEmpty else { return nil }
+
+    let languageCodes = [
+        preferredLanguage, preferredLanguage.components(separatedBy: "-").first ?? preferredLanguage,
+    ]
+    for code in languageCodes {
+        guard let lprojPath = resourceBundle.path(forResource: code, ofType: "lproj"),
+            let bundle = Bundle(path: lprojPath)
+        else { continue }
+        let dictURL = URL(fileURLWithPath: lprojPath)
+            .appendingPathComponent("Localizable.stringsdict")
+        guard let data = try? Data(contentsOf: dictURL),
+            let plist = try? PropertyListSerialization.propertyList(
+                from: data, options: [], format: nil) as? [String: Any]
+        else { continue }
+        return (bundle, Set(plist.keys))
+    }
+    return nil
+}()
+
 /// Helper to get localized string
 func localized(_ key: String) -> String {
     // Use manually loaded strings if user has a preferred language
@@ -132,7 +164,12 @@ func localized(_ key: String) -> String {
 /// Helper for strings with arguments
 func localized(_ key: String, _ args: CVarArg...) -> String {
     let format: String
-    if let cache = userStringsCache, let value = cache[key] {
+    if let plural = userPluralBundle, plural.keys.contains(key) {
+        // Checked BEFORE the parsed cache: that cache is built from
+        // Localizable.strings, which carries only one form per key, so serving a
+        // plural key from it would silently pick the wrong grammatical number.
+        format = plural.bundle.localizedString(forKey: key, value: nil, table: "Localizable")
+    } else if let cache = userStringsCache, let value = cache[key] {
         format = value
     } else {
         format = resourceBundle.localizedString(forKey: key, value: nil, table: "Localizable")
@@ -242,9 +279,7 @@ enum Strings {
         static var deleteHelp: String { localized("toolbar.delete.help") }
         static var add: String { localized("toolbar.add") }
         static var addHelp: String { localized("toolbar.add.help") }
-        static var openTerminalApp: String { localized("toolbar.open.terminal.app") }
         static var openTerminalAppHelp: String { localized("toolbar.open.terminal.app.help") }
-        static var newTerminal: String { localized("toolbar.new.terminal") }
         static var newColumn: String { localized("toolbar.new.column") }
         static func binCount(_ count: Int) -> String {
             localized("toolbar.bin.count %lld", count)
@@ -255,8 +290,6 @@ enum Strings {
     // MARK: - Menu Commands
     enum Menu {
         static var help: String { localized("menu.help") }
-        static var newTerminalQuick: String { localized("menu.new.terminal.quick") }
-        static var newTerminal: String { localized("menu.new.terminal") }
         static var newTerminalDialog: String { localized("menu.new.terminal.dialog") }
         static var newColumn: String { localized("menu.new.column") }
         static var back: String { localized("menu.back") }
@@ -271,7 +304,6 @@ enum Strings {
 
     // MARK: - Command Palette
     enum CommandPalette {
-        static var newTerminal: String { localized("command.palette.new.terminal") }
         static var newColumn: String { localized("command.palette.new.column") }
         static var toggleZoom: String { localized("command.palette.toggle.zoom") }
         static var findInTerminal: String { localized("command.palette.find") }
@@ -363,6 +395,11 @@ enum Strings {
         static var confirmExternalModificationsHelp: String { localized("editor.confirm.external.modifications.help") }
         static var confirmExternalModificationsDisabledGlobally: String {
             localized("editor.confirm.external.modifications.disabled.globally")
+        }
+        static var autoResumeSession: String { localized("editor.auto.resume.session") }
+        static var autoResumeSessionHelp: String { localized("editor.auto.resume.session.help") }
+        static var autoResumeSessionUnavailable: String {
+            localized("editor.auto.resume.session.unavailable")
         }
         static var disabledGlobally: String { localized("editor.disabled.globally") }
 
@@ -475,7 +512,6 @@ enum Strings {
     enum Settings {
         static var title: String { localized("settings.title") }
         static var tabGeneral: String { localized("settings.tab.general") }
-        static var tabTools: String { localized("settings.tab.tools") }
         static var tabDataAndSecurity: String { localized("settings.tab.data.and.security") }
         static var tabMarketplaces: String { localized("settings.tab.marketplaces") }
 
@@ -557,7 +593,6 @@ enum Strings {
         static var cliUninstall: String { localized("settings.cli.uninstall") }
         static var cliInstalled: String { localized("settings.cli.installed") }
         static var cliNotInstalled: String { localized("settings.cli.not.installed") }
-        static var cliUsage: String { localized("settings.cli.usage") }
         static var cliLocation: String { localized("settings.cli.location") }
         static var enableTerminalAutorun: String { localized("settings.enable.terminal.autorun") }
         static var enableTerminalAutorunHelp: String { localized("settings.enable.terminal.autorun.help") }
@@ -738,4 +773,12 @@ enum Strings {
         static var restartNotice: String { localized("backup.restart.notice") }
     }
 
+}
+
+// MARK: - Settings sections
+
+// Kept outside the enum so Strings.Settings stays within SwiftLint's body length.
+extension Strings.Settings {
+    static var tabGitAndStacks: String { localized("settings.tab.git.and.stacks") }
+    static var tabIntegrations: String { localized("settings.tab.integrations") }
 }

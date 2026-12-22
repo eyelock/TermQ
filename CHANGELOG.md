@@ -5,7 +5,30 @@ All notable changes to TermQ will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-22
+
+### Highlights
+
+- **Wheelhouses (Beta)** — run a team of AI seats side by side, with a "Needs you" rail, an inbox, Quick Terminals, and a dot showing what each seat is doing. Turn it on in Settings → Wheelhouses.
+- **Stacked PRs on GitHub** — `gh stack` joins git-spice as a backend, including merging, linking and checking out a whole stack.
+- **Pull requests** — an Attention list with full actions, and **Checkout this PR** for any of them.
+- **Harnesses** — resume your previous session, one launch dialog everywhere, profile details inline, and focuses you can copy between harnesses.
+- **Terminal** — upgraded to SwiftTerm 2.x, with working text selection in Copilot CLI and cleaner copied text.
+- **Settings** reorganised into sections, plus **Help → Memory Report**.
+
+### Changed
+
+- New harness launches start fresh; resuming is a choice.
+- The repository refresh button no longer force-pushes stacked branches, and Sync asks before it does.
+
+### Fixed
+
+- `move`, `set` and `delete` (CLI and MCP) no longer report success when nothing changed.
+- Copilot CLI marketplaces load, and its init command is correct.
+- Local harnesses install correctly, the `.agents/harness` layout is read, and include links open.
+- Review checkouts are pruned reliably.
+- Terminal programs can no longer override your theme's colours.
+- External commands no longer lose their output now and then, which could wrongly show "YNH upgrade required" and hide your harnesses.
 
 ## [0.12.0] - 2026-07-21
 

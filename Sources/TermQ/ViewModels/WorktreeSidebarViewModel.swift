@@ -45,6 +45,8 @@ final class WorktreeSidebarViewModel: ObservableObject {
     @Published var repositories: [ObservableRepository] = []
     @Published var worktrees: [UUID: [GitWorktree]] = [:]
     @Published var focusWorktrees: [UUID: [GitWorktree]] = [:]
+    /// Where review checkouts live. Tests point this at a temporary folder.
+    var reviewCheckoutBase: URL = ReviewCheckouts.baseDirectory()
     @Published var availableBranches: [UUID: [String]] = [:]
     /// Stack graphs keyed by repo id, mirroring `worktrees`. Populated only for repos
     /// where a `StackProvider` is available and stacking has been enabled.
@@ -73,6 +75,9 @@ final class WorktreeSidebarViewModel: ObservableObject {
     private static let expandedReposKey = "sidebar.expandedRepos"
     private static let expandedBranchSectionsKey = "sidebar.expandedBranchSections"
     private static let collapsedWorktreeSectionsKey = "sidebar.collapsedWorktreeSections"
+    /// Which pull requests have been merged, so a merged stack stops rendering as open.
+    /// See `MergedPullRequestService` for why this is fetched rather than remembered.
+    let mergedPRService: MergedPullRequestService
     var monitors: [UUID: GitRepositoryMonitor] = [:]
     private var dirtyPollTimer: Timer?
     /// Test seams for the guarded-switch checks. `nil` uses the production checks
@@ -86,7 +91,8 @@ final class WorktreeSidebarViewModel: ObservableObject {
         prService: GitHubPRService = .shared,
         gitConfig: GitConfigStore = .shared,
         workspaceStore: WorkspaceStore = .shared,
-        stackService: StackService = .shared
+        stackService: StackService = .shared,
+        mergedPRService: MergedPullRequestService = .shared
     ) {
         self.persistence = persistence
         self.gitService = gitService
@@ -94,6 +100,7 @@ final class WorktreeSidebarViewModel: ObservableObject {
         self.gitConfig = gitConfig
         self.workspaceStore = workspaceStore
         self.stackService = stackService
+        self.mergedPRService = mergedPRService
         let saved = UserDefaults.standard.stringArray(forKey: Self.expandedReposKey) ?? []
         expandedRepoIDs = Set(saved.compactMap { UUID(uuidString: $0) })
         let savedBranch = UserDefaults.standard.stringArray(forKey: Self.expandedBranchSectionsKey) ?? []
@@ -351,7 +358,15 @@ final class WorktreeSidebarViewModel: ObservableObject {
         // Stacked repos refresh via provider sync: it pulls trunk, deletes merged
         // locals, and retargets/restacks upstack CRs — a plain fetch would leave the
         // stack stale after a downstack merge.
+        //
+        // UNLESS that sync reaches the remote. git-spice's `repo sync` is local-only, so
+        // running it behind a refresh is free. gh-stack's force-pushes every branch and
+        // rewrites the stack on GitHub — which is why Sync is a confirmed action — and a
+        // refresh button must never do that unasked. Those repos take the plain fetch;
+        // the stale-after-merge case is reached through Sync, where the user is told what
+        // will be pushed first.
         if stackService.isAvailable, stackService.isStacked(repo: repo.path),
+            !stackActions(for: repo).syncNeedsConfirmation,
             let mainWorktree = worktrees[repo.id]?.first(where: { $0.isMainWorktree })
         {
             do {
@@ -720,12 +735,15 @@ extension WorktreeSidebarViewModel {
     }
 
     /// Force-refresh `repo`'s PRs, then collect everything in it that's prunable:
-    /// worktrees checked out for PRs that are no longer open, and "Run with Focus"
-    /// review worktrees (always prunable — they're ephemeral by design). Shared by
+    /// worktrees checked out for PRs that are no longer open, and review checkouts
+    /// ("Run with Focus" worktrees, including folders git no longer lists). Shared by
     /// the per-repo and all-repos prune flows so they agree on what counts as stale.
+    /// `cardDirectories` are the board terminals' working directories, so a review
+    /// checkout in use is kept.
     func collectPRPruneCandidates(
         repo: ObservableRepository,
-        prService: GitHubPRService
+        prService: GitHubPRService,
+        cardDirectories: [String] = []
     ) async -> (closed: [PRPruneCandidate], focus: [FocusWorktreeCandidate]) {
         await prService.refresh(repoPath: repo.path, force: true)
         guard let openPRs = prService.prsByRepo[repo.path] else { return ([], []) }
@@ -744,7 +762,10 @@ extension WorktreeSidebarViewModel {
             closedPRNumbers.isEmpty
             ? []
             : await pruneClosedPRsDryRun(repo: repo, closedPRNumbers: closedPRNumbers, prService: prService)
-        let focus = (focusWorktrees[repo.id] ?? []).map { FocusWorktreeCandidate(path: $0.path) }
+        let focus =
+            await reviewCheckoutCandidates(
+                repo: repo, openPRNumbers: openNumbers,
+                listIsComplete: openPRs.count < GitHubPRService.listLimit, cardDirectories: cardDirectories) ?? []
         return (closed, focus)
     }
 

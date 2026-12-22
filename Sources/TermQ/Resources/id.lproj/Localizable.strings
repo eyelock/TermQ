@@ -80,7 +80,7 @@
 "toolbar.back.help" = "Kembali ke papan (Escape)";
 "toolbar.move.to" = "Pindah ke kolom";
 "toolbar.new.quick" = "Terminal Cepat";
-"toolbar.new.quick.help" = "Terminal cepat baru (⌘T)";
+"toolbar.new.quick.help" = "Terminal Cepat (⌘T)";
 "toolbar.edit" = "Edit";
 "toolbar.edit.help" = "Edit detail terminal (⌘E)";
 "toolbar.pin" = "Sematkan";
@@ -91,16 +91,12 @@
 "toolbar.delete.help" = "Hapus terminal";
 "toolbar.add" = "Tambah";
 "toolbar.add.help" = "Tambah terminal atau kolom baru";
-"toolbar.open.terminal.app" = "Buka di Terminal";
 "toolbar.open.terminal.app.help" = "Buka di Terminal.app";
-"toolbar.new.terminal" = "Terminal Baru";
 "toolbar.new.column" = "Kolom Baru";
 "toolbar.bin.count %lld" = "Sampah (%lld)";
 
 // MARK: - Menu Commands
 "menu.help" = "TermQ Help";
-"menu.new.terminal.quick" = "Terminal Cepat Baru";
-"menu.new.terminal" = "Terminal Baru...";
 "menu.new.terminal.dialog" = "Terminal Baru";
 "menu.new.column" = "Kolom Baru";
 "menu.back" = "Kembali ke Papan";
@@ -152,7 +148,6 @@
 
 
 // MARK: - Command Palette
-"command.palette.new.terminal" = "New Terminal";
 "command.palette.new.column" = "New Column";
 "command.palette.toggle.zoom" = "Toggle Zoom Mode";
 "command.palette.find" = "Find in Terminal";
@@ -221,6 +216,9 @@
 "editor.allow.osc.clipboard.help" = "Izinkan terminal ini mengakses clipboard sistem melalui urutan escape OSC 52";
 "editor.confirm.external.modifications" = "Require Confirmation for CLI/MCP LLM Prompt Modifications";
 "editor.confirm.external.modifications.help" = "When disabled, CLI/MCP commands can modify this terminal's LLM prompts without confirmation";
+"editor.auto.resume.session" = "Lanjutkan Sesi LLM Sebelumnya";
+"editor.auto.resume.session.help" = "Menjalankan ulang terminal ini akan melanjutkan sesi LLM sebelumnya alih-alih memulai sesi baru";
+"editor.auto.resume.session.unavailable" = "Hanya tersedia untuk terminal harness yang LLM CLI-nya mendukung pelanjutan sesi";
 "editor.disabled.globally" = "Dinonaktifkan secara global";
 
 // Editor - Security section
@@ -281,7 +279,6 @@
 // MARK: - Settings
 "settings.title" = "Pengaturan";
 "settings.tab.general" = "Umum";
-"settings.tab.tools" = "Alat";
 
 // Settings - Terminal section
 "settings.section.terminal" = "Terminal";
@@ -334,7 +331,6 @@
 "settings.cli.uninstall" = "Copot";
 "settings.cli.installed" = "Terinstal";
 "settings.cli.not.installed" = "Belum terinstal";
-"settings.cli.usage" = "Penggunaan:";
 "settings.cli.location" = "Lokasi";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
@@ -623,7 +619,7 @@
 "sidebar.worktrees.refresh" = "Segarkan worktree";
 "sidebar.worktree.new" = "Worktree Baru";
 "sidebar.worktree.new.terminal" = "Terminal Cepat";
-"sidebar.worktree.create.terminal" = "Buat Terminal…";
+"sidebar.worktree.create.terminal" = "Terminal Baru…";
 "sidebar.worktree.terminals.badge.help" = "Klik untuk tautan cepat membuka terminal";
 "sidebar.worktree.open.in.terminal" = "Tampilkan di Terminal";
 "sidebar.worktree.reveal.in.finder" = "Tampilkan di Finder";
@@ -636,7 +632,6 @@
 "sidebar.worktree.set.harness" = "Atur harness…";
 "sidebar.worktree.clear.harness" = "Hapus harness";
 "sidebar.worktree.linked.harness %@" = "Harness: %@";
-"sidebar.worktree.launch.harness %@" = "Jalankan %@";
 "sidebar.remove.worktree" = "Hapus Worktree";
 "sidebar.remove.worktree.title" = "Hapus Worktree?";
 "sidebar.remove.worktree.confirm" = "Hapus";
@@ -744,18 +739,19 @@
 
 // Harnesses — launch
 "harnesses.launch.title" = "Jalankan Harness";
-"harnesses.launch.vendor" = "Vendor";
+"launch.quick %@" = "Jalankan Cepat %@";
+"launch.sheet %@" = "Jalankan %@…";
+"launch.sheet.any" = "Jalankan Harness…";
+"launch.sheet.short" = "Jalankan…";
+"launch.with.focus" = "Jalankan dengan Fokus";
 "harnesses.launch.vendor.unavailable" = "(belum terpasang)";
 "harnesses.launch.vendor.default" = "Default (%@)";
-"harnesses.launch.focus" = "Fokus";
-"harnesses.launch.focus.none" = "Tidak ada";
 "harnesses.launch.working.directory" = "Direktori Kerja";
 "harnesses.launch.browse" = "Telusuri…";
-"harnesses.launch.prompt" = "Prompt";
-"harnesses.launch.prompt.placeholder" = "Prompt opsional untuk diteruskan ke agen…";
+"harnesses.launch.resume" = "Lanjutkan sesi sebelumnya";
+"harnesses.launch.resume.help" = "Melanjutkan sesi sebelumnya alih-alih memulai dari awal. Claude hanya melanjutkan sesi yang dimulai oleh kartu ini, sehingga kartu baru dimulai dari awal; vendor lain melanjutkan sesi terbaru di direktori kerja.";
 "harnesses.launch.button" = "Jalankan";
 "harnesses.launch.help" = "Jalankan harness ini di terminal baru";
-"harnesses.launch.cancel" = "Batal";
 "harnesses.launch.backend" = "Backend";
 
 "harnesses.linked.worktrees" = "Worktree tertaut";
@@ -841,7 +837,6 @@
 "harnesses.delete.local.message" = "Ini akan menghapus instalasi harness dari YNH dan menghapus file-filenya secara permanen. Tindakan ini tidak dapat dibatalkan.";
 "harnesses.delete.local.confirm" = "Hapus Harness";
 "harnesses.more.actions.help" = "Tindakan lainnya";
-"harnesses.copy.run.command" = "Salin perintah jalankan";
 "harnesses.ynh.documentation" = "Dokumentasi YNH";
 
 "harnesses.add.registry.title" = "Tambah Registry YNH";
@@ -853,6 +848,8 @@
 
 // MARK: - Settings — Marketplaces tab
 "settings.tab.marketplaces" = "Pasar";
+"settings.tab.git.and.stacks" = "Git & Penumpukan";
+"settings.tab.integrations" = "Integrasi";
 "settings.marketplaces.section.list" = "Pasar yang dikonfigurasi";
 "settings.marketplaces.empty" = "Belum ada pasar yang ditambahkan.";
 "settings.marketplaces.add" = "Tambah Pasar…";
@@ -904,6 +901,7 @@
 "marketplace.plugin.no.artifacts" = "Tidak ada artefak yang terdaftar untuk plugin ini.";
 "marketplace.plugin.no.artifacts.hint" = "Semua konten plugin akan disertakan.";
 "marketplace.plugin.artifacts.unavailable %@" = "Artefak tidak tersedia: %@";
+"marketplace.plugin.unsupported %@" = "Jenis konten tidak didukung: %@. Ini tidak dapat ditambahkan ke Harness.";
 "marketplace.picker.step.artifacts" = "Artefak";
 "marketplace.picker.step.harness" = "Harness";
 "marketplace.picker.step.apply" = "Terapkan";
@@ -968,6 +966,19 @@
 "diagnostics.export.title" = "Laporan Diagnostik TermQ";
 "diagnostics.export.footer" = "Diajukan melalui diagnostik bawaan TermQ.";
 
+// MARK: - Memory Report
+"menu.memory.report" = "Laporan Memori…";
+"memory.report.window.title" = "Laporan Memori";
+"memory.report.collecting" = "Mengumpulkan informasi memori…";
+"memory.report.analysing" = "Menganalisis memori…";
+"memory.report.pause.notice" = "TermQ mungkin berhenti sejenak selama beberapa detik saat memorinya dianalisis.";
+"memory.report.ready" = "Laporan memori siap";
+"memory.report.summary %@ %@ %lld" = "Menggunakan %1$@ (puncak %2$@) dengan %3$lld sesi terminal di memori.";
+"memory.report.privacy" = "Laporan hanya berisi ukuran, jumlah, dan nama tipe objek: tanpa keluaran terminal, judul, jalur, atau perintah.";
+"memory.report.copy" = "Salin ke Papan Klip";
+"memory.report.copied" = "Disalin";
+"memory.report.save" = "Simpan…";
+
 // MARK: - Harness Duplicate (added sync)
 "harness.duplicate.button" = "Duplikat";
 "harness.duplicate.installing" = "Menginstal duplikat…";
@@ -987,6 +998,7 @@
 "harnesses.quarantine.drop" = "Hapus…";
 "harnesses.group.menu.settings" = "Pengaturan…";
 "harnesses.group.registry %@" = "Registri: %@";
+"harnesses.group.wheelhouse %@" = "Wheelhouse: %@";
 "harnesses.install.browsing" = "Memuat harness yang tersedia…";
 "harnesses.install.git.ref" = "Ref";
 "harnesses.install.git.ref.placeholder" = "Cabang, tag, atau commit SHA (opsional)";
@@ -1002,6 +1014,10 @@
 
 // MARK: - Marketplace (added sync)
 "marketplace.add.ref.placeholder" = "Cabang, tag, atau commit SHA (opsional)";
+"marketplace.add.folder.placeholder" = "Folder di dalam repositori (opsional, kosong = tingkat teratas)";
+"marketplace.add.import.copilot" = "Impor dari Copilot CLI";
+"marketplace.add.import.copilot.help" = "Tambahkan marketplace yang dikonfigurasi di GitHub Copilot CLI (~/.copilot/settings.json)";
+"marketplace.add.imported.copilot %lld" = "%lld diimpor";
 "marketplace.add.section.ref" = "Ref";
 "marketplace.refresh.all.help" = "Perbarui semua marketplace";
 "marketplace.restore.defaults" = "Kembalikan ke default";
@@ -1176,6 +1192,8 @@
 "harnesses.manifest.edit.description" = "Deskripsi";
 "harnesses.manifest.edit.description.hint" = "Ditampilkan dalam daftar harness dan header detail. Kosongkan untuk dihilangkan.";
 "harnesses.manifest.edit.save" = "Simpan Perubahan";
+"harnesses.layout.legacy %@" = "Menggunakan tata letak lama .ynh-plugin/, yang ditolak YNH 0.14+. Jalankan: ynd migrate %@";
+"harnesses.layout.both" = "Memiliki .agents/harness/ sekaligus .ynh-plugin/, yang ditolak YNH 0.14+. Hapus direktori .ynh-plugin/.";
 
 // MARK: - Harnesses — unversioned drift (added sync)
 "harnesses.unversioned.drift.include.tooltip %@ %@" = "Commit upstream berubah: %@ → %@";
@@ -1225,6 +1243,14 @@
 "harnesses.focus.add.confirm" = "Tambah";
 "harnesses.focus.save" = "Simpan";
 "harnesses.focus.cancel" = "Batal";
+
+// MARK: - Focus copy and paste between harnesses
+"harnesses.focus.copy.button" = "Salin Fokus";
+"harnesses.focus.paste.button %@" = "Tempel Fokus “%@”";
+
+// MARK: - Profile card — inline details
+"harnesses.profile.details.show" = "Tampilkan Detail";
+"harnesses.profile.details.hide" = "Sembunyikan Detail";
 
 // MARK: - Profile editor — section header buttons
 "harnesses.profile.add.button" = "Tambah Profil";
@@ -1278,7 +1304,7 @@
 "remote.prs.badge.draft" = "draf";
 "remote.prs.badge.review" = "ulasan";
 "remote.prs.checking.out %lld" = "Mengambil PR #%lld…";
-"remote.prs.checkout.as.worktree" = "Ambil sebagai worktree";
+"remote.prs.checkout.as.worktree" = "Checkout PR ini";
 "remote.prs.checkout.toast %@" = "Diambil sebagai %@.";
 "remote.prs.clear.default.focus" = "Hapus fokus default";
 "remote.prs.copy.branch.name" = "Salin nama cabang";
@@ -1314,10 +1340,8 @@
 "remote.prs.prune.reason.ahead" = "commit yang belum di-push";
 "remote.prs.prune.reason.dirty" = "perubahan yang belum di-commit";
 "remote.prs.prune.remove" = "Hapus";
-"remote.prs.quick.launch.focus" = "Peluncuran Fokus Cepat";
 "remote.prs.run.cancel" = "Batal";
 "remote.prs.run.customize" = "Sesuaikan";
-"remote.prs.run.focus.item %@" = "Jalankan %@";
 "remote.prs.run.focus.label" = "Fokus";
 "remote.prs.run.focus.none" = "(tidak ada — prompt ad-hoc)";
 "remote.prs.run.harness.label" = "Harness";
@@ -1328,11 +1352,8 @@
 "remote.prs.run.profile.label" = "Profil";
 "remote.prs.run.prompt.label" = "Prompt fokus";
 "remote.prs.run.refresh.detail" = "Muat ulang fokus dan profil Harness dari disk";
-"remote.prs.run.run" = "Jalankan";
-"remote.prs.run.sheet.title" = "Jalankan dengan Fokus";
 "remote.prs.run.vendor.default" = "Default Harness";
 "remote.prs.run.vendor.label" = "Vendor";
-"remote.prs.run.with.focus" = "Jalankan dengan Fokus…";
 "remote.prs.set.default.focus" = "Tetapkan Fokus Default…";
 "remote.prs.show.in.local" = "Tampilkan Secara Lokal";
 "remote.prs.show.in.remote" = "Tampilkan di Remote";
@@ -1343,16 +1364,15 @@
 "settings.github.feed.cap.label" = "PR per repositori";
 
 // MARK: - Stacks
-"settings.gitspice.section" = "git-spice";
 "settings.gitspice.title" = "git-spice";
 "settings.gitspice.description" = "Mendukung cabang bertumpuk dan PR bertumpuk di bilah sisi.";
-"settings.gitspice.version" = "Versi:";
-"settings.gitspice.path" = "Jalur:";
+"settings.stacking.version" = "Versi:";
+"settings.stacking.path" = "Jalur:";
 "settings.gitspice.info" = "Fitur cabang bertumpuk di bilah sisi bergantung pada instalasi git-spice yang berfungsi. Fitur ini menggunakan kembali autentikasi CLI gh.";
 "settings.gitspice.not.installed.description" = "git-spice mengaktifkan cabang bertumpuk dan PR bertumpuk. Tanpanya, TermQ hanya menampilkan worktree biasa.";
 "settings.gitspice.install.hint" = "Instal menggunakan Homebrew:";
-"settings.gitspice.check.again" = "Periksa Lagi";
-"settings.gitspice.status.unusable %@" = "Terdeteksi tetapi tidak dapat digunakan: %@";
+"settings.stacking.check.again" = "Periksa Lagi";
+"settings.stacking.status.unusable %@" = "Terdeteksi tetapi tidak dapat digunakan: %@";
 "stacks.enable" = "Aktifkan Penumpukan…";
 "stacks.enable.help" = "Lacak cabang repositori ini sebagai tumpukan dengan git-spice";
 "stacks.enable.failed %@" = "Tidak dapat mengaktifkan penumpukan: %@";
@@ -1445,7 +1465,238 @@
 "stacks.new.stack.first.branch.filled.hint" = "Cabang ini dibuat menumpuk di atas cabang integrasi, bukan langsung di atas cabang dasar.";
 "stacks.new.stack.integration.note" = "Membuat cabang integrasi kosong dari dasar sebagai akar tumpukan — cabang ini tidak pernah membawa kode sendiri. Cabang tumpukan dibangun di atasnya, bukan di atas dasar, dan pull request mereka berantai ke sana. Setelah semuanya digabungkan ke cabang integrasi, cabang tersebut di-pull-request ke dasar sebagai satu perubahan gabungan — bukan setiap cabang tumpukan digabungkan satu per satu ke dasar.";
 "stacks.new.stack.name.exists %@" = "%@ sudah ada — pilih nama lain.";
-"settings.gitspice.new.stack.mode" = "Tumpukan Baru dimulai sebagai:";
-"settings.gitspice.new.stack.mode.help" = "Mode mana yang dipilih terlebih dahulu oleh sheet Tumpukan Baru — sheet selalu menawarkan keduanya.";
-"settings.gitspice.hide.stacked.worktrees" = "Sembunyikan worktree bertumpuk dari bagian Worktrees";
-"settings.gitspice.hide.stacked.worktrees.help" = "Worktree yang cabangnya termasuk dalam tumpukan yang dilacak sudah tercantum di Tumpukan — sembunyikan dari bagian Worktrees untuk menghindari duplikasi.";
+"settings.stacking.new.stack.mode" = "Tumpukan Baru dimulai sebagai:";
+"settings.stacking.new.stack.mode.help" = "Mode mana yang dipilih terlebih dahulu oleh sheet Tumpukan Baru — sheet selalu menawarkan keduanya.";
+"settings.stacking.hide.stacked.worktrees" = "Sembunyikan worktree bertumpuk dari bagian Worktrees";
+"settings.stacking.hide.stacked.worktrees.help" = "Worktree yang cabangnya termasuk dalam tumpukan yang dilacak sudah tercantum di Tumpukan — sembunyikan dari bagian Worktrees untuk menghindari duplikasi.";
+
+/* Stacked pull requests — provider-neutral settings and actions */
+"settings.stacking.section" = "Pull request bertumpuk";
+"settings.stacking.preferred" = "Backend pilihan:";
+"settings.stacking.preferred.help" = "Hanya dipakai untuk repositori yang belum diklaim backend mana pun. Repositori yang sudah dilacak satu alat selalu tetap di alat itu.";
+"settings.stacking.preferred.automatic" = "Otomatis";
+"settings.ghstack.title" = "PR bertumpuk GitHub";
+"settings.ghstack.description" = "Pull request bertumpuk bawaan GitHub, lewat gh CLI.";
+"settings.ghstack.info" = "Tumpukan dilacak terpisah di setiap worktree. Memakai autentikasi gh CLI.";
+"settings.ghstack.not.installed.description" = "Ekstensi gh stack mengaktifkan branch dan PR bertumpuk memakai tumpukan milik GitHub sendiri.";
+"settings.ghstack.install.hint" = "Pasang ekstensi gh CLI:";
+"settings.ghstack.needs.gh.cli" = "Pasang dan autentikasi gh CLI dulu — ekstensi ini dibangun di atasnya.";
+"stacks.untrack.stack" = "Berhenti melacak tumpukan";
+"stacks.untrack.stack.title" = "Berhenti melacak tumpukan?";
+"stacks.untrack.stack.message %ld %@" = "TermQ akan berhenti melacak %ld branch ini sebagai tumpukan: %@\n\nTidak ada branch yang dihapus dan tidak ada pekerjaan yang hilang.";
+"stacks.untrack.stack.confirm" = "Berhenti melacak";
+"stacks.untrack.stack.done" = "Tumpukan tidak dilacak lagi. Semua branch tetap di tempatnya.";
+"stacks.sync.confirm.title" = "Sinkronkan dan force-push?";
+"stacks.sync.confirm.message %ld %@" = "Sinkronisasi akan force-push %ld branch dan memperbarui tumpukan di GitHub: %@\n\nSiapa pun yang sedang bekerja di branch ini harus melakukan reset.";
+"stacks.sync.confirm.button" = "Sinkronkan dan kirim";
+
+/* Stacked pull requests — forge-level stack operations */
+"stacks.merge.stack" = "Gabungkan tumpukan…";
+"stacks.merge.stack.title" = "Gabungkan tumpukan?";
+"stacks.merge.stack.message %ld" = "Menggabungkan %ld pull request ke branch dasar.";
+"stacks.merge.stack.confirm %ld" = "Gabungkan %ld PR";
+"stacks.merge.stack.method %@" = "Metode penggabungan: %@ (bawaan repositori ini)";
+"stacks.merge.stack.irreversible" = "Ini tidak bisa dibatalkan dari TermQ.";
+"stacks.merge.stack.done %ld" = "%ld pull request digabungkan.";
+"stacks.merge.stack.loading" = "Memeriksa ulasan dan status CI…";
+"stacks.merge.stack.not.submitted" = "Tumpukan ini belum dikirim ke GitHub.";
+"stacks.merge.blocked.draft" = "Draf";
+"stacks.merge.blocked.closed" = "Ditutup";
+"stacks.merge.blocked.merged" = "Sudah digabungkan";
+"stacks.merge.blocked.by %@" = "%@ memblokir semua yang di atasnya, jadi seluruh tumpukan tidak bisa digabungkan dari sini. Buka di GitHub untuk menggabungkan sampai titik itu.";
+"stacks.merge.open.on.github" = "Buka tumpukan di GitHub";
+"stacks.review.approved" = "Disetujui";
+"stacks.review.changes.requested" = "Perubahan diminta";
+"stacks.review.required" = "Perlu ulasan";
+"stacks.checks.passing" = "Pemeriksaan lulus";
+"stacks.checks.failing" = "Pemeriksaan gagal";
+"stacks.checks.pending" = "Pemeriksaan berjalan";
+"stacks.link.stack" = "Tautkan PR menjadi tumpukan…";
+"stacks.link.stack.title" = "Tautkan PR menjadi tumpukan";
+"stacks.link.stack.will.create %ld" = "Membuat %ld pull request baru di GitHub.";
+"stacks.link.stack.existing" = "sudah ada";
+"stacks.link.stack.new" = "akan membuat PR";
+"stacks.link.stack.confirm %ld" = "Tautkan %ld branch";
+"stacks.link.stack.done" = "Branch ditautkan menjadi tumpukan.";
+"stacks.checkout.stack %ld" = "Checkout seluruh tumpukan (%ld branch)";
+"stacks.checkout.stack.done %ld" = "%ld branch tumpukan di-checkout.";
+
+// MARK: - Wheelhouses sidebar tab
+"wheelhouse.title" = "Wheelhouse";
+"wheelhouse.all" = "Semua Wheelhouse";
+"wheelhouse.refresh.help" = "Baca ulang roster Wheelhouse";
+"wheelhouse.empty.title" = "Wheelhouse tidak ditemukan";
+"wheelhouse.empty.message" = "Wheelhouse adalah repositori dengan skills/roster/assets/roster.json. Tambahkan satu di tab Repositori dan akan muncul di sini.";
+"wheelhouse.seat.count %ld" = "%ld kursi";
+"wheelhouse.load.failed %@" = "Tidak dapat membaca roster %@";
+"wheelhouse.reveal.in.finder" = "Tampilkan Harness di Finder";
+"wheelhouse.copy.command" = "Salin Perintah Peluncuran";
+"wheelhouse.add" = "Tambah Wheelhouse…";
+"wheelhouse.add.panel.message" = "Pilih repositori Wheelhouse: folder dengan skills/roster/assets/roster.json";
+"wheelhouse.add.path.placeholder" = "Tempel path folder, misalnya ~/Workspace/ynw";
+"wheelhouse.add.choose.folder" = "Pilih Folder…";
+"wheelhouse.add.button" = "Tambah";
+"wheelhouse.add.no.folder %@" = "Tidak ada folder di %@";
+"wheelhouse.add.failed.title" = "Tidak dapat menambahkan Wheelhouse";
+"wheelhouse.not.a.wheelhouse %@" = "%@ bukan Wheelhouse: tidak memiliki skills/roster/assets/roster.json.";
+"wheelhouse.group.desk" = "Desk";
+"wheelhouse.group.crew" = "Crew";
+"wheelhouse.group.standing" = "Standing";
+"wheelhouse.group.workers" = "Workers";
+"wheelhouse.group.other" = "Lainnya";
+"wheelhouse.group.desk.hint" = "Anda berbicara dengannya, ia membagikan pekerjaan";
+"wheelhouse.group.crew.hint" = "Anda berbicara dengan ini";
+"wheelhouse.group.standing.hint" = "berjalan sendiri";
+"wheelhouse.group.workers.hint" = "masing-masing membangun satu bead";
+"wheelhouse.role.desk" = "Desk";
+"wheelhouse.role.designer" = "Desainer";
+"wheelhouse.role.reviewer" = "Peninjau";
+"wheelhouse.role.dispatcher" = "Dispatcher";
+"wheelhouse.role.ci.watcher" = "Pemantau PR & CI";
+"wheelhouse.role.releaser" = "Releaser";
+"wheelhouse.role.verifier" = "Verifikator";
+"wheelhouse.role.programme.manager" = "Roadmap";
+"wheelhouse.role.tutor" = "Tutor";
+"wheelhouse.role.builder" = "Builder";
+"wheelhouse.role.builder.any" = "Builder · mana saja";
+"wheelhouse.work.unavailable" = "Grafik kerja tidak tersedia (bd tidak ditemukan atau gagal)";
+"wheelhouse.unborn.help" = "Belum pernah diduduki: kursi ini belum memiliki sesi pertama";
+"wheelhouse.waiting.on %@" = "menunggu %@";
+"wheelhouse.show.terminal" = "Tampilkan Terminal";
+"wheelhouse.status.idle" = "siaga";
+"wheelhouse.working.help" = "Bekerja: sudah check-in pada sebuah bead dalam 20 menit terakhir, meski tidak ada terminal miliknya yang berjalan";
+"wheelhouse.stop.session" = "Hentikan Sesi…";
+"wheelhouse.stop.session.started" = "Hentikan Sesi: %@…";
+"wheelhouse.stop.confirm.title" = "Hentikan sesi %@?";
+"wheelhouse.stop.confirm.message" = "ynh meminta sesi menyelesaikan langkahnya, lalu mengakhirinya jika belum selesai setelah %d detik. Apa pun yang belum disimpan akan hilang. Luncurkan kursi lagi untuk terhubung kembali.";
+"wheelhouse.stop.confirm.button" = "Hentikan Sesi";
+"wheelhouse.stop.failed" = "Tidak dapat menghentikan sesi: %@";
+"wheelhouse.connected.help" = "Terhubung, siaga: ynh dapat menjangkaunya dan tidak ada yang berjalan";
+"wheelhouse.background.help" = "Di latar belakang: ynh membuka sesi untuknya, tanpa terminal di sini";
+"wheelhouse.background.started.by.help" = "Di latar belakang, dimulai oleh %@";
+"wheelhouse.pin" = "Pertahankan di Panggung";
+"wheelhouse.keep.on.stage" = "Pertahankan di Panggung";
+"wheelhouse.seat.harness.title %@ %@" = "Harness milik %1$@, kursi di %2$@";
+"wheelhouse.seat.harness.running %@" = "%1$@ sedang berjalan. Perubahan di sini berlaku pada sesi berikutnya: minta %1$@ melakukan serah terima, lalu mulai ulang.";
+"wheelhouse.seat.harness.handing.off %@" = "%1$@ telah diminta melakukan serah terima. Setelah selesai menulis catatan, mulai ulang: ia bangun dengan catatannya dan harness yang telah diedit.";
+"wheelhouse.step.handoff %@" = "① Minta %@ melakukan Hand Off";
+"wheelhouse.step.restart %@" = "② Mulai Ulang %@";
+"wheelhouse.seat.harness.idle %@" = "Perubahan di sini berlaku saat %@ dimulai berikutnya. Meluncurkan akan membukanya di panggung.";
+"wheelhouse.restart.seat %@" = "Mulai Ulang %@";
+"wheelhouse.restart.seat.help" = "Mulai sesi berikutnya kursi ini dengan harness yang telah diedit; ia bangun dengan catatan serah terimanya";
+"wheelhouse.unpin" = "Lepas Sematan";
+"wheelhouse.stage.title" = "Panggung";
+"wheelhouse.focus.enter" = "Fokus";
+"wheelhouse.focus.exit" = "Keluar dari Fokus";
+"wheelhouse.focus.help" = "Fokus Wheelhouse: sembunyikan semuanya kecuali Wheelhouse ini (⌃⌘F)";
+"wheelhouse.bring.on.stage" = "Bawa ke panggung";
+"wheelhouse.take.off.stage" = "Turunkan dari panggung";
+"wheelhouse.zoom.terminal" = "Zoom Terminal";
+"wheelhouse.exit.zoom" = "Keluar dari Zoom";
+"wheelhouse.smart.close.help" = "Tutup: kursi yang masih berjalan meninggalkan Panggung dan terus berjalan; kursi yang sudah berhenti ditutup";
+"wheelhouse.show.quick.terminals" = "Tampilkan Terminal Cepat";
+"wheelhouse.hide.quick.terminals" = "Sembunyikan Terminal Cepat";
+"wheelhouse.install" = "Pasang";
+"wheelhouse.needs.first %@ %@" = "%1$@ (perlu %2$@ terlebih dahulu)";
+"wheelhouse.action.required" = "Perlu tindakan";
+"wheelhouse.action.required.help" = "Klik kursi untuk melihat cara memperbaikinya.";
+"wheelhouse.fix.title %@" = "%@ perlu perhatian";
+"wheelhouse.fix.all.clear" = "Tidak ada lagi yang menghalangi kursi ini.";
+"wheelhouse.issue.not.installed" = "Belum terpasang";
+"wheelhouse.issue.not.installed.detail %@" = "ynh tidak memiliki harness bernama %@. Pasang dari folder kursi di Wheelhouse.";
+"wheelhouse.issue.not.committed %@" = "Delegat belum di-commit: %@";
+"wheelhouse.issue.not.committed.detail" = "ynh membaca delegat ini dari git, jadi kursi ini tidak bisa mulai sebelum delegat tersebut di-commit.";
+"wheelhouse.issue.missing %@" = "Delegat hilang: %@";
+"wheelhouse.issue.missing.detail" = "Harness kursi menyebut folder delegat yang tidak ada di Wheelhouse.";
+"wheelhouse.issue.launch.failed" = "Peluncuran terakhir gagal";
+"wheelhouse.copy.commit.command" = "Salin Perintah Commit";
+"wheelhouse.try.again" = "Coba Lagi";
+"wheelhouse.open.anyway" = "Tetap Buka";
+"wheelhouse.needs.you" = "Membutuhkan Anda";
+"wheelhouse.nobody.waiting" = "tidak ada yang menunggu";
+"wheelhouse.more.waiting %ld" = "+%ld lagi";
+"wheelhouse.rang.the.bell" = "membunyikan bel";
+"wheelhouse.just.now" = "sekarang";
+"wheelhouse.seat.actions" = "Aksi kursi";
+"wheelhouse.stage.empty.title" = "Panggung kosong";
+"wheelhouse.stage.empty.message" = "Klik desk atau kursi crew untuk membawanya ke sini. Sematkan hingga tiga berdampingan; kursi yang membutuhkan Anda muncul di atas.";
+"wheelhouse.action.birth" = "Lahir (sesi pertama)";
+"wheelhouse.action.handoff" = "Hand Off";
+"wheelhouse.action.close.terminal" = "Tutup Terminal";
+"wheelhouse.action.harness.details" = "Detail Harness…";
+"wheelhouse.action.ask.focus" = "Minta untuk fokus pada";
+"settings.wheelhouse.enable.tab" = "Tampilkan tab Wheelhouse di bilah sisi";
+"settings.wheelhouse.enable.tab.help" = "Menambahkan tab Wheelhouse yang mencantumkan kursi setiap Wheelhouse di repositori Anda";
+"settings.wheelhouse.quick.terminal.placement" = "Penempatan Terminal Cepat";
+"settings.wheelhouse.quick.terminal.placement.help" = "Di Panggung: setiap Terminal Cepat mendapat tempatnya sendiri di Panggung. Terbagi: Terminal Cepat milik sebuah kursi terbuka di panel di bawah kursi tersebut.";
+"settings.wheelhouse.placement.staged" = "Di Panggung";
+"settings.wheelhouse.placement.split" = "Terbagi";
+"settings.wheelhouse.inbox.human.name" = "Nama kotak masuk untuk manusia mana pun";
+"settings.wheelhouse.inbox.human.name.help" = "Nama tempat Wheelhouse menugaskan bead ketika manusia mana pun dapat menanganinya. Bead yang siap untuk nama ini muncul di kotak masuk Anda.";
+"settings.wheelhouse.inbox.own.name" = "Nama kotak masuk Anda sendiri";
+"settings.wheelhouse.inbox.own.name.help" = "Nama tempat Wheelhouse menugaskan bead ketika bead tersebut khusus untuk Anda. Kosongkan jika tidak ada.";
+"wheelhouse.quick.terminal.title %ld" = "Terminal %ld";
+"wheelhouse.quick.terminal.help %ld %@" = "Terminal Cepat %ld untuk %@: klik untuk membawanya ke panggung";
+"wheelhouse.inbox.title" = "Kotak Masuk";
+"wheelhouse.inbox.help %@" = "Bead yang menunggu Anda: siap dan ditugaskan ke %@";
+"wheelhouse.inbox.empty" = "Tidak ada yang menunggu Anda";
+"wheelhouse.inbox.unavailable" = "Kotak masuk tidak dapat dibaca dengan bd";
+"wheelhouse.inbox.for %@" = "untuk %@";
+"wheelhouse.inbox.from %@" = "dari %@";
+"wheelhouse.inbox.unblocks %ld" = "membuka blokir %ld";
+"wheelhouse.inbox.open.link" = "Buka Tautan";
+"wheelhouse.inbox.copy.id" = "Salin ID Bead";
+"wheelhouse.inbox.send.to" = "Kirim ke";
+"wheelhouse.inbox.send.prompt %@ %@" = "Mari kita lihat bead %@ dari kotak masuk saya: %@";
+"wheelhouse.inbox.show.details" = "Tampilkan detail";
+"wheelhouse.inbox.hide.details" = "Sembunyikan detail";
+"wheelhouse.inbox.comment" = "Komentari…";
+"wheelhouse.inbox.close" = "Tutup…";
+"wheelhouse.inbox.comment.button" = "Tambah Komentar";
+"wheelhouse.inbox.close.button" = "Tutup Bead";
+"wheelhouse.inbox.comment.placeholder" = "Komentar Anda, misalnya jawaban atas sebuah keputusan";
+"wheelhouse.inbox.close.placeholder" = "Alasan penutupan (opsional)";
+"wheelhouse.inbox.respond.failed" = "bd tidak dapat memperbarui bead";
+"wheelhouse.inbox.refresh.help" = "Baca kotak masuk lagi";
+"wheelhouse.inbox.filter.all" = "Semua";
+"wheelhouse.inbox.filter.help %@" = "Tampilkan hanya bead %@";
+"wheelhouse.inbox.sent.to %@" = "dikirim ke %@";
+
+// MARK: - Actions (reviews waiting on the human)
+"actions.mode" = "Perhatian";
+"actions.termq.only" = "Hanya repositori TermQ";
+"actions.empty" = "Tidak ada PR yang menunggu ulasan Anda.";
+"actions.load.failed %@" = "Tidak dapat memuat permintaan ulasan Anda: %@";
+"actions.draft" = "Draf";
+"actions.copy.link" = "Salin Tautan";
+"actions.truncated %ld" = "Menampilkan %ld pertama; beberapa mungkin tidak muncul.";
+"actions.wait.today" = "Hari ini";
+"actions.wait.this.week" = "Minggu ini";
+"actions.wait.this.month" = "Bulan ini";
+"actions.wait.older" = "Lebih lama";
+
+// MARK: - Review checkouts — prune reasons
+"remote.prs.prune.reason.pr.open" = "PR masih terbuka";
+"remote.prs.prune.reason.pr.closed" = "PR ditutup";
+"remote.prs.prune.reason.in.use" = "terbuka di terminal";
+"remote.prs.prune.reason.orphan" = "folder tertinggal";
+"remote.prs.prune.failed %@" = "Tidak dapat menghapus: %@";
+
+// MARK: - Review checkouts — menu
+"remote.prs.remove.review.checkout" = "Hapus Salinan Tinjauan";
+"remote.prs.remove.review.checkout.title" = "Hapus salinan tinjauan ini?";
+"remote.prs.remove.review.checkout.dirty" = "Ada perubahan atau commit yang tidak ada di pull request. Menghapusnya akan menghapus semuanya.";
+
+// MARK: - Review checkouts — checkout notes
+"remote.prs.carry.failed %@ %@" = "Berhasil di-checkout, tetapi perubahan salinan tinjauan gagal diterapkan, jadi masih ada di %@. %@";
+"remote.prs.review.kept.changed %@" = "Berhasil di-checkout. %@ berubah saat disalin, jadi disimpan.";
+"remote.prs.review.kept.commits %@" = "Berhasil di-checkout. %@ punya commit yang tidak ada di pull request, jadi disimpan.";
+"remote.prs.review.kept.in.use %@" = "%@ terbuka di terminal, jadi disimpan.";
+
+// MARK: - Attention — menus
+"actions.loading.pr" = "Memuat pull request…";
+"actions.checkout.adding.repository" = "Checkout PR ini…";
+"actions.clone.here" = "Kloning di Sini";
+"actions.choose.clone.folder %@" = "Pilih folder tempat %@ akan dikloning. Repositori ini akan ditambahkan ke TermQ.";
+"actions.pr.not.found %lld" = "Pull request #%lld tidak terbuka di repositori itu.";
+"actions.folder.not.repository %@ %@" = "%@ bukan klon dari %@, jadi tidak ditambahkan. Pilih folder lain.";

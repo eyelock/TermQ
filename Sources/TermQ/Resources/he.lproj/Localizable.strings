@@ -81,7 +81,7 @@
 "toolbar.back.help" = "חזרה ללוח (Escape)";
 "toolbar.move.to" = "העברה לעמודה";
 "toolbar.new.quick" = "מסוף מהיר";
-"toolbar.new.quick.help" = "מסוף מהיר חדש (⌘T)";
+"toolbar.new.quick.help" = "מסוף מהיר (⌘T)";
 "toolbar.edit" = "עריכה";
 "toolbar.edit.help" = "עריכת פרטי מסוף (⌘E)";
 "toolbar.pin" = "הצמדה";
@@ -92,16 +92,12 @@
 "toolbar.delete.help" = "מחיקת מסוף";
 "toolbar.add" = "הוספה";
 "toolbar.add.help" = "הוספת מסוף או עמודה חדשים";
-"toolbar.open.terminal.app" = "פתיחה ב-Terminal";
 "toolbar.open.terminal.app.help" = "פתיחה ב-Terminal.app";
-"toolbar.new.terminal" = "מסוף חדש";
 "toolbar.new.column" = "עמודה חדשה";
 "toolbar.bin.count %lld" = "פח (%lld)";
 
 // MARK: - Menu Commands
 "menu.help" = "TermQ Help";
-"menu.new.terminal.quick" = "מסוף מהיר חדש";
-"menu.new.terminal" = "מסוף חדש...";
 "menu.new.terminal.dialog" = "מסוף חדש";
 "menu.new.column" = "עמודה חדשה";
 "menu.back" = "חזרה ללוח";
@@ -153,7 +149,6 @@
 
 
 // MARK: - Command Palette
-"command.palette.new.terminal" = "New Terminal";
 "command.palette.new.column" = "New Column";
 "command.palette.toggle.zoom" = "Toggle Zoom Mode";
 "command.palette.find" = "Find in Terminal";
@@ -222,6 +217,9 @@
 "editor.allow.osc.clipboard.help" = "אפשר למסוף זה גישה ללוח המערכת באמצעות רצפי בריחה OSC 52";
 "editor.confirm.external.modifications" = "Require Confirmation for CLI/MCP LLM Prompt Modifications";
 "editor.confirm.external.modifications.help" = "When disabled, CLI/MCP commands can modify this terminal's LLM prompts without confirmation";
+"editor.auto.resume.session" = "המשך הפעלת LLM קודמת";
+"editor.auto.resume.session.help" = "הפעלה מחדש של מסוף זה ממשיכה את הפעלת ה-LLM הקודמת במקום להתחיל חדשה";
+"editor.auto.resume.session.unavailable" = "זמין רק במסופי רתמה שממשק ה-LLM שלהם תומך בהמשך הפעלות";
 "editor.disabled.globally" = "מושבת ברמה גלובלית";
 
 // Editor - Security section
@@ -282,7 +280,6 @@
 // MARK: - Settings
 "settings.title" = "הגדרות";
 "settings.tab.general" = "כללי";
-"settings.tab.tools" = "כלים";
 
 // Settings - Terminal section
 "settings.section.terminal" = "מסוף";
@@ -335,7 +332,6 @@
 "settings.cli.uninstall" = "הסרה";
 "settings.cli.installed" = "מותקן";
 "settings.cli.not.installed" = "לא מותקן";
-"settings.cli.usage" = "שימוש:";
 "settings.cli.location" = "מיקום";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
@@ -624,7 +620,7 @@
 "sidebar.worktree.main.badge" = "main";
 "sidebar.worktrees.refresh" = "רענן עצי עבודה";
 "sidebar.worktree.new" = "עץ עבודה חדש";
-"sidebar.worktree.new.terminal" = "Terminal חדש";
+"sidebar.worktree.new.terminal" = "מסוף מהיר";
 "sidebar.worktree.terminals.badge.help" = "לחץ לקישורים מהירים לפתיחת מסופים";
 "sidebar.worktree.open.in.terminal" = "פתח ב-Terminal";
 "sidebar.worktree.reveal.in.finder" = "חשוף ב-Finder";
@@ -636,7 +632,6 @@
 "sidebar.worktree.set.harness" = "הגדרת harness…";
 "sidebar.worktree.clear.harness" = "ניקוי harness";
 "sidebar.worktree.linked.harness %@" = "Harness: %@";
-"sidebar.worktree.launch.harness %@" = "הפעל %@";
 "sidebar.remove.worktree" = "הסר עץ עבודה";
 "sidebar.remove.worktree.title" = "הסר עץ עבודה?";
 "sidebar.remove.worktree.confirm" = "הסר";
@@ -734,18 +729,19 @@
 
 // Harnesses — launch
 "harnesses.launch.title" = "הפעל Harness";
-"harnesses.launch.vendor" = "ספק";
+"launch.quick %@" = "הפעלה מהירה של %@";
+"launch.sheet %@" = "הפעל %@…";
+"launch.sheet.any" = "הפעל Harness…";
+"launch.sheet.short" = "הפעל…";
+"launch.with.focus" = "הפעל עם מיקוד";
 "harnesses.launch.vendor.unavailable" = "(לא מותקן)";
 "harnesses.launch.vendor.default" = "ברירת מחדל (%@)";
-"harnesses.launch.focus" = "מוקד";
-"harnesses.launch.focus.none" = "אין";
 "harnesses.launch.working.directory" = "ספריית עבודה";
 "harnesses.launch.browse" = "עיין…";
-"harnesses.launch.prompt" = "פרומפט";
-"harnesses.launch.prompt.placeholder" = "פרומפט אופציונלי לסוכן…";
+"harnesses.launch.resume" = "המשך את ההפעלה הקודמת";
+"harnesses.launch.resume.help" = "ממשיך הפעלה קודמת במקום להתחיל מחדש. Claude ממשיך רק את ההפעלה שהכרטיס הזה התחיל, ולכן כרטיס חדש מתחיל מחדש; ספקים אחרים ממשיכים את ההפעלה האחרונה בתיקיית העבודה.";
 "harnesses.launch.button" = "הפעל";
 "harnesses.launch.help" = "הפעל harness זה במסוף חדש";
-"harnesses.launch.cancel" = "ביטול";
 "harnesses.launch.backend" = "Backend";
 
 "harnesses.linked.worktrees" = "Worktrees מקושרים";
@@ -776,7 +772,7 @@
 
 "common.clear" = "נקה";
 
-"sidebar.worktree.create.terminal" = "צור Terminal…";
+"sidebar.worktree.create.terminal" = "מסוף חדש…";
 
 "sidebar.worktree.copy.pathname" = "העתק כנתיב";
 
@@ -847,7 +843,6 @@
 "harnesses.delete.local.message" = "פעולה זו תסיר את ה-harness מ-YNH ותמחק לצמיתות את קבציו. לא ניתן לבטל פעולה זו.";
 "harnesses.delete.local.confirm" = "מחק harness";
 "harnesses.more.actions.help" = "פעולות נוספות";
-"harnesses.copy.run.command" = "העתק פקודת הפעלה";
 "harnesses.ynh.documentation" = "תיעוד YNH";
 
 "harnesses.add.registry.title" = "הוסף רישום YNH";
@@ -859,6 +854,8 @@
 
 // MARK: - Settings — Marketplaces tab
 "settings.tab.marketplaces" = "שווקים";
+"settings.tab.git.and.stacks" = "Git וערימה";
+"settings.tab.integrations" = "אינטגרציות";
 "settings.marketplaces.section.list" = "שווקים מוגדרים";
 "settings.marketplaces.empty" = "טרם נוספו שווקים.";
 "settings.marketplaces.add" = "הוסף שוק…";
@@ -910,6 +907,7 @@
 "marketplace.plugin.no.artifacts" = "לא רשומים פריטים לתוסף זה.";
 "marketplace.plugin.no.artifacts.hint" = "כל תוכן התוסף ייכלל.";
 "marketplace.plugin.artifacts.unavailable %@" = "פריטים אינם זמינים: %@";
+"marketplace.plugin.unsupported %@" = "סוג תוכן לא נתמך: %@. לא ניתן להוסיף אותו ל-Harness.";
 "marketplace.picker.step.artifacts" = "פריטים";
 "marketplace.picker.step.harness" = "Harness";
 "marketplace.picker.step.apply" = "החל";
@@ -974,6 +972,19 @@
 "diagnostics.export.title" = "דוח אבחון TermQ";
 "diagnostics.export.footer" = "הוגש דרך כלי האבחון המובנה של TermQ.";
 
+// MARK: - Memory Report
+"menu.memory.report" = "דוח זיכרון…";
+"memory.report.window.title" = "דוח זיכרון";
+"memory.report.collecting" = "אוסף מידע על הזיכרון…";
+"memory.report.analysing" = "מנתח את הזיכרון…";
+"memory.report.pause.notice" = "ייתכן ש-TermQ ייעצר למספר שניות בזמן ניתוח הזיכרון.";
+"memory.report.ready" = "דוח הזיכרון מוכן";
+"memory.report.summary %@ %@ %lld" = "בשימוש: %1$@ (שיא: %2$@), עם %3$lld הפעלות מסוף בזיכרון.";
+"memory.report.privacy" = "הדוח כולל רק גדלים, ספירות ושמות של סוגי אובייקטים: ללא פלט מסוף, כותרות, נתיבים או פקודות.";
+"memory.report.copy" = "העתקה ללוח";
+"memory.report.copied" = "הועתק";
+"memory.report.save" = "שמירה…";
+
 // MARK: - Harness Duplicate (added sync)
 "harness.duplicate.button" = "שכפל";
 "harness.duplicate.installing" = "מתקין עותק…";
@@ -993,6 +1004,7 @@
 "harnesses.quarantine.drop" = "הסר…";
 "harnesses.group.menu.settings" = "הגדרות…";
 "harnesses.group.registry %@" = "רשומה: %@";
+"harnesses.group.wheelhouse %@" = "Wheelhouse: %@";
 "harnesses.install.browsing" = "טוען harness-ים זמינים…";
 "harnesses.install.git.ref" = "Ref";
 "harnesses.install.git.ref.placeholder" = "ענף, תג או commit SHA (אופציונלי)";
@@ -1008,6 +1020,10 @@
 
 // MARK: - Marketplace (added sync)
 "marketplace.add.ref.placeholder" = "ענף, תג או commit SHA (אופציונלי)";
+"marketplace.add.folder.placeholder" = "תיקייה בתוך המאגר (אופציונלי, ריק = הרמה העליונה)";
+"marketplace.add.import.copilot" = "ייבוא מ-Copilot CLI";
+"marketplace.add.import.copilot.help" = "הוספת ה-marketplaces שהוגדרו ב-GitHub Copilot CLI (~/.copilot/settings.json)";
+"marketplace.add.imported.copilot %lld" = "יובאו %lld";
 "marketplace.add.section.ref" = "Ref";
 "marketplace.refresh.all.help" = "רענן את כל ה-marketplace-ים";
 "marketplace.restore.defaults" = "שחזר ברירות מחדל";
@@ -1182,6 +1198,8 @@
 "harnesses.manifest.edit.description" = "תיאור";
 "harnesses.manifest.edit.description.hint" = "מוצג ברשימת ה-harness ובכותרת הפרטים. השאר ריק להשמטה.";
 "harnesses.manifest.edit.save" = "שמור שינויים";
+"harnesses.layout.legacy %@" = "משתמש בפריסה הישנה .ynh-plugin/ ש-YNH 0.14+ דוחה. הריצו: ynd migrate %@";
+"harnesses.layout.both" = "קיימים גם .agents/harness/ וגם .ynh-plugin/, ו-YNH 0.14+ דוחה זאת. הסירו את התיקייה .ynh-plugin/.";
 
 // MARK: - Harnesses — unversioned drift (added sync)
 "harnesses.unversioned.drift.include.tooltip %@ %@" = "ה-commit העולמי השתנה: %@ → %@";
@@ -1231,6 +1249,14 @@
 "harnesses.focus.add.confirm" = "הוסף";
 "harnesses.focus.save" = "שמור";
 "harnesses.focus.cancel" = "ביטול";
+
+// MARK: - Focus copy and paste between harnesses
+"harnesses.focus.copy.button" = "העתק מיקוד";
+"harnesses.focus.paste.button %@" = "הדבק מיקוד “%@”";
+
+// MARK: - Profile card — inline details
+"harnesses.profile.details.show" = "הצג פרטים";
+"harnesses.profile.details.hide" = "הסתר פרטים";
 
 // MARK: - Profile editor — section header buttons
 "harnesses.profile.add.button" = "הוסף פרופיל";
@@ -1284,7 +1310,7 @@
 "remote.prs.badge.draft" = "טיוטה";
 "remote.prs.badge.review" = "סקירה";
 "remote.prs.checking.out %lld" = "שולף PR #%lld…";
-"remote.prs.checkout.as.worktree" = "שלוף כ-worktree";
+"remote.prs.checkout.as.worktree" = "הוצא את ה־PR הזה";
 "remote.prs.checkout.toast %@" = "נשלף כ-%@.";
 "remote.prs.clear.default.focus" = "נקה מיקוד ברירת מחדל";
 "remote.prs.copy.branch.name" = "העתק שם ענף";
@@ -1320,10 +1346,8 @@
 "remote.prs.prune.reason.ahead" = "commits שלא נדחפו";
 "remote.prs.prune.reason.dirty" = "שינויים שלא הוכנסו";
 "remote.prs.prune.remove" = "הסר";
-"remote.prs.quick.launch.focus" = "הפעלה מהירה של מיקוד";
 "remote.prs.run.cancel" = "ביטול";
 "remote.prs.run.customize" = "התאמה אישית";
-"remote.prs.run.focus.item %@" = "הפעל %@";
 "remote.prs.run.focus.label" = "מיקוד";
 "remote.prs.run.focus.none" = "(ללא — הנחייה אד-הוק)";
 "remote.prs.run.harness.label" = "Harness";
@@ -1334,11 +1358,8 @@
 "remote.prs.run.profile.label" = "פרופיל";
 "remote.prs.run.prompt.label" = "הנחיית מיקוד";
 "remote.prs.run.refresh.detail" = "טען מחדש את מיקודי ופרופילי Harness מהדיסק";
-"remote.prs.run.run" = "הפעל";
-"remote.prs.run.sheet.title" = "הפעל עם מיקוד";
 "remote.prs.run.vendor.default" = "ברירת מחדל של Harness";
 "remote.prs.run.vendor.label" = "ספק";
-"remote.prs.run.with.focus" = "הפעל עם מיקוד…";
 "remote.prs.set.default.focus" = "הגדר מיקוד ברירת מחדל…";
 "remote.prs.show.in.local" = "הצג מקומית";
 "remote.prs.show.in.remote" = "הצג ב-Remote";
@@ -1349,16 +1370,15 @@
 "settings.github.feed.cap.label" = "PRים לכל מאגר";
 
 // MARK: - Stacks
-"settings.gitspice.section" = "git-spice";
 "settings.gitspice.title" = "git-spice";
 "settings.gitspice.description" = "מפעיל ענפים מוערמים ו-PR מוערמים בסרגל הצד.";
-"settings.gitspice.version" = "גרסה:";
-"settings.gitspice.path" = "נתיב:";
+"settings.stacking.version" = "גרסה:";
+"settings.stacking.path" = "נתיב:";
 "settings.gitspice.info" = "תכונות הענפים המוערמים בסרגל הצד תלויות בהתקנה תקינה של git-spice. הן משתמשות מחדש באימות של gh CLI.";
 "settings.gitspice.not.installed.description" = "git-spice מאפשר ענפים מוערמים ו-PR מוערמים. בלעדיו, TermQ מציג רק worktree רגילים.";
 "settings.gitspice.install.hint" = "התקן באמצעות Homebrew:";
-"settings.gitspice.check.again" = "בדוק שוב";
-"settings.gitspice.status.unusable %@" = "זוהה אך אינו שמיש: %@";
+"settings.stacking.check.again" = "בדוק שוב";
+"settings.stacking.status.unusable %@" = "זוהה אך אינו שמיש: %@";
 "stacks.enable" = "הפעל ערימה…";
 "stacks.enable.help" = "עקוב אחר הענפים של המאגר הזה כמחסנית באמצעות git-spice";
 "stacks.enable.failed %@" = "לא ניתן היה להפעיל ערימה: %@";
@@ -1451,7 +1471,238 @@
 "stacks.new.stack.first.branch.filled.hint" = "ענף זה נוצר מוערם מעל ענף האינטגרציה, ולא ישירות מעל ענף הבסיס.";
 "stacks.new.stack.integration.note" = "יוצר ענף אינטגרציה ריק מהבסיס כשורש המחסנית — הוא לעולם לא נושא קוד משלו. ענפים מוערמים נבנים מעליו במקום מעל הבסיס, ובקשות המשיכה שלהם משתרשרות אליו. ברגע שהכול מוזג לענף האינטגרציה, הוא מוגש כבקשת משיכה אחת מאוחדת לבסיס — במקום שכל ענף מוערם ימוזג בנפרד לבסיס.";
 "stacks.new.stack.name.exists %@" = "%@ כבר קיים — בחר שם אחר.";
-"settings.gitspice.new.stack.mode" = "מחסנית חדשה מתחילה כ:";
-"settings.gitspice.new.stack.mode.help" = "איזה מצב גיליון מחסנית חדשה בוחר מראש — הגיליון תמיד מציע את שניהם.";
-"settings.gitspice.hide.stacked.worktrees" = "הסתר עצי עבודה מוערמים מהקטע עצי עבודה";
-"settings.gitspice.hide.stacked.worktrees.help" = "עצי עבודה שהענף שלהם שייך למחסנית עוקבת כבר מופיעים תחת מחסניות — הסתר אותם מהקטע עצי עבודה כדי למנוע רישום כפול.";
+"settings.stacking.new.stack.mode" = "מחסנית חדשה מתחילה כ:";
+"settings.stacking.new.stack.mode.help" = "איזה מצב גיליון מחסנית חדשה בוחר מראש — הגיליון תמיד מציע את שניהם.";
+"settings.stacking.hide.stacked.worktrees" = "הסתר עצי עבודה מוערמים מהקטע עצי עבודה";
+"settings.stacking.hide.stacked.worktrees.help" = "עצי עבודה שהענף שלהם שייך למחסנית עוקבת כבר מופיעים תחת מחסניות — הסתר אותם מהקטע עצי עבודה כדי למנוע רישום כפול.";
+
+/* Stacked pull requests — provider-neutral settings and actions */
+"settings.stacking.section" = "בקשות משיכה מוערמות";
+"settings.stacking.preferred" = "מנוע מועדף:";
+"settings.stacking.preferred.help" = "משמש רק למאגרים שאף מנוע עדיין לא לקח לאחריותו. מאגר שכלי מסוים כבר מנהל יישאר תמיד אצלו.";
+"settings.stacking.preferred.automatic" = "אוטומטי";
+"settings.ghstack.title" = "בקשות משיכה מוערמות של GitHub";
+"settings.ghstack.description" = "בקשות משיכה מוערמות מובנות של GitHub, דרך gh CLI.";
+"settings.ghstack.info" = "הערימות נרשמות בנפרד בכל worktree. משתמש באימות של gh CLI.";
+"settings.ghstack.not.installed.description" = "ההרחבה gh stack מאפשרת ענפים ובקשות משיכה מוערמים באמצעות הערימות של GitHub עצמה.";
+"settings.ghstack.install.hint" = "התקן את הרחבת gh CLI:";
+"settings.ghstack.needs.gh.cli" = "התקן ואמת קודם את gh CLI — ההרחבה הזו בנויה עליו.";
+"stacks.untrack.stack" = "הפסק מעקב אחר הערימה";
+"stacks.untrack.stack.title" = "להפסיק לעקוב אחר הערימה?";
+"stacks.untrack.stack.message %ld %@" = "‏TermQ יפסיק לעקוב אחר %ld הענפים האלה כערימה: %@\n\nאף ענף לא נמחק ושום עבודה לא הולכת לאיבוד.";
+"stacks.untrack.stack.confirm" = "הפסק מעקב";
+"stacks.untrack.stack.done" = "המעקב אחר הערימה הופסק. כל הענפים נשארו במקומם.";
+"stacks.sync.confirm.title" = "לסנכרן ולדחוף בכפייה?";
+"stacks.sync.confirm.message %ld %@" = "הסנכרון דוחף בכפייה %ld ענפים ומעדכן את הערימה ב‑GitHub: %@\n\nכל מי שעובד על הענפים האלה יצטרך לאפס אותם.";
+"stacks.sync.confirm.button" = "סנכרן ודחוף";
+
+/* Stacked pull requests — forge-level stack operations */
+"stacks.merge.stack" = "מיזוג הערימה…";
+"stacks.merge.stack.title" = "למזג את הערימה?";
+"stacks.merge.stack.message %ld" = "ממזג %ld בקשות משיכה לענף הבסיס.";
+"stacks.merge.stack.confirm %ld" = "מזג %ld בקשות משיכה";
+"stacks.merge.stack.method %@" = "שיטת מיזוג: %@ (ברירת המחדל של המאגר)";
+"stacks.merge.stack.irreversible" = "אי אפשר לבטל את זה מתוך TermQ.";
+"stacks.merge.stack.done %ld" = "%ld בקשות משיכה מוזגו.";
+"stacks.merge.stack.loading" = "בודק סקירות ומצב CI…";
+"stacks.merge.stack.not.submitted" = "הערימה הזו עדיין לא נשלחה ל‑GitHub.";
+"stacks.merge.blocked.draft" = "טיוטה";
+"stacks.merge.blocked.closed" = "סגורה";
+"stacks.merge.blocked.merged" = "כבר מוזגה";
+"stacks.merge.blocked.by %@" = "‏%@ חוסמת את כל מה שמעליה, ולכן אי אפשר למזג את כל הערימה מכאן. פתח אותה ב‑GitHub כדי למזג עד לנקודה הזו.";
+"stacks.merge.open.on.github" = "פתח את הערימה ב‑GitHub";
+"stacks.review.approved" = "אושרה";
+"stacks.review.changes.requested" = "התבקשו שינויים";
+"stacks.review.required" = "נדרשת סקירה";
+"stacks.checks.passing" = "הבדיקות עוברות";
+"stacks.checks.failing" = "הבדיקות נכשלות";
+"stacks.checks.pending" = "הבדיקות רצות";
+"stacks.link.stack" = "קישור בקשות משיכה לערימה…";
+"stacks.link.stack.title" = "קישור בקשות משיכה לערימה";
+"stacks.link.stack.will.create %ld" = "יוצר %ld בקשות משיכה חדשות ב‑GitHub.";
+"stacks.link.stack.existing" = "קיימת";
+"stacks.link.stack.new" = "ייצור בקשת משיכה";
+"stacks.link.stack.confirm %ld" = "קשר %ld ענפים";
+"stacks.link.stack.done" = "הענפים קושרו לערימה.";
+"stacks.checkout.stack %ld" = "משיכת הערימה כולה (%ld ענפים)";
+"stacks.checkout.stack.done %ld" = "נמשכו %ld ענפי ערימה.";
+
+// MARK: - Wheelhouses sidebar tab
+"wheelhouse.title" = "Wheelhouses";
+"wheelhouse.all" = "כל ה-Wheelhouses";
+"wheelhouse.refresh.help" = "קרא מחדש את רוסטרי ה-Wheelhouse";
+"wheelhouse.empty.title" = "לא נמצאו Wheelhouses";
+"wheelhouse.empty.message" = "Wheelhouse הוא מאגר עם skills/roster/assets/roster.json. הוסף אחד בלשונית מאגרים והוא יופיע כאן.";
+"wheelhouse.seat.count %ld" = "%ld מושבים";
+"wheelhouse.load.failed %@" = "לא ניתן לקרוא את הרוסטר של %@";
+"wheelhouse.reveal.in.finder" = "הצג Harness ב-Finder";
+"wheelhouse.copy.command" = "העתק פקודת הפעלה";
+"wheelhouse.add" = "הוסף Wheelhouse…";
+"wheelhouse.add.panel.message" = "בחר מאגר Wheelhouse: תיקייה עם skills/roster/assets/roster.json";
+"wheelhouse.add.path.placeholder" = "הדבק נתיב של תיקייה, למשל ~/Workspace/ynw";
+"wheelhouse.add.choose.folder" = "בחר תיקייה…";
+"wheelhouse.add.button" = "הוסף";
+"wheelhouse.add.no.folder %@" = "אין תיקייה ב-%@";
+"wheelhouse.add.failed.title" = "לא ניתן להוסיף את ה-Wheelhouse";
+"wheelhouse.not.a.wheelhouse %@" = "%@ אינו Wheelhouse: אין בו skills/roster/assets/roster.json.";
+"wheelhouse.group.desk" = "Desk";
+"wheelhouse.group.crew" = "Crew";
+"wheelhouse.group.standing" = "Standing";
+"wheelhouse.group.workers" = "Workers";
+"wheelhouse.group.other" = "אחר";
+"wheelhouse.group.desk.hint" = "אתה מדבר איתו, והוא מחלק עבודה";
+"wheelhouse.group.crew.hint" = "אתה מדבר עם אלה";
+"wheelhouse.group.standing.hint" = "רצים בכוחות עצמם";
+"wheelhouse.group.workers.hint" = "כל אחד בונה bead אחד";
+"wheelhouse.role.desk" = "Desk";
+"wheelhouse.role.designer" = "מעצב";
+"wheelhouse.role.reviewer" = "סוקר";
+"wheelhouse.role.dispatcher" = "מתאם";
+"wheelhouse.role.ci.watcher" = "מעקב PR ו-CI";
+"wheelhouse.role.releaser" = "Releaser";
+"wheelhouse.role.verifier" = "מאמת";
+"wheelhouse.role.programme.manager" = "מפת דרכים";
+"wheelhouse.role.tutor" = "מדריך";
+"wheelhouse.role.builder" = "Builder";
+"wheelhouse.role.builder.any" = "Builder · כלשהו";
+"wheelhouse.work.unavailable" = "גרף העבודה אינו זמין (bd לא נמצא או נכשל)";
+"wheelhouse.unborn.help" = "מעולם לא איויש: במושב הזה עדיין לא הייתה הסשן הראשון";
+"wheelhouse.waiting.on %@" = "ממתין ל-%@";
+"wheelhouse.show.terminal" = "הצג טרמינל";
+"wheelhouse.status.idle" = "לא פעיל";
+"wheelhouse.working.help" = "עובד: נרשם בנוכחות על bead ב-20 הדקות האחרונות, אף שאין לו טרמינל משלו שרץ";
+"wheelhouse.stop.session" = "עצירת הפעלה…";
+"wheelhouse.stop.session.started" = "עצירת הפעלה: %@…";
+"wheelhouse.stop.confirm.title" = "לעצור את ההפעלה של %@?";
+"wheelhouse.stop.confirm.message" = "ynh מבקש ממנה לסיים את השלב שלה, ואז מסיים אותה אם היא לא סיימה לאחר %d שניות. כל מה שלא נשמר יאבד. הפעילו את המושב שוב כדי להתחבר מחדש.";
+"wheelhouse.stop.confirm.button" = "עצירת הפעלה";
+"wheelhouse.stop.failed" = "לא ניתן היה לעצור את ההפעלה: %@";
+"wheelhouse.connected.help" = "מחובר, במצב סרק: ynh יכול להגיע אליו ושום דבר לא רץ";
+"wheelhouse.background.help" = "ברקע: ל-ynh יש הפעלה פתוחה עבורו, ללא מסוף כאן";
+"wheelhouse.background.started.by.help" = "ברקע, הופעל על ידי %@";
+"wheelhouse.pin" = "השאר על הבמה";
+"wheelhouse.keep.on.stage" = "השאר על הבמה";
+"wheelhouse.seat.harness.title %@ %@" = "ה-Harness של %1$@, מושב של %2$@";
+"wheelhouse.seat.harness.running %@" = "%1$@ פועל. שינויים כאן יחולו בסשן הבא שלו: בקש מ-%1$@ למסור את המשך העבודה, ואז הפעל אותו מחדש.";
+"wheelhouse.seat.harness.handing.off %@" = "%1$@ התבקש למסור את המשך העבודה. לאחר שכתב את הערותיו, הפעל אותו מחדש: הוא מתעורר עם הערותיו ועם ה-Harness שנערך.";
+"wheelhouse.step.handoff %@" = "① בקש מ-%@ Hand Off";
+"wheelhouse.step.restart %@" = "② הפעל מחדש את %@";
+"wheelhouse.seat.harness.idle %@" = "שינויים כאן יחולו בפעם הבאה ש-%@ יתחיל. הפעלה פותחת אותו על הבמה.";
+"wheelhouse.restart.seat %@" = "הפעל מחדש את %@";
+"wheelhouse.restart.seat.help" = "התחל את הסשן הבא של המושב עם ה-Harness שנערך; הוא מתעורר עם הערות המסירה שלו";
+"wheelhouse.unpin" = "בטל נעיצה";
+"wheelhouse.stage.title" = "במה";
+"wheelhouse.focus.enter" = "מיקוד";
+"wheelhouse.focus.exit" = "צא ממיקוד";
+"wheelhouse.focus.help" = "מיקוד Wheelhouse: הסתר הכול מלבד ה-Wheelhouse הזה (⌃⌘F)";
+"wheelhouse.bring.on.stage" = "הבא לבמה";
+"wheelhouse.take.off.stage" = "הורד מהבמה";
+"wheelhouse.zoom.terminal" = "הגדל טרמינל";
+"wheelhouse.exit.zoom" = "יציאה מזום";
+"wheelhouse.smart.close.help" = "סגור: מושב שעדיין פועל יוצא מהבמה וממשיך לפעול; מושב שהפסיק לפעול נסגר";
+"wheelhouse.show.quick.terminals" = "הצג טרמינלים מהירים";
+"wheelhouse.hide.quick.terminals" = "הסתר טרמינלים מהירים";
+"wheelhouse.install" = "התקנה";
+"wheelhouse.needs.first %@ %@" = "%1$@ (דורש קודם: %2$@)";
+"wheelhouse.action.required" = "נדרשת פעולה";
+"wheelhouse.action.required.help" = "לחץ על המושב כדי לראות איך לתקן.";
+"wheelhouse.fix.title %@" = "%@ דורש תשומת לב";
+"wheelhouse.fix.all.clear" = "שום דבר כבר לא מונע ממושב זה לפעול.";
+"wheelhouse.issue.not.installed" = "לא מותקן";
+"wheelhouse.issue.not.installed.detail %@" = "ל-ynh אין Harness בשם %@. התקן אותו מתיקיית המושב ב-Wheelhouse.";
+"wheelhouse.issue.not.committed %@" = "נציגים ללא commit: %@";
+"wheelhouse.issue.not.committed.detail" = "ynh קורא את הנציגים האלה מ-git, ולכן מושב זה לא יכול להתחיל עד שיבוצע להם commit.";
+"wheelhouse.issue.missing %@" = "נציגים חסרים: %@";
+"wheelhouse.issue.missing.detail" = "ה-Harness של המושב מציין תיקיות נציגים שאינן קיימות ב-Wheelhouse.";
+"wheelhouse.issue.launch.failed" = "ההפעלה האחרונה נכשלה";
+"wheelhouse.copy.commit.command" = "העתק פקודת commit";
+"wheelhouse.try.again" = "נסה שוב";
+"wheelhouse.open.anyway" = "פתח בכל זאת";
+"wheelhouse.needs.you" = "זקוק לך";
+"wheelhouse.nobody.waiting" = "אף אחד לא ממתין";
+"wheelhouse.more.waiting %ld" = "+%ld נוספים";
+"wheelhouse.rang.the.bell" = "צלצל בפעמון";
+"wheelhouse.just.now" = "עכשיו";
+"wheelhouse.seat.actions" = "פעולות מושב";
+"wheelhouse.stage.empty.title" = "הבמה ריקה";
+"wheelhouse.stage.empty.message" = "לחץ על ה-desk או על מושב ב-crew כדי להביא אותו לכאן. נעץ עד שלושה זה לצד זה; מושבים שזקוקים לך מופיעים למעלה.";
+"wheelhouse.action.birth" = "לידה (סשן ראשון)";
+"wheelhouse.action.handoff" = "Hand Off";
+"wheelhouse.action.close.terminal" = "סגור טרמינל";
+"wheelhouse.action.harness.details" = "פרטי Harness…";
+"wheelhouse.action.ask.focus" = "בקש להתמקד ב";
+"settings.wheelhouse.enable.tab" = "הצג את לשונית Wheelhouses בסרגל הצד";
+"settings.wheelhouse.enable.tab.help" = "מוסיף לשונית Wheelhouses שמפרטת את המושבים של כל Wheelhouse במאגרים שלך";
+"settings.wheelhouse.quick.terminal.placement" = "מיקום טרמינל מהיר";
+"settings.wheelhouse.quick.terminal.placement.help" = "על הבמה: כל טרמינל מהיר תופס מקום משלו על הבמה. מפוצל: הטרמינלים המהירים של מושב נפתחים בלוח מתחת למושב.";
+"settings.wheelhouse.placement.staged" = "על הבמה";
+"settings.wheelhouse.placement.split" = "מפוצל";
+"settings.wheelhouse.inbox.human.name" = "שם תיבת דואר נכנס לכל אדם";
+"settings.wheelhouse.inbox.human.name.help" = "השם שאליו Wheelhouse מקצה beads כשכל אדם יכול לטפל בהם. beads מוכנים עבור שם זה מופיעים בתיבת הדואר הנכנס שלך.";
+"settings.wheelhouse.inbox.own.name" = "שם תיבת הדואר הנכנס שלך";
+"settings.wheelhouse.inbox.own.name.help" = "השם שאליו Wheelhouse מקצה beads כשהם מיועדים לך במיוחד. השאר ריק אם אין לך כזה.";
+"wheelhouse.quick.terminal.title %ld" = "טרמינל %ld";
+"wheelhouse.quick.terminal.help %ld %@" = "טרמינל מהיר %ld עבור %@: לחץ כדי להביא אותו לבמה";
+"wheelhouse.inbox.title" = "דואר נכנס";
+"wheelhouse.inbox.help %@" = "beads שמחכים לך: מוכנים ומוקצים ל-%@";
+"wheelhouse.inbox.empty" = "שום דבר לא מחכה לך";
+"wheelhouse.inbox.unavailable" = "לא ניתן היה לקרוא את תיבת הדואר הנכנס באמצעות bd";
+"wheelhouse.inbox.for %@" = "עבור %@";
+"wheelhouse.inbox.from %@" = "מאת %@";
+"wheelhouse.inbox.unblocks %ld" = "משחרר %ld";
+"wheelhouse.inbox.open.link" = "פתח קישור";
+"wheelhouse.inbox.copy.id" = "העתק מזהה bead";
+"wheelhouse.inbox.send.to" = "שלח אל";
+"wheelhouse.inbox.send.prompt %@ %@" = "בוא נסתכל על bead %@ מתיבת הדואר הנכנס שלי: %@";
+"wheelhouse.inbox.show.details" = "הצג פרטים";
+"wheelhouse.inbox.hide.details" = "הסתר פרטים";
+"wheelhouse.inbox.comment" = "הוסף הערה…";
+"wheelhouse.inbox.close" = "סגור…";
+"wheelhouse.inbox.comment.button" = "הוסף הערה";
+"wheelhouse.inbox.close.button" = "סגור bead";
+"wheelhouse.inbox.comment.placeholder" = "ההערה שלך, למשל התשובה להחלטה";
+"wheelhouse.inbox.close.placeholder" = "סיבת הסגירה (אופציונלי)";
+"wheelhouse.inbox.respond.failed" = "bd לא הצליח לעדכן את ה-bead";
+"wheelhouse.inbox.refresh.help" = "קרא שוב את הדואר הנכנס";
+"wheelhouse.inbox.filter.all" = "הכול";
+"wheelhouse.inbox.filter.help %@" = "הצג רק bead מסוג %@";
+"wheelhouse.inbox.sent.to %@" = "נשלח אל %@";
+
+// MARK: - Actions (reviews waiting on the human)
+"actions.mode" = "×ª×©×××ª ××";
+"actions.termq.only" = "רק המאגרים של TermQ";
+"actions.empty" = "אין PR-ים שממתינים לסקירה שלך.";
+"actions.load.failed %@" = "לא ניתן לטעון את בקשות הסקירה שלך: %@";
+"actions.draft" = "טיוטה";
+"actions.copy.link" = "העתק קישור";
+"actions.truncated %ld" = "מוצגים %ld הראשונים; ייתכן שחלקם חסרים.";
+"actions.wait.today" = "היום";
+"actions.wait.this.week" = "השבוע";
+"actions.wait.this.month" = "החודש";
+"actions.wait.older" = "ישנים יותר";
+
+// MARK: - Review checkouts — prune reasons
+"remote.prs.prune.reason.pr.open" = "ה־PR עדיין פתוח";
+"remote.prs.prune.reason.pr.closed" = "ה־PR נסגר";
+"remote.prs.prune.reason.in.use" = "פתוח במסוף";
+"remote.prs.prune.reason.orphan" = "תיקייה שנשארה";
+"remote.prs.prune.failed %@" = "לא ניתן להסיר: %@";
+
+// MARK: - Review checkouts — menu
+"remote.prs.remove.review.checkout" = "הסר את עותק הסקירה";
+"remote.prs.remove.review.checkout.title" = "להסיר את עותק הסקירה הזה?";
+"remote.prs.remove.review.checkout.dirty" = "יש בו שינויים או commits שאינם ב־pull request. הסרתו תמחק אותם.";
+
+// MARK: - Review checkouts — checkout notes
+"remote.prs.carry.failed %@ %@" = "ההוצאה הצליחה, אבל לא ניתן היה להחיל את השינויים מעותק הסקירה, ולכן הם עדיין ב־%@. %@";
+"remote.prs.review.kept.changed %@" = "ההוצאה הצליחה. %@ השתנה במהלך ההעתקה, ולכן נשמר.";
+"remote.prs.review.kept.commits %@" = "ההוצאה הצליחה. ב־%@ יש commits שאינם ב־pull request, ולכן נשמר.";
+"remote.prs.review.kept.in.use %@" = "%@ פתוח במסוף, ולכן נשמר.";
+
+// MARK: - Attention — menus
+"actions.loading.pr" = "טוען pull request…";
+"actions.checkout.adding.repository" = "הוצא את ה־PR הזה…";
+"actions.clone.here" = "שכפל לכאן";
+"actions.choose.clone.folder %@" = "בחר את התיקייה שאליה ישוכפל %@. הוא יתווסף ל־TermQ.";
+"actions.pr.not.found %lld" = "ה־pull request ‏#%lld אינו פתוח במאגר הזה.";
+"actions.folder.not.repository %@ %@" = "%@ אינו שכפול של %@, ולכן לא נוסף. בחר תיקייה אחרת.";

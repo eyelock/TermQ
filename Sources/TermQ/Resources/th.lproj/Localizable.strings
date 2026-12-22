@@ -81,7 +81,7 @@
 "toolbar.back.help" = "กลับไปที่บอร์ด (Escape)";
 "toolbar.move.to" = "ย้ายไปคอลัมน์";
 "toolbar.new.quick" = "เทอร์มินัลด่วน";
-"toolbar.new.quick.help" = "เทอร์มินัลด่วนใหม่ (⌘T)";
+"toolbar.new.quick.help" = "เทอร์มินัลด่วน (⌘T)";
 "toolbar.edit" = "แก้ไข";
 "toolbar.edit.help" = "แก้ไขรายละเอียดเทอร์มินัล (⌘E)";
 "toolbar.pin" = "ปักหมุด";
@@ -92,16 +92,12 @@
 "toolbar.delete.help" = "ลบเทอร์มินัล";
 "toolbar.add" = "เพิ่ม";
 "toolbar.add.help" = "เพิ่มเทอร์มินัลหรือคอลัมน์ใหม่";
-"toolbar.open.terminal.app" = "เปิดใน Terminal";
 "toolbar.open.terminal.app.help" = "เปิดใน Terminal.app";
-"toolbar.new.terminal" = "เทอร์มินัลใหม่";
 "toolbar.new.column" = "คอลัมน์ใหม่";
 "toolbar.bin.count %lld" = "ถังขยะ (%lld)";
 
 // MARK: - Menu Commands
 "menu.help" = "TermQ Help";
-"menu.new.terminal.quick" = "เทอร์มินัลด่วนใหม่";
-"menu.new.terminal" = "เทอร์มินัลใหม่...";
 "menu.new.terminal.dialog" = "เทอร์มินัลใหม่";
 "menu.new.column" = "คอลัมน์ใหม่";
 "menu.back" = "กลับไปที่บอร์ด";
@@ -154,7 +150,6 @@
 
 
 // MARK: - Command Palette
-"command.palette.new.terminal" = "New Terminal";
 "command.palette.new.column" = "New Column";
 "command.palette.toggle.zoom" = "Toggle Zoom Mode";
 "command.palette.find" = "Find in Terminal";
@@ -223,6 +218,9 @@
 "editor.allow.osc.clipboard.help" = "อนุญาตให้เทอร์มินัลนี้เข้าถึงคลิปบอร์ดระบบผ่านลำดับ escape OSC 52";
 "editor.confirm.external.modifications" = "Require Confirmation for CLI/MCP LLM Prompt Modifications";
 "editor.confirm.external.modifications.help" = "When disabled, CLI/MCP commands can modify this terminal's LLM prompts without confirmation";
+"editor.auto.resume.session" = "ดำเนินเซสชัน LLM ก่อนหน้าต่อ";
+"editor.auto.resume.session.help" = "เมื่อเปิดเทอร์มินัลนี้ใหม่ จะดำเนินเซสชัน LLM ก่อนหน้าต่อแทนการเริ่มเซสชันใหม่";
+"editor.auto.resume.session.unavailable" = "ใช้ได้เฉพาะเทอร์มินัลชุดเครื่องมือที่ LLM CLI รองรับการดำเนินเซสชันต่อ";
 "editor.disabled.globally" = "ปิดใช้งานทั่วโลก";
 
 // Editor - Security section
@@ -283,7 +281,6 @@
 // MARK: - Settings
 "settings.title" = "การตั้งค่า";
 "settings.tab.general" = "ทั่วไป";
-"settings.tab.tools" = "เครื่องมือ";
 
 // Settings - Terminal section
 "settings.section.terminal" = "เทอร์มินัล";
@@ -336,7 +333,6 @@
 "settings.cli.uninstall" = "ถอนการติดตั้ง";
 "settings.cli.installed" = "ติดตั้งแล้ว";
 "settings.cli.not.installed" = "ยังไม่ได้ติดตั้ง";
-"settings.cli.usage" = "การใช้งาน:";
 "settings.cli.location" = "ตำแหน่ง";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
@@ -625,7 +621,7 @@
 "sidebar.worktree.main.badge" = "main";
 "sidebar.worktrees.refresh" = "รีเฟรช worktrees";
 "sidebar.worktree.new" = "Worktree ใหม่";
-"sidebar.worktree.new.terminal" = "Terminal ใหม่";
+"sidebar.worktree.new.terminal" = "เทอร์มินัลด่วน";
 "sidebar.worktree.terminals.badge.help" = "คลิกเพื่อเข้าถึงลิงก์ด่วนสำหรับเปิด Terminal";
 "sidebar.worktree.open.in.terminal" = "เปิดใน Terminal";
 "sidebar.worktree.reveal.in.finder" = "แสดงใน Finder";
@@ -637,7 +633,6 @@
 "sidebar.worktree.set.harness" = "ตั้งค่า harness…";
 "sidebar.worktree.clear.harness" = "ล้าง harness";
 "sidebar.worktree.linked.harness %@" = "Harness: %@";
-"sidebar.worktree.launch.harness %@" = "เปิด %@";
 "sidebar.remove.worktree" = "ลบ Worktree";
 "sidebar.remove.worktree.title" = "ลบ Worktree?";
 "sidebar.remove.worktree.confirm" = "ลบ";
@@ -735,18 +730,19 @@
 
 // Harnesses — launch
 "harnesses.launch.title" = "เปิด Harness";
-"harnesses.launch.vendor" = "ผู้จัดจำหน่าย";
+"launch.quick %@" = "เปิดด่วน %@";
+"launch.sheet %@" = "เปิด %@…";
+"launch.sheet.any" = "เปิด Harness…";
+"launch.sheet.short" = "เปิด…";
+"launch.with.focus" = "เปิดพร้อมโฟกัส";
 "harnesses.launch.vendor.unavailable" = "(ไม่ได้ติดตั้ง)";
 "harnesses.launch.vendor.default" = "ค่าเริ่มต้น (%@)";
-"harnesses.launch.focus" = "โฟกัส";
-"harnesses.launch.focus.none" = "ไม่มี";
 "harnesses.launch.working.directory" = "ไดเรกทอรีทำงาน";
 "harnesses.launch.browse" = "เลือก…";
-"harnesses.launch.prompt" = "Prompt";
-"harnesses.launch.prompt.placeholder" = "prompt ที่เป็นตัวเลือกสำหรับ agent…";
+"harnesses.launch.resume" = "เริ่มเซสชันก่อนหน้าต่อ";
+"harnesses.launch.resume.help" = "ดำเนินการต่อจากเซสชันก่อนหน้าแทนการเริ่มใหม่ Claude จะดำเนินการต่อเฉพาะเซสชันที่การ์ดนี้เริ่มไว้ ดังนั้นการ์ดใหม่จะเริ่มใหม่ ส่วนผู้ให้บริการรายอื่นจะดำเนินการต่อจากเซสชันล่าสุดในไดเรกทอรีทำงาน";
 "harnesses.launch.button" = "เปิด";
 "harnesses.launch.help" = "เปิด harness นี้ใน Terminal ใหม่";
-"harnesses.launch.cancel" = "ยกเลิก";
 "harnesses.launch.backend" = "Backend";
 
 "harnesses.linked.worktrees" = "Worktree ที่เชื่อมโยง";
@@ -777,7 +773,7 @@
 
 "common.clear" = "ล้าง";
 
-"sidebar.worktree.create.terminal" = "สร้าง Terminal…";
+"sidebar.worktree.create.terminal" = "เทอร์มินัลใหม่…";
 
 "sidebar.worktree.copy.pathname" = "คัดลอกเป็นชื่อเส้นทาง";
 
@@ -848,7 +844,6 @@
 "harnesses.delete.local.message" = "การดำเนินการนี้จะถอนการติดตั้ง Harness จาก YNH และลบไฟล์ถาวร ไม่สามารถยกเลิกได้";
 "harnesses.delete.local.confirm" = "ลบ Harness";
 "harnesses.more.actions.help" = "การดำเนินการอื่น ๆ";
-"harnesses.copy.run.command" = "คัดลอกคำสั่งเรียกใช้";
 "harnesses.ynh.documentation" = "เอกสาร YNH";
 
 "harnesses.add.registry.title" = "เพิ่ม YNH Registry";
@@ -860,6 +855,8 @@
 
 // MARK: - Settings — Marketplaces tab
 "settings.tab.marketplaces" = "มาร์เก็ตเพลส";
+"settings.tab.git.and.stacks" = "Git และการทำสแต็ก";
+"settings.tab.integrations" = "การเชื่อมต่อ";
 "settings.marketplaces.section.list" = "มาร์เก็ตเพลสที่กำหนดค่าไว้";
 "settings.marketplaces.empty" = "ยังไม่มีมาร์เก็ตเพลสที่เพิ่มไว้";
 "settings.marketplaces.add" = "เพิ่มมาร์เก็ตเพลส…";
@@ -911,6 +908,7 @@
 "marketplace.plugin.no.artifacts" = "ไม่มีอาร์ติแฟกต์ที่ระบุสำหรับปลั๊กอินนี้";
 "marketplace.plugin.no.artifacts.hint" = "เนื้อหาทั้งหมดของปลั๊กอินจะถูกรวมไว้";
 "marketplace.plugin.artifacts.unavailable %@" = "อาร์ติแฟกต์ไม่พร้อมใช้งาน: %@";
+"marketplace.plugin.unsupported %@" = "ไม่รองรับประเภทเนื้อหา: %@ ไม่สามารถเพิ่มลงใน Harness ได้";
 "marketplace.picker.step.artifacts" = "อาร์ติแฟกต์";
 "marketplace.picker.step.harness" = "Harness";
 "marketplace.picker.step.apply" = "ใช้งาน";
@@ -975,6 +973,19 @@
 "diagnostics.export.title" = "รายงานการวินิจฉัย TermQ";
 "diagnostics.export.footer" = "ยื่นผ่านระบบวินิจฉัยในตัวของ TermQ";
 
+// MARK: - Memory Report
+"menu.memory.report" = "รายงานหน่วยความจำ…";
+"memory.report.window.title" = "รายงานหน่วยความจำ";
+"memory.report.collecting" = "กำลังรวบรวมข้อมูลหน่วยความจำ…";
+"memory.report.analysing" = "กำลังวิเคราะห์หน่วยความจำ…";
+"memory.report.pause.notice" = "TermQ อาจหยุดชั่วคราวสองสามวินาทีขณะวิเคราะห์หน่วยความจำ";
+"memory.report.ready" = "รายงานหน่วยความจำพร้อมแล้ว";
+"memory.report.summary %@ %@ %lld" = "ใช้ %1$@ (สูงสุด %2$@) โดยมีเซสชันเทอร์มินัล %3$lld เซสชันในหน่วยความจำ";
+"memory.report.privacy" = "รายงานมีเฉพาะขนาด จำนวน และชื่อประเภทอ็อบเจ็กต์เท่านั้น: ไม่มีเอาต์พุตของเทอร์มินัล ชื่อ พาธ หรือคำสั่ง";
+"memory.report.copy" = "คัดลอกไปยังคลิปบอร์ด";
+"memory.report.copied" = "คัดลอกแล้ว";
+"memory.report.save" = "บันทึก…";
+
 // MARK: - Harness Duplicate (added sync)
 "harness.duplicate.button" = "ทำซ้ำ";
 "harness.duplicate.installing" = "กำลังติดตั้งสำเนา…";
@@ -994,6 +1005,7 @@
 "harnesses.quarantine.drop" = "ลบ…";
 "harnesses.group.menu.settings" = "การตั้งค่า…";
 "harnesses.group.registry %@" = "Registry: %@";
+"harnesses.group.wheelhouse %@" = "Wheelhouse: %@";
 "harnesses.install.browsing" = "กำลังโหลด Harness ที่มีอยู่…";
 "harnesses.install.git.ref" = "อ้างอิง";
 "harnesses.install.git.ref.placeholder" = "สาขา แท็ก หรือ commit SHA (ไม่บังคับ)";
@@ -1009,6 +1021,10 @@
 
 // MARK: - Marketplace (added sync)
 "marketplace.add.ref.placeholder" = "สาขา แท็ก หรือ commit SHA (ไม่บังคับ)";
+"marketplace.add.folder.placeholder" = "โฟลเดอร์ภายในรีโพซิทอรี (ไม่บังคับ, เว้นว่าง = ระดับบนสุด)";
+"marketplace.add.import.copilot" = "นำเข้าจาก Copilot CLI";
+"marketplace.add.import.copilot.help" = "เพิ่ม marketplace ที่กำหนดค่าไว้ใน GitHub Copilot CLI (~/.copilot/settings.json)";
+"marketplace.add.imported.copilot %lld" = "นำเข้าแล้ว %lld";
 "marketplace.add.section.ref" = "อ้างอิง";
 "marketplace.refresh.all.help" = "รีเฟรช Marketplace ทั้งหมด";
 "marketplace.restore.defaults" = "คืนค่าเริ่มต้น";
@@ -1183,6 +1199,8 @@
 "harnesses.manifest.edit.description" = "คำอธิบาย";
 "harnesses.manifest.edit.description.hint" = "แสดงในรายการ harness และส่วนหัวรายละเอียด เว้นว่างเพื่อละเว้น";
 "harnesses.manifest.edit.save" = "บันทึกการเปลี่ยนแปลง";
+"harnesses.layout.legacy %@" = "ใช้โครงสร้าง .ynh-plugin/ แบบเก่า ซึ่ง YNH 0.14+ ปฏิเสธ รันคำสั่ง: ynd migrate %@";
+"harnesses.layout.both" = "มีทั้ง .agents/harness/ และ .ynh-plugin/ ซึ่ง YNH 0.14+ ปฏิเสธ ให้ลบไดเรกทอรี .ynh-plugin/";
 
 // MARK: - Harnesses — unversioned drift (added sync)
 "harnesses.unversioned.drift.include.tooltip %@ %@" = "Upstream commit เปลี่ยนแปลง: %@ → %@";
@@ -1232,6 +1250,14 @@
 "harnesses.focus.add.confirm" = "เพิ่ม";
 "harnesses.focus.save" = "บันทึก";
 "harnesses.focus.cancel" = "ยกเลิก";
+
+// MARK: - Focus copy and paste between harnesses
+"harnesses.focus.copy.button" = "คัดลอกโฟกัส";
+"harnesses.focus.paste.button %@" = "วางโฟกัส “%@”";
+
+// MARK: - Profile card — inline details
+"harnesses.profile.details.show" = "แสดงรายละเอียด";
+"harnesses.profile.details.hide" = "ซ่อนรายละเอียด";
 
 // MARK: - Profile editor — section header buttons
 "harnesses.profile.add.button" = "เพิ่มโปรไฟล์";
@@ -1285,7 +1311,7 @@
 "remote.prs.badge.draft" = "ร่าง";
 "remote.prs.badge.review" = "ตรวจสอบ";
 "remote.prs.checking.out %lld" = "กำลังดึง PR #%lld…";
-"remote.prs.checkout.as.worktree" = "ดึงออกเป็น worktree";
+"remote.prs.checkout.as.worktree" = "เช็กเอาต์ PR นี้";
 "remote.prs.checkout.toast %@" = "ดึงออกเป็น %@ แล้ว";
 "remote.prs.clear.default.focus" = "ล้างโฟกัสเริ่มต้น";
 "remote.prs.copy.branch.name" = "คัดลอกชื่อสาขา";
@@ -1321,10 +1347,8 @@
 "remote.prs.prune.reason.ahead" = "commit ที่ยังไม่ได้พุช";
 "remote.prs.prune.reason.dirty" = "การเปลี่ยนแปลงที่ยังไม่ได้ commit";
 "remote.prs.prune.remove" = "ลบ";
-"remote.prs.quick.launch.focus" = "เปิดโฟกัสด่วน";
 "remote.prs.run.cancel" = "ยกเลิก";
 "remote.prs.run.customize" = "ปรับแต่ง";
-"remote.prs.run.focus.item %@" = "รัน %@";
 "remote.prs.run.focus.label" = "โฟกัส";
 "remote.prs.run.focus.none" = "(ไม่มี — พร้อมต์เฉพาะกิจ)";
 "remote.prs.run.harness.label" = "Harness";
@@ -1335,11 +1359,8 @@
 "remote.prs.run.profile.label" = "โปรไฟล์";
 "remote.prs.run.prompt.label" = "พร้อมต์โฟกัส";
 "remote.prs.run.refresh.detail" = "โหลดโฟกัสและโปรไฟล์ Harness จากดิสก์ใหม่";
-"remote.prs.run.run" = "รัน";
-"remote.prs.run.sheet.title" = "รันพร้อมโฟกัส";
 "remote.prs.run.vendor.default" = "ค่าเริ่มต้น Harness";
 "remote.prs.run.vendor.label" = "ผู้จำหน่าย";
-"remote.prs.run.with.focus" = "รันพร้อมโฟกัส…";
 "remote.prs.set.default.focus" = "ตั้งค่าโฟกัสเริ่มต้น…";
 "remote.prs.show.in.local" = "แสดงในเครื่อง";
 "remote.prs.show.in.remote" = "แสดงบน Remote";
@@ -1350,16 +1371,15 @@
 "settings.github.feed.cap.label" = "PR ต่อ repository";
 
 // MARK: - Stacks
-"settings.gitspice.section" = "git-spice";
 "settings.gitspice.title" = "git-spice";
 "settings.gitspice.description" = "รองรับสาขาแบบสแต็กและ PR แบบสแต็กในแถบด้านข้าง";
-"settings.gitspice.version" = "เวอร์ชัน:";
-"settings.gitspice.path" = "เส้นทาง:";
+"settings.stacking.version" = "เวอร์ชัน:";
+"settings.stacking.path" = "เส้นทาง:";
 "settings.gitspice.info" = "ฟีเจอร์สาขาแบบสแต็กในแถบด้านข้างขึ้นอยู่กับการติดตั้ง git-spice ที่ใช้งานได้ โดยจะใช้การยืนยันตัวตนของ gh CLI ร่วมกัน";
 "settings.gitspice.not.installed.description" = "git-spice เปิดใช้งานสาขาแบบสแต็กและ PR แบบสแต็ก หากไม่มี TermQ จะแสดงเฉพาะ Worktree ธรรมดาเท่านั้น";
 "settings.gitspice.install.hint" = "ติดตั้งโดยใช้ Homebrew:";
-"settings.gitspice.check.again" = "ตรวจสอบอีกครั้ง";
-"settings.gitspice.status.unusable %@" = "ตรวจพบแต่ใช้งานไม่ได้: %@";
+"settings.stacking.check.again" = "ตรวจสอบอีกครั้ง";
+"settings.stacking.status.unusable %@" = "ตรวจพบแต่ใช้งานไม่ได้: %@";
 "stacks.enable" = "เปิดใช้งานการทำสแต็ก…";
 "stacks.enable.help" = "ติดตามสาขาของที่เก็บนี้เป็นสแต็กด้วย git-spice";
 "stacks.enable.failed %@" = "ไม่สามารถเปิดใช้งานการทำสแต็กได้: %@";
@@ -1452,7 +1472,238 @@
 "stacks.new.stack.first.branch.filled.hint" = "สาขานี้จะถูกสร้างซ้อนอยู่เหนือสาขาการรวม ไม่ใช่อยู่เหนือสาขาฐานโดยตรง";
 "stacks.new.stack.integration.note" = "สร้างสาขาการรวมที่ว่างเปล่าจากฐานเป็นรากของสแต็ก — สาขานี้จะไม่มีโค้ดของตัวเองเลย สาขาสแต็กจะถูกสร้างต่อยอดบนสาขานี้แทนที่จะเป็นฐาน และ pull request ของสาขาเหล่านั้นจะเชื่อมโยงเข้ามาที่นี่ เมื่อทุกอย่างถูกผนวกเข้ากับสาขาการรวมแล้ว มันจะถูกส่งเป็น pull request เดียวที่รวมการเปลี่ยนแปลงทั้งหมดไปยังฐาน — แทนที่จะผนวกแต่ละสาขาสแต็กเข้ากับฐานทีละสาขา";
 "stacks.new.stack.name.exists %@" = "%@ มีอยู่แล้ว — เลือกชื่ออื่น";
-"settings.gitspice.new.stack.mode" = "สแต็กใหม่เริ่มต้นเป็น:";
-"settings.gitspice.new.stack.mode.help" = "โหมดใดที่ชีต สแต็กใหม่ เลือกไว้ล่วงหน้า — ชีตจะเสนอทั้งสองโหมดเสมอ";
-"settings.gitspice.hide.stacked.worktrees" = "ซ่อน worktree ที่ทำสแต็กจากส่วน Worktrees";
-"settings.gitspice.hide.stacked.worktrees.help" = "worktree ที่สาขาเป็นส่วนหนึ่งของสแต็กที่ติดตามอยู่จะแสดงอยู่ใน สแต็ก อยู่แล้ว — ซ่อนออกจากส่วน Worktrees เพื่อหลีกเลี่ยงการแสดงซ้ำ";
+"settings.stacking.new.stack.mode" = "สแต็กใหม่เริ่มต้นเป็น:";
+"settings.stacking.new.stack.mode.help" = "โหมดใดที่ชีต สแต็กใหม่ เลือกไว้ล่วงหน้า — ชีตจะเสนอทั้งสองโหมดเสมอ";
+"settings.stacking.hide.stacked.worktrees" = "ซ่อน worktree ที่ทำสแต็กจากส่วน Worktrees";
+"settings.stacking.hide.stacked.worktrees.help" = "worktree ที่สาขาเป็นส่วนหนึ่งของสแต็กที่ติดตามอยู่จะแสดงอยู่ใน สแต็ก อยู่แล้ว — ซ่อนออกจากส่วน Worktrees เพื่อหลีกเลี่ยงการแสดงซ้ำ";
+
+/* Stacked pull requests — provider-neutral settings and actions */
+"settings.stacking.section" = "พูลรีเควสต์แบบซ้อน";
+"settings.stacking.preferred" = "แบ็กเอนด์ที่ต้องการ:";
+"settings.stacking.preferred.help" = "ใช้เฉพาะกับที่เก็บที่ยังไม่มีแบ็กเอนด์ใดดูแล ที่เก็บซึ่งเครื่องมือหนึ่งติดตามอยู่แล้วจะอยู่กับเครื่องมือนั้นเสมอ";
+"settings.stacking.preferred.automatic" = "อัตโนมัติ";
+"settings.ghstack.title" = "PR แบบซ้อนของ GitHub";
+"settings.ghstack.description" = "พูลรีเควสต์แบบซ้อนดั้งเดิมของ GitHub ผ่าน gh CLI";
+"settings.ghstack.info" = "สแต็กถูกติดตามแยกกันในแต่ละ worktree ใช้การยืนยันตัวตนของ gh CLI";
+"settings.ghstack.not.installed.description" = "ส่วนขยาย gh stack เปิดใช้งานเบรนช์และ PR แบบซ้อนโดยใช้สแต็กของ GitHub เอง";
+"settings.ghstack.install.hint" = "ติดตั้งส่วนขยายของ gh CLI:";
+"settings.ghstack.needs.gh.cli" = "ติดตั้งและยืนยันตัวตน gh CLI ก่อน — ส่วนขยายนี้ทำงานบนพื้นฐานของมัน";
+"stacks.untrack.stack" = "เลิกติดตามสแต็ก";
+"stacks.untrack.stack.title" = "เลิกติดตามสแต็กหรือไม่?";
+"stacks.untrack.stack.message %ld %@" = "TermQ จะเลิกติดตามเบรนช์ %ld รายการนี้ในฐานะสแต็ก: %@\n\nไม่มีเบรนช์ใดถูกลบ และไม่มีงานใดสูญหาย";
+"stacks.untrack.stack.confirm" = "เลิกติดตาม";
+"stacks.untrack.stack.done" = "เลิกติดตามสแต็กแล้ว เบรนช์ทั้งหมดยังคงอยู่ที่เดิม";
+"stacks.sync.confirm.title" = "ซิงค์และบังคับพุชหรือไม่?";
+"stacks.sync.confirm.message %ld %@" = "การซิงค์จะบังคับพุชเบรนช์ %ld รายการและอัปเดตสแต็กบน GitHub: %@\n\nคนอื่นที่ทำงานบนเบรนช์เหล่านี้จะต้องรีเซ็ต";
+"stacks.sync.confirm.button" = "ซิงค์และพุช";
+
+/* Stacked pull requests — forge-level stack operations */
+"stacks.merge.stack" = "ผสานสแต็ก…";
+"stacks.merge.stack.title" = "ผสานสแต็กหรือไม่?";
+"stacks.merge.stack.message %ld" = "ผสานพูลรีเควสต์ %ld รายการเข้ากับเบรนช์ฐาน";
+"stacks.merge.stack.confirm %ld" = "ผสาน %ld PR";
+"stacks.merge.stack.method %@" = "วิธีผสาน: %@ (ค่าเริ่มต้นของที่เก็บนี้)";
+"stacks.merge.stack.irreversible" = "การกระทำนี้ย้อนกลับจาก TermQ ไม่ได้";
+"stacks.merge.stack.done %ld" = "ผสานพูลรีเควสต์แล้ว %ld รายการ";
+"stacks.merge.stack.loading" = "กำลังตรวจสอบการรีวิวและสถานะ CI…";
+"stacks.merge.stack.not.submitted" = "สแต็กนี้ยังไม่ได้ส่งไปยัง GitHub";
+"stacks.merge.blocked.draft" = "ฉบับร่าง";
+"stacks.merge.blocked.closed" = "ปิดแล้ว";
+"stacks.merge.blocked.merged" = "ผสานแล้ว";
+"stacks.merge.blocked.by %@" = "%@ ขวางทุกอย่างที่อยู่เหนือมัน จึงผสานทั้งสแต็กจากที่นี่ไม่ได้ เปิดบน GitHub เพื่อผสานถึงจุดนั้น";
+"stacks.merge.open.on.github" = "เปิดสแต็กบน GitHub";
+"stacks.review.approved" = "อนุมัติแล้ว";
+"stacks.review.changes.requested" = "ขอให้แก้ไข";
+"stacks.review.required" = "ต้องมีการรีวิว";
+"stacks.checks.passing" = "การตรวจสอบผ่าน";
+"stacks.checks.failing" = "การตรวจสอบล้มเหลว";
+"stacks.checks.pending" = "การตรวจสอบกำลังทำงาน";
+"stacks.link.stack" = "เชื่อม PR เป็นสแต็ก…";
+"stacks.link.stack.title" = "เชื่อม PR เป็นสแต็ก";
+"stacks.link.stack.will.create %ld" = "สร้างพูลรีเควสต์ใหม่ %ld รายการบน GitHub";
+"stacks.link.stack.existing" = "มีอยู่แล้ว";
+"stacks.link.stack.new" = "จะสร้าง PR";
+"stacks.link.stack.confirm %ld" = "เชื่อม %ld เบรนช์";
+"stacks.link.stack.done" = "เชื่อมเบรนช์เป็นสแต็กแล้ว";
+"stacks.checkout.stack %ld" = "เช็คเอาต์ทั้งสแต็ก (%ld เบรนช์)";
+"stacks.checkout.stack.done %ld" = "เช็คเอาต์เบรนช์ในสแต็กแล้ว %ld รายการ";
+
+// MARK: - Wheelhouses sidebar tab
+"wheelhouse.title" = "Wheelhouses";
+"wheelhouse.all" = "Wheelhouses ทั้งหมด";
+"wheelhouse.refresh.help" = "อ่านรายชื่อ roster ของ Wheelhouse ใหม่";
+"wheelhouse.empty.title" = "ไม่พบ Wheelhouses";
+"wheelhouse.empty.message" = "Wheelhouse คือที่เก็บที่มี skills/roster/assets/roster.json เพิ่มได้ในแท็บที่เก็บ แล้วจะแสดงที่นี่";
+"wheelhouse.seat.count %ld" = "%ld ที่นั่ง";
+"wheelhouse.load.failed %@" = "อ่าน roster ของ %@ ไม่ได้";
+"wheelhouse.reveal.in.finder" = "แสดง Harness ใน Finder";
+"wheelhouse.copy.command" = "คัดลอกคำสั่งเปิดใช้งาน";
+"wheelhouse.add" = "เพิ่ม Wheelhouse…";
+"wheelhouse.add.panel.message" = "เลือกที่เก็บ Wheelhouse: โฟลเดอร์ที่มี skills/roster/assets/roster.json";
+"wheelhouse.add.path.placeholder" = "วางพาธโฟลเดอร์ เช่น ~/Workspace/ynw";
+"wheelhouse.add.choose.folder" = "เลือกโฟลเดอร์…";
+"wheelhouse.add.button" = "เพิ่ม";
+"wheelhouse.add.no.folder %@" = "ไม่มีโฟลเดอร์ที่ %@";
+"wheelhouse.add.failed.title" = "เพิ่ม Wheelhouse ไม่ได้";
+"wheelhouse.not.a.wheelhouse %@" = "%@ ไม่ใช่ Wheelhouse: ไม่มี skills/roster/assets/roster.json";
+"wheelhouse.group.desk" = "Desk";
+"wheelhouse.group.crew" = "Crew";
+"wheelhouse.group.standing" = "Standing";
+"wheelhouse.group.workers" = "Workers";
+"wheelhouse.group.other" = "อื่น ๆ";
+"wheelhouse.group.desk.hint" = "คุณคุยกับมัน แล้วมันแจกจ่ายงาน";
+"wheelhouse.group.crew.hint" = "คุณคุยกับกลุ่มนี้";
+"wheelhouse.group.standing.hint" = "ทำงานด้วยตัวเอง";
+"wheelhouse.group.workers.hint" = "แต่ละตัวสร้าง bead หนึ่งรายการ";
+"wheelhouse.role.desk" = "Desk";
+"wheelhouse.role.designer" = "นักออกแบบ";
+"wheelhouse.role.reviewer" = "ผู้ตรวจทาน";
+"wheelhouse.role.dispatcher" = "ผู้จัดคิวงาน";
+"wheelhouse.role.ci.watcher" = "เฝ้าดู PR และ CI";
+"wheelhouse.role.releaser" = "Releaser";
+"wheelhouse.role.verifier" = "ผู้ตรวจสอบ";
+"wheelhouse.role.programme.manager" = "Roadmap";
+"wheelhouse.role.tutor" = "ผู้สอน";
+"wheelhouse.role.builder" = "Builder";
+"wheelhouse.role.builder.any" = "Builder · ใดก็ได้";
+"wheelhouse.work.unavailable" = "กราฟงานไม่พร้อมใช้งาน (ไม่พบ bd หรือทำงานล้มเหลว)";
+"wheelhouse.unborn.help" = "ยังไม่เคยมีผู้นั่ง: ที่นั่งนี้ยังไม่มีเซสชันแรก";
+"wheelhouse.waiting.on %@" = "กำลังรอ %@";
+"wheelhouse.show.terminal" = "แสดงเทอร์มินัล";
+"wheelhouse.status.idle" = "ว่าง";
+"wheelhouse.working.help" = "กำลังทำงาน: เช็กอินกับ bead ภายใน 20 นาทีที่ผ่านมา แม้จะไม่มีเทอร์มินัลของตัวเองทำงานอยู่";
+"wheelhouse.stop.session" = "หยุดเซสชัน…";
+"wheelhouse.stop.session.started" = "หยุดเซสชัน: %@…";
+"wheelhouse.stop.confirm.title" = "หยุดเซสชันของ %@ ไหม";
+"wheelhouse.stop.confirm.message" = "ynh จะสั่งให้ทำขั้นตอนปัจจุบันให้เสร็จ แล้วจึงสิ้นสุดเซสชันหากยังไม่เสร็จภายใน %d วินาที ทุกอย่างที่ยังไม่ได้บันทึกจะสูญหาย เปิดใช้งานที่นั่งอีกครั้งเพื่อเชื่อมต่อใหม่";
+"wheelhouse.stop.confirm.button" = "หยุดเซสชัน";
+"wheelhouse.stop.failed" = "ไม่สามารถหยุดเซสชันได้: %@";
+"wheelhouse.connected.help" = "เชื่อมต่อแล้ว ว่างอยู่: ynh ติดต่อได้และไม่มีอะไรกำลังทำงาน";
+"wheelhouse.background.help" = "ทำงานเบื้องหลัง: ynh เปิดเซสชันไว้ให้ แต่ไม่มีเทอร์มินัลที่นี่";
+"wheelhouse.background.started.by.help" = "ทำงานเบื้องหลัง เริ่มโดย %@";
+"wheelhouse.pin" = "คงไว้บนเวที";
+"wheelhouse.keep.on.stage" = "คงไว้บนเวที";
+"wheelhouse.seat.harness.title %@ %@" = "Harness ของ %1$@ ที่นั่งของ %2$@";
+"wheelhouse.seat.harness.running %@" = "%1$@ กำลังทำงาน การเปลี่ยนแปลงที่นี่จะมีผลในเซสชันถัดไป: ขอให้ %1$@ ส่งมอบงาน แล้วเริ่มใหม่";
+"wheelhouse.seat.harness.handing.off %@" = "ขอให้ %1$@ ส่งมอบงานแล้ว เมื่อเขียนบันทึกเสร็จ ให้เริ่มใหม่: มันจะตื่นขึ้นพร้อมบันทึกและ Harness ที่แก้ไขแล้ว";
+"wheelhouse.step.handoff %@" = "① ขอให้ %@ ทำ Hand Off";
+"wheelhouse.step.restart %@" = "② เริ่ม %@ ใหม่";
+"wheelhouse.seat.harness.idle %@" = "การเปลี่ยนแปลงที่นี่จะมีผลเมื่อ %@ เริ่มทำงานครั้งถัดไป การเปิดใช้งานจะเปิดบนเวที";
+"wheelhouse.restart.seat %@" = "เริ่ม %@ ใหม่";
+"wheelhouse.restart.seat.help" = "เริ่มเซสชันถัดไปของที่นั่งด้วย Harness ที่แก้ไขแล้ว มันจะตื่นขึ้นพร้อมบันทึกการส่งมอบ";
+"wheelhouse.unpin" = "เลิกปักหมุด";
+"wheelhouse.stage.title" = "เวที";
+"wheelhouse.focus.enter" = "โฟกัส";
+"wheelhouse.focus.exit" = "ออกจากโฟกัส";
+"wheelhouse.focus.help" = "โฟกัส Wheelhouse: ซ่อนทุกอย่างยกเว้น Wheelhouse นี้ (⌃⌘F)";
+"wheelhouse.bring.on.stage" = "นำขึ้นเวที";
+"wheelhouse.take.off.stage" = "นำลงจากเวที";
+"wheelhouse.zoom.terminal" = "ซูมเทอร์มินัล";
+"wheelhouse.exit.zoom" = "ออกจากโหมดซูม";
+"wheelhouse.smart.close.help" = "ปิด: ที่นั่งที่ยังทำงานอยู่จะออกจากเวทีและทำงานต่อไป ส่วนที่นั่งที่หยุดแล้วจะถูกปิด";
+"wheelhouse.show.quick.terminals" = "แสดงเทอร์มินัลด่วน";
+"wheelhouse.hide.quick.terminals" = "ซ่อนเทอร์มินัลด่วน";
+"wheelhouse.install" = "ติดตั้ง";
+"wheelhouse.needs.first %@ %@" = "%1$@ (ต้องมี %2$@ ก่อน)";
+"wheelhouse.action.required" = "ต้องดำเนินการ";
+"wheelhouse.action.required.help" = "คลิกที่ที่นั่งเพื่อดูวิธีแก้ไข";
+"wheelhouse.fix.title %@" = "%@ ต้องการความสนใจ";
+"wheelhouse.fix.all.clear" = "ตอนนี้ไม่มีอะไรขัดขวางที่นั่งนี้แล้ว";
+"wheelhouse.issue.not.installed" = "ยังไม่ได้ติดตั้ง";
+"wheelhouse.issue.not.installed.detail %@" = "ynh ไม่มี Harness ชื่อ %@ ติดตั้งจากโฟลเดอร์ของที่นั่งใน Wheelhouse";
+"wheelhouse.issue.not.committed %@" = "ผู้แทนที่ยังไม่ได้คอมมิต: %@";
+"wheelhouse.issue.not.committed.detail" = "ynh อ่านผู้แทนเหล่านี้จาก git ที่นั่งนี้จึงเริ่มไม่ได้จนกว่าจะคอมมิต";
+"wheelhouse.issue.missing %@" = "ผู้แทนที่หายไป: %@";
+"wheelhouse.issue.missing.detail" = "Harness ของที่นั่งระบุโฟลเดอร์ผู้แทนที่ไม่มีอยู่ใน Wheelhouse";
+"wheelhouse.issue.launch.failed" = "การเปิดใช้งานครั้งล่าสุดล้มเหลว";
+"wheelhouse.copy.commit.command" = "คัดลอกคำสั่งคอมมิต";
+"wheelhouse.try.again" = "ลองอีกครั้ง";
+"wheelhouse.open.anyway" = "เปิดต่อไป";
+"wheelhouse.needs.you" = "ต้องการคุณ";
+"wheelhouse.nobody.waiting" = "ไม่มีใครรอ";
+"wheelhouse.more.waiting %ld" = "อีก +%ld";
+"wheelhouse.rang.the.bell" = "กดกระดิ่งแล้ว";
+"wheelhouse.just.now" = "ตอนนี้";
+"wheelhouse.seat.actions" = "การดำเนินการของที่นั่ง";
+"wheelhouse.stage.empty.title" = "เวทีว่างเปล่า";
+"wheelhouse.stage.empty.message" = "คลิก desk หรือที่นั่ง crew เพื่อนำมาที่นี่ ปักหมุดได้สูงสุดสามรายการเคียงกัน ที่นั่งที่ต้องการคุณจะแสดงด้านบน";
+"wheelhouse.action.birth" = "การกำเนิด (เซสชันแรก)";
+"wheelhouse.action.handoff" = "Hand Off";
+"wheelhouse.action.close.terminal" = "ปิดเทอร์มินัล";
+"wheelhouse.action.harness.details" = "รายละเอียด Harness…";
+"wheelhouse.action.ask.focus" = "ขอให้โฟกัสที่";
+"settings.wheelhouse.enable.tab" = "แสดงแท็บ Wheelhouses ในแถบด้านข้าง";
+"settings.wheelhouse.enable.tab.help" = "เพิ่มแท็บ Wheelhouses ที่แสดงรายการที่นั่งของทุก Wheelhouse ในที่เก็บของคุณ";
+"settings.wheelhouse.quick.terminal.placement" = "ตำแหน่งเทอร์มินัลด่วน";
+"settings.wheelhouse.quick.terminal.placement.help" = "บนเวที: เทอร์มินัลด่วนแต่ละตัวมีตำแหน่งของตัวเองบนเวที แยกส่วน: เทอร์มินัลด่วนของที่นั่งจะเปิดในแผงใต้ที่นั่งนั้น";
+"settings.wheelhouse.placement.staged" = "บนเวที";
+"settings.wheelhouse.placement.split" = "แยกส่วน";
+"settings.wheelhouse.inbox.human.name" = "ชื่อกล่องจดหมายเข้าสำหรับมนุษย์คนใดก็ได้";
+"settings.wheelhouse.inbox.human.name.help" = "ชื่อที่ Wheelhouse มอบหมาย bead ให้เมื่อมนุษย์คนใดก็ได้สามารถดำเนินการได้ bead ที่พร้อมสำหรับชื่อนี้จะแสดงในกล่องจดหมายเข้าของคุณ";
+"settings.wheelhouse.inbox.own.name" = "ชื่อกล่องจดหมายเข้าของคุณเอง";
+"settings.wheelhouse.inbox.own.name.help" = "ชื่อที่ Wheelhouse มอบหมาย bead ให้เมื่อเป็นของคุณโดยเฉพาะ เว้นว่างไว้หากไม่มี";
+"wheelhouse.quick.terminal.title %ld" = "เทอร์มินัล %ld";
+"wheelhouse.quick.terminal.help %ld %@" = "เทอร์มินัลด่วน %ld สำหรับ %@: คลิกเพื่อนำขึ้นเวที";
+"wheelhouse.inbox.title" = "กล่องจดหมายเข้า";
+"wheelhouse.inbox.help %@" = "bead ที่รอคุณอยู่: พร้อมแล้วและมอบหมายให้ %@";
+"wheelhouse.inbox.empty" = "ไม่มีอะไรรอคุณอยู่";
+"wheelhouse.inbox.unavailable" = "ไม่สามารถอ่านกล่องจดหมายเข้าด้วย bd ได้";
+"wheelhouse.inbox.for %@" = "สำหรับ %@";
+"wheelhouse.inbox.from %@" = "จาก %@";
+"wheelhouse.inbox.unblocks %ld" = "ปลดบล็อก %ld";
+"wheelhouse.inbox.open.link" = "เปิดลิงก์";
+"wheelhouse.inbox.copy.id" = "คัดลอก ID ของ bead";
+"wheelhouse.inbox.send.to" = "ส่งไปยัง";
+"wheelhouse.inbox.send.prompt %@ %@" = "มาดู bead %@ จากกล่องจดหมายเข้าของฉันกัน: %@";
+"wheelhouse.inbox.show.details" = "แสดงรายละเอียด";
+"wheelhouse.inbox.hide.details" = "ซ่อนรายละเอียด";
+"wheelhouse.inbox.comment" = "แสดงความคิดเห็น…";
+"wheelhouse.inbox.close" = "ปิด…";
+"wheelhouse.inbox.comment.button" = "เพิ่มความคิดเห็น";
+"wheelhouse.inbox.close.button" = "ปิด bead";
+"wheelhouse.inbox.comment.placeholder" = "ความคิดเห็นของคุณ เช่น คำตอบสำหรับการตัดสินใจ";
+"wheelhouse.inbox.close.placeholder" = "เหตุผลที่ปิด (ไม่บังคับ)";
+"wheelhouse.inbox.respond.failed" = "bd อัปเดต bead ไม่ได้";
+"wheelhouse.inbox.refresh.help" = "อ่านกล่องจดหมายเข้าอีกครั้ง";
+"wheelhouse.inbox.filter.all" = "ทั้งหมด";
+"wheelhouse.inbox.filter.help %@" = "แสดงเฉพาะ bead ประเภท %@";
+"wheelhouse.inbox.sent.to %@" = "ส่งให้ %@ แล้ว";
+
+// MARK: - Actions (reviews waiting on the human)
+"actions.mode" = "à¸à¹à¸­à¸à¸à¸£à¸§à¸à¸ªà¸­à¸";
+"actions.termq.only" = "เฉพาะที่เก็บของ TermQ";
+"actions.empty" = "ไม่มี PR ที่รอการตรวจสอบจากคุณ";
+"actions.load.failed %@" = "ไม่สามารถโหลดคำขอตรวจสอบของคุณได้: %@";
+"actions.draft" = "ร่าง";
+"actions.copy.link" = "คัดลอกลิงก์";
+"actions.truncated %ld" = "แสดง %ld รายการแรก; บางรายการอาจขาดหายไป";
+"actions.wait.today" = "วันนี้";
+"actions.wait.this.week" = "สัปดาห์นี้";
+"actions.wait.this.month" = "เดือนนี้";
+"actions.wait.older" = "เก่ากว่า";
+
+// MARK: - Review checkouts — prune reasons
+"remote.prs.prune.reason.pr.open" = "PR ยังเปิดอยู่";
+"remote.prs.prune.reason.pr.closed" = "PR ปิดแล้ว";
+"remote.prs.prune.reason.in.use" = "เปิดอยู่ในเทอร์มินัล";
+"remote.prs.prune.reason.orphan" = "โฟลเดอร์ที่ค้างอยู่";
+"remote.prs.prune.failed %@" = "ลบไม่ได้: %@";
+
+// MARK: - Review checkouts — menu
+"remote.prs.remove.review.checkout" = "ลบสำเนาสำหรับรีวิว";
+"remote.prs.remove.review.checkout.title" = "ลบสำเนาสำหรับรีวิวนี้หรือไม่";
+"remote.prs.remove.review.checkout.dirty" = "มีการเปลี่ยนแปลงหรือ commit ที่ไม่อยู่ใน pull request การลบจะทำให้สิ่งเหล่านั้นหายไป";
+
+// MARK: - Review checkouts — checkout notes
+"remote.prs.carry.failed %@ %@" = "เช็กเอาต์แล้ว แต่ใช้การเปลี่ยนแปลงจากสำเนาสำหรับรีวิวไม่ได้ จึงยังอยู่ใน %@ %@";
+"remote.prs.review.kept.changed %@" = "เช็กเอาต์แล้ว %@ เปลี่ยนแปลงระหว่างการคัดลอก จึงเก็บไว้";
+"remote.prs.review.kept.commits %@" = "เช็กเอาต์แล้ว %@ มี commit ที่ไม่อยู่ใน pull request จึงเก็บไว้";
+"remote.prs.review.kept.in.use %@" = "%@ เปิดอยู่ในเทอร์มินัล จึงเก็บไว้";
+
+// MARK: - Attention — menus
+"actions.loading.pr" = "กำลังโหลด pull request…";
+"actions.checkout.adding.repository" = "เช็กเอาต์ PR นี้…";
+"actions.clone.here" = "โคลนที่นี่";
+"actions.choose.clone.folder %@" = "เลือกโฟลเดอร์ที่จะโคลน %@ ไปไว้ ระบบจะเพิ่มลงใน TermQ";
+"actions.pr.not.found %lld" = "pull request #%lld ไม่ได้เปิดอยู่ในรีโพสิทอรีนั้น";
+"actions.folder.not.repository %@ %@" = "%@ ไม่ใช่โคลนของ %@ จึงไม่ได้เพิ่ม โปรดเลือกโฟลเดอร์อื่น";

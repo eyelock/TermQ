@@ -84,9 +84,6 @@ extension Strings {
         static func linkedHarness(_ name: String) -> String {
             String(format: localized("sidebar.worktree.linked.harness %@"), name)
         }
-        static func launchHarness(_ name: String) -> String {
-            String(format: localized("sidebar.worktree.launch.harness %@"), name)
-        }
 
         // Remove / delete worktree
         static var removeWorktree: String { localized("sidebar.remove.worktree") }
@@ -198,6 +195,7 @@ extension Strings {
         static var quarantineRestore: String { localized("harnesses.quarantine.restore") }
         static var quarantineDrop: String { localized("harnesses.quarantine.drop") }
         static func groupGitHub(_ org: String) -> String { localized("harnesses.group.github %@", org) }
+        static func groupWheelhouse(_ name: String) -> String { localized("harnesses.group.wheelhouse %@", name) }
         static func groupMarketplace(_ name: String) -> String { localized("harnesses.group.registry %@", name) }
 
         // Detail view
@@ -266,6 +264,12 @@ extension Strings {
         static var focusAddButton: String { localized("harnesses.focus.add.confirm") }
         static var focusSaveButton: String { localized("harnesses.focus.save") }
         static var focusCancelButton: String { localized("harnesses.focus.cancel") }
+        static var copyFocusButton: String { localized("harnesses.focus.copy.button") }
+        static func pasteFocusButton(_ name: String) -> String {
+            localized("harnesses.focus.paste.button %@", name)
+        }
+        static var profileShowDetails: String { localized("harnesses.profile.details.show") }
+        static var profileHideDetails: String { localized("harnesses.profile.details.hide") }
 
         // Profile editor
         static var addProfileButton: String { localized("harnesses.profile.add.button") }
@@ -364,6 +368,14 @@ extension Strings {
         static func removeDelegateConfirmMessage(_ source: String) -> String {
             String(format: localized("harnesses.delegate.remove.confirm.message %@"), source)
         }
+        // Manifest layout (YNH 0.14+ refuses legacy / dual layouts)
+        static func layoutMessage(_ state: HarnessManifestLayout.State, path: String) -> String? {
+            switch state {
+            case .canonical: return nil
+            case .legacy: return String(format: localized("harnesses.layout.legacy %@"), path)
+            case .both: return localized("harnesses.layout.both")
+            }
+        }
         // Manifest editor
         static var editManifestMenu: String { localized("harnesses.manifest.edit.menu") }
         static var editManifestTitle: String { localized("harnesses.manifest.edit.title") }
@@ -378,20 +390,16 @@ extension Strings {
 
         // Launch
         static var launchTitle: String { localized("harnesses.launch.title") }
-        static var launchVendor: String { localized("harnesses.launch.vendor") }
         static var launchVendorUnavailable: String { localized("harnesses.launch.vendor.unavailable") }
         static func launchVendorDefault(_ vendor: String) -> String {
             String(format: localized("harnesses.launch.vendor.default"), vendor)
         }
-        static var launchFocus: String { localized("harnesses.launch.focus") }
-        static var launchFocusNone: String { localized("harnesses.launch.focus.none") }
         static var launchWorkingDirectory: String { localized("harnesses.launch.working.directory") }
         static var launchBrowse: String { localized("harnesses.launch.browse") }
-        static var launchPrompt: String { localized("harnesses.launch.prompt") }
-        static var launchPromptPlaceholder: String { localized("harnesses.launch.prompt.placeholder") }
+        static var launchResume: String { localized("harnesses.launch.resume") }
+        static var launchResumeHelp: String { localized("harnesses.launch.resume.help") }
         static var launchButton: String { localized("harnesses.launch.button") }
         static var launchHelp: String { localized("harnesses.launch.help") }
-        static var launchCancel: String { localized("harnesses.launch.cancel") }
         static var launchBackend: String { localized("harnesses.launch.backend") }
 
         // Linked worktrees section in detail view
@@ -491,7 +499,6 @@ extension Strings {
         static var deleteLocalMessage: String { localized("harnesses.delete.local.message") }
         static var deleteLocalConfirm: String { localized("harnesses.delete.local.confirm") }
         static var moreActionsHelp: String { localized("harnesses.more.actions.help") }
-        static var copyRunCommand: String { localized("harnesses.copy.run.command") }
         static var exportButton: String { localized("harnesses.export.button") }
         static var ynhDocumentation: String { localized("harnesses.ynh.documentation") }
         static var addMarketplaceTitle: String { localized("harnesses.add.registry.title") }

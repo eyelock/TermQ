@@ -1,6 +1,7 @@
 import AppKit
 import SwiftUI
 import TermQCore
+import TermQShared
 import UniformTypeIdentifiers
 
 struct ContentView: View {
@@ -13,7 +14,7 @@ struct ContentView: View {
     @StateObject var migrationCoordinator = HarnessMigrationCoordinator()
     @EnvironmentObject var urlHandler: URLHandler
     @AppStorage(SidebarState.sidebarCollapsedKey) private var isSidebarCollapsed = false
-    @State private var isZoomed = false
+    @State var isZoomed = false
     @State private var isSearching = false
     @State private var showCommandPalette = false
     @State private var showBin = false
@@ -22,13 +23,14 @@ struct ContentView: View {
     /// Owns harness launch flow: pending request, resolved sheet target,
     /// before-harness card capture/restore. Extracted from ContentView so
     /// the view's body stays focused on layout.
-    @State private var launchCoordinator = HarnessLaunchCoordinator()
+    @State var launchCoordinator = HarnessLaunchCoordinator()
 
     /// Owns harness install/uninstall/update/export/fork flows via CommandRunnerSheet-backed sheets.
-    @State private var lifecycleCoordinator = HarnessLifecycleCoordinator()
+    @State var lifecycleCoordinator = HarnessLifecycleCoordinator()
 
     /// Run-with-Focus sheet context for a card-menu launch (reuse-in-place).
-    @State private var runWithFocusCardContext: RunWithFocusContext?
+    /// The launch sheet for a card, a Wheelhouse seat or a harness.
+    @State var runWithFocusCardContext: RunWithFocusContext?
 
     /// Live window width, tracked via a background `GeometryReader` on the
     /// `HSplitView` (below) rather than wrapping `body` in one directly — that would
@@ -37,13 +39,16 @@ struct ContentView: View {
     /// the sidebar's max drag width so it can reach at least half the window.
     @State private var windowWidth: CGFloat = 640
 
-    private var sidebarMaxWidth: CGFloat {
-        max(320, windowWidth / 2)
-    }
+    @AppStorage("feature.wheelhouseTab") var wheelhouseTabEnabled = false
+    @ObservedObject var sidebarState = SidebarState.shared
+    @ObservedObject var wheelhouseStage = WheelhouseStage.shared
+    /// Observed so the stage's ⌘1–9 seats follow Wheelhouse loads and bells.
+    @ObservedObject var wheelhouseStore = WheelhouseStore.shared
+    @ObservedObject var tabManager = BoardViewModel.shared.tabManager
 
     var body: some View {
         HSplitView {
-            if !isSidebarCollapsed {
+            if !isSidebarCollapsed && !stageZoomed {
                 SidebarView(
                     worktreeViewModel: sidebarViewModel,
                     detector: ynhDetector,
@@ -91,7 +96,8 @@ struct ContentView: View {
                     onNewHarness: {},
                     quarantinedEntries: migrationCoordinator.quarantinedEntries,
                     onRestoreQuarantine: { name in restoreQuarantine(name: name) },
-                    onDropQuarantine: { name in dropQuarantine(name: name) }
+                    onDropQuarantine: { name in dropQuarantine(name: name) },
+                    onSeatAction: seatAction
                 )
                 .frame(minWidth: 180, idealWidth: 220, maxWidth: sidebarMaxWidth)
             }
@@ -99,7 +105,9 @@ struct ContentView: View {
             ZStack {
                 if harnessRepo.selectedHarness != nil {
                     harnessDetailView()
-                } else if let selectedCard = viewModel.selectedCard {
+                } else if showsWheelhouseStage {
+                    WheelhouseStageView(onSeatAction: seatAction)
+                } else if let selectedCard = selectedNonSeatCard {
                     // Expanded terminal view
                     ExpandedTerminalView(
                         card: selectedCard,
@@ -157,7 +165,7 @@ struct ContentView: View {
                             )
                             launchCoordinator.launchHarness(config)
                         },
-                        tabCards: viewModel.tabCards,
+                        tabCards: nonSeatTabCards,
                         columns: viewModel.board.columns,
                         needsAttention: viewModel.needsAttention,
                         processingCards: viewModel.processingCards,
@@ -199,6 +207,7 @@ struct ContentView: View {
             .onChange(of: urlHandler.pendingTerminal?.id) { _, _ in
                 handlePendingTerminal()
             }
+            .onChange(of: showsWheelhouseStage) { wheelhouseStageVisibilityChanged(showing: $1) }
             .onChange(of: viewModel.selectedCard?.id) { _, newValue in
                 if newValue != nil {
                     harnessRepo.selectedHarnessId = nil
@@ -283,16 +292,16 @@ struct ContentView: View {
                 item: $launchCoordinator.launchSheetTarget,
                 onDismiss: { launchCoordinator.dismissLaunchSheet() },
                 content: { target in
-                    HarnessLaunchSheet(
-                        harness: target.harness,
-                        detail: harnessRepo.selectedDetail,
-                        vendors: vendorService.vendors,
-                        initialWorkingDirectory: target.workingDirectory,
-                        initialBranch: target.branch,
-                        initialVendorOverride: target.vendorOverride
-                    ) { config in
-                        launchCoordinator.launchHarness(config, reuseExisting: false)
-                    }
+                    RunWithFocusSheet(
+                        context: RunWithFocusContext(
+                            harnessId: target.harness.id, workingDirectory: target.workingDirectory,
+                            branch: target.branch, vendorOverride: target.vendorOverride),
+                        onLaunch: { config in
+                            launchCoordinator.launchHarness(config, reuseExisting: false)
+                            launchCoordinator.launchSheetTarget = nil
+                        },
+                        onCancel: { launchCoordinator.launchSheetTarget = nil }
+                    )
                 }
             )
             .sheet(item: $runWithFocusCardContext) { ctx in
@@ -301,6 +310,12 @@ struct ContentView: View {
                     onLaunch: { config in
                         if let card = ctx.card {
                             launchCoordinator.applyLaunchToCard(card, config: config)
+                        } else if let target = ctx.seat,
+                            let card = launchCoordinator.launchSeat(target.seat, in: target.wheelhouse, config: config)
+                        {
+                            wheelhouseStage.show(card)
+                        } else if ctx.seat == nil {
+                            launchCoordinator.launchHarness(config, reuseExisting: false)
                         }
                         runWithFocusCardContext = nil
                     },
@@ -324,6 +339,7 @@ struct ContentView: View {
                 SessionRecoveryView(viewModel: viewModel)
                     .frame(width: 500, height: 400)
             }
+            .toolbar(wheelhouseTabEnabled && wheelhouseStage.focusMode ? .hidden : .automatic, for: .windowToolbar)
             .toolbar {
                 ToolbarItem(placement: .navigation) {
                     Button {
@@ -452,7 +468,7 @@ struct ContentView: View {
                         Button {
                             viewModel.quickNewTerminal()
                         } label: {
-                            Image(systemName: "plus.rectangle")
+                            Image(systemName: LaunchMenuIcon.quickTerminal)
                         }
                         .help(Strings.Toolbar.newQuickHelp)
 
@@ -503,11 +519,11 @@ struct ContentView: View {
                         } label: {
                             Image(systemName: "apple.terminal")
                         }
-                        .help(Strings.Toolbar.openTerminalApp)
+                        .help(Strings.Menu.openInTerminalApp)
 
                         Menu {
                             if let firstColumn = viewModel.board.columns.first {
-                                Button(Strings.Toolbar.newTerminal) {
+                                Button(Strings.Sidebar.createTerminal) {
                                     viewModel.addTerminal(to: firstColumn)
                                 }
                             }
@@ -545,6 +561,11 @@ struct ContentView: View {
 // MARK: - Private Helpers
 
 extension ContentView {
+    /// The sidebar can be dragged to at least half the window.
+    fileprivate var sidebarMaxWidth: CGFloat {
+        max(320, windowWidth / 2)
+    }
+
     /// MCP server status indicator
     var mcpStatusIndicator: some View {
         MCPStatusView(isWired: viewModel.selectedCard?.isWired ?? false)
@@ -565,7 +586,7 @@ extension ContentView {
 
     var terminalActions: TerminalActions {
         TerminalActions(
-            quickNewTerminal: { viewModel.quickNewTerminal() },
+            quickNewTerminal: { quickNewTerminalOrSeatQuickTerminal() },
             newTerminalWithDialog: {
                 if let firstColumn = viewModel.board.columns.first {
                     viewModel.addTerminal(to: firstColumn)
@@ -597,16 +618,8 @@ extension ContentView {
                     viewModel.closeTab(card)
                 }
             },
-            deleteTerminal: {
-                if viewModel.selectedCard != nil {
-                    viewModel.showDeleteConfirmation = true
-                }
-            },
-            toggleZoom: {
-                withAnimation(.easeInOut(duration: 0.2)) {
-                    isZoomed.toggle()
-                }
-            },
+            deleteTerminal: { deleteTerminalOrCloseStagePane() },
+            toggleZoom: { toggleZoomOrStageZoom() },
             toggleSearch: {
                 withAnimation(.easeInOut(duration: 0.15)) {
                     isSearching.toggle()
@@ -632,49 +645,16 @@ extension ContentView {
         )
     }
 
-    /// Snapshot of open terminals for the Window menu's jump list — the five
-    /// most-recently-active terminals, most recent first (an MRU switcher), so
-    /// ⌘1 is the current terminal, ⌘2 the one before, and so on. Terminals not
-    /// activated yet this session fall to the end in board order. Republished
-    /// whenever the board or activation order changes.
-    var windowMenu: WindowMenuModel {
-        let active = viewModel.board.activeCards
-        let recencyRank = Dictionary(
-            viewModel.recentlyActiveCardIds.enumerated().map { ($1, $0) },
-            uniquingKeysWith: { first, _ in first })
-        let ordered = active.sorted {
-            let lhs = recencyRank[$0.id] ?? Int.max
-            let rhs = recencyRank[$1.id] ?? Int.max
-            return lhs != rhs ? lhs < rhs : $0.orderIndex < $1.orderIndex
-        }
-        let items = ordered.prefix(5).map {
-            OpenTerminalItem(
-                id: $0.id,
-                title: $0.title.isEmpty ? Strings.Menu.terminalFallbackTitle : $0.title,
-                isFavourite: $0.isFavourite)
-        }
-        return WindowMenuModel(
-            openTerminals: Array(items),
-            totalOpen: active.count,
-            jumpToTerminal: { id in
-                guard let card = viewModel.board.activeCards.first(where: { $0.id == id })
-                else { return }
-                isZoomed = false
-                viewModel.selectCard(card)
-            })
-    }
-
     /// Handle command palette actions
     func handlePaletteAction(_ action: CommandPaletteView.PaletteAction) {
         switch action {
         case .newTerminal:
-            viewModel.quickNewTerminal()
+            // As ⌘T: on the Wheelhouse stage, a Quick Terminal for the focused seat.
+            quickNewTerminalOrSeatQuickTerminal()
         case .newColumn:
             viewModel.addColumn()
         case .toggleZoom:
-            withAnimation(.easeInOut(duration: 0.2)) {
-                isZoomed.toggle()
-            }
+            toggleZoomOrStageZoom()
         case .toggleSearch:
             withAnimation(.easeInOut(duration: 0.15)) {
                 isSearching.toggle()
@@ -791,8 +771,7 @@ extension ContentView {
             return
         }
 
-        let terminal = terminalView.getTerminal()
-        let bufferData = terminal.getBufferAsData()
+        let bufferData = terminalView.getBufferAsData()
 
         guard let content = String(data: bufferData, encoding: .utf8) else {
             return
@@ -817,7 +796,7 @@ extension ContentView {
         guard let pending = urlHandler.pendingTerminal else { return }
 
         // Find the target column
-        let targetColumn: Column
+        let targetColumn: TermQCore.Column
         if let columnName = pending.column,
             let found = viewModel.board.columns.first(where: {
                 $0.name.lowercased() == columnName.lowercased()
@@ -826,7 +805,8 @@ extension ContentView {
             targetColumn = found
         } else {
             // Default to first column
-            targetColumn = viewModel.board.columns.first ?? Column(name: Constants.Columns.fallbackName, orderIndex: 0)
+            targetColumn =
+                viewModel.board.columns.first ?? TermQCore.Column(name: Constants.Columns.fallbackName, orderIndex: 0)
         }
 
         // Create the card with optional pre-generated ID (from CLI/MCP).
@@ -914,20 +894,38 @@ extension ContentView {
                 updateAvailability: updateAvailabilityService,
                 capabilities: harnessRepo.lastCapabilities
             )
-            HarnessDetailView(
-                viewModel: vm,
-                onDismiss: { launchCoordinator.dismissHarnessDetail() },
-                onLaunch: { path in
-                    launchCoordinator.requestLaunch(
-                        harnessId: harness.id, workingDirectory: path, branch: nil)
-                },
-                onUpdate: { id in lifecycleCoordinator.updateHarness(id: id) },
-                onUninstall: { id in lifecycleCoordinator.uninstallHarness(id: id) },
-                onFork: { id in lifecycleCoordinator.forkHarness(id: id) },
-                onExport: { id, dir in
-                    lifecycleCoordinator.exportHarness(id: id, outputDir: dir)
+            let seatContext = launchCoordinator.seatDetailContext.flatMap {
+                $0.seat.command == harness.name ? $0 : nil
+            }
+            VStack(spacing: 0) {
+                if let seatContext {
+                    WheelhouseSeatHarnessBanner(
+                        wheelhouse: seatContext.wheelhouse, seat: seatContext.seat,
+                        onHandoff: { launchCoordinator.send(HarnessLaunchCoordinator.handoffRequest, toCard: $0.id) },
+                        onRestart: { launchCoordinator.restartFresh($0) })
                 }
-            )
+                HarnessDetailView(
+                    viewModel: vm,
+                    onDismiss: { launchCoordinator.dismissHarnessDetail() },
+                    onLaunch: { path in
+                        // Opened from a Wheelhouse seat: launch the seat itself, at
+                        // the Wheelhouse root, onto the stage.
+                        if let seatContext {
+                            launchCoordinator.dismissHarnessDetail()
+                            seatAction(seatContext.wheelhouse, seatContext.seat, .launchDialog)
+                            return
+                        }
+                        launchCoordinator.requestLaunch(
+                            harnessId: harness.id, workingDirectory: path, branch: nil)
+                    },
+                    onUpdate: { id in lifecycleCoordinator.updateHarness(id: id) },
+                    onUninstall: { id in lifecycleCoordinator.uninstallHarness(id: id) },
+                    onFork: { id in lifecycleCoordinator.forkHarness(id: id) },
+                    onExport: { id, dir in
+                        lifecycleCoordinator.exportHarness(id: id, outputDir: dir)
+                    }
+                )
+            }
         }
     }
 

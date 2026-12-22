@@ -236,10 +236,18 @@ class BoardViewModel: ObservableObject {
             allowAutorun: source.allowAutorun,
             allowOscClipboard: source.allowOscClipboard,
             confirmExternalModifications: source.confirmExternalModifications,
+            autoResumeSession: source.autoResumeSession,
             backend: source.backend,
             environmentVariables: source.environmentVariables,
             workspaceId: source.workspaceId
         )
+
+        // A duplicate must never resume the original's session on first open.
+        // Only set when there is a command to launch, or the override would sit
+        // pending until one is added and wrongly force that later reopen cold.
+        if !source.initCommand.isEmpty {
+            newCard.resumeOverrideForNextLaunch = false
+        }
 
         board.cards.append(newCard)
         objectWillChange.send()
@@ -473,50 +481,6 @@ class BoardViewModel: ObservableObject {
     }
 
     // MARK: - Quick Actions
-
-    /// Create a new transient terminal at a specific directory and select it.
-    /// Matches the board column and backend defaults of `quickNewTerminal`.
-    func newTerminal(at path: String, branch: String? = nil, repoName: String? = nil) {
-        let column: Column
-        if let current = selectedCard,
-            let currentColumn = board.columns.first(where: { $0.id == current.columnId })
-        {
-            column = currentColumn
-        } else if let firstColumn = board.columns.first {
-            column = firstColumn
-        } else {
-            return
-        }
-
-        let existingTitles = Set(
-            board.cards.map { $0.title } + tabManager.transientCards.values.map { $0.title })
-        let defaults = newTerminalDefaults()
-
-        let card = TerminalCard(
-            title: nextTransientTitle(base: branch, existing: existingTitles),
-            tags: autoTags(
-                source: "worktree", backend: SettingsStore.shared.backend, branch: branch, repoName: repoName),
-            columnId: column.id,
-            workingDirectory: path,
-            safePasteEnabled: nil,
-            allowAutorun: defaults.allowAutorun,
-            allowOscClipboard: defaults.allowOscClipboard,
-            confirmExternalModifications: defaults.confirmExternalModifications,
-            backend: nil,
-            workspaceId: newCardWorkspaceId
-        )
-        card.isTransient = true
-        tabManager.addTransientCard(card)
-
-        if let current = selectedCard {
-            tabManager.insertTab(card.id, after: current.id)
-        } else {
-            tabManager.addTab(card.id)
-        }
-
-        objectWillChange.send()
-        selectedCard = card
-    }
 
     func quickNewTerminal() {
         let column: Column
@@ -828,7 +792,7 @@ extension BoardViewModel {
 
     /// Re-render the board when the active workspace changes. There is a single
     /// `board.json`; switching a workspace is a pure DISPLAY filter change (see
-    /// `displayedCards(for:)`), never a file swap or session teardown — every
+    /// `displayedCards(for:wheelhouseEnabled:)`), never a file swap or session teardown — every
     /// terminal in `TerminalSessionManager` keeps running across switches.
     fileprivate func observeWorkspaceSwitch() {
         WorkspaceStore.shared.$activeWorkspaceId
@@ -846,12 +810,28 @@ extension BoardViewModel {
     /// with it. Unassigned cards (`workspaceId == nil`) appear **only** in "All" —
     /// the same rule the repository list uses for zero-membership repos. Mutations
     /// still operate on the full `board.cards`; this is display only.
-    func displayedCards(for column: Column) -> [TerminalCard] {
-        BoardViewModel.cardsInWorkspace(board.cards(for: column), active: activeWorkspaceProvider())
+    ///
+    /// While the Wheelhouses feature is on, seat cards and their Quick
+    /// Terminals are left out too: they live on the Wheelhouse stage.
+    func displayedCards(for column: Column, wheelhouseEnabled: Bool) -> [TerminalCard] {
+        let inWorkspace = BoardViewModel.cardsInWorkspace(
+            board.cards(for: column), active: activeWorkspaceProvider())
+        return WheelhouseCardMatcher.generalCards(inWorkspace, wheelhouseEnabled: wheelhouseEnabled)
     }
 
     /// Pure board-display filter. `active == nil` ("All") → every card; otherwise only
     /// cards tagged with `active` (unassigned cards show only in "All").
+    /// Turns a drop position in a column's displayed cards into one in the
+    /// column's full list. The board can hide cards (another workspace's, or
+    /// Wheelhouse terminals), so "before the card at displayed index N" must
+    /// land before that same card in the full list, not at full index N.
+    static func fullIndex(forDisplayedIndex index: Int, displayed: [TerminalCard], all: [TerminalCard]) -> Int {
+        guard displayed.indices.contains(index),
+            let full = all.firstIndex(where: { $0.id == displayed[index].id })
+        else { return all.count }
+        return full
+    }
+
     static func cardsInWorkspace(_ cards: [TerminalCard], active: UUID?) -> [TerminalCard] {
         guard let active else { return cards }
         return cards.filter { $0.workspaceId == active }
@@ -861,4 +841,60 @@ extension BoardViewModel {
     /// `nil` in "All" (unassigned). A card's workspace is fixed at creation;
     /// reassignment is a later feature.
     var newCardWorkspaceId: UUID? { activeWorkspaceProvider() }
+}
+
+// MARK: - Quick terminal at a path
+
+extension BoardViewModel {
+    /// Create a new transient terminal at a specific directory and select it.
+    /// Matches the board column and backend defaults of `quickNewTerminal`.
+    /// `title` and `extraTags` let a caller (a Wheelhouse seat's Quick
+    /// Terminal) name and mark the card.
+    @discardableResult
+    func newTerminal(
+        at path: String, branch: String? = nil, repoName: String? = nil, title: String? = nil,
+        extraTags: [(key: String, value: String)] = []
+    ) -> TerminalCard? {
+        let column: Column
+        if let current = selectedCard,
+            let currentColumn = board.columns.first(where: { $0.id == current.columnId })
+        {
+            column = currentColumn
+        } else if let firstColumn = board.columns.first {
+            column = firstColumn
+        } else {
+            return nil
+        }
+
+        let existingTitles = Set(
+            board.cards.map { $0.title } + tabManager.transientCards.values.map { $0.title })
+        let defaults = newTerminalDefaults()
+
+        let card = TerminalCard(
+            title: title ?? nextTransientTitle(base: branch, existing: existingTitles),
+            tags: autoTags(
+                source: "worktree", backend: SettingsStore.shared.backend, branch: branch, repoName: repoName)
+                + extraTags.map { Tag(key: $0.key, value: $0.value) },
+            columnId: column.id,
+            workingDirectory: path,
+            safePasteEnabled: nil,
+            allowAutorun: defaults.allowAutorun,
+            allowOscClipboard: defaults.allowOscClipboard,
+            confirmExternalModifications: defaults.confirmExternalModifications,
+            backend: nil,
+            workspaceId: newCardWorkspaceId
+        )
+        card.isTransient = true
+        tabManager.addTransientCard(card)
+
+        if let current = selectedCard {
+            tabManager.insertTab(card.id, after: current.id)
+        } else {
+            tabManager.addTab(card.id)
+        }
+
+        objectWillChange.send()
+        selectedCard = card
+        return card
+    }
 }

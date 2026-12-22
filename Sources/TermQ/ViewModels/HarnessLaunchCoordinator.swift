@@ -62,6 +62,21 @@ final class HarnessLaunchCoordinator {
     /// Restored on dismiss.
     var cardBeforeHarness: TerminalCard?
 
+    /// The Wheelhouse seat whose harness the detail page is showing, when it
+    /// was opened from a seat. Launch then opens the seat itself, and the page
+    /// says edits apply when the seat restarts.
+    var seatDetailContext: SeatDetailContext?
+
+    /// One-off seat launch state awaiting restore, per card: the card's own
+    /// init command, and the task that puts it back.
+    @ObservationIgnored private var pendingInitCommand: [UUID: String] = [:]
+    @ObservationIgnored private var restoreTasks: [UUID: Task<Void, Never>] = [:]
+
+    struct SeatDetailContext: Equatable {
+        let wheelhouse: Wheelhouse
+        let seat: WheelhouseSeat
+    }
+
     @ObservationIgnored private let harnessRepo: HarnessRepository
     @ObservationIgnored private let vendorService: VendorService
     @ObservationIgnored private let boardViewModel: BoardViewModel
@@ -129,6 +144,285 @@ final class HarnessLaunchCoordinator {
         pendingLaunch = nil
     }
 
+    /// The phrase the wheelhouse plugin's handoff skill answers to.
+    static let handoffRequest = "Let's take a beat, and hand off."
+    /// Asks a seat on its first session to run the birth skill.
+    static let birthPrompt = "This is your first session in this seat. Use the birth skill."
+
+    /// What opening a seat does, from the state of its terminal.
+    enum SeatOpen: Equatable {
+        /// No card yet: launch the harness in a new one, fresh.
+        case launchNew
+        /// A card whose terminal isn't running: start it fresh. A Wheelhouse
+        /// seat that is off starts a new session; resuming is a choice.
+        case startFresh
+        /// Not running, with a focus or prompt: start it with that, fresh.
+        case startWithFocus
+        /// Running, with a focus or prompt: type it into the session.
+        case sendToSession
+        /// Running: focus it, resuming the harness first if only the shell
+        /// is left.
+        case showResumingIfExited
+    }
+
+    nonisolated static func seatOpen(hasCard: Bool, running: Bool, hasFocusOrPrompt: Bool) -> SeatOpen {
+        guard hasCard else { return .launchNew }
+        switch (running, hasFocusOrPrompt) {
+        case (true, true): return .sendToSession
+        case (true, false): return .showResumingIfExited
+        case (false, true): return .startWithFocus
+        case (false, false): return .startFresh
+        }
+    }
+
+    /// Opens a Wheelhouse seat and returns its card. See `SeatOpen`.
+    ///
+    /// New cards start at the Wheelhouse root, tagged with the Wheelhouse and
+    /// the seat so they are found again later.
+    @discardableResult
+    func launchSeat(
+        _ seat: WheelhouseSeat, in wheelhouse: Wheelhouse, focus: WheelhouseFocus? = nil, prompt: String? = nil
+    ) -> UUID? {
+        let config = seatLaunchConfig(seat, in: wheelhouse, focus: focus, prompt: prompt)
+        let existing = seatCard(seat, in: wheelhouse)
+        let running = existing.map { TerminalSessionManager.shared.hasActiveSession(for: $0.id) } ?? false
+        let text = focus?.prompt ?? prompt
+        switch Self.seatOpen(hasCard: existing != nil, running: running, hasFocusOrPrompt: focus != nil || text != nil)
+        {
+        case .launchNew:
+            // Its own card: another terminal at the Wheelhouse root running
+            // the same harness is not the seat.
+            launchHarness(config, reuseExisting: false)
+            return seatCard(seat, in: wheelhouse)?.id
+        case .startFresh:
+            if let existing {
+                existing.resumeOverrideForNextLaunch = false
+                remakeStoppedPane(existing)
+            }
+        case .startWithFocus:
+            // Start it with the focus this once, then put the card's own
+            // command back so later opens don't repeat it.
+            if let existing {
+                startOnce(existing, with: config)
+                remakeStoppedPane(existing)
+            }
+        case .sendToSession:
+            if let existing, let text { send(text, toCard: existing.id) }
+        case .showResumingIfExited:
+            if let existing { resumeIfHarnessExited(existing) }
+        }
+        guard let existing else { return nil }
+        boardViewModel.selectCard(existing)
+        return existing.id
+    }
+
+    /// Launches a seat from the launch sheet. A seat with a card starts it
+    /// with the sheet's choices this once (fresh unless Resume was ticked);
+    /// one without a card gets a new card.
+    @discardableResult
+    func launchSeat(_ seat: WheelhouseSeat, in wheelhouse: Wheelhouse, config: HarnessLaunchConfig) -> UUID? {
+        guard let existing = seatCard(seat, in: wheelhouse) else {
+            launchHarness(config, reuseExisting: false)
+            return seatCard(seat, in: wheelhouse)?.id
+        }
+        startOnce(existing, with: config)
+        existing.resumeOverrideForNextLaunch = config.resumeSession
+        remakeStoppedPane(existing)
+        boardViewModel.selectCard(existing)
+        return existing.id
+    }
+
+    /// The id of the ynh harness a seat runs.
+    func seatHarnessId(_ seat: WheelhouseSeat) -> String {
+        harnessRepo.harnesses.first { $0.name == seat.command }?.id ?? "local/\(seat.command)"
+    }
+
+    /// A pane still on the stage from a session that has ended must be made
+    /// again, or the new session never starts in it.
+    private func remakeStoppedPane(_ card: TerminalCard) {
+        WheelhouseStage.shared.remakePane(card.id)
+    }
+
+    /// A seat whose shell is up but whose harness has exited is restarted in
+    /// the same card, resuming its last session: the terminal was in use, so
+    /// the conversation carries on. Nothing happens if the harness is still
+    /// running, or the session changed while it was checked.
+    private func resumeIfHarnessExited(_ card: TerminalCard) {
+        Task { @MainActor in
+            let probe = TerminalSessionManager.shared
+            let session = probe.sessionStart(for: card.id)
+            let harnessRunning = await probe.isForegroundProgramRunning(for: card)
+            guard harnessRunning == false, card.deletedAt == nil, probe.sessionStart(for: card.id) == session
+            else { return }
+            card.resumeOverrideForNextLaunch = true
+            WheelhouseStage.shared.restart(card, board: boardViewModel)
+        }
+    }
+
+    private func seatLaunchConfig(
+        _ seat: WheelhouseSeat, in wheelhouse: Wheelhouse, focus: WheelhouseFocus?, prompt: String?
+    ) -> HarnessLaunchConfig {
+        let harness = harnessRepo.harnesses.first { $0.name == seat.command }
+        return HarnessLaunchConfig(
+            harnessID: harness?.id ?? "local/\(seat.command)",
+            vendorID: "",
+            defaultVendor: harness?.defaultVendor ?? "",
+            focus: focus?.name,
+            profile: nil,
+            workingDirectory: wheelhouse.root,
+            prompt: focus == nil ? prompt : nil,
+            instructions: nil,
+            backend: SettingsStore.shared.backend,
+            branch: nil,
+            interactive: focus != nil || prompt != nil,
+            cardTitle: seat.name,
+            extraTags: WheelhouseCardMatcher.tags(wheelhouseRoot: wheelhouse.root, seatCommand: seat.command)
+        )
+    }
+
+    /// Gives a card a one-off init command (a focus or prompt launch) for its
+    /// next session start, and restores the original once that session is up.
+    private func startOnce(_ card: TerminalCard, with config: HarnessLaunchConfig) {
+        // If a one-off is already pending, keep the original it captured.
+        let original = pendingInitCommand[card.id] ?? card.initCommand
+        let sessionName =
+            card.tags.first { $0.key == "session" }?.value
+            ?? Self.sessionName(inCommand: original)
+        card.initCommand = config.command(sessionName: sessionName)
+        // The focus or prompt is new intent: start cold, don't resume past it.
+        card.resumeOverrideForNextLaunch = false
+        pendingInitCommand[card.id] = original
+        restoreTasks[card.id]?.cancel()
+        restoreTasks[card.id] = restoreWhenRunning(card) { [weak self] in
+            card.initCommand = original
+            self?.pendingInitCommand[card.id] = nil
+        }
+    }
+
+    /// Restarts a seat's card as a new session, not a resumed one: after a
+    /// handoff the seat should wake on its own notes (and on an edited
+    /// harness), not carry on the old conversation.
+    func restartFresh(_ card: TerminalCard) {
+        // One-shot: this restart starts cold; later reopens resume as usual.
+        card.resumeOverrideForNextLaunch = false
+        WheelhouseStage.shared.restart(card, board: boardViewModel)
+    }
+
+    /// Waits (up to ~30s) for the card's session to start, then restores the
+    /// temporary change. Restores even on timeout, and skips a card that has
+    /// since been deleted. A newer call for the same card cancels this one.
+    private func restoreWhenRunning(
+        _ card: TerminalCard, restore: @escaping @MainActor () -> Void
+    ) -> Task<
+        Void, Never
+    > {
+        let cardId = card.id
+        return Task { @MainActor in
+            for _ in 0..<120 {
+                if Task.isCancelled { return }
+                if TerminalSessionManager.shared.hasActiveSession(for: cardId) { break }
+                try? await Task.sleep(for: .milliseconds(250))
+            }
+            try? await Task.sleep(for: .seconds(1))
+            guard !Task.isCancelled, card.deletedAt == nil else { return }
+            restore()
+        }
+    }
+
+    /// The `--session-name` value in a stored `ynh run` command.
+    static func sessionName(inCommand command: String) -> String? {
+        let parts = command.split(separator: " ")
+        guard let index = parts.firstIndex(of: "--session-name"), index + 1 < parts.count else { return nil }
+        return String(parts[index + 1])
+    }
+
+    /// Carries out a seat action from the Wheelhouse tab and returns the
+    /// seat's card, to bring onto the stage.
+    @discardableResult
+    func perform(_ action: WheelhouseSeatAction, seat: WheelhouseSeat, in wheelhouse: Wheelhouse) -> UUID? {
+        switch action {
+        case .open:
+            return launchSeat(seat, in: wheelhouse)
+        case .focus(let focus):
+            return launchSeat(seat, in: wheelhouse, focus: focus)
+        case .handoff:
+            guard let card = seatCard(seat, in: wheelhouse) else { return nil }
+            send(Self.handoffRequest, toCard: card.id)
+            return card.id
+        case .birth:
+            return launchSeat(seat, in: wheelhouse, prompt: Self.birthPrompt)
+        case .harnessDetails:
+            showHarnessDetails(for: seat, in: wheelhouse)
+            return nil
+        case .launchDialog:
+            // Run by ContentView, which owns the launch sheet.
+            return nil
+        case .install:
+            // Run by ContentView, which owns the install progress sheet.
+            return nil
+        case .closeTerminal:
+            guard let card = seatCard(seat, in: wheelhouse) else { return nil }
+            WheelhouseStage.shared.smartClose(card, board: boardViewModel)
+            return card.id
+        case .quickTerminal:
+            return openQuickTerminal(for: seat, in: wheelhouse)
+        case .send(let text):
+            return launchSeat(seat, in: wheelhouse, prompt: text)
+        }
+    }
+
+    /// Opens a Quick Terminal for a seat: a plain shell where the seat's
+    /// session last reported being (else the Wheelhouse root), numbered among
+    /// the seat's others. The seat's own session is not started or touched.
+    private func openQuickTerminal(for seat: WheelhouseSeat, in wheelhouse: Wheelhouse) -> UUID? {
+        let directory =
+            seatCard(seat, in: wheelhouse).flatMap {
+                TerminalSessionManager.shared.getCurrentDirectory(for: $0.id)
+            } ?? wheelhouse.root
+        let existing = WheelhouseCardMatcher.quickTerminals(
+            in: boardViewModel.allTerminals, wheelhouseRoot: wheelhouse.root, seatCommand: seat.command)
+        let number = WheelhouseCardMatcher.nextQuickTerminalNumber(existing: existing)
+        return boardViewModel.newTerminal(
+            at: directory, title: "\(seat.name) \(number)",
+            extraTags: WheelhouseCardMatcher.quickTerminalTags(
+                wheelhouseRoot: wheelhouse.root, seatCommand: seat.command, number: number)
+        )?.id
+    }
+
+    /// Opens the harness detail page for a seat's harness, refreshing the
+    /// installed harnesses first if it isn't among them yet.
+    private func showHarnessDetails(for seat: WheelhouseSeat, in wheelhouse: Wheelhouse) {
+        seatDetailContext = SeatDetailContext(wheelhouse: wheelhouse, seat: seat)
+        let find = { [harnessRepo] in harnessRepo.harnesses.first { $0.name == seat.command } }
+        if let harness = find() {
+            harnessRepo.selectedHarnessId = harness.id
+            return
+        }
+        Task { [harnessRepo] in
+            await harnessRepo.refresh()
+            if let harness = find() { harnessRepo.selectedHarnessId = harness.id }
+        }
+    }
+
+    /// The seat's card, if it has one.
+    func seatCard(_ seat: WheelhouseSeat, in wheelhouse: Wheelhouse) -> TerminalCard? {
+        WheelhouseCardMatcher.card(
+            in: boardViewModel.allTerminals, wheelhouseRoot: wheelhouse.root, seatCommand: seat.command)
+    }
+
+    /// Types `text` into a card's running terminal and submits it. Does
+    /// nothing when the card has no live terminal.
+    func send(_ text: String, toCard cardId: UUID) {
+        guard let terminal = TerminalSessionManager.shared.getTerminalView(for: cardId) else { return }
+        terminal.send(txt: text)
+        // Submit separately: TUIs treat a newline inside pasted text as part of the text.
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(150))
+            // Look it up again: the session may have gone in the meantime.
+            TerminalSessionManager.shared.getTerminalView(for: cardId)?.send(txt: "\r")
+        }
+    }
+
     /// Launch a harness by creating a persistent card with `ynh run` as
     /// the init command. If `reuseExisting` is true and a matching card
     /// already exists (same harness + working directory), switches to it
@@ -190,6 +484,12 @@ final class HarnessLaunchCoordinator {
             backend: config.backend
         )
         card.allowAutorun = true
+        // Harness cards resume on reopen/restart by default. The first launch is
+        // NOT implicitly cold: YNH resumes the newest session in the working
+        // directory, which could belong to someone else, so the first launch's
+        // behaviour is set explicitly from the sheet's toggle (off by default).
+        card.autoResumeSession = true
+        card.resumeOverrideForNextLaunch = config.resumeSession
         card.workspaceId = boardViewModel.newCardWorkspaceId
 
         boardViewModel.board.cards.append(card)
@@ -240,6 +540,9 @@ final class HarnessLaunchCoordinator {
         // launch path, which derives the same name from the card id).
         card.initCommand = config.command(sessionName: card.tmuxSessionName)
         card.allowAutorun = true
+        // A rewrite carries new intent (focus/prompt), so it starts cold unless
+        // the config explicitly asks to resume.
+        card.resumeOverrideForNextLaunch = config.resumeSession
 
         boardViewModel.save()
     }
@@ -305,6 +608,7 @@ final class HarnessLaunchCoordinator {
     /// Called from the harness detail view's dismiss path. Restores the
     /// previously-selected card if one was captured.
     func dismissHarnessDetail() {
+        seatDetailContext = nil
         harnessRepo.selectedHarnessId = nil
         if let card = cardBeforeHarness {
             boardViewModel.selectCard(card)

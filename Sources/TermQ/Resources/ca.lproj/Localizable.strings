@@ -81,7 +81,7 @@
 "toolbar.back.help" = "Tornar al tauler (Escape)";
 "toolbar.move.to" = "Moure a columna";
 "toolbar.new.quick" = "Terminal ràpid";
-"toolbar.new.quick.help" = "Nou terminal ràpid (⌘T)";
+"toolbar.new.quick.help" = "Terminal ràpid (⌘T)";
 "toolbar.edit" = "Editar";
 "toolbar.edit.help" = "Editar detalls del terminal (⌘E)";
 "toolbar.pin" = "Fixar";
@@ -92,16 +92,12 @@
 "toolbar.delete.help" = "Eliminar terminal";
 "toolbar.add" = "Afegir";
 "toolbar.add.help" = "Afegir nou terminal o columna";
-"toolbar.open.terminal.app" = "Obrir a Terminal";
 "toolbar.open.terminal.app.help" = "Obrir a Terminal.app";
-"toolbar.new.terminal" = "Nou terminal";
 "toolbar.new.column" = "Nova columna";
 "toolbar.bin.count %lld" = "Paperera (%lld)";
 
 // MARK: - Menu Commands
 "menu.help" = "TermQ Help";
-"menu.new.terminal.quick" = "Nou terminal ràpid";
-"menu.new.terminal" = "Nou terminal...";
 "menu.new.terminal.dialog" = "Nou terminal";
 "menu.new.column" = "Nova columna";
 "menu.back" = "Tornar al tauler";
@@ -153,7 +149,6 @@
 
 
 // MARK: - Command Palette
-"command.palette.new.terminal" = "New Terminal";
 "command.palette.new.column" = "New Column";
 "command.palette.toggle.zoom" = "Toggle Zoom Mode";
 "command.palette.find" = "Find in Terminal";
@@ -222,6 +217,9 @@
 "editor.allow.osc.clipboard.help" = "Permetre a aquest terminal accedir al portapapers del sistema mitjançant seqüències d'escapament OSC 52";
 "editor.confirm.external.modifications" = "Require Confirmation for CLI/MCP LLM Prompt Modifications";
 "editor.confirm.external.modifications.help" = "When disabled, CLI/MCP commands can modify this terminal's LLM prompts without confirmation";
+"editor.auto.resume.session" = "Reprèn la sessió LLM anterior";
+"editor.auto.resume.session.help" = "En tornar a iniciar aquest terminal es repren la sessió LLM anterior en lloc de començar-ne una de nova";
+"editor.auto.resume.session.unavailable" = "Només disponible per a terminals d'arnès la CLI LLM dels quals permet reprendre sessions";
 "editor.disabled.globally" = "Desactivat globalment";
 
 // Editor - Security section
@@ -282,7 +280,6 @@
 // MARK: - Settings
 "settings.title" = "Configuració";
 "settings.tab.general" = "General";
-"settings.tab.tools" = "Eines";
 
 // Settings - Terminal section
 "settings.section.terminal" = "Terminal";
@@ -329,13 +326,12 @@
 // Settings - CLI section
 "settings.section.cli" = "Línia de comandes";
 "settings.cli.title" = "Eina CLI";
-"settings.cli.description" = "L'eina de línia de comandes termqclicli us permet obrir terminals des del vostre shell.";
+"settings.cli.description" = "L'eina de línia de comandes termqcli us permet obrir terminals des del vostre shell.";
 "settings.cli.path" = "Ubicació d'instal·lació";
 "settings.cli.install" = "Instal·lar CLI";
 "settings.cli.uninstall" = "Desinstal·lar";
 "settings.cli.installed" = "Instal·lat";
 "settings.cli.not.installed" = "No instal·lat";
-"settings.cli.usage" = "Ús:";
 "settings.cli.location" = "Ubicació";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
@@ -625,7 +621,7 @@
 "sidebar.worktrees.refresh" = "Actualitzar worktrees";
 "sidebar.worktree.new" = "Nou worktree";
 "sidebar.worktree.new.terminal" = "Terminal Ràpid";
-"sidebar.worktree.create.terminal" = "Crea Terminal…";
+"sidebar.worktree.create.terminal" = "Nou terminal…";
 "sidebar.worktree.terminals.badge.help" = "Feu clic per als enllaços ràpids per obrir terminals";
 "sidebar.worktree.open.in.terminal" = "Mostra al Terminal";
 "sidebar.worktree.reveal.in.finder" = "Mostrar al Finder";
@@ -638,7 +634,6 @@
 "sidebar.worktree.set.harness" = "Defineix el harness…";
 "sidebar.worktree.clear.harness" = "Esborra el harness";
 "sidebar.worktree.linked.harness %@" = "Harness: %@";
-"sidebar.worktree.launch.harness %@" = "Inicia %@";
 "sidebar.remove.worktree" = "Eliminar worktree";
 "sidebar.remove.worktree.title" = "Eliminar worktree?";
 "sidebar.remove.worktree.confirm" = "Eliminar";
@@ -744,18 +739,19 @@
 
 // Harnesses — launch
 "harnesses.launch.title" = "Inicia l'arnes";
-"harnesses.launch.vendor" = "Proveïdor";
+"launch.quick %@" = "Inici ràpid de %@";
+"launch.sheet %@" = "Inicia %@…";
+"launch.sheet.any" = "Inicia l'arnes…";
+"launch.sheet.short" = "Inicia…";
+"launch.with.focus" = "Inicia amb Focus";
 "harnesses.launch.vendor.unavailable" = "(no instal·lat)";
 "harnesses.launch.vendor.default" = "Per defecte (%@)";
-"harnesses.launch.focus" = "Enfocament";
-"harnesses.launch.focus.none" = "Cap";
 "harnesses.launch.working.directory" = "Directori de treball";
 "harnesses.launch.browse" = "Navega…";
-"harnesses.launch.prompt" = "Indicació";
-"harnesses.launch.prompt.placeholder" = "Indicació opcional per a l'agent…";
+"harnesses.launch.resume" = "Represa la sessió anterior";
+"harnesses.launch.resume.help" = "Continua una sessió anterior en lloc de començar de zero. Claude només continua la sessió que ha iniciat aquesta targeta, de manera que una targeta nova comença de zero; els altres proveïdors continuen la sessió més recent al directori de treball.";
 "harnesses.launch.button" = "Inicia";
 "harnesses.launch.help" = "Inicia aquest arnes en un terminal nou";
-"harnesses.launch.cancel" = "Cancel·la";
 "harnesses.launch.backend" = "Backend";
 
 "harnesses.linked.worktrees" = "Worktrees vinculats";
@@ -841,7 +837,6 @@
 "harnesses.delete.local.message" = "Això desinstal·larà el harness de YNH i eliminarà permanentment els seus fitxers. Aquesta acció no es pot desfer.";
 "harnesses.delete.local.confirm" = "Elimina el harness";
 "harnesses.more.actions.help" = "Més accions";
-"harnesses.copy.run.command" = "Copia l'ordre d'execució";
 "harnesses.ynh.documentation" = "Documentació de YNH";
 
 "harnesses.add.registry.title" = "Afegeix un registre YNH";
@@ -853,6 +848,8 @@
 
 // MARK: - Settings — Marketplaces tab
 "settings.tab.marketplaces" = "Mercats";
+"settings.tab.git.and.stacks" = "Git i apilament";
+"settings.tab.integrations" = "Integracions";
 "settings.marketplaces.section.list" = "Mercats configurats";
 "settings.marketplaces.empty" = "Encara no s'ha afegit cap mercat.";
 "settings.marketplaces.add" = "Afegeix mercat…";
@@ -904,6 +901,7 @@
 "marketplace.plugin.no.artifacts" = "No hi ha artefactes enumerats per a aquest connector.";
 "marketplace.plugin.no.artifacts.hint" = "S'inclourà tot el contingut del connector.";
 "marketplace.plugin.artifacts.unavailable %@" = "Artefactes no disponibles: %@";
+"marketplace.plugin.unsupported %@" = "Tipus de contingut no compatible: %@. No es pot afegir a un harness.";
 "marketplace.picker.step.artifacts" = "Artefactes";
 "marketplace.picker.step.harness" = "Harness";
 "marketplace.picker.step.apply" = "Aplica";
@@ -968,6 +966,19 @@
 "diagnostics.export.title" = "Informe de diagnòstics de TermQ";
 "diagnostics.export.footer" = "Enviat mitjançant els diagnòstics integrats de TermQ.";
 
+// MARK: - Memory Report
+"menu.memory.report" = "Informe de memòria…";
+"memory.report.window.title" = "Informe de memòria";
+"memory.report.collecting" = "Recopilant informació de la memòria…";
+"memory.report.analysing" = "Analitzant la memòria…";
+"memory.report.pause.notice" = "TermQ pot aturar-se uns segons mentre s’analitza la seva memòria.";
+"memory.report.ready" = "Informe de memòria llest";
+"memory.report.summary %@ %@ %lld" = "Utilitzant %1$@ (màxim %2$@) amb %3$lld sessions de terminal a la memòria.";
+"memory.report.privacy" = "L’informe només conté mides, recomptes i noms de tipus d’objecte: cap sortida de terminal, títol, ruta ni ordre.";
+"memory.report.copy" = "Copia al porta-retalls";
+"memory.report.copied" = "Copiat";
+"memory.report.save" = "Desa…";
+
 // MARK: - Harness Duplicate (added sync)
 "harness.duplicate.button" = "Duplica";
 "harness.duplicate.installing" = "Instal·lant duplicat…";
@@ -987,6 +998,7 @@
 "harnesses.quarantine.drop" = "Elimina…";
 "harnesses.group.menu.settings" = "Configuració…";
 "harnesses.group.registry %@" = "Registre: %@";
+"harnesses.group.wheelhouse %@" = "Wheelhouse: %@";
 "harnesses.install.browsing" = "Carregant harnesses disponibles…";
 "harnesses.install.git.ref" = "Ref";
 "harnesses.install.git.ref.placeholder" = "Branca, etiqueta o SHA de commit (opcional)";
@@ -1002,6 +1014,10 @@
 
 // MARK: - Marketplace (added sync)
 "marketplace.add.ref.placeholder" = "Branca, etiqueta o SHA de commit (opcional)";
+"marketplace.add.folder.placeholder" = "Carpeta dins del repositori (opcional, buit = nivell superior)";
+"marketplace.add.import.copilot" = "Importa des de Copilot CLI";
+"marketplace.add.import.copilot.help" = "Afegeix els marketplaces configurats a GitHub Copilot CLI (~/.copilot/settings.json)";
+"marketplace.add.imported.copilot %lld" = "Importats: %lld";
 "marketplace.add.section.ref" = "Ref";
 "marketplace.refresh.all.help" = "Actualitza tots els marketplaces";
 "marketplace.restore.defaults" = "Restaura els valors predeterminats";
@@ -1176,6 +1192,8 @@
 "harnesses.manifest.edit.description" = "Descripció";
 "harnesses.manifest.edit.description.hint" = "Es mostra a la llista de harnesses i a la capçalera de detalls. Deixa en blanc per ometre.";
 "harnesses.manifest.edit.save" = "Desa els canvis";
+"harnesses.layout.legacy %@" = "Fa servir el disseny antic .ynh-plugin/, que YNH 0.14+ rebutja. Executa: ynd migrate %@";
+"harnesses.layout.both" = "Té alhora .agents/harness/ i .ynh-plugin/, i YNH 0.14+ ho rebutja. Elimina el directori .ynh-plugin/.";
 
 // MARK: - Harnesses — unversioned drift (added sync)
 "harnesses.unversioned.drift.include.tooltip %@ %@" = "Commit upstream modificat: %@ → %@";
@@ -1225,6 +1243,14 @@
 "harnesses.focus.add.confirm" = "Afegeix";
 "harnesses.focus.save" = "Desa";
 "harnesses.focus.cancel" = "Cancel·la";
+
+// MARK: - Focus copy and paste between harnesses
+"harnesses.focus.copy.button" = "Copia el focus";
+"harnesses.focus.paste.button %@" = "Enganxa el focus «%@»";
+
+// MARK: - Profile card — inline details
+"harnesses.profile.details.show" = "Mostra els detalls";
+"harnesses.profile.details.hide" = "Amaga els detalls";
 
 // MARK: - Profile editor — section header buttons
 "harnesses.profile.add.button" = "Afegeix perfil";
@@ -1278,7 +1304,7 @@
 "remote.prs.badge.draft" = "esborrany";
 "remote.prs.badge.review" = "revisió";
 "remote.prs.checking.out %lld" = "S'extreu el PR #%lld…";
-"remote.prs.checkout.as.worktree" = "Extreu com a worktree";
+"remote.prs.checkout.as.worktree" = "Obtén aquest PR";
 "remote.prs.checkout.toast %@" = "Extret com a %@.";
 "remote.prs.clear.default.focus" = "Esborra el focus per defecte";
 "remote.prs.copy.branch.name" = "Copia el nom de la branca";
@@ -1314,10 +1340,8 @@
 "remote.prs.prune.reason.ahead" = "commits no enviats";
 "remote.prs.prune.reason.dirty" = "canvis no confirmats";
 "remote.prs.prune.remove" = "Elimina";
-"remote.prs.quick.launch.focus" = "Inici ràpid del focus";
 "remote.prs.run.cancel" = "Cancel·la";
 "remote.prs.run.customize" = "Personalitza";
-"remote.prs.run.focus.item %@" = "Executa %@";
 "remote.prs.run.focus.label" = "Focus";
 "remote.prs.run.focus.none" = "(cap — indicació ad hoc)";
 "remote.prs.run.harness.label" = "Harness";
@@ -1328,11 +1352,8 @@
 "remote.prs.run.profile.label" = "Perfil";
 "remote.prs.run.prompt.label" = "Indicació de focus";
 "remote.prs.run.refresh.detail" = "Torna a carregar els focuses i perfils del Harness des del disc";
-"remote.prs.run.run" = "Executa";
-"remote.prs.run.sheet.title" = "Executa amb focus";
 "remote.prs.run.vendor.default" = "Per defecte del Harness";
 "remote.prs.run.vendor.label" = "Proveïdor";
-"remote.prs.run.with.focus" = "Executa amb focus…";
 "remote.prs.set.default.focus" = "Estableix el focus per defecte…";
 "remote.prs.show.in.local" = "Mostra localment";
 "remote.prs.show.in.remote" = "Mostra al Remot";
@@ -1343,16 +1364,15 @@
 "settings.github.feed.cap.label" = "PRs per repositori";
 
 // MARK: - Stacks
-"settings.gitspice.section" = "git-spice";
 "settings.gitspice.title" = "git-spice";
 "settings.gitspice.description" = "Impulsa les branques apilades i les PR apilades a la barra lateral.";
-"settings.gitspice.version" = "Versió:";
-"settings.gitspice.path" = "Camí:";
+"settings.stacking.version" = "Versió:";
+"settings.stacking.path" = "Camí:";
 "settings.gitspice.info" = "Les funcions de branques apilades a la barra lateral depenen d'una instal·lació funcional de git-spice. Reutilitza l'autenticació de la CLI gh.";
 "settings.gitspice.not.installed.description" = "git-spice habilita branques apilades i PR apilades. Sense ell, TermQ només mostra worktrees senzills.";
 "settings.gitspice.install.hint" = "Instal·la amb Homebrew:";
-"settings.gitspice.check.again" = "Comprova de nou";
-"settings.gitspice.status.unusable %@" = "Detectat però inutilitzable: %@";
+"settings.stacking.check.again" = "Comprova de nou";
+"settings.stacking.status.unusable %@" = "Detectat però inutilitzable: %@";
 "stacks.enable" = "Activa l'apilament…";
 "stacks.enable.help" = "Fes seguiment de les branques d'aquest repositori com una pila amb git-spice";
 "stacks.enable.failed %@" = "No s'ha pogut activar l'apilament: %@";
@@ -1445,7 +1465,238 @@
 "stacks.new.stack.first.branch.filled.hint" = "Aquesta branca es crea apilada sobre la branca d'integració, no directament sobre la branca base.";
 "stacks.new.stack.integration.note" = "Crea una branca d'integració buida a partir de la base com a arrel de la pila — mai porta codi propi. Les branques apilades es construeixen sobre seu en lloc de la base, i les seves pull requests hi encadenen. Un cop tot s'ha fusionat a la branca d'integració, es converteix en una pull request cap a la base com un únic canvi consolidat — en lloc que cada branca apilada es fusioni individualment a la base.";
 "stacks.new.stack.name.exists %@" = "%@ ja existeix — tria un altre nom.";
-"settings.gitspice.new.stack.mode" = "La Nova Pila comença com a:";
-"settings.gitspice.new.stack.mode.help" = "Quin mode preselecciona el full Nova Pila — el full sempre ofereix els dos.";
-"settings.gitspice.hide.stacked.worktrees" = "Amaga els worktrees apilats de la secció Worktrees";
-"settings.gitspice.hide.stacked.worktrees.help" = "Els worktrees la branca dels quals pertany a una pila seguida ja apareixen a Piles — amaga'ls de la secció Worktrees per evitar la duplicitat.";
+"settings.stacking.new.stack.mode" = "La Nova Pila comença com a:";
+"settings.stacking.new.stack.mode.help" = "Quin mode preselecciona el full Nova Pila — el full sempre ofereix els dos.";
+"settings.stacking.hide.stacked.worktrees" = "Amaga els worktrees apilats de la secció Worktrees";
+"settings.stacking.hide.stacked.worktrees.help" = "Els worktrees la branca dels quals pertany a una pila seguida ja apareixen a Piles — amaga'ls de la secció Worktrees per evitar la duplicitat.";
+
+/* Stacked pull requests — provider-neutral settings and actions */
+"settings.stacking.section" = "Pull requests apilades";
+"settings.stacking.preferred" = "Backend preferit:";
+"settings.stacking.preferred.help" = "Només s'utilitza en repositoris que cap backend no ha reclamat encara. Un repositori que ja gestiona una eina sempre s'hi queda.";
+"settings.stacking.preferred.automatic" = "Automàtic";
+"settings.ghstack.title" = "PR apilades de GitHub";
+"settings.ghstack.description" = "Les pull requests apilades natives de GitHub, mitjançant la CLI de gh.";
+"settings.ghstack.info" = "Les piles es registren per separat a cada worktree. Fa servir l'autenticació de la CLI de gh.";
+"settings.ghstack.not.installed.description" = "L'extensió gh stack habilita branques i PR apilades amb les piles pròpies de GitHub.";
+"settings.ghstack.install.hint" = "Instal·la l'extensió de la CLI de gh:";
+"settings.ghstack.needs.gh.cli" = "Instal·la i autentica primer la CLI de gh: aquesta extensió s'hi basa.";
+"stacks.untrack.stack" = "Deixa de seguir la pila";
+"stacks.untrack.stack.title" = "Voleu deixar de seguir la pila?";
+"stacks.untrack.stack.message %ld %@" = "El TermQ deixarà de seguir aquestes %ld branques com a pila: %@\n\nNo s'elimina cap branca ni es perd cap feina.";
+"stacks.untrack.stack.confirm" = "Deixa de seguir";
+"stacks.untrack.stack.done" = "Pila sense seguiment. S'han conservat totes les branques.";
+"stacks.sync.confirm.title" = "Voleu sincronitzar i forçar el push?";
+"stacks.sync.confirm.message %ld %@" = "Sincronitzar força el push de %ld branques i actualitza la pila a GitHub: %@\n\nQualsevol altra persona que treballi en aquestes branques haurà de restablir-les.";
+"stacks.sync.confirm.button" = "Sincronitza i envia";
+
+/* Stacked pull requests — forge-level stack operations */
+"stacks.merge.stack" = "Fusiona la pila…";
+"stacks.merge.stack.title" = "Voleu fusionar la pila?";
+"stacks.merge.stack.message %ld" = "Fusiona %ld pull requests a la branca base.";
+"stacks.merge.stack.confirm %ld" = "Fusiona %ld PR";
+"stacks.merge.stack.method %@" = "Mètode de fusió: %@ (el per defecte d'aquest repositori)";
+"stacks.merge.stack.irreversible" = "Això no es pot desfer des del TermQ.";
+"stacks.merge.stack.done %ld" = "S'han fusionat %ld pull requests.";
+"stacks.merge.stack.loading" = "S'està comprovant la revisió i l'estat de CI…";
+"stacks.merge.stack.not.submitted" = "Aquesta pila encara no s'ha enviat a GitHub.";
+"stacks.merge.blocked.draft" = "Esborrany";
+"stacks.merge.blocked.closed" = "Tancada";
+"stacks.merge.blocked.merged" = "Ja fusionada";
+"stacks.merge.blocked.by %@" = "%@ bloqueja tot el que hi ha a sobre, així que la pila sencera no es pot fusionar des d'aquí. Obriu-la a GitHub per fusionar fins a aquest punt.";
+"stacks.merge.open.on.github" = "Obre la pila a GitHub";
+"stacks.review.approved" = "Aprovada";
+"stacks.review.changes.requested" = "Canvis sol·licitats";
+"stacks.review.required" = "Cal revisió";
+"stacks.checks.passing" = "Comprovacions correctes";
+"stacks.checks.failing" = "Comprovacions fallides";
+"stacks.checks.pending" = "Comprovacions en curs";
+"stacks.link.stack" = "Enllaça PR en una pila…";
+"stacks.link.stack.title" = "Enllaça PR en una pila";
+"stacks.link.stack.will.create %ld" = "Crea %ld pull requests noves a GitHub.";
+"stacks.link.stack.existing" = "existent";
+"stacks.link.stack.new" = "crearà una PR";
+"stacks.link.stack.confirm %ld" = "Enllaça %ld branques";
+"stacks.link.stack.done" = "Branques enllaçades en una pila.";
+"stacks.checkout.stack %ld" = "Extreu tota la pila (%ld branques)";
+"stacks.checkout.stack.done %ld" = "S'han extret %ld branques apilades.";
+
+// MARK: - Wheelhouses sidebar tab
+"wheelhouse.title" = "Wheelhouses";
+"wheelhouse.all" = "Tots els Wheelhouses";
+"wheelhouse.refresh.help" = "Torna a llegir els rosters dels Wheelhouses";
+"wheelhouse.empty.title" = "No s’ha trobat cap Wheelhouse";
+"wheelhouse.empty.message" = "Un Wheelhouse és un repositori amb skills/roster/assets/roster.json. Afegeix-ne un a la pestanya Repositoris i apareixerà aquí.";
+"wheelhouse.seat.count %ld" = "%ld seients";
+"wheelhouse.load.failed %@" = "No s’ha pogut llegir el roster de %@";
+"wheelhouse.reveal.in.finder" = "Mostra el harness al Finder";
+"wheelhouse.copy.command" = "Copia l’ordre d’inici";
+"wheelhouse.add" = "Afegeix un Wheelhouse…";
+"wheelhouse.add.panel.message" = "Tria un repositori Wheelhouse: una carpeta amb skills/roster/assets/roster.json";
+"wheelhouse.add.path.placeholder" = "Enganxa la ruta d’una carpeta, per exemple ~/Workspace/ynw";
+"wheelhouse.add.choose.folder" = "Tria una carpeta…";
+"wheelhouse.add.button" = "Afegeix";
+"wheelhouse.add.no.folder %@" = "No hi ha cap carpeta a %@";
+"wheelhouse.add.failed.title" = "No s’ha pogut afegir el Wheelhouse";
+"wheelhouse.not.a.wheelhouse %@" = "%@ no és un Wheelhouse: no té skills/roster/assets/roster.json.";
+"wheelhouse.group.desk" = "Desk";
+"wheelhouse.group.crew" = "Crew";
+"wheelhouse.group.standing" = "Standing";
+"wheelhouse.group.workers" = "Workers";
+"wheelhouse.group.other" = "Altres";
+"wheelhouse.group.desk.hint" = "hi parles tu i reparteix la feina";
+"wheelhouse.group.crew.hint" = "parles amb aquests";
+"wheelhouse.group.standing.hint" = "funcionen pel seu compte";
+"wheelhouse.group.workers.hint" = "cadascun construeix un bead";
+"wheelhouse.role.desk" = "Desk";
+"wheelhouse.role.designer" = "Dissenyador";
+"wheelhouse.role.reviewer" = "Revisor";
+"wheelhouse.role.dispatcher" = "Dispatcher";
+"wheelhouse.role.ci.watcher" = "Vigilància de PR i CI";
+"wheelhouse.role.releaser" = "Releaser";
+"wheelhouse.role.verifier" = "Verificador";
+"wheelhouse.role.programme.manager" = "Full de ruta";
+"wheelhouse.role.tutor" = "Tutor";
+"wheelhouse.role.builder" = "Builder";
+"wheelhouse.role.builder.any" = "Builder · qualsevol";
+"wheelhouse.work.unavailable" = "Graf de treball no disponible (no s’ha trobat bd o ha fallat)";
+"wheelhouse.unborn.help" = "Mai ocupat: aquest seient encara no ha tingut la primera sessió";
+"wheelhouse.waiting.on %@" = "esperant %@";
+"wheelhouse.show.terminal" = "Mostra el terminal";
+"wheelhouse.status.idle" = "inactiu";
+"wheelhouse.working.help" = "Treballant: ha registrat activitat en un bead en els últims 20 minuts, tot i que no té cap terminal propi en execució";
+"wheelhouse.stop.session" = "Atura la sessió…";
+"wheelhouse.stop.session.started" = "Atura la sessió: %@…";
+"wheelhouse.stop.confirm.title" = "Vols aturar la sessió de %@?";
+"wheelhouse.stop.confirm.message" = "ynh li demana que acabi el seu pas i, si no ha acabat passats %d segons, la finalitza. Tot el que no s’hagi desat es perdrà. Torna a iniciar el seient per reconnectar-te.";
+"wheelhouse.stop.confirm.button" = "Atura la sessió";
+"wheelhouse.stop.failed" = "No s’ha pogut aturar la sessió: %@";
+"wheelhouse.connected.help" = "Connectat, inactiu: ynh hi pot arribar i no s’està executant res";
+"wheelhouse.background.help" = "En segon pla: ynh té una sessió oberta per a ell, sense terminal aquí";
+"wheelhouse.background.started.by.help" = "En segon pla, iniciat per %@";
+"wheelhouse.pin" = "Mantén a l’escenari";
+"wheelhouse.keep.on.stage" = "Mantén a l’escenari";
+"wheelhouse.seat.harness.title %@ %@" = "El harness de %1$@, un seient de %2$@";
+"wheelhouse.seat.harness.running %@" = "%1$@ s’està executant. Els canvis aquí s’apliquen a la sessió següent: demana a %1$@ que faci el relleu i reinicia’l.";
+"wheelhouse.seat.harness.handing.off %@" = "S’ha demanat a %1$@ que faci el relleu. Quan hagi escrit les notes, reinicia’l: es desperta amb les notes i el harness editat.";
+"wheelhouse.step.handoff %@" = "① Demana a %@ un Hand Off";
+"wheelhouse.step.restart %@" = "② Reinicia %@";
+"wheelhouse.seat.harness.idle %@" = "Els canvis aquí s’apliquen la propera vegada que s’iniciï %@. En iniciar-lo s’obre a l’escenari.";
+"wheelhouse.restart.seat %@" = "Reinicia %@";
+"wheelhouse.restart.seat.help" = "Inicia la sessió següent del seient amb el harness editat; es desperta amb les notes de relleu";
+"wheelhouse.unpin" = "Deixa de fixar";
+"wheelhouse.stage.title" = "Escenari";
+"wheelhouse.focus.enter" = "Enfoca";
+"wheelhouse.focus.exit" = "Surt de l’enfocament";
+"wheelhouse.focus.help" = "Enfocament de Wheelhouse: amaga tot excepte aquest Wheelhouse (⌃⌘F)";
+"wheelhouse.bring.on.stage" = "Porta a l’escenari";
+"wheelhouse.take.off.stage" = "Treu de l’escenari";
+"wheelhouse.zoom.terminal" = "Amplia el terminal";
+"wheelhouse.exit.zoom" = "Surt del zoom";
+"wheelhouse.smart.close.help" = "Tanca: un seient encara en execució surt de l’escenari i continua funcionant; un que s’ha aturat es tanca";
+"wheelhouse.show.quick.terminals" = "Mostra els terminals ràpids";
+"wheelhouse.hide.quick.terminals" = "Amaga els terminals ràpids";
+"wheelhouse.install" = "Instal·la";
+"wheelhouse.needs.first %@ %@" = "%1$@ (necessita %2$@ primer)";
+"wheelhouse.action.required" = "Cal una acció";
+"wheelhouse.action.required.help" = "Fes clic al seient per veure com solucionar-ho.";
+"wheelhouse.fix.title %@" = "%@ necessita atenció";
+"wheelhouse.fix.all.clear" = "Ara res no impedeix que aquest seient s’iniciï.";
+"wheelhouse.issue.not.installed" = "No instal·lat";
+"wheelhouse.issue.not.installed.detail %@" = "ynh no té cap harness anomenat %@. Instal·la’l des de la carpeta del seient al Wheelhouse.";
+"wheelhouse.issue.not.committed %@" = "Delegats sense commit: %@";
+"wheelhouse.issue.not.committed.detail" = "ynh llegeix aquests delegats de git, així que aquest seient no pot iniciar-se fins que se’ls faci commit.";
+"wheelhouse.issue.missing %@" = "Falten delegats: %@";
+"wheelhouse.issue.missing.detail" = "El harness del seient esmenta carpetes de delegats que no existeixen al Wheelhouse.";
+"wheelhouse.issue.launch.failed" = "L’últim llançament ha fallat";
+"wheelhouse.copy.commit.command" = "Copia l’ordre de commit";
+"wheelhouse.try.again" = "Torna-ho a provar";
+"wheelhouse.open.anyway" = "Obre igualment";
+"wheelhouse.needs.you" = "Et necessita";
+"wheelhouse.nobody.waiting" = "ningú no espera";
+"wheelhouse.more.waiting %ld" = "+%ld més";
+"wheelhouse.rang.the.bell" = "ha tocat la campana";
+"wheelhouse.just.now" = "ara";
+"wheelhouse.seat.actions" = "Accions del seient";
+"wheelhouse.stage.empty.title" = "L’escenari és buit";
+"wheelhouse.stage.empty.message" = "Fes clic al desk o a un seient de la crew per portar-lo aquí. Fixa’n fins a tres un al costat de l’altre; els seients que et necessiten apareixen a dalt.";
+"wheelhouse.action.birth" = "Naixement (primera sessió)";
+"wheelhouse.action.handoff" = "Hand Off";
+"wheelhouse.action.close.terminal" = "Tanca el terminal";
+"wheelhouse.action.harness.details" = "Detalls del harness…";
+"wheelhouse.action.ask.focus" = "Demana que s’enfoqui en";
+"settings.wheelhouse.enable.tab" = "Mostra la pestanya Wheelhouses a la barra lateral";
+"settings.wheelhouse.enable.tab.help" = "Afegeix una pestanya Wheelhouses que llista els seients de cada Wheelhouse dels teus repositoris";
+"settings.wheelhouse.quick.terminal.placement" = "Ubicació del terminal ràpid";
+"settings.wheelhouse.quick.terminal.placement.help" = "A l’escenari: cada terminal ràpid ocupa el seu propi lloc a l’escenari. Dividit: els terminals ràpids d’un seient s’obren en un tauler sota el seient.";
+"settings.wheelhouse.placement.staged" = "A l’escenari";
+"settings.wheelhouse.placement.split" = "Dividit";
+"settings.wheelhouse.inbox.human.name" = "Nom de la safata d’entrada per a qualsevol persona";
+"settings.wheelhouse.inbox.human.name.help" = "El nom al qual un Wheelhouse assigna beads quan qualsevol persona se’n pot encarregar. Els beads llestos per a aquest nom apareixen a la teva safata d’entrada.";
+"settings.wheelhouse.inbox.own.name" = "El teu propi nom de safata d’entrada";
+"settings.wheelhouse.inbox.own.name.help" = "El nom al qual un Wheelhouse assigna beads quan són per a tu en particular. Deixa-ho buit si no en tens cap.";
+"wheelhouse.quick.terminal.title %ld" = "Terminal %ld";
+"wheelhouse.quick.terminal.help %ld %@" = "Terminal ràpid %ld per a %@: fes clic per portar-lo a l’escenari";
+"wheelhouse.inbox.title" = "Safata d’entrada";
+"wheelhouse.inbox.help %@" = "Beads que t’esperen: llestos i assignats a %@";
+"wheelhouse.inbox.empty" = "Res t’està esperant";
+"wheelhouse.inbox.unavailable" = "No s’ha pogut llegir la safata d’entrada amb bd";
+"wheelhouse.inbox.for %@" = "per a %@";
+"wheelhouse.inbox.from %@" = "de %@";
+"wheelhouse.inbox.unblocks %ld" = "desbloqueja %ld";
+"wheelhouse.inbox.open.link" = "Obre l’enllaç";
+"wheelhouse.inbox.copy.id" = "Copia l’ID del bead";
+"wheelhouse.inbox.send.to" = "Envia a";
+"wheelhouse.inbox.send.prompt %@ %@" = "Mirem el bead %@ de la meva safata d’entrada: %@";
+"wheelhouse.inbox.show.details" = "Mostra els detalls";
+"wheelhouse.inbox.hide.details" = "Amaga els detalls";
+"wheelhouse.inbox.comment" = "Comenta…";
+"wheelhouse.inbox.close" = "Tanca…";
+"wheelhouse.inbox.comment.button" = "Afegeix un comentari";
+"wheelhouse.inbox.close.button" = "Tanca el bead";
+"wheelhouse.inbox.comment.placeholder" = "El teu comentari, per exemple la resposta a una decisió";
+"wheelhouse.inbox.close.placeholder" = "Motiu del tancament (opcional)";
+"wheelhouse.inbox.respond.failed" = "bd no ha pogut actualitzar el bead";
+"wheelhouse.inbox.refresh.help" = "Torna a llegir la safata d’entrada";
+"wheelhouse.inbox.filter.all" = "Tots";
+"wheelhouse.inbox.filter.help %@" = "Mostra només els beads de tipus %@";
+"wheelhouse.inbox.sent.to %@" = "enviat a %@";
+
+// MARK: - Actions (reviews waiting on the human)
+"actions.mode" = "AtenciÃ³";
+"actions.termq.only" = "Només els repositoris de TermQ";
+"actions.empty" = "Cap PR està esperant la teva revisió.";
+"actions.load.failed %@" = "No s'han pogut carregar les teves sol·licituds de revisió: %@";
+"actions.draft" = "Esborrany";
+"actions.copy.link" = "Copia l'enllaç";
+"actions.truncated %ld" = "Es mostren els primers %ld; pot ser que'n falti alguns.";
+"actions.wait.today" = "Avui";
+"actions.wait.this.week" = "Aquesta setmana";
+"actions.wait.this.month" = "Aquest mes";
+"actions.wait.older" = "Més antics";
+
+// MARK: - Review checkouts — prune reasons
+"remote.prs.prune.reason.pr.open" = "PR encara obert";
+"remote.prs.prune.reason.pr.closed" = "PR tancat";
+"remote.prs.prune.reason.in.use" = "obert en un terminal";
+"remote.prs.prune.reason.orphan" = "carpeta abandonada";
+"remote.prs.prune.failed %@" = "No s'ha pogut eliminar: %@";
+
+// MARK: - Review checkouts — menu
+"remote.prs.remove.review.checkout" = "Elimina la còpia de revisió";
+"remote.prs.remove.review.checkout.title" = "Vols eliminar aquesta còpia de revisió?";
+"remote.prs.remove.review.checkout.dirty" = "Té canvis o commits que no són a la pull request. Si l'elimines, s'esborraran.";
+
+// MARK: - Review checkouts — checkout notes
+"remote.prs.carry.failed %@ %@" = "S'ha obtingut, però els canvis de la còpia de revisió no s'han pogut aplicar, així que encara són a %@. %@";
+"remote.prs.review.kept.changed %@" = "S'ha obtingut. %@ ha canviat mentre es copiava, així que s'ha conservat.";
+"remote.prs.review.kept.commits %@" = "S'ha obtingut. %@ té commits que no són a la pull request, així que s'ha conservat.";
+"remote.prs.review.kept.in.use %@" = "%@ està oberta en un terminal, així que s'ha conservat.";
+
+// MARK: - Attention — menus
+"actions.loading.pr" = "S'està carregant la pull request…";
+"actions.checkout.adding.repository" = "Obtén aquest PR…";
+"actions.clone.here" = "Clona aquí";
+"actions.choose.clone.folder %@" = "Tria la carpeta on clonar %@. S'afegirà a TermQ.";
+"actions.pr.not.found %lld" = "La pull request #%lld no està oberta en aquest repositori.";
+"actions.folder.not.repository %@ %@" = "%@ no és un clon de %@, així que no s'ha afegit. Tria una altra carpeta.";

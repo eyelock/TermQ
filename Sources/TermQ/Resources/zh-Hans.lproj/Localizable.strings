@@ -80,7 +80,7 @@
 "toolbar.back.help" = "返回看板 (Escape)";
 "toolbar.move.to" = "移动到列";
 "toolbar.new.quick" = "快速终端";
-"toolbar.new.quick.help" = "新建快速终端 (⌘T)";
+"toolbar.new.quick.help" = "快速终端 (⌘T)";
 "toolbar.edit" = "编辑";
 "toolbar.edit.help" = "编辑终端详情 (⌘E)";
 "toolbar.pin" = "固定";
@@ -91,16 +91,12 @@
 "toolbar.delete.help" = "删除终端";
 "toolbar.add" = "添加";
 "toolbar.add.help" = "添加新终端或列";
-"toolbar.open.terminal.app" = "在终端中打开";
 "toolbar.open.terminal.app.help" = "在 Terminal.app 中打开";
-"toolbar.new.terminal" = "新建终端";
 "toolbar.new.column" = "新建列";
 "toolbar.bin.count %lld" = "回收站 (%lld)";
 
 // MARK: - Menu Commands
 "menu.help" = "TermQ Help";
-"menu.new.terminal.quick" = "快速新建终端";
-"menu.new.terminal" = "新建终端...";
 "menu.new.terminal.dialog" = "新建终端";
 "menu.new.column" = "新建列";
 "menu.back" = "返回看板";
@@ -152,7 +148,6 @@
 
 
 // MARK: - Command Palette
-"command.palette.new.terminal" = "New Terminal";
 "command.palette.new.column" = "New Column";
 "command.palette.toggle.zoom" = "Toggle Zoom Mode";
 "command.palette.find" = "Find in Terminal";
@@ -221,6 +216,9 @@
 "editor.allow.osc.clipboard.help" = "允许此终端通过 OSC 52 转义序列访问系统剪贴板";
 "editor.confirm.external.modifications" = "Require Confirmation for CLI/MCP LLM Prompt Modifications";
 "editor.confirm.external.modifications.help" = "When disabled, CLI/MCP commands can modify this terminal's LLM prompts without confirmation";
+"editor.auto.resume.session" = "恢复上一次 LLM 会话";
+"editor.auto.resume.session.help" = "重新启动此终端时继续上一次 LLM 会话，而不是开始新会话";
+"editor.auto.resume.session.unavailable" = "仅适用于 LLM 命令行支持恢复会话的工具集终端";
 "editor.disabled.globally" = "全局禁用";
 
 // Editor - Security section
@@ -281,7 +279,6 @@
 // MARK: - Settings
 "settings.title" = "设置";
 "settings.tab.general" = "常规";
-"settings.tab.tools" = "工具";
 
 // Settings - Terminal section
 "settings.section.terminal" = "终端";
@@ -328,13 +325,12 @@
 // Settings - CLI section
 "settings.section.cli" = "命令行";
 "settings.cli.title" = "CLI 工具";
-"settings.cli.description" = "termqclicli 命令行工具可让您从 Shell 中打开终端。";
+"settings.cli.description" = "termqcli 命令行工具可让您从 Shell 中打开终端。";
 "settings.cli.path" = "安装位置";
 "settings.cli.install" = "安装 CLI";
 "settings.cli.uninstall" = "卸载";
 "settings.cli.installed" = "已安装";
 "settings.cli.not.installed" = "未安装";
-"settings.cli.usage" = "用法：";
 "settings.cli.location" = "位置";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
@@ -623,7 +619,7 @@
 "sidebar.worktrees.refresh" = "刷新工作树";
 "sidebar.worktree.new" = "新建工作树";
 "sidebar.worktree.new.terminal" = "快速终端";
-"sidebar.worktree.create.terminal" = "创建终端…";
+"sidebar.worktree.create.terminal" = "新建终端…";
 "sidebar.worktree.terminals.badge.help" = "点击获取打开终端的快速链接";
 "sidebar.worktree.open.in.terminal" = "在 Terminal 中显示";
 "sidebar.worktree.reveal.in.finder" = "在 Finder 中显示";
@@ -636,7 +632,6 @@
 "sidebar.worktree.set.harness" = "设置 Harness…";
 "sidebar.worktree.clear.harness" = "清除 Harness";
 "sidebar.worktree.linked.harness %@" = "Harness：%@";
-"sidebar.worktree.launch.harness %@" = "启动 %@";
 "sidebar.remove.worktree" = "删除工作树";
 "sidebar.remove.worktree.title" = "删除工作树？";
 "sidebar.remove.worktree.confirm" = "删除";
@@ -744,18 +739,19 @@
 
 // Harnesses — launch
 "harnesses.launch.title" = "启动 Harness";
-"harnesses.launch.vendor" = "供应商";
+"launch.quick %@" = "快速启动 %@";
+"launch.sheet %@" = "启动 %@…";
+"launch.sheet.any" = "启动 Harness…";
+"launch.sheet.short" = "启动…";
+"launch.with.focus" = "带焦点启动";
 "harnesses.launch.vendor.unavailable" = "（未安装）";
 "harnesses.launch.vendor.default" = "默认 (%@)";
-"harnesses.launch.focus" = "专注点";
-"harnesses.launch.focus.none" = "无";
 "harnesses.launch.working.directory" = "工作目录";
 "harnesses.launch.browse" = "浏览…";
-"harnesses.launch.prompt" = "提示词";
-"harnesses.launch.prompt.placeholder" = "传递给代理的可选提示词…";
+"harnesses.launch.resume" = "恢复上一个会话";
+"harnesses.launch.resume.help" = "继续之前的会话，而不是重新开始。Claude 只会继续此卡片启动的会话，因此新卡片会重新开始；其他供应商则继续工作目录中最近的会话。";
 "harnesses.launch.button" = "启动";
 "harnesses.launch.help" = "在新终端中启动此 harness";
-"harnesses.launch.cancel" = "取消";
 "harnesses.launch.backend" = "后端";
 
 "harnesses.linked.worktrees" = "关联的 Worktree";
@@ -841,7 +837,6 @@
 "harnesses.delete.local.message" = "这将从 YNH 卸载 Harness 并永久删除其文件。此操作无法撤销。";
 "harnesses.delete.local.confirm" = "删除 Harness";
 "harnesses.more.actions.help" = "更多操作";
-"harnesses.copy.run.command" = "复制运行命令";
 "harnesses.ynh.documentation" = "YNH 文档";
 
 "harnesses.add.registry.title" = "添加 YNH 注册表";
@@ -853,6 +848,8 @@
 
 // MARK: - Settings — Marketplaces tab
 "settings.tab.marketplaces" = "市场";
+"settings.tab.git.and.stacks" = "Git 与堆叠";
+"settings.tab.integrations" = "集成";
 "settings.marketplaces.section.list" = "已配置的市场";
 "settings.marketplaces.empty" = "尚未添加任何市场。";
 "settings.marketplaces.add" = "添加市场…";
@@ -904,6 +901,7 @@
 "marketplace.plugin.no.artifacts" = "此插件没有列出构件。";
 "marketplace.plugin.no.artifacts.hint" = "将包含插件的所有内容。";
 "marketplace.plugin.artifacts.unavailable %@" = "构件不可用：%@";
+"marketplace.plugin.unsupported %@" = "不支持的内容类型:%@。无法添加到 Harness。";
 "marketplace.picker.step.artifacts" = "构件";
 "marketplace.picker.step.harness" = "Harness";
 "marketplace.picker.step.apply" = "应用";
@@ -968,6 +966,19 @@
 "diagnostics.export.title" = "TermQ 诊断报告";
 "diagnostics.export.footer" = "通过 TermQ 内置诊断工具提交。";
 
+// MARK: - Memory Report
+"menu.memory.report" = "内存报告…";
+"memory.report.window.title" = "内存报告";
+"memory.report.collecting" = "正在收集内存信息…";
+"memory.report.analysing" = "正在分析内存…";
+"memory.report.pause.notice" = "在分析内存期间，TermQ 可能会暂停数秒。";
+"memory.report.ready" = "内存报告已就绪";
+"memory.report.summary %@ %@ %lld" = "正在使用 %1$@（峰值 %2$@），内存中有 %3$lld 个终端会话。";
+"memory.report.privacy" = "报告仅包含大小、数量和对象类型名称：不含终端输出、标题、路径或命令。";
+"memory.report.copy" = "复制到剪贴板";
+"memory.report.copied" = "已复制";
+"memory.report.save" = "保存…";
+
 // MARK: - Harness Duplicate (added sync)
 "harness.duplicate.button" = "复制";
 "harness.duplicate.installing" = "正在安装副本…";
@@ -987,6 +998,7 @@
 "harnesses.quarantine.drop" = "丢弃…";
 "harnesses.group.menu.settings" = "设置…";
 "harnesses.group.registry %@" = "注册表: %@";
+"harnesses.group.wheelhouse %@" = "Wheelhouse: %@";
 "harnesses.install.browsing" = "正在加载可用 Harness…";
 "harnesses.install.git.ref" = "引用";
 "harnesses.install.git.ref.placeholder" = "分支、标签或提交 SHA（可选）";
@@ -1002,6 +1014,10 @@
 
 // MARK: - Marketplace (added sync)
 "marketplace.add.ref.placeholder" = "分支、标签或提交 SHA（可选）";
+"marketplace.add.folder.placeholder" = "仓库内的文件夹（可选，留空 = 顶层）";
+"marketplace.add.import.copilot" = "从 Copilot CLI 导入";
+"marketplace.add.import.copilot.help" = "添加在 GitHub Copilot CLI 中配置的市场（~/.copilot/settings.json）";
+"marketplace.add.imported.copilot %lld" = "已导入 %lld 个";
 "marketplace.add.section.ref" = "引用";
 "marketplace.refresh.all.help" = "刷新所有 Marketplace";
 "marketplace.restore.defaults" = "恢复默认";
@@ -1178,6 +1194,8 @@
 "harnesses.manifest.edit.description" = "描述";
 "harnesses.manifest.edit.description.hint" = "显示在 harness 列表和详情标题中。留空则省略。";
 "harnesses.manifest.edit.save" = "保存更改";
+"harnesses.layout.legacy %@" = "使用旧版 .ynh-plugin/ 布局，YNH 0.14+ 会拒绝。请运行：ynd migrate %@";
+"harnesses.layout.both" = "同时存在 .agents/harness/ 和 .ynh-plugin/，YNH 0.14+ 会拒绝。请删除 .ynh-plugin/ 目录。";
 
 // MARK: - Harnesses — unversioned drift (added sync)
 "harnesses.unversioned.drift.include.tooltip %@ %@" = "上游提交已更改：%@ → %@";
@@ -1227,6 +1245,14 @@
 "harnesses.focus.add.confirm" = "添加";
 "harnesses.focus.save" = "保存";
 "harnesses.focus.cancel" = "取消";
+
+// MARK: - Focus copy and paste between harnesses
+"harnesses.focus.copy.button" = "复制焦点";
+"harnesses.focus.paste.button %@" = "粘贴焦点“%@”";
+
+// MARK: - Profile card — inline details
+"harnesses.profile.details.show" = "显示详细信息";
+"harnesses.profile.details.hide" = "隐藏详细信息";
 
 // MARK: - Profile editor — section header buttons
 "harnesses.profile.add.button" = "添加配置文件";
@@ -1280,7 +1306,7 @@
 "remote.prs.badge.draft" = "草稿";
 "remote.prs.badge.review" = "审查";
 "remote.prs.checking.out %lld" = "正在签出 PR #%lld…";
-"remote.prs.checkout.as.worktree" = "作为工作树签出";
+"remote.prs.checkout.as.worktree" = "检出此 PR";
 "remote.prs.checkout.toast %@" = "已签出为 %@。";
 "remote.prs.clear.default.focus" = "清除默认焦点";
 "remote.prs.copy.branch.name" = "复制分支名称";
@@ -1316,10 +1342,8 @@
 "remote.prs.prune.reason.ahead" = "未推送的提交";
 "remote.prs.prune.reason.dirty" = "未提交的更改";
 "remote.prs.prune.remove" = "移除";
-"remote.prs.quick.launch.focus" = "快速启动焦点";
 "remote.prs.run.cancel" = "取消";
 "remote.prs.run.customize" = "自定义";
-"remote.prs.run.focus.item %@" = "运行 %@";
 "remote.prs.run.focus.label" = "焦点";
 "remote.prs.run.focus.none" = "（无 — 即席提示）";
 "remote.prs.run.harness.label" = "Harness";
@@ -1330,11 +1354,8 @@
 "remote.prs.run.profile.label" = "配置文件";
 "remote.prs.run.prompt.label" = "焦点提示";
 "remote.prs.run.refresh.detail" = "从磁盘重新加载 Harness 焦点和配置文件";
-"remote.prs.run.run" = "运行";
-"remote.prs.run.sheet.title" = "使用焦点运行";
 "remote.prs.run.vendor.default" = "Harness 默认";
 "remote.prs.run.vendor.label" = "供应商";
-"remote.prs.run.with.focus" = "使用焦点运行…";
 "remote.prs.set.default.focus" = "设置默认焦点…";
 "remote.prs.show.in.local" = "在本地显示";
 "remote.prs.show.in.remote" = "在远程显示";
@@ -1345,16 +1366,15 @@
 "settings.github.feed.cap.label" = "每个仓库的 PR 数";
 
 // MARK: - Stacks
-"settings.gitspice.section" = "git-spice";
 "settings.gitspice.title" = "git-spice";
 "settings.gitspice.description" = "为侧边栏中的堆叠分支和堆叠 PR 提供支持。";
-"settings.gitspice.version" = "版本：";
-"settings.gitspice.path" = "路径：";
+"settings.stacking.version" = "版本：";
+"settings.stacking.path" = "路径：";
 "settings.gitspice.info" = "侧边栏中的堆叠分支功能依赖于正常工作的 git-spice 安装。它复用 gh CLI 的身份验证。";
 "settings.gitspice.not.installed.description" = "git-spice 支持堆叠分支和堆叠 PR。没有它，TermQ 只会显示普通工作树。";
 "settings.gitspice.install.hint" = "使用 Homebrew 安装：";
-"settings.gitspice.check.again" = "再次检查";
-"settings.gitspice.status.unusable %@" = "已检测到但不可用：%@";
+"settings.stacking.check.again" = "再次检查";
+"settings.stacking.status.unusable %@" = "已检测到但不可用：%@";
 "stacks.enable" = "启用堆叠…";
 "stacks.enable.help" = "使用 git-spice 将此仓库的分支作为堆栈进行跟踪";
 "stacks.enable.failed %@" = "无法启用堆叠：%@";
@@ -1447,7 +1467,238 @@
 "stacks.new.stack.first.branch.filled.hint" = "此分支将创建在集成分支之上并加入堆栈，而不是直接创建在基础分支之上。";
 "stacks.new.stack.integration.note" = "从基础分支创建一个空的集成分支作为堆栈的根 — 它本身永远不携带代码。堆栈分支基于它而非基础分支进行构建，其拉取请求会依次链接到它。一旦所有内容都合并到集成分支，它将作为一个整合后的更改统一提交拉取请求到基础分支 — 而不是每个堆栈分支单独合并到基础分支。";
 "stacks.new.stack.name.exists %@" = "%@ 已存在 — 请选择其他名称。";
-"settings.gitspice.new.stack.mode" = "新建堆栈的起始模式：";
-"settings.gitspice.new.stack.mode.help" = "「新建堆栈」表单预先选择的模式 — 该表单始终同时提供两种模式。";
-"settings.gitspice.hide.stacked.worktrees" = "在工作树部分隐藏已加入堆栈的工作树";
-"settings.gitspice.hide.stacked.worktrees.help" = "分支属于受跟踪堆栈的工作树已在堆栈部分列出 — 请在工作树部分将其隐藏，以避免重复显示。";
+"settings.stacking.new.stack.mode" = "新建堆栈的起始模式：";
+"settings.stacking.new.stack.mode.help" = "「新建堆栈」表单预先选择的模式 — 该表单始终同时提供两种模式。";
+"settings.stacking.hide.stacked.worktrees" = "在工作树部分隐藏已加入堆栈的工作树";
+"settings.stacking.hide.stacked.worktrees.help" = "分支属于受跟踪堆栈的工作树已在堆栈部分列出 — 请在工作树部分将其隐藏，以避免重复显示。";
+
+/* Stacked pull requests — provider-neutral settings and actions */
+"settings.stacking.section" = "堆叠拉取请求";
+"settings.stacking.preferred" = "首选后端：";
+"settings.stacking.preferred.help" = "仅用于两种后端都尚未接管的仓库。已由某个工具跟踪的仓库始终归它管理。";
+"settings.stacking.preferred.automatic" = "自动";
+"settings.ghstack.title" = "GitHub 堆叠 PR";
+"settings.ghstack.description" = "GitHub 原生的堆叠拉取请求，通过 gh CLI 使用。";
+"settings.ghstack.info" = "每个工作树单独跟踪自己的堆叠。使用 gh CLI 的身份验证。";
+"settings.ghstack.not.installed.description" = "gh stack 扩展基于 GitHub 自有的堆叠功能，提供堆叠分支和堆叠 PR。";
+"settings.ghstack.install.hint" = "安装 gh CLI 扩展：";
+"settings.ghstack.needs.gh.cli" = "请先安装并登录 gh CLI，此扩展基于它运行。";
+"stacks.untrack.stack" = "取消跟踪堆叠";
+"stacks.untrack.stack.title" = "取消跟踪堆叠？";
+"stacks.untrack.stack.message %ld %@" = "TermQ 将不再把这 %ld 个分支作为堆叠跟踪：%@\n\n不会删除任何分支，也不会丢失任何工作。";
+"stacks.untrack.stack.confirm" = "取消跟踪";
+"stacks.untrack.stack.done" = "已取消跟踪堆叠。所有分支均保持原样。";
+"stacks.sync.confirm.title" = "同步并强制推送？";
+"stacks.sync.confirm.message %ld %@" = "同步会强制推送 %ld 个分支，并更新 GitHub 上的堆叠：%@\n\n其他正在这些分支上工作的人需要重置。";
+"stacks.sync.confirm.button" = "同步并推送";
+
+/* Stacked pull requests — forge-level stack operations */
+"stacks.merge.stack" = "合并堆叠…";
+"stacks.merge.stack.title" = "合并堆叠？";
+"stacks.merge.stack.message %ld" = "将 %ld 个拉取请求合并到基础分支。";
+"stacks.merge.stack.confirm %ld" = "合并 %ld 个 PR";
+"stacks.merge.stack.method %@" = "合并方式：%@（此仓库的默认值）";
+"stacks.merge.stack.irreversible" = "此操作无法在 TermQ 中撤销。";
+"stacks.merge.stack.done %ld" = "已合并 %ld 个拉取请求。";
+"stacks.merge.stack.loading" = "正在检查评审与 CI 状态…";
+"stacks.merge.stack.not.submitted" = "此堆叠尚未提交到 GitHub。";
+"stacks.merge.blocked.draft" = "草稿";
+"stacks.merge.blocked.closed" = "已关闭";
+"stacks.merge.blocked.merged" = "已合并";
+"stacks.merge.blocked.by %@" = "%@ 阻塞了其上方的所有内容，因此无法在此合并整个堆叠。请在 GitHub 上打开，合并到该处为止。";
+"stacks.merge.open.on.github" = "在 GitHub 上打开堆叠";
+"stacks.review.approved" = "已批准";
+"stacks.review.changes.requested" = "已请求修改";
+"stacks.review.required" = "需要评审";
+"stacks.checks.passing" = "检查通过";
+"stacks.checks.failing" = "检查失败";
+"stacks.checks.pending" = "检查进行中";
+"stacks.link.stack" = "将 PR 链接为堆叠…";
+"stacks.link.stack.title" = "将 PR 链接为堆叠";
+"stacks.link.stack.will.create %ld" = "将在 GitHub 上创建 %ld 个新的拉取请求。";
+"stacks.link.stack.existing" = "已存在";
+"stacks.link.stack.new" = "将创建 PR";
+"stacks.link.stack.confirm %ld" = "链接 %ld 个分支";
+"stacks.link.stack.done" = "已将分支链接为堆叠。";
+"stacks.checkout.stack %ld" = "检出整个堆叠（%ld 个分支）";
+"stacks.checkout.stack.done %ld" = "已检出 %ld 个堆叠分支。";
+
+// MARK: - Wheelhouses sidebar tab
+"wheelhouse.title" = "Wheelhouse";
+"wheelhouse.all" = "所有 Wheelhouse";
+"wheelhouse.refresh.help" = "重新读取 Wheelhouse 名册";
+"wheelhouse.empty.title" = "未找到 Wheelhouse";
+"wheelhouse.empty.message" = "Wheelhouse 是包含 skills/roster/assets/roster.json 的仓库。在“仓库”标签页中添加后，它会显示在此处。";
+"wheelhouse.seat.count %ld" = "%ld 个席位";
+"wheelhouse.load.failed %@" = "无法读取 %@ 的名册";
+"wheelhouse.reveal.in.finder" = "在访达中显示 Harness";
+"wheelhouse.copy.command" = "拷贝启动命令";
+"wheelhouse.add" = "添加 Wheelhouse…";
+"wheelhouse.add.panel.message" = "选择一个 Wheelhouse 仓库：包含 skills/roster/assets/roster.json 的文件夹";
+"wheelhouse.add.path.placeholder" = "粘贴文件夹路径，例如 ~/Workspace/ynw";
+"wheelhouse.add.choose.folder" = "选择文件夹…";
+"wheelhouse.add.button" = "添加";
+"wheelhouse.add.no.folder %@" = "%@ 处没有文件夹";
+"wheelhouse.add.failed.title" = "无法添加 Wheelhouse";
+"wheelhouse.not.a.wheelhouse %@" = "%@ 不是 Wheelhouse：它没有 skills/roster/assets/roster.json。";
+"wheelhouse.group.desk" = "Desk";
+"wheelhouse.group.crew" = "Crew";
+"wheelhouse.group.standing" = "Standing";
+"wheelhouse.group.workers" = "Workers";
+"wheelhouse.group.other" = "其他";
+"wheelhouse.group.desk.hint" = "你与它对话，由它分派工作";
+"wheelhouse.group.crew.hint" = "你与这些对话";
+"wheelhouse.group.standing.hint" = "自行运行";
+"wheelhouse.group.workers.hint" = "每个负责构建一个 bead";
+"wheelhouse.role.desk" = "Desk";
+"wheelhouse.role.designer" = "设计师";
+"wheelhouse.role.reviewer" = "审阅者";
+"wheelhouse.role.dispatcher" = "调度员";
+"wheelhouse.role.ci.watcher" = "PR 与 CI 监视";
+"wheelhouse.role.releaser" = "发布者";
+"wheelhouse.role.verifier" = "验证者";
+"wheelhouse.role.programme.manager" = "路线图";
+"wheelhouse.role.tutor" = "导师";
+"wheelhouse.role.builder" = "构建者";
+"wheelhouse.role.builder.any" = "构建者 · 任意";
+"wheelhouse.work.unavailable" = "工作图不可用（未找到 bd 或运行失败）";
+"wheelhouse.unborn.help" = "从未入席：此席位尚未进行首次会话";
+"wheelhouse.waiting.on %@" = "正在等待 %@";
+"wheelhouse.show.terminal" = "显示终端";
+"wheelhouse.status.idle" = "空闲";
+"wheelhouse.working.help" = "工作中：过去 20 分钟内在某个 bead 上签到过，但没有运行自己的终端";
+"wheelhouse.stop.session" = "停止会话…";
+"wheelhouse.stop.session.started" = "停止会话: %@…";
+"wheelhouse.stop.confirm.title" = "停止 %@ 的会话？";
+"wheelhouse.stop.confirm.message" = "ynh 会让它完成当前步骤，若 %d 秒后仍未完成，则将其结束。其中未保存的内容将丢失。再次启动该席位即可重新连接。";
+"wheelhouse.stop.confirm.button" = "停止会话";
+"wheelhouse.stop.failed" = "无法停止会话：%@";
+"wheelhouse.connected.help" = "已连接，空闲：ynh 可以联系到它，且没有任何内容在运行";
+"wheelhouse.background.help" = "后台运行：ynh 为它打开了会话，但此处没有终端";
+"wheelhouse.background.started.by.help" = "后台运行，由 %@ 启动";
+"wheelhouse.pin" = "保留在舞台";
+"wheelhouse.keep.on.stage" = "保留在舞台";
+"wheelhouse.seat.harness.title %@ %@" = "%1$@ 的 Harness，属于 %2$@ 的席位";
+"wheelhouse.seat.harness.running %@" = "%1$@ 正在运行。此处的更改将在其下一次会话生效：请让 %1$@ 进行交接，然后重新启动它。";
+"wheelhouse.seat.harness.handing.off %@" = "已请求 %1$@ 进行交接。待其写完笔记后重新启动它：它会带着笔记和编辑后的 Harness 醒来。";
+"wheelhouse.step.handoff %@" = "① 请 %@ 进行 Hand Off";
+"wheelhouse.step.restart %@" = "② 重新启动 %@";
+"wheelhouse.seat.harness.idle %@" = "此处的更改将在 %@ 下次启动时生效。启动后会在舞台上打开。";
+"wheelhouse.restart.seat %@" = "重新启动 %@";
+"wheelhouse.restart.seat.help" = "在编辑后的 Harness 上开始该席位的下一次会话；它会带着交接笔记醒来";
+"wheelhouse.unpin" = "取消固定";
+"wheelhouse.stage.title" = "舞台";
+"wheelhouse.focus.enter" = "聚焦";
+"wheelhouse.focus.exit" = "退出聚焦";
+"wheelhouse.focus.help" = "Wheelhouse 聚焦：隐藏除此 Wheelhouse 以外的所有内容 (⌃⌘F)";
+"wheelhouse.bring.on.stage" = "带到舞台";
+"wheelhouse.take.off.stage" = "移出舞台";
+"wheelhouse.zoom.terminal" = "缩放终端";
+"wheelhouse.exit.zoom" = "退出缩放";
+"wheelhouse.smart.close.help" = "关闭：仍在运行的席位会离开舞台并继续运行；已停止的席位则会被关闭";
+"wheelhouse.show.quick.terminals" = "显示快速终端";
+"wheelhouse.hide.quick.terminals" = "隐藏快速终端";
+"wheelhouse.install" = "安装";
+"wheelhouse.needs.first %@ %@" = "%1$@(需要先 %2$@)";
+"wheelhouse.action.required" = "需要处理";
+"wheelhouse.action.required.help" = "点击席位查看修复方法。";
+"wheelhouse.fix.title %@" = "%@ 需要处理";
+"wheelhouse.fix.all.clear" = "现在没有任何问题阻止此席位运行。";
+"wheelhouse.issue.not.installed" = "未安装";
+"wheelhouse.issue.not.installed.detail %@" = "ynh 中没有名为 %@ 的 Harness。请从 Wheelhouse 中该席位的文件夹安装。";
+"wheelhouse.issue.not.committed %@" = "委托未提交：%@";
+"wheelhouse.issue.not.committed.detail" = "ynh 从 git 读取这些委托，因此在提交之前，此席位无法启动。";
+"wheelhouse.issue.missing %@" = "缺少委托：%@";
+"wheelhouse.issue.missing.detail" = "该席位的 Harness 指定了 Wheelhouse 中不存在的委托文件夹。";
+"wheelhouse.issue.launch.failed" = "上次启动失败";
+"wheelhouse.copy.commit.command" = "复制提交命令";
+"wheelhouse.try.again" = "重试";
+"wheelhouse.open.anyway" = "仍然打开";
+"wheelhouse.needs.you" = "需要你";
+"wheelhouse.nobody.waiting" = "无人等待";
+"wheelhouse.more.waiting %ld" = "还有 +%ld";
+"wheelhouse.rang.the.bell" = "摇了铃";
+"wheelhouse.just.now" = "刚刚";
+"wheelhouse.seat.actions" = "席位操作";
+"wheelhouse.stage.empty.title" = "舞台是空的";
+"wheelhouse.stage.empty.message" = "点按 Desk 或某个 Crew 席位即可将其带到此处。最多可并排固定三个；需要你的席位会显示在上方。";
+"wheelhouse.action.birth" = "诞生（首次会话）";
+"wheelhouse.action.handoff" = "Hand Off";
+"wheelhouse.action.close.terminal" = "关闭终端";
+"wheelhouse.action.harness.details" = "Harness 详情…";
+"wheelhouse.action.ask.focus" = "请求专注于";
+"settings.wheelhouse.enable.tab" = "显示 Wheelhouse 侧边栏标签页";
+"settings.wheelhouse.enable.tab.help" = "添加一个 Wheelhouse 标签页，列出你仓库中每个 Wheelhouse 的席位";
+"settings.wheelhouse.quick.terminal.placement" = "快速终端位置";
+"settings.wheelhouse.quick.terminal.placement.help" = "舞台：每个快速终端在舞台上占据自己的位置。拆分：席位的快速终端在该席位下方的面板中打开。";
+"settings.wheelhouse.placement.staged" = "舞台";
+"settings.wheelhouse.placement.split" = "拆分";
+"settings.wheelhouse.inbox.human.name" = "任何人的收件箱名称";
+"settings.wheelhouse.inbox.human.name.help" = "当任何人都可以处理时，Wheelhouse 用来分配 bead 的名称。该名称下已就绪的 bead 会显示在你的收件箱中。";
+"settings.wheelhouse.inbox.own.name" = "你自己的收件箱名称";
+"settings.wheelhouse.inbox.own.name.help" = "当 bead 专门属于你时，Wheelhouse 用来分配它们的名称。如果没有，请留空。";
+"wheelhouse.quick.terminal.title %ld" = "终端 %ld";
+"wheelhouse.quick.terminal.help %ld %@" = "快速终端 %ld（%@）：点击将其带到舞台";
+"wheelhouse.inbox.title" = "收件箱";
+"wheelhouse.inbox.help %@" = "等待你处理的 bead：已就绪并分配给 %@";
+"wheelhouse.inbox.empty" = "没有等待你处理的事项";
+"wheelhouse.inbox.unavailable" = "无法使用 bd 读取收件箱";
+"wheelhouse.inbox.for %@" = "给 %@";
+"wheelhouse.inbox.from %@" = "来自 %@";
+"wheelhouse.inbox.unblocks %ld" = "解除 %ld 项阻塞";
+"wheelhouse.inbox.open.link" = "打开链接";
+"wheelhouse.inbox.copy.id" = "复制 bead ID";
+"wheelhouse.inbox.send.to" = "发送到";
+"wheelhouse.inbox.send.prompt %@ %@" = "我们来看看收件箱中的 bead %@：%@";
+"wheelhouse.inbox.show.details" = "显示详情";
+"wheelhouse.inbox.hide.details" = "隐藏详情";
+"wheelhouse.inbox.comment" = "评论…";
+"wheelhouse.inbox.close" = "关闭…";
+"wheelhouse.inbox.comment.button" = "添加评论";
+"wheelhouse.inbox.close.button" = "关闭 bead";
+"wheelhouse.inbox.comment.placeholder" = "你的评论，例如对某项决定的答复";
+"wheelhouse.inbox.close.placeholder" = "关闭原因（可选）";
+"wheelhouse.inbox.respond.failed" = "bd 无法更新该 bead";
+"wheelhouse.inbox.refresh.help" = "重新读取收件箱";
+"wheelhouse.inbox.filter.all" = "全部";
+"wheelhouse.inbox.filter.help %@" = "仅显示 %@ bead";
+"wheelhouse.inbox.sent.to %@" = "已发送给 %@";
+
+// MARK: - Actions (reviews waiting on the human)
+"actions.mode" = "éå³æ³¨";
+"actions.termq.only" = "仅限 TermQ 的仓库";
+"actions.empty" = "没有等待你审查的 PR。";
+"actions.load.failed %@" = "无法加载你的审查请求：%@";
+"actions.draft" = "草稿";
+"actions.copy.link" = "复制链接";
+"actions.truncated %ld" = "显示前 %ld 项;可能有部分缺失。";
+"actions.wait.today" = "今天";
+"actions.wait.this.week" = "本周";
+"actions.wait.this.month" = "本月";
+"actions.wait.older" = "更早";
+
+// MARK: - Review checkouts — prune reasons
+"remote.prs.prune.reason.pr.open" = "PR 仍未关闭";
+"remote.prs.prune.reason.pr.closed" = "PR 已关闭";
+"remote.prs.prune.reason.in.use" = "正在终端中使用";
+"remote.prs.prune.reason.orphan" = "残留的文件夹";
+"remote.prs.prune.failed %@" = "无法移除：%@";
+
+// MARK: - Review checkouts — menu
+"remote.prs.remove.review.checkout" = "移除审阅检出";
+"remote.prs.remove.review.checkout.title" = "要移除此审阅检出吗？";
+"remote.prs.remove.review.checkout.dirty" = "其中有不在拉取请求中的更改或提交。移除后它们将被删除。";
+
+// MARK: - Review checkouts — checkout notes
+"remote.prs.carry.failed %@ %@" = "已检出，但审阅检出中的更改无法应用，因此仍保留在 %@ 中。%@";
+"remote.prs.review.kept.changed %@" = "已检出。%@ 在复制期间发生了更改，因此已保留。";
+"remote.prs.review.kept.commits %@" = "已检出。%@ 中有不在拉取请求中的提交，因此已保留。";
+"remote.prs.review.kept.in.use %@" = "%@ 正在终端中使用，因此已保留。";
+
+// MARK: - Attention — menus
+"actions.loading.pr" = "正在加载拉取请求…";
+"actions.checkout.adding.repository" = "检出此 PR…";
+"actions.clone.here" = "克隆到此处";
+"actions.choose.clone.folder %@" = "选择要将 %@ 克隆到的文件夹。它会被添加到 TermQ。";
+"actions.pr.not.found %lld" = "拉取请求 #%lld 在该仓库中未处于打开状态。";
+"actions.folder.not.repository %@ %@" = "%@ 不是 %@ 的克隆，因此未添加。请选择其他文件夹。";

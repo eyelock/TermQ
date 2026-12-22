@@ -81,7 +81,7 @@
 "toolbar.back.help" = "Natrag na ploču (Escape)";
 "toolbar.move.to" = "Premjesti u stupac";
 "toolbar.new.quick" = "Brzi terminal";
-"toolbar.new.quick.help" = "Novi brzi terminal (⌘T)";
+"toolbar.new.quick.help" = "Brzi terminal (⌘T)";
 "toolbar.edit" = "Uredi";
 "toolbar.edit.help" = "Uredi detalje terminala (⌘E)";
 "toolbar.pin" = "Prikvači";
@@ -92,16 +92,12 @@
 "toolbar.delete.help" = "Obriši terminal";
 "toolbar.add" = "Dodaj";
 "toolbar.add.help" = "Dodaj novi terminal ili stupac";
-"toolbar.open.terminal.app" = "Otvori u Terminalu";
 "toolbar.open.terminal.app.help" = "Otvori u Terminal.app";
-"toolbar.new.terminal" = "Novi terminal";
 "toolbar.new.column" = "Novi stupac";
 "toolbar.bin.count %lld" = "Smeće (%lld)";
 
 // MARK: - Menu Commands
 "menu.help" = "TermQ Help";
-"menu.new.terminal.quick" = "Novi brzi terminal";
-"menu.new.terminal" = "Novi terminal...";
 "menu.new.terminal.dialog" = "Novi terminal";
 "menu.new.column" = "Novi stupac";
 "menu.back" = "Natrag na ploču";
@@ -153,7 +149,6 @@
 
 
 // MARK: - Command Palette
-"command.palette.new.terminal" = "New Terminal";
 "command.palette.new.column" = "New Column";
 "command.palette.toggle.zoom" = "Toggle Zoom Mode";
 "command.palette.find" = "Find in Terminal";
@@ -222,6 +217,9 @@
 "editor.allow.osc.clipboard.help" = "Dopusti ovom terminalu pristup međuspremniku sustava putem OSC 52 escape sekvenci";
 "editor.confirm.external.modifications" = "Require Confirmation for CLI/MCP LLM Prompt Modifications";
 "editor.confirm.external.modifications.help" = "When disabled, CLI/MCP commands can modify this terminal's LLM prompts without confirmation";
+"editor.auto.resume.session" = "Nastavi prethodnu LLM sesiju";
+"editor.auto.resume.session.help" = "Ponovnim pokretanjem ovog terminala nastavlja se prethodna LLM sesija umjesto pokretanja nove";
+"editor.auto.resume.session.unavailable" = "Dostupno samo za terminale pogonskog sklopa čije LLM sučelje podržava nastavak sesija";
 "editor.disabled.globally" = "Onemogućeno globalno";
 
 // Editor - Security section
@@ -282,7 +280,6 @@
 // MARK: - Settings
 "settings.title" = "Postavke";
 "settings.tab.general" = "Općenito";
-"settings.tab.tools" = "Alati";
 
 // Settings - Terminal section
 "settings.section.terminal" = "Terminal";
@@ -335,7 +332,6 @@
 "settings.cli.uninstall" = "Deinstaliraj";
 "settings.cli.installed" = "Instalirano";
 "settings.cli.not.installed" = "Nije instalirano";
-"settings.cli.usage" = "Korištenje:";
 "settings.cli.location" = "Lokacija";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
@@ -624,7 +620,7 @@
 "sidebar.worktree.main.badge" = "main";
 "sidebar.worktrees.refresh" = "Osvježi radna stabla";
 "sidebar.worktree.new" = "Novo radno stablo";
-"sidebar.worktree.new.terminal" = "Novi Terminal";
+"sidebar.worktree.new.terminal" = "Brzi terminal";
 "sidebar.worktree.terminals.badge.help" = "Kliknite za brze veze za otvaranje terminala";
 "sidebar.worktree.open.in.terminal" = "Otvori u Terminalu";
 "sidebar.worktree.reveal.in.finder" = "Prikaži u Finderu";
@@ -636,7 +632,6 @@
 "sidebar.worktree.set.harness" = "Postavi harness…";
 "sidebar.worktree.clear.harness" = "Ukloni harness";
 "sidebar.worktree.linked.harness %@" = "Harness: %@";
-"sidebar.worktree.launch.harness %@" = "Pokretanje %@";
 "sidebar.remove.worktree" = "Ukloni radno stablo";
 "sidebar.remove.worktree.title" = "Ukloniti radno stablo?";
 "sidebar.remove.worktree.confirm" = "Ukloni";
@@ -734,18 +729,19 @@
 
 // Harnesses — launch
 "harnesses.launch.title" = "Pokreni harness";
-"harnesses.launch.vendor" = "Dobavljač";
+"launch.quick %@" = "Brzo pokreni %@";
+"launch.sheet %@" = "Pokreni %@…";
+"launch.sheet.any" = "Pokreni harness…";
+"launch.sheet.short" = "Pokreni…";
+"launch.with.focus" = "Pokreni s fokusom";
 "harnesses.launch.vendor.unavailable" = "(nije instaliran)";
 "harnesses.launch.vendor.default" = "Zadano (%@)";
-"harnesses.launch.focus" = "Fokus";
-"harnesses.launch.focus.none" = "Nema";
 "harnesses.launch.working.directory" = "Radni direktorij";
 "harnesses.launch.browse" = "Pregledaj…";
-"harnesses.launch.prompt" = "Upit";
-"harnesses.launch.prompt.placeholder" = "Neobavezni upit za agenta…";
+"harnesses.launch.resume" = "Nastavi prethodnu sesiju";
+"harnesses.launch.resume.help" = "Nastavlja prethodnu sesiju umjesto pokretanja iznova. Claude nastavlja samo sesiju koju je pokrenula ova kartica, pa nova kartica počinje iznova; ostali pružatelji nastavljaju najnoviju sesiju u radnom direktoriju.";
 "harnesses.launch.button" = "Pokreni";
 "harnesses.launch.help" = "Pokreni ovaj harness u novom terminalu";
-"harnesses.launch.cancel" = "Odustani";
 "harnesses.launch.backend" = "Backend";
 
 "harnesses.linked.worktrees" = "Povezani worktreeovi";
@@ -776,7 +772,7 @@
 
 "common.clear" = "Obriši";
 
-"sidebar.worktree.create.terminal" = "Stvori Terminal…";
+"sidebar.worktree.create.terminal" = "Novi terminal…";
 
 "sidebar.worktree.copy.pathname" = "Kopiraj kao putanju";
 
@@ -847,7 +843,6 @@
 "harnesses.delete.local.message" = "Time ćete deinstalirati harness iz YNH-a i trajno obrisati njegove datoteke. Ova radnja se ne može poništiti.";
 "harnesses.delete.local.confirm" = "Obriši harness";
 "harnesses.more.actions.help" = "Više radnji";
-"harnesses.copy.run.command" = "Kopiraj naredbu pokretanja";
 "harnesses.ynh.documentation" = "YNH dokumentacija";
 
 "harnesses.add.registry.title" = "Dodaj YNH registar";
@@ -859,6 +854,8 @@
 
 // MARK: - Settings — Marketplaces tab
 "settings.tab.marketplaces" = "Tržišta";
+"settings.tab.git.and.stacks" = "Git i slaganje";
+"settings.tab.integrations" = "Integracije";
 "settings.marketplaces.section.list" = "Konfigurirana tržišta";
 "settings.marketplaces.empty" = "Još nisu dodana tržišta.";
 "settings.marketplaces.add" = "Dodaj tržište…";
@@ -910,6 +907,7 @@
 "marketplace.plugin.no.artifacts" = "Nema navedenih artefakata za ovaj dodatak.";
 "marketplace.plugin.no.artifacts.hint" = "Sav sadržaj dodatka bit će uključen.";
 "marketplace.plugin.artifacts.unavailable %@" = "Artefakti nisu dostupni: %@";
+"marketplace.plugin.unsupported %@" = "Nepodržana vrsta sadržaja: %@. Ne može se dodati u harness.";
 "marketplace.picker.step.artifacts" = "Artefakti";
 "marketplace.picker.step.harness" = "Harness";
 "marketplace.picker.step.apply" = "Primijeni";
@@ -974,6 +972,19 @@
 "diagnostics.export.title" = "TermQ Dijagnostički izvještaj";
 "diagnostics.export.footer" = "Predano putem ugrađene dijagnostike TermQ.";
 
+// MARK: - Memory Report
+"menu.memory.report" = "Izvješće o memoriji…";
+"memory.report.window.title" = "Izvješće o memoriji";
+"memory.report.collecting" = "Prikupljanje informacija o memoriji…";
+"memory.report.analysing" = "Analiza memorije…";
+"memory.report.pause.notice" = "TermQ se može zaustaviti na nekoliko sekundi dok se memorija analizira.";
+"memory.report.ready" = "Izvješće o memoriji je spremno";
+"memory.report.summary %@ %@ %lld" = "Korištenje: %1$@ (vrhunac %2$@), sesija terminala u memoriji: %3$lld.";
+"memory.report.privacy" = "Izvješće sadrži samo veličine, brojeve i nazive vrsta objekata: bez izlaza terminala, naslova, putanja ili naredbi.";
+"memory.report.copy" = "Kopiraj u međuspremnik";
+"memory.report.copied" = "Kopirano";
+"memory.report.save" = "Spremi…";
+
 // MARK: - Harness Duplicate (added sync)
 "harness.duplicate.button" = "Dupliciraj";
 "harness.duplicate.installing" = "Instalira se duplikat…";
@@ -993,6 +1004,7 @@
 "harnesses.quarantine.drop" = "Ukloni…";
 "harnesses.group.menu.settings" = "Postavke…";
 "harnesses.group.registry %@" = "Registar: %@";
+"harnesses.group.wheelhouse %@" = "Wheelhouse: %@";
 "harnesses.install.browsing" = "Učitavanje dostupnih harness-a…";
 "harnesses.install.git.ref" = "Ref";
 "harnesses.install.git.ref.placeholder" = "Grana, oznaka ili commit SHA (neobavezno)";
@@ -1008,6 +1020,10 @@
 
 // MARK: - Marketplace (added sync)
 "marketplace.add.ref.placeholder" = "Grana, oznaka ili commit SHA (neobavezno)";
+"marketplace.add.folder.placeholder" = "Mapa unutar repozitorija (neobavezno, prazno = najviša razina)";
+"marketplace.add.import.copilot" = "Uvezi iz Copilot CLI-ja";
+"marketplace.add.import.copilot.help" = "Dodaj marketplaceove konfigurirane u GitHub Copilot CLI-ju (~/.copilot/settings.json)";
+"marketplace.add.imported.copilot %lld" = "Uvezeno: %lld";
 "marketplace.add.section.ref" = "Ref";
 "marketplace.refresh.all.help" = "Osvježi sve marketplace-ove";
 "marketplace.restore.defaults" = "Vrati zadane vrijednosti";
@@ -1182,6 +1198,8 @@
 "harnesses.manifest.edit.description" = "Opis";
 "harnesses.manifest.edit.description.hint" = "Prikazano na popisu harnessa i u zaglavlju detalja. Ostavite prazno za izostavljanje.";
 "harnesses.manifest.edit.save" = "Spremi promjene";
+"harnesses.layout.legacy %@" = "Koristi stari raspored .ynh-plugin/, koji YNH 0.14+ odbija. Pokrenite: ynd migrate %@";
+"harnesses.layout.both" = "Ima i .agents/harness/ i .ynh-plugin/, što YNH 0.14+ odbija. Uklonite direktorij .ynh-plugin/.";
 
 // MARK: - Harnesses — unversioned drift (added sync)
 "harnesses.unversioned.drift.include.tooltip %@ %@" = "Upstream commit promijenjen: %@ → %@";
@@ -1231,6 +1249,14 @@
 "harnesses.focus.add.confirm" = "Dodaj";
 "harnesses.focus.save" = "Spremi";
 "harnesses.focus.cancel" = "Odustani";
+
+// MARK: - Focus copy and paste between harnesses
+"harnesses.focus.copy.button" = "Kopiraj fokus";
+"harnesses.focus.paste.button %@" = "Zalijepi fokus „%@”";
+
+// MARK: - Profile card — inline details
+"harnesses.profile.details.show" = "Prikaži detalje";
+"harnesses.profile.details.hide" = "Sakrij detalje";
 
 // MARK: - Profile editor — section header buttons
 "harnesses.profile.add.button" = "Dodaj profil";
@@ -1284,7 +1310,7 @@
 "remote.prs.badge.draft" = "nacrt";
 "remote.prs.badge.review" = "pregled";
 "remote.prs.checking.out %lld" = "Izvlačenje PR #%lld…";
-"remote.prs.checkout.as.worktree" = "Izvuci kao worktree";
+"remote.prs.checkout.as.worktree" = "Dohvati ovaj PR";
 "remote.prs.checkout.toast %@" = "Izvučeno kao %@.";
 "remote.prs.clear.default.focus" = "Obriši zadani fokus";
 "remote.prs.copy.branch.name" = "Kopiraj naziv grane";
@@ -1320,10 +1346,8 @@
 "remote.prs.prune.reason.ahead" = "neobjavljeni commiti";
 "remote.prs.prune.reason.dirty" = "nespremljene promjene";
 "remote.prs.prune.remove" = "Ukloni";
-"remote.prs.quick.launch.focus" = "Brzo pokretanje fokusa";
 "remote.prs.run.cancel" = "Odustani";
 "remote.prs.run.customize" = "Prilagodi";
-"remote.prs.run.focus.item %@" = "Pokreni %@";
 "remote.prs.run.focus.label" = "Fokus";
 "remote.prs.run.focus.none" = "(ništa — ad hoc upit)";
 "remote.prs.run.harness.label" = "Harness";
@@ -1334,11 +1358,8 @@
 "remote.prs.run.profile.label" = "Profil";
 "remote.prs.run.prompt.label" = "Upit fokusa";
 "remote.prs.run.refresh.detail" = "Ponovo učitaj fokuse i profile Harness-a s diska";
-"remote.prs.run.run" = "Pokreni";
-"remote.prs.run.sheet.title" = "Pokreni s fokusom";
 "remote.prs.run.vendor.default" = "Zadani Harness";
 "remote.prs.run.vendor.label" = "Dobavljač";
-"remote.prs.run.with.focus" = "Pokreni s fokusom…";
 "remote.prs.set.default.focus" = "Postavi zadani fokus…";
 "remote.prs.show.in.local" = "Prikaži lokalno";
 "remote.prs.show.in.remote" = "Prikaži na Remote";
@@ -1349,16 +1370,15 @@
 "settings.github.feed.cap.label" = "PR-ovi po repozitoriju";
 
 // MARK: - Stacks
-"settings.gitspice.section" = "git-spice";
 "settings.gitspice.title" = "git-spice";
 "settings.gitspice.description" = "Omogućuje slaganje grana i slaganih PR-ova na bočnoj traci.";
-"settings.gitspice.version" = "Verzija:";
-"settings.gitspice.path" = "Putanja:";
+"settings.stacking.version" = "Verzija:";
+"settings.stacking.path" = "Putanja:";
 "settings.gitspice.info" = "Značajke slaganih grana na bočnoj traci ovise o funkcionalnoj instalaciji git-spice. Ponovno koristi autentifikaciju gh CLI-ja.";
 "settings.gitspice.not.installed.description" = "git-spice omogućuje slaganje grana i slaganje PR-ova. Bez njega, TermQ prikazuje samo obična radna stabla.";
 "settings.gitspice.install.hint" = "Instalirajte pomoću Homebrewa:";
-"settings.gitspice.check.again" = "Provjeri ponovno";
-"settings.gitspice.status.unusable %@" = "Otkriveno, ali neupotrebljivo: %@";
+"settings.stacking.check.again" = "Provjeri ponovno";
+"settings.stacking.status.unusable %@" = "Otkriveno, ali neupotrebljivo: %@";
 "stacks.enable" = "Omogući slaganje…";
 "stacks.enable.help" = "Prati grane ovog repozitorija kao stog pomoću git-spice";
 "stacks.enable.failed %@" = "Slaganje nije moguće omogućiti: %@";
@@ -1451,7 +1471,238 @@
 "stacks.new.stack.first.branch.filled.hint" = "Ova grana se stvara u stogu iznad integracijske grane, a ne izravno iznad osnovne grane.";
 "stacks.new.stack.integration.note" = "Stvara praznu integracijsku granu iz osnovne kao korijen stoga — nikada ne nosi vlastiti kod. Grane stoga grade se na njoj umjesto na osnovnoj, a njihovi pull requestovi se lančano nastavljaju na nju. Kada se sve spoji u integracijsku granu, ona se kao jedna objedinjena promjena šalje kao pull request u osnovnu — umjesto da se svaka grana stoga zasebno spaja u osnovnu.";
 "stacks.new.stack.name.exists %@" = "%@ već postoji — odaberite drugi naziv.";
-"settings.gitspice.new.stack.mode" = "Novi stog počinje kao:";
-"settings.gitspice.new.stack.mode.help" = "Koji način rada list Novi stog unaprijed odabire — list uvijek nudi oba.";
-"settings.gitspice.hide.stacked.worktrees" = "Sakrij grane stoga iz odjeljka Radna Stabla";
-"settings.gitspice.hide.stacked.worktrees.help" = "Radna stabla čija grana pripada praćenom stogu već su navedena pod Stogovi — sakrijte ih iz odjeljka Radna Stabla kako biste izbjegli dvostruki popis.";
+"settings.stacking.new.stack.mode" = "Novi stog počinje kao:";
+"settings.stacking.new.stack.mode.help" = "Koji način rada list Novi stog unaprijed odabire — list uvijek nudi oba.";
+"settings.stacking.hide.stacked.worktrees" = "Sakrij grane stoga iz odjeljka Radna Stabla";
+"settings.stacking.hide.stacked.worktrees.help" = "Radna stabla čija grana pripada praćenom stogu već su navedena pod Stogovi — sakrijte ih iz odjeljka Radna Stabla kako biste izbjegli dvostruki popis.";
+
+/* Stacked pull requests — provider-neutral settings and actions */
+"settings.stacking.section" = "Složeni pull requestovi";
+"settings.stacking.preferred" = "Željeni backend:";
+"settings.stacking.preferred.help" = "Koristi se samo za repozitorije koje nijedan backend još nije preuzeo. Repozitorij kojim već upravlja jedan alat uvijek ostaje kod njega.";
+"settings.stacking.preferred.automatic" = "Automatski";
+"settings.ghstack.title" = "GitHub složeni PR-ovi";
+"settings.ghstack.description" = "GitHubovi izvorni složeni pull requestovi putem gh CLI-ja.";
+"settings.ghstack.info" = "Stogovi se prate zasebno u svakom worktreeju. Koristi autentifikaciju gh CLI-ja.";
+"settings.ghstack.not.installed.description" = "Proširenje gh stack omogućuje složene grane i PR-ove pomoću GitHubovih vlastitih stogova.";
+"settings.ghstack.install.hint" = "Instaliraj proširenje gh CLI-ja:";
+"settings.ghstack.needs.gh.cli" = "Najprije instaliraj i autentificiraj gh CLI — ovo proširenje se oslanja na njega.";
+"stacks.untrack.stack" = "Prestani pratiti stog";
+"stacks.untrack.stack.title" = "Prestati pratiti stog?";
+"stacks.untrack.stack.message %ld %@" = "TermQ će prestati pratiti ovih %ld grana kao stog: %@\n\nNijedna grana neće biti izbrisana i nijedan rad neće biti izgubljen.";
+"stacks.untrack.stack.confirm" = "Prestani pratiti";
+"stacks.untrack.stack.done" = "Stog se više ne prati. Sve su grane ostale na mjestu.";
+"stacks.sync.confirm.title" = "Sinkronizirati uz prisilni push?";
+"stacks.sync.confirm.message %ld %@" = "Sinkronizacija prisilno pusha %ld grana i ažurira stog na GitHubu: %@\n\nSvatko drugi tko radi na tim granama morat će ih resetirati.";
+"stacks.sync.confirm.button" = "Sinkroniziraj i pošalji";
+
+/* Stacked pull requests — forge-level stack operations */
+"stacks.merge.stack" = "Spoji stog…";
+"stacks.merge.stack.title" = "Spojiti stog?";
+"stacks.merge.stack.message %ld" = "Spaja %ld pull requestova u osnovnu granu.";
+"stacks.merge.stack.confirm %ld" = "Spoji %ld PR-ova";
+"stacks.merge.stack.method %@" = "Način spajanja: %@ (zadano za ovaj repozitorij)";
+"stacks.merge.stack.irreversible" = "Ovo se iz TermQ-a ne može poništiti.";
+"stacks.merge.stack.done %ld" = "Spojeno %ld pull requestova.";
+"stacks.merge.stack.loading" = "Provjera recenzija i stanja CI-ja…";
+"stacks.merge.stack.not.submitted" = "Ovaj stog još nije poslan na GitHub.";
+"stacks.merge.blocked.draft" = "Skica";
+"stacks.merge.blocked.closed" = "Zatvoren";
+"stacks.merge.blocked.merged" = "Već spojen";
+"stacks.merge.blocked.by %@" = "%@ blokira sve iznad sebe, pa se cijeli stog odavde ne može spojiti. Otvori ga na GitHubu da spojiš do te točke.";
+"stacks.merge.open.on.github" = "Otvori stog na GitHubu";
+"stacks.review.approved" = "Odobreno";
+"stacks.review.changes.requested" = "Tražene promjene";
+"stacks.review.required" = "Potrebna recenzija";
+"stacks.checks.passing" = "Provjere prolaze";
+"stacks.checks.failing" = "Provjere ne prolaze";
+"stacks.checks.pending" = "Provjere su u tijeku";
+"stacks.link.stack" = "Poveži PR-ove u stog…";
+"stacks.link.stack.title" = "Poveži PR-ove u stog";
+"stacks.link.stack.will.create %ld" = "Stvara %ld novih pull requestova na GitHubu.";
+"stacks.link.stack.existing" = "postojeći";
+"stacks.link.stack.new" = "stvorit će PR";
+"stacks.link.stack.confirm %ld" = "Poveži %ld grana";
+"stacks.link.stack.done" = "Grane povezane u stog.";
+"stacks.checkout.stack %ld" = "Dohvati cijeli stog (%ld grana)";
+"stacks.checkout.stack.done %ld" = "Dohvaćeno %ld grana stoga.";
+
+// MARK: - Wheelhouses sidebar tab
+"wheelhouse.title" = "Wheelhouses";
+"wheelhouse.all" = "Svi Wheelhouses";
+"wheelhouse.refresh.help" = "Ponovno učitaj rostere Wheelhousea";
+"wheelhouse.empty.title" = "Nije pronađen nijedan Wheelhouse";
+"wheelhouse.empty.message" = "Wheelhouse je repozitorij koji sadrži skills/roster/assets/roster.json. Dodaj ga na kartici Repozitoriji i pojavit će se ovdje.";
+"wheelhouse.seat.count %ld" = "Mjesta: %ld";
+"wheelhouse.load.failed %@" = "Nije moguće pročitati roster za %@";
+"wheelhouse.reveal.in.finder" = "Prikaži harness u Finderu";
+"wheelhouse.copy.command" = "Kopiraj naredbu za pokretanje";
+"wheelhouse.add" = "Dodaj Wheelhouse…";
+"wheelhouse.add.panel.message" = "Odaberi repozitorij Wheelhouse: mapu koja sadrži skills/roster/assets/roster.json";
+"wheelhouse.add.path.placeholder" = "Zalijepi putanju mape, na primjer ~/Workspace/ynw";
+"wheelhouse.add.choose.folder" = "Odaberi mapu…";
+"wheelhouse.add.button" = "Dodaj";
+"wheelhouse.add.no.folder %@" = "Na putanji %@ nema mape";
+"wheelhouse.add.failed.title" = "Nije moguće dodati Wheelhouse";
+"wheelhouse.not.a.wheelhouse %@" = "%@ nije Wheelhouse: nema skills/roster/assets/roster.json.";
+"wheelhouse.group.desk" = "Desk";
+"wheelhouse.group.crew" = "Crew";
+"wheelhouse.group.standing" = "Standing";
+"wheelhouse.group.workers" = "Workers";
+"wheelhouse.group.other" = "Ostalo";
+"wheelhouse.group.desk.hint" = "ti razgovaraš s njim, on dijeli posao";
+"wheelhouse.group.crew.hint" = "ti razgovaraš s ovima";
+"wheelhouse.group.standing.hint" = "rade samostalno";
+"wheelhouse.group.workers.hint" = "svaki gradi jedan bead";
+"wheelhouse.role.desk" = "Desk";
+"wheelhouse.role.designer" = "Dizajner";
+"wheelhouse.role.reviewer" = "Recenzent";
+"wheelhouse.role.dispatcher" = "Dispečer";
+"wheelhouse.role.ci.watcher" = "Praćenje PR-a i CI-ja";
+"wheelhouse.role.releaser" = "Releaser";
+"wheelhouse.role.verifier" = "Verifikator";
+"wheelhouse.role.programme.manager" = "Roadmap";
+"wheelhouse.role.tutor" = "Tutor";
+"wheelhouse.role.builder" = "Builder";
+"wheelhouse.role.builder.any" = "Builder · bilo koji";
+"wheelhouse.work.unavailable" = "Graf rada nije dostupan (bd nije pronađen ili je zakazao)";
+"wheelhouse.unborn.help" = "Nikad zauzeto: ovo mjesto još nije imalo prvu sesiju";
+"wheelhouse.waiting.on %@" = "čeka na %@";
+"wheelhouse.show.terminal" = "Prikaži terminal";
+"wheelhouse.status.idle" = "u mirovanju";
+"wheelhouse.working.help" = "Radi: javio se na beadu u posljednjih 20 minuta, iako nema pokrenut vlastiti terminal";
+"wheelhouse.stop.session" = "Zaustavi sesiju…";
+"wheelhouse.stop.session.started" = "Zaustavi sesiju: %@…";
+"wheelhouse.stop.confirm.title" = "Zaustaviti sesiju korisnika %@?";
+"wheelhouse.stop.confirm.message" = "ynh traži od nje da dovrši svoj korak, a zatim je prekida ako nije gotova nakon %d s. Sve nespremljeno bit će izgubljeno. Ponovno pokrenite mjesto kako biste se ponovno povezali.";
+"wheelhouse.stop.confirm.button" = "Zaustavi sesiju";
+"wheelhouse.stop.failed" = "Sesiju nije moguće zaustaviti: %@";
+"wheelhouse.connected.help" = "Povezano, neaktivno: ynh ga može dosegnuti i ništa se ne izvodi";
+"wheelhouse.background.help" = "U pozadini: ynh ima otvorenu sesiju za njega, bez terminala ovdje";
+"wheelhouse.background.started.by.help" = "U pozadini, pokrenuo %@";
+"wheelhouse.pin" = "Zadrži na pozornici";
+"wheelhouse.keep.on.stage" = "Zadrži na pozornici";
+"wheelhouse.seat.harness.title %@ %@" = "Harness za %1$@, mjesto u %2$@";
+"wheelhouse.seat.harness.running %@" = "%1$@ je pokrenut. Promjene ovdje vrijede od sljedeće sesije: zamoli %1$@ da preda posao, a zatim ga ponovno pokreni.";
+"wheelhouse.seat.harness.handing.off %@" = "%1$@ je zamoljen da preda posao. Kad zapiše bilješke, ponovno ga pokreni: probudit će se sa svojim bilješkama i izmijenjenim harnessom.";
+"wheelhouse.step.handoff %@" = "① Zamoli %@ za Hand Off";
+"wheelhouse.step.restart %@" = "② Ponovno pokreni %@";
+"wheelhouse.seat.harness.idle %@" = "Promjene ovdje vrijede sljedeći put kad se %@ pokrene. Pokretanje ga otvara na pozornici.";
+"wheelhouse.restart.seat %@" = "Ponovno pokreni %@";
+"wheelhouse.restart.seat.help" = "Pokreni sljedeću sesiju mjesta s izmijenjenim harnessom; probudit će se sa svojim bilješkama o predaji";
+"wheelhouse.unpin" = "Otkvači";
+"wheelhouse.stage.title" = "Pozornica";
+"wheelhouse.focus.enter" = "Fokus";
+"wheelhouse.focus.exit" = "Izađi iz fokusa";
+"wheelhouse.focus.help" = "Wheelhouse fokus: sakrij sve osim ovog Wheelhousea (⌃⌘F)";
+"wheelhouse.bring.on.stage" = "Dovedi na pozornicu";
+"wheelhouse.take.off.stage" = "Skini s pozornice";
+"wheelhouse.zoom.terminal" = "Zumiraj terminal";
+"wheelhouse.exit.zoom" = "Izađi iz zumiranja";
+"wheelhouse.smart.close.help" = "Zatvori: mjesto koje još radi napušta pozornicu i nastavlja raditi; zaustavljeno se zatvara";
+"wheelhouse.show.quick.terminals" = "Prikaži brze terminale";
+"wheelhouse.hide.quick.terminals" = "Sakrij brze terminale";
+"wheelhouse.install" = "Instaliraj";
+"wheelhouse.needs.first %@ %@" = "%1$@ (prvo treba: %2$@)";
+"wheelhouse.action.required" = "Potrebna radnja";
+"wheelhouse.action.required.help" = "Klikni na mjesto da vidiš kako to popraviti.";
+"wheelhouse.fix.title %@" = "%@ treba pažnju";
+"wheelhouse.fix.all.clear" = "Ništa više ne sprječava ovo mjesto.";
+"wheelhouse.issue.not.installed" = "Nije instalirano";
+"wheelhouse.issue.not.installed.detail %@" = "ynh nema harness pod imenom %@. Instaliraj ga iz mape mjesta u Wheelhouseu.";
+"wheelhouse.issue.not.committed %@" = "Delegati bez commita: %@";
+"wheelhouse.issue.not.committed.detail" = "ynh čita ove delegate iz gita, pa ovo mjesto ne može započeti dok se ne commitaju.";
+"wheelhouse.issue.missing %@" = "Nedostaju delegati: %@";
+"wheelhouse.issue.missing.detail" = "Harness mjesta navodi mape delegata koje ne postoje u Wheelhouseu.";
+"wheelhouse.issue.launch.failed" = "Zadnje pokretanje nije uspjelo";
+"wheelhouse.copy.commit.command" = "Kopiraj naredbu commit";
+"wheelhouse.try.again" = "Pokušaj ponovno";
+"wheelhouse.open.anyway" = "Ipak otvori";
+"wheelhouse.needs.you" = "Treba te";
+"wheelhouse.nobody.waiting" = "nitko ne čeka";
+"wheelhouse.more.waiting %ld" = "još +%ld";
+"wheelhouse.rang.the.bell" = "zazvonio je";
+"wheelhouse.just.now" = "sada";
+"wheelhouse.seat.actions" = "Radnje mjesta";
+"wheelhouse.stage.empty.title" = "Pozornica je prazna";
+"wheelhouse.stage.empty.message" = "Klikni desk ili mjesto u crewu da ga dovedeš ovamo. Prikvači do tri jedno uz drugo; mjesta koja te trebaju pojavljuju se iznad.";
+"wheelhouse.action.birth" = "Rođenje (prva sesija)";
+"wheelhouse.action.handoff" = "Hand Off";
+"wheelhouse.action.close.terminal" = "Zatvori terminal";
+"wheelhouse.action.harness.details" = "Detalji harnessa…";
+"wheelhouse.action.ask.focus" = "Zamoli da se usredotoči na";
+"settings.wheelhouse.enable.tab" = "Prikaži karticu Wheelhouses u bočnoj traci";
+"settings.wheelhouse.enable.tab.help" = "Dodaje karticu Wheelhouses koja navodi mjesta svakog Wheelhousea u tvojim repozitorijima";
+"settings.wheelhouse.quick.terminal.placement" = "Položaj brzog terminala";
+"settings.wheelhouse.quick.terminal.placement.help" = "Na pozornici: svaki brzi terminal zauzima vlastito mjesto na pozornici. Podijeljeno: brzi terminali mjesta otvaraju se u ploči ispod mjesta.";
+"settings.wheelhouse.placement.staged" = "Na pozornici";
+"settings.wheelhouse.placement.split" = "Podijeljeno";
+"settings.wheelhouse.inbox.human.name" = "Naziv pristigle pošte za bilo kojeg čovjeka";
+"settings.wheelhouse.inbox.human.name.help" = "Naziv kojem Wheelhouse dodjeljuje beadove kad ih može preuzeti bilo koji čovjek. Spremni beadovi za taj naziv pojavljuju se u tvojoj pristiglоj pošti.";
+"settings.wheelhouse.inbox.own.name" = "Tvoj vlastiti naziv pristigle pošte";
+"settings.wheelhouse.inbox.own.name.help" = "Naziv kojem Wheelhouse dodjeljuje beadove kad su namijenjeni izravno tebi. Ostavi prazno ako ga nemaš.";
+"wheelhouse.quick.terminal.title %ld" = "Terminal %ld";
+"wheelhouse.quick.terminal.help %ld %@" = "Brzi terminal %ld za %@: klikni da ga dovedeš na pozornicu";
+"wheelhouse.inbox.title" = "Pristigla pošta";
+"wheelhouse.inbox.help %@" = "Beadovi koji čekaju tebe: spremni i dodijeljeni za %@";
+"wheelhouse.inbox.empty" = "Ništa te ne čeka";
+"wheelhouse.inbox.unavailable" = "Pristiglu poštu nije moguće pročitati pomoću bd-a";
+"wheelhouse.inbox.for %@" = "za %@";
+"wheelhouse.inbox.from %@" = "od %@";
+"wheelhouse.inbox.unblocks %ld" = "otključava %ld";
+"wheelhouse.inbox.open.link" = "Otvori poveznicu";
+"wheelhouse.inbox.copy.id" = "Kopiraj ID beada";
+"wheelhouse.inbox.send.to" = "Pošalji u";
+"wheelhouse.inbox.send.prompt %@ %@" = "Pogledajmo bead %@ iz moje pristigle pošte: %@";
+"wheelhouse.inbox.show.details" = "Prikaži detalje";
+"wheelhouse.inbox.hide.details" = "Sakrij detalje";
+"wheelhouse.inbox.comment" = "Komentiraj…";
+"wheelhouse.inbox.close" = "Zatvori…";
+"wheelhouse.inbox.comment.button" = "Dodaj komentar";
+"wheelhouse.inbox.close.button" = "Zatvori bead";
+"wheelhouse.inbox.comment.placeholder" = "Tvoj komentar, na primjer odgovor na odluku";
+"wheelhouse.inbox.close.placeholder" = "Razlog zatvaranja (neobavezno)";
+"wheelhouse.inbox.respond.failed" = "bd nije mogao ažurirati bead";
+"wheelhouse.inbox.refresh.help" = "Ponovno pročitaj pristiglu poštu";
+"wheelhouse.inbox.filter.all" = "Sve";
+"wheelhouse.inbox.filter.help %@" = "Prikaži samo beadove vrste %@";
+"wheelhouse.inbox.sent.to %@" = "poslano: %@";
+
+// MARK: - Actions (reviews waiting on the human)
+"actions.mode" = "PaÅ¾nja";
+"actions.termq.only" = "Samo TermQ repozitoriji";
+"actions.empty" = "Nijedan PR ne čeka vaš pregled.";
+"actions.load.failed %@" = "Nije moguće učitati vaše zahtjeve za pregled: %@";
+"actions.draft" = "Nacrt";
+"actions.copy.link" = "Kopiraj poveznicu";
+"actions.truncated %ld" = "Prikazano je prvih %ld; neki možda nedostaju.";
+"actions.wait.today" = "Danas";
+"actions.wait.this.week" = "Ovaj tjedan";
+"actions.wait.this.month" = "Ovaj mjesec";
+"actions.wait.older" = "Starije";
+
+// MARK: - Review checkouts — prune reasons
+"remote.prs.prune.reason.pr.open" = "PR je još otvoren";
+"remote.prs.prune.reason.pr.closed" = "PR zatvoren";
+"remote.prs.prune.reason.in.use" = "otvoreno u terminalu";
+"remote.prs.prune.reason.orphan" = "zaostala mapa";
+"remote.prs.prune.failed %@" = "Nije moguće ukloniti: %@";
+
+// MARK: - Review checkouts — menu
+"remote.prs.remove.review.checkout" = "Ukloni kopiju za pregled";
+"remote.prs.remove.review.checkout.title" = "Ukloniti ovu kopiju za pregled?";
+"remote.prs.remove.review.checkout.dirty" = "Sadrži promjene ili commitove koji nisu u pull requestu. Uklanjanjem ćete ih izbrisati.";
+
+// MARK: - Review checkouts — checkout notes
+"remote.prs.carry.failed %@ %@" = "Dohvaćeno, ali promjene iz kopije za pregled nisu primijenjene pa su i dalje u %@. %@";
+"remote.prs.review.kept.changed %@" = "Dohvaćeno. %@ se promijenila tijekom kopiranja pa je zadržana.";
+"remote.prs.review.kept.commits %@" = "Dohvaćeno. %@ ima commitove koji nisu u pull requestu pa je zadržana.";
+"remote.prs.review.kept.in.use %@" = "%@ je otvorena u terminalu pa je zadržana.";
+
+// MARK: - Attention — menus
+"actions.loading.pr" = "Učitavanje pull requesta…";
+"actions.checkout.adding.repository" = "Dohvati ovaj PR…";
+"actions.clone.here" = "Kloniraj ovdje";
+"actions.choose.clone.folder %@" = "Odaberite mapu u koju će se klonirati %@. Bit će dodan u TermQ.";
+"actions.pr.not.found %lld" = "Pull request #%lld nije otvoren u tom repozitoriju.";
+"actions.folder.not.repository %@ %@" = "%@ nije klon od %@ pa nije dodan. Odaberite drugu mapu.";

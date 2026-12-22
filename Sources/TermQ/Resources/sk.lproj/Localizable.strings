@@ -80,7 +80,7 @@
 "toolbar.back.help" = "Späť na nástenku (Escape)";
 "toolbar.move.to" = "Presunúť do stĺpca";
 "toolbar.new.quick" = "Rýchly terminál";
-"toolbar.new.quick.help" = "Nový rýchly terminál (⌘T)";
+"toolbar.new.quick.help" = "Rýchly terminál (⌘T)";
 "toolbar.edit" = "Upraviť";
 "toolbar.edit.help" = "Upraviť podrobnosti terminálu (⌘E)";
 "toolbar.pin" = "Pripnúť";
@@ -91,16 +91,12 @@
 "toolbar.delete.help" = "Zmazať terminál";
 "toolbar.add" = "Pridať";
 "toolbar.add.help" = "Pridať nový terminál alebo stĺpec";
-"toolbar.open.terminal.app" = "Otvoriť v Termináli";
 "toolbar.open.terminal.app.help" = "Otvoriť v Terminal.app";
-"toolbar.new.terminal" = "Nový terminál";
 "toolbar.new.column" = "Nový stĺpec";
 "toolbar.bin.count %lld" = "Kôš (%lld)";
 
 // MARK: - Menu Commands
 "menu.help" = "TermQ Help";
-"menu.new.terminal.quick" = "Nový rýchly terminál";
-"menu.new.terminal" = "Nový terminál...";
 "menu.new.terminal.dialog" = "Nový terminál";
 "menu.new.column" = "Nový stĺpec";
 "menu.back" = "Späť na nástenku";
@@ -152,7 +148,6 @@
 
 
 // MARK: - Command Palette
-"command.palette.new.terminal" = "New Terminal";
 "command.palette.new.column" = "New Column";
 "command.palette.toggle.zoom" = "Toggle Zoom Mode";
 "command.palette.find" = "Find in Terminal";
@@ -221,6 +216,9 @@
 "editor.allow.osc.clipboard.help" = "Povoliť tomuto terminálu prístup k systémovej schránke cez escape sekvencie OSC 52";
 "editor.confirm.external.modifications" = "Require Confirmation for CLI/MCP LLM Prompt Modifications";
 "editor.confirm.external.modifications.help" = "When disabled, CLI/MCP commands can modify this terminal's LLM prompts without confirmation";
+"editor.auto.resume.session" = "Obnoviť predchádzajúcu reláciu LLM";
+"editor.auto.resume.session.help" = "Pri opätovnom spustení tohto terminálu pokračuje predchádzajúca relácia LLM namiesto začatia novej";
+"editor.auto.resume.session.unavailable" = "Dostupné len pre terminály súpravy, ktorých rozhranie LLM podporuje obnovenie relácií";
 "editor.disabled.globally" = "Globálne zakázané";
 
 // Editor - Security section
@@ -281,7 +279,6 @@
 // MARK: - Settings
 "settings.title" = "Nastavenia";
 "settings.tab.general" = "Všeobecné";
-"settings.tab.tools" = "Nástroje";
 
 // Settings - Terminal section
 "settings.section.terminal" = "Terminál";
@@ -334,7 +331,6 @@
 "settings.cli.uninstall" = "Odinštalovať";
 "settings.cli.installed" = "Nainštalované";
 "settings.cli.not.installed" = "Nenainštalované";
-"settings.cli.usage" = "Použitie:";
 "settings.cli.location" = "Umiestnenie";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
@@ -623,7 +619,7 @@
 "sidebar.worktrees.refresh" = "Obnoviť pracovné stromy";
 "sidebar.worktree.new" = "Nový pracovný strom";
 "sidebar.worktree.new.terminal" = "Rýchly terminál";
-"sidebar.worktree.create.terminal" = "Vytvoriť terminál…";
+"sidebar.worktree.create.terminal" = "Nový terminál…";
 "sidebar.worktree.terminals.badge.help" = "Kliknite pre rýchle prepojenia na otvorenie terminálov";
 "sidebar.worktree.open.in.terminal" = "Zobraziť v Termináli";
 "sidebar.worktree.reveal.in.finder" = "Zobraziť vo Finderi";
@@ -636,7 +632,6 @@
 "sidebar.worktree.set.harness" = "Nastaviť harness…";
 "sidebar.worktree.clear.harness" = "Odstrániť harness";
 "sidebar.worktree.linked.harness %@" = "Harness: %@";
-"sidebar.worktree.launch.harness %@" = "Spustiť %@";
 "sidebar.remove.worktree" = "Zmazať pracovný strom";
 "sidebar.remove.worktree.title" = "Zmazať pracovný strom?";
 "sidebar.remove.worktree.confirm" = "Zmazať";
@@ -744,18 +739,19 @@
 
 // Harnesses — launch
 "harnesses.launch.title" = "Spustiť postroj";
-"harnesses.launch.vendor" = "Dodávateľ";
+"launch.quick %@" = "Rýchle spustenie %@";
+"launch.sheet %@" = "Spustiť %@…";
+"launch.sheet.any" = "Spustiť postroj…";
+"launch.sheet.short" = "Spustiť…";
+"launch.with.focus" = "Spustiť s fokusom";
 "harnesses.launch.vendor.unavailable" = "(nie je nainštalovaný)";
 "harnesses.launch.vendor.default" = "Predvolený (%@)";
-"harnesses.launch.focus" = "Fokus";
-"harnesses.launch.focus.none" = "Žiadny";
 "harnesses.launch.working.directory" = "Pracovný adresár";
 "harnesses.launch.browse" = "Prehľadávať…";
-"harnesses.launch.prompt" = "Výzva";
-"harnesses.launch.prompt.placeholder" = "Voliteľná výzva pre agenta…";
+"harnesses.launch.resume" = "Obnoviť predchádzajúcu reláciu";
+"harnesses.launch.resume.help" = "Naviaže na predchádzajúcu reláciu namiesto spustenia od začiatku. Claude naviaže iba na reláciu, ktorú spustila táto karta, takže nová karta začína od začiatku; ostatní poskytovatelia naväzujú na poslednú reláciu v pracovnom adresári.";
 "harnesses.launch.button" = "Spustiť";
 "harnesses.launch.help" = "Spustiť tento postroj v novom termináli";
-"harnesses.launch.cancel" = "Zrušiť";
 "harnesses.launch.backend" = "Backend";
 
 "harnesses.linked.worktrees" = "Priradené worktrees";
@@ -841,7 +837,6 @@
 "harnesses.delete.local.message" = "Tým sa harness odinštaluje z YNH a jeho súbory sa natrvalo vymažú. Túto akciu nie je možné vrátiť.";
 "harnesses.delete.local.confirm" = "Vymazať harness";
 "harnesses.more.actions.help" = "Ďalšie akcie";
-"harnesses.copy.run.command" = "Kopírovať príkaz spustenia";
 "harnesses.ynh.documentation" = "Dokumentácia YNH";
 
 "harnesses.add.registry.title" = "Pridať register YNH";
@@ -853,6 +848,8 @@
 
 // MARK: - Settings — Marketplaces tab
 "settings.tab.marketplaces" = "Trhoviská";
+"settings.tab.git.and.stacks" = "Git a skladanie";
+"settings.tab.integrations" = "Integrácie";
 "settings.marketplaces.section.list" = "Nakonfigurované trhoviská";
 "settings.marketplaces.empty" = "Zatiaľ neboli pridané žiadne trhoviská.";
 "settings.marketplaces.add" = "Pridať trhovisko…";
@@ -904,6 +901,7 @@
 "marketplace.plugin.no.artifacts" = "Pre tento plugin nie sú uvedené žiadne artefakty.";
 "marketplace.plugin.no.artifacts.hint" = "Bude zahrnutý celý obsah pluginu.";
 "marketplace.plugin.artifacts.unavailable %@" = "Artefakty nedostupné: %@";
+"marketplace.plugin.unsupported %@" = "Nepodporovaný typ obsahu: %@. Nedá sa pridať do sady.";
 "marketplace.picker.step.artifacts" = "Artefakty";
 "marketplace.picker.step.harness" = "Sada";
 "marketplace.picker.step.apply" = "Použiť";
@@ -968,6 +966,19 @@
 "diagnostics.export.title" = "Diagnostická správa TermQ";
 "diagnostics.export.footer" = "Odoslané prostredníctvom vstavanej diagnostiky TermQ.";
 
+// MARK: - Memory Report
+"menu.memory.report" = "Správa o pamäti…";
+"memory.report.window.title" = "Správa o pamäti";
+"memory.report.collecting" = "Zhromažďovanie informácií o pamäti…";
+"memory.report.analysing" = "Analýza pamäte…";
+"memory.report.pause.notice" = "Počas analýzy pamäte sa TermQ môže na niekoľko sekúnd pozastaviť.";
+"memory.report.ready" = "Správa o pamäti je pripravená";
+"memory.report.summary %@ %@ %lld" = "Využité %1$@ (maximum %2$@), relácií terminálu v pamäti: %3$lld.";
+"memory.report.privacy" = "Správa obsahuje iba veľkosti, počty a názvy typov objektov: žiadny výstup terminálu, názvy, cesty ani príkazy.";
+"memory.report.copy" = "Kopírovať do schránky";
+"memory.report.copied" = "Skopírované";
+"memory.report.save" = "Uložiť…";
+
 // MARK: - Harness Duplicate (added sync)
 "harness.duplicate.button" = "Duplikovať";
 "harness.duplicate.installing" = "Inštalujem duplikát…";
@@ -987,6 +998,7 @@
 "harnesses.quarantine.drop" = "Odstrániť…";
 "harnesses.group.menu.settings" = "Nastavenia…";
 "harnesses.group.registry %@" = "Register: %@";
+"harnesses.group.wheelhouse %@" = "Wheelhouse: %@";
 "harnesses.install.browsing" = "Načítavam dostupné harnessy…";
 "harnesses.install.git.ref" = "Ref";
 "harnesses.install.git.ref.placeholder" = "Vetva, tag alebo SHA commitu (voliteľné)";
@@ -1002,6 +1014,10 @@
 
 // MARK: - Marketplace (added sync)
 "marketplace.add.ref.placeholder" = "Vetva, tag alebo SHA commitu (voliteľné)";
+"marketplace.add.folder.placeholder" = "Priečinok v repozitári (voliteľné, prázdne = najvyššia úroveň)";
+"marketplace.add.import.copilot" = "Importovať z Copilot CLI";
+"marketplace.add.import.copilot.help" = "Pridať marketplaces nakonfigurované v GitHub Copilot CLI (~/.copilot/settings.json)";
+"marketplace.add.imported.copilot %lld" = "Importované: %lld";
 "marketplace.add.section.ref" = "Ref";
 "marketplace.refresh.all.help" = "Obnoviť všetky marketplace";
 "marketplace.restore.defaults" = "Obnoviť predvolené";
@@ -1176,6 +1192,8 @@
 "harnesses.manifest.edit.description" = "Popis";
 "harnesses.manifest.edit.description.hint" = "Zobrazené v zozname setov a v záhlaví detailov. Ponechajte prázdne pre vynechanie.";
 "harnesses.manifest.edit.save" = "Uložiť zmeny";
+"harnesses.layout.legacy %@" = "Používa starý formát .ynh-plugin/, ktorý YNH 0.14+ odmieta. Spustite: ynd migrate %@";
+"harnesses.layout.both" = "Obsahuje .agents/harness/ aj .ynh-plugin/, čo YNH 0.14+ odmieta. Odstráňte adresár .ynh-plugin/.";
 
 // MARK: - Harnesses — unversioned drift (added sync)
 "harnesses.unversioned.drift.include.tooltip %@ %@" = "Commit upstream sa zmenil: %@ → %@";
@@ -1225,6 +1243,14 @@
 "harnesses.focus.add.confirm" = "Pridať";
 "harnesses.focus.save" = "Uložiť";
 "harnesses.focus.cancel" = "Zrušiť";
+
+// MARK: - Focus copy and paste between harnesses
+"harnesses.focus.copy.button" = "Kopírovať fokus";
+"harnesses.focus.paste.button %@" = "Prilepiť fokus „%@“";
+
+// MARK: - Profile card — inline details
+"harnesses.profile.details.show" = "Zobraziť podrobnosti";
+"harnesses.profile.details.hide" = "Skryť podrobnosti";
 
 // MARK: - Profile editor — section header buttons
 "harnesses.profile.add.button" = "Pridať profil";
@@ -1278,7 +1304,7 @@
 "remote.prs.badge.draft" = "návrh";
 "remote.prs.badge.review" = "recenzia";
 "remote.prs.checking.out %lld" = "Odbočenie PR #%lld…";
-"remote.prs.checkout.as.worktree" = "Odbočiť ako worktree";
+"remote.prs.checkout.as.worktree" = "Načítať tento PR";
 "remote.prs.checkout.toast %@" = "Odbočené ako %@.";
 "remote.prs.clear.default.focus" = "Vymazať predvolený fokus";
 "remote.prs.copy.branch.name" = "Kopírovať názov vetvy";
@@ -1314,10 +1340,8 @@
 "remote.prs.prune.reason.ahead" = "neodoslané commity";
 "remote.prs.prune.reason.dirty" = "nezachytené zmeny";
 "remote.prs.prune.remove" = "Odstrániť";
-"remote.prs.quick.launch.focus" = "Rýchle spustenie fokusu";
 "remote.prs.run.cancel" = "Zrušiť";
 "remote.prs.run.customize" = "Prispôsobiť";
-"remote.prs.run.focus.item %@" = "Spustiť %@";
 "remote.prs.run.focus.label" = "Fokus";
 "remote.prs.run.focus.none" = "(žiadny — ad hoc výzva)";
 "remote.prs.run.harness.label" = "Harness";
@@ -1328,11 +1352,8 @@
 "remote.prs.run.profile.label" = "Profil";
 "remote.prs.run.prompt.label" = "Výzva fokusu";
 "remote.prs.run.refresh.detail" = "Znova načítať fokusy a profily Harness z disku";
-"remote.prs.run.run" = "Spustiť";
-"remote.prs.run.sheet.title" = "Spustiť s fokusem";
 "remote.prs.run.vendor.default" = "Predvolený Harness";
 "remote.prs.run.vendor.label" = "Dodávateľ";
-"remote.prs.run.with.focus" = "Spustiť s fokusem…";
 "remote.prs.set.default.focus" = "Nastaviť predvolený fokus…";
 "remote.prs.show.in.local" = "Zobraziť lokálne";
 "remote.prs.show.in.remote" = "Zobraziť na Remote";
@@ -1343,16 +1364,15 @@
 "settings.github.feed.cap.label" = "PR na repozitár";
 
 // MARK: - Stacks
-"settings.gitspice.section" = "git-spice";
 "settings.gitspice.title" = "git-spice";
 "settings.gitspice.description" = "Umožňuje skladané vetvy a skladané PR na bočnom paneli.";
-"settings.gitspice.version" = "Verzia:";
-"settings.gitspice.path" = "Cesta:";
+"settings.stacking.version" = "Verzia:";
+"settings.stacking.path" = "Cesta:";
 "settings.gitspice.info" = "Funkcie skladaných vetiev na bočnom paneli závisia od funkčnej inštalácie git-spice. Využíva rovnaké prihlásenie ako gh CLI.";
 "settings.gitspice.not.installed.description" = "git-spice umožňuje skladané vetvy a skladané PR. Bez neho zobrazuje TermQ len bežné pracovné stromy.";
 "settings.gitspice.install.hint" = "Nainštalujte pomocou Homebrew:";
-"settings.gitspice.check.again" = "Skontrolovať znova";
-"settings.gitspice.status.unusable %@" = "Zistené, ale nepoužiteľné: %@";
+"settings.stacking.check.again" = "Skontrolovať znova";
+"settings.stacking.status.unusable %@" = "Zistené, ale nepoužiteľné: %@";
 "stacks.enable" = "Povoliť skladanie…";
 "stacks.enable.help" = "Sledovať vetvy tohto repozitára ako zásobník pomocou git-spice";
 "stacks.enable.failed %@" = "Skladanie sa nepodarilo povoliť: %@";
@@ -1445,7 +1465,238 @@
 "stacks.new.stack.first.branch.filled.hint" = "Táto vetva sa vytvorí ako súčasť zásobníka nad integračnou vetvou, nie priamo nad základnou vetvou.";
 "stacks.new.stack.integration.note" = "Vytvorí prázdnu integračnú vetvu zo základnej vetvy ako koreň zásobníka — nikdy nenesie vlastný kód. Vetvy zásobníka sa stavajú na nej namiesto základnej vetvy a ich pull requesty sa reťazia do nej. Keď je všetko zlúčené do integračnej vetvy, odošle sa ako jeden konsolidovaný pull request do základnej vetvy — namiesto toho, aby sa každá vetva zásobníka zlučovala do základnej vetvy samostatne.";
 "stacks.new.stack.name.exists %@" = "%@ už existuje — zvoľte iný názov.";
-"settings.gitspice.new.stack.mode" = "Nový zásobník začína ako:";
-"settings.gitspice.new.stack.mode.help" = "Ktorý režim hárok Nový zásobník predvyberie — hárok vždy ponúka oba.";
-"settings.gitspice.hide.stacked.worktrees" = "Skryť vetvy zásobníka z časti Pracovné stromy";
-"settings.gitspice.hide.stacked.worktrees.help" = "Pracovné stromy, ktorých vetva patrí do sledovaného zásobníka, sú už uvedené v Zásobníkoch — skryte ich z časti Pracovné stromy, aby ste predišli duplicitnému zobrazeniu.";
+"settings.stacking.new.stack.mode" = "Nový zásobník začína ako:";
+"settings.stacking.new.stack.mode.help" = "Ktorý režim hárok Nový zásobník predvyberie — hárok vždy ponúka oba.";
+"settings.stacking.hide.stacked.worktrees" = "Skryť vetvy zásobníka z časti Pracovné stromy";
+"settings.stacking.hide.stacked.worktrees.help" = "Pracovné stromy, ktorých vetva patrí do sledovaného zásobníka, sú už uvedené v Zásobníkoch — skryte ich z časti Pracovné stromy, aby ste predišli duplicitnému zobrazeniu.";
+
+/* Stacked pull requests — provider-neutral settings and actions */
+"settings.stacking.section" = "Skladané pull requesty";
+"settings.stacking.preferred" = "Preferovaný backend:";
+"settings.stacking.preferred.help" = "Použije sa len pri repozitároch, ktoré si zatiaľ nezabral žiadny backend. Repozitár, ktorý už spravuje jeden nástroj, pri ňom vždy zostane.";
+"settings.stacking.preferred.automatic" = "Automaticky";
+"settings.ghstack.title" = "Skladané PR na GitHube";
+"settings.ghstack.description" = "Natívne skladané pull requesty GitHubu cez gh CLI.";
+"settings.ghstack.info" = "Zásobníky sa sledujú samostatne v každom worktree. Používa overenie gh CLI.";
+"settings.ghstack.not.installed.description" = "Rozšírenie gh stack umožňuje skladané vetvy a PR pomocou vlastných zásobníkov GitHubu.";
+"settings.ghstack.install.hint" = "Nainštalujte rozšírenie gh CLI:";
+"settings.ghstack.needs.gh.cli" = "Najprv nainštalujte a overte gh CLI — toto rozšírenie na ňom stavia.";
+"stacks.untrack.stack" = "Prestať sledovať zásobník";
+"stacks.untrack.stack.title" = "Prestať sledovať zásobník?";
+"stacks.untrack.stack.message %ld %@" = "TermQ prestane sledovať týchto %ld vetiev ako zásobník: %@\n\nŽiadna vetva sa nezmaže a žiadna práca sa nestratí.";
+"stacks.untrack.stack.confirm" = "Prestať sledovať";
+"stacks.untrack.stack.done" = "Zásobník sa už nesleduje. Všetky vetvy zostali zachované.";
+"stacks.sync.confirm.title" = "Synchronizovať a vynútiť push?";
+"stacks.sync.confirm.message %ld %@" = "Synchronizácia vynúti push %ld vetiev a aktualizuje zásobník na GitHube: %@\n\nKtokoľvek ďalší, kto na týchto vetvách pracuje, ich bude musieť resetovať.";
+"stacks.sync.confirm.button" = "Synchronizovať a odoslať";
+
+/* Stacked pull requests — forge-level stack operations */
+"stacks.merge.stack" = "Zlúčiť zásobník…";
+"stacks.merge.stack.title" = "Zlúčiť zásobník?";
+"stacks.merge.stack.message %ld" = "Zlúči %ld pull requestov do základnej vetvy.";
+"stacks.merge.stack.confirm %ld" = "Zlúčiť %ld PR";
+"stacks.merge.stack.method %@" = "Spôsob zlúčenia: %@ (predvolený pre tento repozitár)";
+"stacks.merge.stack.irreversible" = "Toto sa už z TermQ nedá vrátiť späť.";
+"stacks.merge.stack.done %ld" = "Zlúčených %ld pull requestov.";
+"stacks.merge.stack.loading" = "Kontrola recenzií a stavu CI…";
+"stacks.merge.stack.not.submitted" = "Tento zásobník ešte nebol odoslaný na GitHub.";
+"stacks.merge.blocked.draft" = "Koncept";
+"stacks.merge.blocked.closed" = "Zatvorený";
+"stacks.merge.blocked.merged" = "Už zlúčený";
+"stacks.merge.blocked.by %@" = "%@ blokuje všetko nad sebou, takže celý zásobník sa odtiaľto zlúčiť nedá. Otvor ho na GitHube a zlúč až po toto miesto.";
+"stacks.merge.open.on.github" = "Otvoriť zásobník na GitHube";
+"stacks.review.approved" = "Schválené";
+"stacks.review.changes.requested" = "Vyžiadané zmeny";
+"stacks.review.required" = "Vyžaduje sa recenzia";
+"stacks.checks.passing" = "Kontroly prešli";
+"stacks.checks.failing" = "Kontroly zlyhávajú";
+"stacks.checks.pending" = "Kontroly bežia";
+"stacks.link.stack" = "Prepojiť PR do zásobníka…";
+"stacks.link.stack.title" = "Prepojiť PR do zásobníka";
+"stacks.link.stack.will.create %ld" = "Vytvorí %ld nových pull requestov na GitHube.";
+"stacks.link.stack.existing" = "existujúci";
+"stacks.link.stack.new" = "vytvorí PR";
+"stacks.link.stack.confirm %ld" = "Prepojiť %ld vetiev";
+"stacks.link.stack.done" = "Vetvy prepojené do zásobníka.";
+"stacks.checkout.stack %ld" = "Načítať celý zásobník (%ld vetiev)";
+"stacks.checkout.stack.done %ld" = "Načítaných %ld vetiev zásobníka.";
+
+// MARK: - Wheelhouses sidebar tab
+"wheelhouse.title" = "Wheelhouses";
+"wheelhouse.all" = "Všetky Wheelhouses";
+"wheelhouse.refresh.help" = "Znova načítať rostery Wheelhouses";
+"wheelhouse.empty.title" = "Nenašli sa žiadne Wheelhouses";
+"wheelhouse.empty.message" = "Wheelhouse je repozitár obsahujúci skills/roster/assets/roster.json. Pridajte ho na karte Repozitáre a zobrazí sa tu.";
+"wheelhouse.seat.count %ld" = "Miest: %ld";
+"wheelhouse.load.failed %@" = "Roster %@ sa nepodarilo načítať";
+"wheelhouse.reveal.in.finder" = "Zobraziť harness vo Finderi";
+"wheelhouse.copy.command" = "Kopírovať príkaz na spustenie";
+"wheelhouse.add" = "Pridať Wheelhouse…";
+"wheelhouse.add.panel.message" = "Vyberte repozitár Wheelhouse: priečinok obsahujúci skills/roster/assets/roster.json";
+"wheelhouse.add.path.placeholder" = "Vložte cestu k priečinku, napríklad ~/Workspace/ynw";
+"wheelhouse.add.choose.folder" = "Vybrať priečinok…";
+"wheelhouse.add.button" = "Pridať";
+"wheelhouse.add.no.folder %@" = "Na ceste %@ nie je žiadny priečinok";
+"wheelhouse.add.failed.title" = "Wheelhouse sa nepodarilo pridať";
+"wheelhouse.not.a.wheelhouse %@" = "%@ nie je Wheelhouse: neobsahuje skills/roster/assets/roster.json.";
+"wheelhouse.group.desk" = "Desk";
+"wheelhouse.group.crew" = "Crew";
+"wheelhouse.group.standing" = "Standing";
+"wheelhouse.group.workers" = "Workers";
+"wheelhouse.group.other" = "Ostatné";
+"wheelhouse.group.desk.hint" = "hovoríte s ním, on rozdeľuje prácu";
+"wheelhouse.group.crew.hint" = "hovoríte s týmito";
+"wheelhouse.group.standing.hint" = "bežia samostatne";
+"wheelhouse.group.workers.hint" = "každý stavia jeden bead";
+"wheelhouse.role.desk" = "Desk";
+"wheelhouse.role.designer" = "Dizajnér";
+"wheelhouse.role.reviewer" = "Recenzent";
+"wheelhouse.role.dispatcher" = "Dispečer";
+"wheelhouse.role.ci.watcher" = "Sledovanie PR a CI";
+"wheelhouse.role.releaser" = "Releaser";
+"wheelhouse.role.verifier" = "Verifikátor";
+"wheelhouse.role.programme.manager" = "Roadmapa";
+"wheelhouse.role.tutor" = "Tútor";
+"wheelhouse.role.builder" = "Builder";
+"wheelhouse.role.builder.any" = "Builder · ľubovoľný";
+"wheelhouse.work.unavailable" = "Graf práce nie je k dispozícii (bd sa nenašiel alebo zlyhal)";
+"wheelhouse.unborn.help" = "Nikdy neobsadené: toto miesto zatiaľ nemalo prvú reláciu";
+"wheelhouse.waiting.on %@" = "čaká na %@";
+"wheelhouse.show.terminal" = "Zobraziť terminál";
+"wheelhouse.status.idle" = "nečinný";
+"wheelhouse.working.help" = "Pracuje: za posledných 20 minút sa prihlásil pri beade, hoci nemá spustený vlastný terminál";
+"wheelhouse.stop.session" = "Zastaviť reláciu…";
+"wheelhouse.stop.session.started" = "Zastaviť reláciu: %@…";
+"wheelhouse.stop.confirm.title" = "Zastaviť reláciu používateľa %@?";
+"wheelhouse.stop.confirm.message" = "ynh jej povie, aby dokončila svoj krok, a ak do %d s neskončí, ukončí ju. Všetko neuložené sa stratí. Ak sa chcete znova pripojiť, spustite miesto znova.";
+"wheelhouse.stop.confirm.button" = "Zastaviť reláciu";
+"wheelhouse.stop.failed" = "Reláciu sa nepodarilo zastaviť: %@";
+"wheelhouse.connected.help" = "Pripojené, nečinné: ynh sa k nemu dostane a nič nebeží";
+"wheelhouse.background.help" = "Na pozadí: ynh pre neho má otvorenú reláciu, ale tu nie je žiadny terminál";
+"wheelhouse.background.started.by.help" = "Na pozadí, spustil(a) %@";
+"wheelhouse.pin" = "Ponechať na pódiu";
+"wheelhouse.keep.on.stage" = "Ponechať na pódiu";
+"wheelhouse.seat.harness.title %@ %@" = "Harness %1$@, miesto v %2$@";
+"wheelhouse.seat.harness.running %@" = "%1$@ beží. Zmeny sa tu prejavia v ďalšej relácii: požiadajte %1$@ o odovzdanie práce a potom ho reštartujte.";
+"wheelhouse.seat.harness.handing.off %@" = "%1$@ bol požiadaný o odovzdanie práce. Keď zapíše svoje poznámky, reštartujte ho: prebudí sa so svojimi poznámkami a upraveným harnessom.";
+"wheelhouse.step.handoff %@" = "① Požiadať %@ o Hand Off";
+"wheelhouse.step.restart %@" = "② Reštartovať %@";
+"wheelhouse.seat.harness.idle %@" = "Zmeny sa tu prejavia pri ďalšom spustení %@. Spustením sa otvorí na pódiu.";
+"wheelhouse.restart.seat %@" = "Reštartovať %@";
+"wheelhouse.restart.seat.help" = "Začať ďalšiu reláciu miesta s upraveným harnessom; prebudí sa so svojimi poznámkami k odovzdaniu";
+"wheelhouse.unpin" = "Odopnúť";
+"wheelhouse.stage.title" = "Pódium";
+"wheelhouse.focus.enter" = "Zameranie";
+"wheelhouse.focus.exit" = "Ukončiť zameranie";
+"wheelhouse.focus.help" = "Zameranie Wheelhouse: skryť všetko okrem tohto Wheelhouse (⌃⌘F)";
+"wheelhouse.bring.on.stage" = "Preniesť na pódium";
+"wheelhouse.take.off.stage" = "Odobrať z pódia";
+"wheelhouse.zoom.terminal" = "Priblížiť terminál";
+"wheelhouse.exit.zoom" = "Ukončiť priblíženie";
+"wheelhouse.smart.close.help" = "Zavrieť: miesto, ktoré stále beží, opustí pódium a beží ďalej; zastavené sa zavrie";
+"wheelhouse.show.quick.terminals" = "Zobraziť rýchle terminály";
+"wheelhouse.hide.quick.terminals" = "Skryť rýchle terminály";
+"wheelhouse.install" = "Nainštalovať";
+"wheelhouse.needs.first %@ %@" = "%1$@ (najprv vyžaduje: %2$@)";
+"wheelhouse.action.required" = "Vyžaduje sa akcia";
+"wheelhouse.action.required.help" = "Kliknutím na miesto zistíte, ako to opraviť.";
+"wheelhouse.fix.title %@" = "%@ vyžaduje pozornosť";
+"wheelhouse.fix.all.clear" = "Nič už tomuto miestu nebráni.";
+"wheelhouse.issue.not.installed" = "Nie je nainštalované";
+"wheelhouse.issue.not.installed.detail %@" = "ynh nemá žiadny harness s názvom %@. Nainštalujte ho z priečinka miesta vo Wheelhouse.";
+"wheelhouse.issue.not.committed %@" = "Delegáti nie sú commitnutí: %@";
+"wheelhouse.issue.not.committed.detail" = "ynh číta týchto delegátov z gitu, takže toto miesto sa nemôže spustiť, kým nie sú commitnutí.";
+"wheelhouse.issue.missing %@" = "Chýbajú delegáti: %@";
+"wheelhouse.issue.missing.detail" = "Harness miesta uvádza priečinky delegátov, ktoré vo Wheelhouse neexistujú.";
+"wheelhouse.issue.launch.failed" = "Posledné spustenie zlyhalo";
+"wheelhouse.copy.commit.command" = "Kopírovať príkaz commit";
+"wheelhouse.try.again" = "Skúsiť znova";
+"wheelhouse.open.anyway" = "Napriek tomu otvoriť";
+"wheelhouse.needs.you" = "Potrebuje vás";
+"wheelhouse.nobody.waiting" = "nikto nečaká";
+"wheelhouse.more.waiting %ld" = "+%ld ďalších";
+"wheelhouse.rang.the.bell" = "zazvonil";
+"wheelhouse.just.now" = "práve teraz";
+"wheelhouse.seat.actions" = "Akcie miesta";
+"wheelhouse.stage.empty.title" = "Pódium je prázdne";
+"wheelhouse.stage.empty.message" = "Kliknutím na desk alebo miesto v crew ho prenesiete sem. Pripnite až tri vedľa seba; miesta, ktoré vás potrebujú, sa zobrazia hore.";
+"wheelhouse.action.birth" = "Zrodenie (prvá relácia)";
+"wheelhouse.action.handoff" = "Hand Off";
+"wheelhouse.action.close.terminal" = "Zavrieť terminál";
+"wheelhouse.action.harness.details" = "Podrobnosti harnessu…";
+"wheelhouse.action.ask.focus" = "Požiadať o zameranie na";
+"settings.wheelhouse.enable.tab" = "Zobraziť kartu Wheelhouses v bočnom paneli";
+"settings.wheelhouse.enable.tab.help" = "Pridá kartu Wheelhouses so zoznamom miest každého Wheelhouse vo vašich repozitároch";
+"settings.wheelhouse.quick.terminal.placement" = "Umiestnenie rýchleho terminálu";
+"settings.wheelhouse.quick.terminal.placement.help" = "Na pódiu: každý rýchly terminál zaujme na pódiu vlastné miesto. Rozdelené: rýchle terminály miesta sa otvoria v paneli pod miestom.";
+"settings.wheelhouse.placement.staged" = "Na pódiu";
+"settings.wheelhouse.placement.split" = "Rozdelené";
+"settings.wheelhouse.inbox.human.name" = "Názov schránky pre ktoréhokoľvek človeka";
+"settings.wheelhouse.inbox.human.name.help" = "Názov, ktorému Wheelhouse priraďuje beady, keď sa ich môže ujať ktorýkoľvek človek. Pripravené beady pre tento názov sa zobrazia vo vašej schránke.";
+"settings.wheelhouse.inbox.own.name" = "Váš vlastný názov schránky";
+"settings.wheelhouse.inbox.own.name.help" = "Názov, ktorému Wheelhouse priraďuje beady, keď sú určené konkrétne vám. Ak žiadny nemáte, nechajte prázdne.";
+"wheelhouse.quick.terminal.title %ld" = "Terminál %ld";
+"wheelhouse.quick.terminal.help %ld %@" = "Rýchly terminál %ld pre %@: kliknutím ho prenesiete na pódium";
+"wheelhouse.inbox.title" = "Schránka";
+"wheelhouse.inbox.help %@" = "Beady, ktoré na vás čakajú: pripravené a priradené %@";
+"wheelhouse.inbox.empty" = "Nič na vás nečaká";
+"wheelhouse.inbox.unavailable" = "Schránku sa nepodarilo načítať pomocou bd";
+"wheelhouse.inbox.for %@" = "pre %@";
+"wheelhouse.inbox.from %@" = "od %@";
+"wheelhouse.inbox.unblocks %ld" = "odblokuje %ld";
+"wheelhouse.inbox.open.link" = "Otvoriť odkaz";
+"wheelhouse.inbox.copy.id" = "Kopírovať ID beadu";
+"wheelhouse.inbox.send.to" = "Odoslať do";
+"wheelhouse.inbox.send.prompt %@ %@" = "Pozrime sa na bead %@ z mojej schránky: %@";
+"wheelhouse.inbox.show.details" = "Zobraziť podrobnosti";
+"wheelhouse.inbox.hide.details" = "Skryť podrobnosti";
+"wheelhouse.inbox.comment" = "Komentovať…";
+"wheelhouse.inbox.close" = "Zavrieť…";
+"wheelhouse.inbox.comment.button" = "Pridať komentár";
+"wheelhouse.inbox.close.button" = "Zavrieť bead";
+"wheelhouse.inbox.comment.placeholder" = "Váš komentár, napríklad odpoveď na rozhodnutie";
+"wheelhouse.inbox.close.placeholder" = "Dôvod zatvorenia (voliteľné)";
+"wheelhouse.inbox.respond.failed" = "bd nedokázal bead aktualizovať";
+"wheelhouse.inbox.refresh.help" = "Znova načítať schránku";
+"wheelhouse.inbox.filter.all" = "Všetky";
+"wheelhouse.inbox.filter.help %@" = "Zobraziť iba beady typu %@";
+"wheelhouse.inbox.sent.to %@" = "odoslané: %@";
+
+// MARK: - Actions (reviews waiting on the human)
+"actions.mode" = "PozornosÅ¥";
+"actions.termq.only" = "Iba repozitáre TermQ";
+"actions.empty" = "Žiadne PR nečaká na vašu recenziu.";
+"actions.load.failed %@" = "Nepodarilo sa načítať vaše žiadosti o recenziu: %@";
+"actions.draft" = "Návrh";
+"actions.copy.link" = "Kopírovať odkaz";
+"actions.truncated %ld" = "Zobrazuje sa prvých %ld; niektoré môžu chýbať.";
+"actions.wait.today" = "Dnes";
+"actions.wait.this.week" = "Tento týždeň";
+"actions.wait.this.month" = "Tento mesiac";
+"actions.wait.older" = "Staršie";
+
+// MARK: - Review checkouts — prune reasons
+"remote.prs.prune.reason.pr.open" = "PR je stále otvorený";
+"remote.prs.prune.reason.pr.closed" = "PR zatvorený";
+"remote.prs.prune.reason.in.use" = "otvorené v termináli";
+"remote.prs.prune.reason.orphan" = "zvyšný priečinok";
+"remote.prs.prune.failed %@" = "Nepodarilo sa odstrániť: %@";
+
+// MARK: - Review checkouts — menu
+"remote.prs.remove.review.checkout" = "Odstrániť kópiu na kontrolu";
+"remote.prs.remove.review.checkout.title" = "Odstrániť túto kópiu na kontrolu?";
+"remote.prs.remove.review.checkout.dirty" = "Obsahuje zmeny alebo commity, ktoré nie sú v pull requeste. Odstránením ich zmažete.";
+
+// MARK: - Review checkouts — checkout notes
+"remote.prs.carry.failed %@ %@" = "Načítané, ale zmeny z kópie na kontrolu sa nepodarilo použiť, takže zostávajú v %@. %@";
+"remote.prs.review.kept.changed %@" = "Načítané. %@ sa počas kopírovania zmenila, preto sa ponechala.";
+"remote.prs.review.kept.commits %@" = "Načítané. %@ obsahuje commity, ktoré nie sú v pull requeste, preto sa ponechala.";
+"remote.prs.review.kept.in.use %@" = "%@ je otvorená v termináli, preto sa ponechala.";
+
+// MARK: - Attention — menus
+"actions.loading.pr" = "Načítava sa pull request…";
+"actions.checkout.adding.repository" = "Načítať tento PR…";
+"actions.clone.here" = "Klonovať sem";
+"actions.choose.clone.folder %@" = "Vyberte priečinok, do ktorého sa má %@ naklonovať. Pridá sa do TermQ.";
+"actions.pr.not.found %lld" = "Pull request #%lld v tomto repozitári nie je otvorený.";
+"actions.folder.not.repository %@ %@" = "%@ nie je klonom %@, preto sa nepridal. Vyberte iný priečinok.";

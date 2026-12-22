@@ -81,7 +81,7 @@
 "toolbar.back.help" = "Terug naar bord (Escape)";
 "toolbar.move.to" = "Verplaats naar kolom";
 "toolbar.new.quick" = "Snelle terminal";
-"toolbar.new.quick.help" = "Nieuwe snelle terminal (⌘T)";
+"toolbar.new.quick.help" = "Snelle terminal (⌘T)";
 "toolbar.edit" = "Wijzig";
 "toolbar.edit.help" = "Wijzig terminaldetails (⌘E)";
 "toolbar.pin" = "Vastzetten";
@@ -92,16 +92,12 @@
 "toolbar.delete.help" = "Verwijder terminal";
 "toolbar.add" = "Voeg toe";
 "toolbar.add.help" = "Voeg nieuwe terminal of kolom toe";
-"toolbar.open.terminal.app" = "Open in Terminal";
 "toolbar.open.terminal.app.help" = "Open in Terminal.app";
-"toolbar.new.terminal" = "Nieuwe terminal";
 "toolbar.new.column" = "Nieuwe kolom";
 "toolbar.bin.count %lld" = "Prullenbak (%lld)";
 
 // MARK: - Menu Commands
 "menu.help" = "TermQ Help";
-"menu.new.terminal.quick" = "Nieuwe snelle terminal";
-"menu.new.terminal" = "Nieuwe terminal...";
 "menu.new.terminal.dialog" = "Nieuwe terminal";
 "menu.new.column" = "Nieuwe kolom";
 "menu.back" = "Terug naar bord";
@@ -153,7 +149,6 @@
 
 
 // MARK: - Command Palette
-"command.palette.new.terminal" = "New Terminal";
 "command.palette.new.column" = "New Column";
 "command.palette.toggle.zoom" = "Toggle Zoom Mode";
 "command.palette.find" = "Find in Terminal";
@@ -222,6 +217,9 @@
 "editor.allow.osc.clipboard.help" = "Deze terminal toegang geven tot het systeemklembord via OSC 52 escape-sequenties";
 "editor.confirm.external.modifications" = "Require Confirmation for CLI/MCP LLM Prompt Modifications";
 "editor.confirm.external.modifications.help" = "When disabled, CLI/MCP commands can modify this terminal's LLM prompts without confirmation";
+"editor.auto.resume.session" = "Vorige LLM-sessie hervatten";
+"editor.auto.resume.session.help" = "Bij het opnieuw starten van deze terminal wordt de vorige LLM-sessie hervat in plaats van een nieuwe gestart";
+"editor.auto.resume.session.unavailable" = "Alleen beschikbaar voor set-terminals waarvan de LLM-CLI sessies kan hervatten";
 "editor.disabled.globally" = "Globaal uitgeschakeld";
 
 // Editor - Security section
@@ -282,7 +280,6 @@
 // MARK: - Settings
 "settings.title" = "Instellingen";
 "settings.tab.general" = "Algemeen";
-"settings.tab.tools" = "Hulpmiddelen";
 
 // Settings - Terminal section
 "settings.section.terminal" = "Terminal";
@@ -329,13 +326,12 @@
 // Settings - CLI section
 "settings.section.cli" = "Opdrachtregel";
 "settings.cli.title" = "CLI-hulpmiddel";
-"settings.cli.description" = "Het termqclicli opdrachtregelhulpmiddel laat je terminals openen vanuit je shell.";
+"settings.cli.description" = "Het termqcli opdrachtregelhulpmiddel laat je terminals openen vanuit je shell.";
 "settings.cli.path" = "Installatielocatie";
 "settings.cli.install" = "Installeer CLI";
 "settings.cli.uninstall" = "Verwijder";
 "settings.cli.installed" = "Geïnstalleerd";
 "settings.cli.not.installed" = "Niet geïnstalleerd";
-"settings.cli.usage" = "Gebruik:";
 "settings.cli.location" = "Locatie";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
@@ -623,7 +619,7 @@
 "sidebar.worktree.main.badge" = "main";
 "sidebar.worktrees.refresh" = "Worktrees vernieuwen";
 "sidebar.worktree.new" = "Nieuwe worktree";
-"sidebar.worktree.new.terminal" = "Nieuw Terminal";
+"sidebar.worktree.new.terminal" = "Snelle terminal";
 "sidebar.worktree.terminals.badge.help" = "Klik voor snelle koppelingen om terminals te openen";
 "sidebar.worktree.open.in.terminal" = "Openen in Terminal";
 "sidebar.worktree.reveal.in.finder" = "Tonen in Finder";
@@ -635,7 +631,6 @@
 "sidebar.worktree.set.harness" = "Harness instellen…";
 "sidebar.worktree.clear.harness" = "Harness wissen";
 "sidebar.worktree.linked.harness %@" = "Harness: %@";
-"sidebar.worktree.launch.harness %@" = "Start %@";
 "sidebar.remove.worktree" = "Worktree verwijderen";
 "sidebar.remove.worktree.title" = "Worktree verwijderen?";
 "sidebar.remove.worktree.confirm" = "Verwijder";
@@ -733,18 +728,19 @@
 
 // Harnesses — launch
 "harnesses.launch.title" = "Harness starten";
-"harnesses.launch.vendor" = "Leverancier";
+"launch.quick %@" = "Snel starten: %@";
+"launch.sheet %@" = "%@ starten…";
+"launch.sheet.any" = "Harness starten…";
+"launch.sheet.short" = "Starten…";
+"launch.with.focus" = "Starten met focus";
 "harnesses.launch.vendor.unavailable" = "(niet geïnstalleerd)";
 "harnesses.launch.vendor.default" = "Standaard (%@)";
-"harnesses.launch.focus" = "Focus";
-"harnesses.launch.focus.none" = "Geen";
 "harnesses.launch.working.directory" = "Werkmap";
 "harnesses.launch.browse" = "Bladeren…";
-"harnesses.launch.prompt" = "Prompt";
-"harnesses.launch.prompt.placeholder" = "Optionele prompt voor de agent…";
+"harnesses.launch.resume" = "Vorige sessie hervatten";
+"harnesses.launch.resume.help" = "Zet een eerdere sessie voort in plaats van opnieuw te beginnen. Claude zet alleen de sessie voort die deze kaart heeft gestart, dus een nieuwe kaart begint opnieuw; andere leveranciers zetten de meest recente sessie in de werkmap voort.";
 "harnesses.launch.button" = "Starten";
 "harnesses.launch.help" = "Deze harness starten in een nieuwe terminal";
-"harnesses.launch.cancel" = "Annuleren";
 "harnesses.launch.backend" = "Backend";
 
 "harnesses.linked.worktrees" = "Gekoppelde worktrees";
@@ -775,7 +771,7 @@
 
 "common.clear" = "Wissen";
 
-"sidebar.worktree.create.terminal" = "Terminal aanmaken…";
+"sidebar.worktree.create.terminal" = "Nieuwe terminal…";
 
 "sidebar.worktree.copy.pathname" = "Kopiëren als padnaam";
 
@@ -846,7 +842,6 @@
 "harnesses.delete.local.message" = "Hiermee wordt de harness verwijderd uit YNH en worden de bestanden permanent gewist. Deze actie kan niet ongedaan worden gemaakt.";
 "harnesses.delete.local.confirm" = "Harness verwijderen";
 "harnesses.more.actions.help" = "Meer acties";
-"harnesses.copy.run.command" = "Opdracht kopiëren";
 "harnesses.ynh.documentation" = "YNH-documentatie";
 
 "harnesses.add.registry.title" = "YNH-register toevoegen";
@@ -858,6 +853,8 @@
 
 // MARK: - Settings — Marketplaces tab
 "settings.tab.marketplaces" = "Marktplaatsen";
+"settings.tab.git.and.stacks" = "Git & stapelen";
+"settings.tab.integrations" = "Integraties";
 "settings.marketplaces.section.list" = "Geconfigureerde marktplaatsen";
 "settings.marketplaces.empty" = "Nog geen marktplaatsen toegevoegd.";
 "settings.marketplaces.add" = "Marktplaats toevoegen…";
@@ -909,6 +906,7 @@
 "marketplace.plugin.no.artifacts" = "Geen artefacten opgesomd voor deze plugin.";
 "marketplace.plugin.no.artifacts.hint" = "Alle plug-ininhoud wordt opgenomen.";
 "marketplace.plugin.artifacts.unavailable %@" = "Artefacten niet beschikbaar: %@";
+"marketplace.plugin.unsupported %@" = "Niet-ondersteund inhoudstype: %@. Dit kan niet aan een harness worden toegevoegd.";
 "marketplace.picker.step.artifacts" = "Artefacten";
 "marketplace.picker.step.harness" = "Harness";
 "marketplace.picker.step.apply" = "Toepassen";
@@ -973,6 +971,19 @@
 "diagnostics.export.title" = "TermQ Diagnostiekrapport";
 "diagnostics.export.footer" = "Ingediend via de ingebouwde diagnostiek van TermQ.";
 
+// MARK: - Memory Report
+"menu.memory.report" = "Geheugenrapport…";
+"memory.report.window.title" = "Geheugenrapport";
+"memory.report.collecting" = "Geheugeninformatie verzamelen…";
+"memory.report.analysing" = "Geheugen analyseren…";
+"memory.report.pause.notice" = "TermQ kan een paar seconden stilvallen terwijl het geheugen wordt geanalyseerd.";
+"memory.report.ready" = "Geheugenrapport gereed";
+"memory.report.summary %@ %@ %lld" = "Gebruikt %1$@ (piek %2$@) met %3$lld terminalsessies in het geheugen.";
+"memory.report.privacy" = "Het rapport bevat alleen groottes, aantallen en objecttypenamen: geen terminaluitvoer, titels, paden of opdrachten.";
+"memory.report.copy" = "Kopieer naar klembord";
+"memory.report.copied" = "Gekopieerd";
+"memory.report.save" = "Bewaar…";
+
 // MARK: - Harness Duplicate (added sync)
 "harness.duplicate.button" = "Dupliceren";
 "harness.duplicate.installing" = "Duplicaat wordt geïnstalleerd…";
@@ -992,6 +1003,7 @@
 "harnesses.quarantine.drop" = "Verwijderen…";
 "harnesses.group.menu.settings" = "Instellingen…";
 "harnesses.group.registry %@" = "Register: %@";
+"harnesses.group.wheelhouse %@" = "Wheelhouse: %@";
 "harnesses.install.browsing" = "Beschikbare harnesses laden…";
 "harnesses.install.git.ref" = "Ref";
 "harnesses.install.git.ref.placeholder" = "Branch, tag of commit-SHA (optioneel)";
@@ -1007,6 +1019,10 @@
 
 // MARK: - Marketplace (added sync)
 "marketplace.add.ref.placeholder" = "Branch, tag of commit-SHA (optioneel)";
+"marketplace.add.folder.placeholder" = "Map binnen de repository (optioneel, leeg = hoofdniveau)";
+"marketplace.add.import.copilot" = "Importeren uit Copilot CLI";
+"marketplace.add.import.copilot.help" = "Voeg de marketplaces toe die in GitHub Copilot CLI zijn geconfigureerd (~/.copilot/settings.json)";
+"marketplace.add.imported.copilot %lld" = "%lld geïmporteerd";
 "marketplace.add.section.ref" = "Ref";
 "marketplace.refresh.all.help" = "Alle marketplaces vernieuwen";
 "marketplace.restore.defaults" = "Standaard herstellen";
@@ -1181,6 +1197,8 @@
 "harnesses.manifest.edit.description" = "Beschrijving";
 "harnesses.manifest.edit.description.hint" = "Wordt weergegeven in de harness-lijst en de detailkoptekst. Leeg laten om weg te laten.";
 "harnesses.manifest.edit.save" = "Wijzigingen opslaan";
+"harnesses.layout.legacy %@" = "Gebruikt de verouderde indeling .ynh-plugin/, die YNH 0.14+ weigert. Voer uit: ynd migrate %@";
+"harnesses.layout.both" = "Bevat zowel .agents/harness/ als .ynh-plugin/, wat YNH 0.14+ weigert. Verwijder de map .ynh-plugin/.";
 
 // MARK: - Harnesses — unversioned drift (added sync)
 "harnesses.unversioned.drift.include.tooltip %@ %@" = "Upstream commit gewijzigd: %@ → %@";
@@ -1230,6 +1248,14 @@
 "harnesses.focus.add.confirm" = "Toevoegen";
 "harnesses.focus.save" = "Opslaan";
 "harnesses.focus.cancel" = "Annuleren";
+
+// MARK: - Focus copy and paste between harnesses
+"harnesses.focus.copy.button" = "Focus kopiëren";
+"harnesses.focus.paste.button %@" = "Focus “%@” plakken";
+
+// MARK: - Profile card — inline details
+"harnesses.profile.details.show" = "Details tonen";
+"harnesses.profile.details.hide" = "Details verbergen";
 
 // MARK: - Profile editor — section header buttons
 "harnesses.profile.add.button" = "Profiel toevoegen";
@@ -1283,7 +1309,7 @@
 "remote.prs.badge.draft" = "concept";
 "remote.prs.badge.review" = "beoordeling";
 "remote.prs.checking.out %lld" = "PR #%lld uitchecken…";
-"remote.prs.checkout.as.worktree" = "Uitchecken als worktree";
+"remote.prs.checkout.as.worktree" = "Deze PR uitchecken";
 "remote.prs.checkout.toast %@" = "Uitgecheckt als %@.";
 "remote.prs.clear.default.focus" = "Standaardfocus wissen";
 "remote.prs.copy.branch.name" = "Branch-naam kopiëren";
@@ -1319,10 +1345,8 @@
 "remote.prs.prune.reason.ahead" = "niet-gepushte commits";
 "remote.prs.prune.reason.dirty" = "niet-gecommitte wijzigingen";
 "remote.prs.prune.remove" = "Verwijderen";
-"remote.prs.quick.launch.focus" = "Focus snel starten";
 "remote.prs.run.cancel" = "Annuleren";
 "remote.prs.run.customize" = "Aanpassen";
-"remote.prs.run.focus.item %@" = "%@ uitvoeren";
 "remote.prs.run.focus.label" = "Focus";
 "remote.prs.run.focus.none" = "(geen — ad-hocprompt)";
 "remote.prs.run.harness.label" = "Harness";
@@ -1333,11 +1357,8 @@
 "remote.prs.run.profile.label" = "Profiel";
 "remote.prs.run.prompt.label" = "Focusprompt";
 "remote.prs.run.refresh.detail" = "Harness-focuses en -profielen opnieuw laden van schijf";
-"remote.prs.run.run" = "Uitvoeren";
-"remote.prs.run.sheet.title" = "Uitvoeren met focus";
 "remote.prs.run.vendor.default" = "Harness-standaard";
 "remote.prs.run.vendor.label" = "Leverancier";
-"remote.prs.run.with.focus" = "Uitvoeren met focus…";
 "remote.prs.set.default.focus" = "Standaardfocus instellen…";
 "remote.prs.show.in.local" = "Lokaal tonen";
 "remote.prs.show.in.remote" = "Op remote tonen";
@@ -1348,16 +1369,15 @@
 "settings.github.feed.cap.label" = "PR's per repository";
 
 // MARK: - Stacks
-"settings.gitspice.section" = "git-spice";
 "settings.gitspice.title" = "git-spice";
 "settings.gitspice.description" = "Maakt gestapelde branches en gestapelde PR's in de zijbalk mogelijk.";
-"settings.gitspice.version" = "Versie:";
-"settings.gitspice.path" = "Pad:";
+"settings.stacking.version" = "Versie:";
+"settings.stacking.path" = "Pad:";
 "settings.gitspice.info" = "Gestapelde-branchfuncties in de zijbalk vereisen een werkende git-spice-installatie. Deze hergebruikt de authenticatie van de gh CLI.";
 "settings.gitspice.not.installed.description" = "git-spice maakt gestapelde branches en gestapelde PR's mogelijk. Zonder git-spice toont TermQ alleen gewone worktrees.";
 "settings.gitspice.install.hint" = "Installeren met Homebrew:";
-"settings.gitspice.check.again" = "Opnieuw controleren";
-"settings.gitspice.status.unusable %@" = "Gedetecteerd maar onbruikbaar: %@";
+"settings.stacking.check.again" = "Opnieuw controleren";
+"settings.stacking.status.unusable %@" = "Gedetecteerd maar onbruikbaar: %@";
 "stacks.enable" = "Stapelen inschakelen…";
 "stacks.enable.help" = "Volg de branches van dit archief als een Stack met git-spice";
 "stacks.enable.failed %@" = "Kan stapelen niet inschakelen: %@";
@@ -1450,7 +1470,238 @@
 "stacks.new.stack.first.branch.filled.hint" = "Deze branch wordt gestapeld boven op de integratiebranch gemaakt, niet direct boven op de basisbranch.";
 "stacks.new.stack.integration.note" = "Maakt een lege integratiebranch vanaf de basis als wortel van de stack — deze bevat zelf nooit code. Stack-branches worden hierop gebouwd in plaats van op de basis, en hun pull requests schakelen hierin. Zodra alles is samengevoegd in de integratiebranch, wordt deze als één geconsolideerde wijziging naar de basis gepullrequest — in plaats van dat elke stack-branch afzonderlijk in de basis wordt samengevoegd.";
 "stacks.new.stack.name.exists %@" = "%@ bestaat al — kies een andere naam.";
-"settings.gitspice.new.stack.mode" = "Nieuwe Stack begint als:";
-"settings.gitspice.new.stack.mode.help" = "Welke modus het venster Nieuwe Stack vooraf selecteert — het venster biedt altijd beide aan.";
-"settings.gitspice.hide.stacked.worktrees" = "Gestapelde worktrees verbergen in de sectie Worktrees";
-"settings.gitspice.hide.stacked.worktrees.help" = "Worktrees waarvan de branch tot een gevolgde stack behoort, staan al vermeld onder Stacks — verberg ze in de sectie Worktrees om dubbele vermeldingen te voorkomen.";
+"settings.stacking.new.stack.mode" = "Nieuwe Stack begint als:";
+"settings.stacking.new.stack.mode.help" = "Welke modus het venster Nieuwe Stack vooraf selecteert — het venster biedt altijd beide aan.";
+"settings.stacking.hide.stacked.worktrees" = "Gestapelde worktrees verbergen in de sectie Worktrees";
+"settings.stacking.hide.stacked.worktrees.help" = "Worktrees waarvan de branch tot een gevolgde stack behoort, staan al vermeld onder Stacks — verberg ze in de sectie Worktrees om dubbele vermeldingen te voorkomen.";
+
+/* Stacked pull requests — provider-neutral settings and actions */
+"settings.stacking.section" = "Gestapelde pull requests";
+"settings.stacking.preferred" = "Voorkeursbackend:";
+"settings.stacking.preferred.help" = "Wordt alleen gebruikt voor repository's die nog door geen enkele backend zijn opgeëist. Een repository die al door één tool wordt bijgehouden, blijft daar altijd bij.";
+"settings.stacking.preferred.automatic" = "Automatisch";
+"settings.ghstack.title" = "GitHub gestapelde PR's";
+"settings.ghstack.description" = "GitHubs eigen gestapelde pull requests, via de gh-CLI.";
+"settings.ghstack.info" = "Stapels worden per worktree apart bijgehouden. Gebruikt de authenticatie van de gh-CLI.";
+"settings.ghstack.not.installed.description" = "De extensie gh stack maakt gestapelde branches en PR's mogelijk via GitHubs eigen stapels.";
+"settings.ghstack.install.hint" = "Installeer de gh-CLI-extensie:";
+"settings.ghstack.needs.gh.cli" = "Installeer en authenticeer eerst de gh-CLI — deze extensie bouwt daarop voort.";
+"stacks.untrack.stack" = "Stapel niet meer bijhouden";
+"stacks.untrack.stack.title" = "Stapel niet meer bijhouden?";
+"stacks.untrack.stack.message %ld %@" = "TermQ houdt deze %ld branches niet langer bij als stapel: %@\n\nEr wordt geen branch verwijderd en er gaat geen werk verloren.";
+"stacks.untrack.stack.confirm" = "Niet meer bijhouden";
+"stacks.untrack.stack.done" = "Stapel wordt niet meer bijgehouden. Alle branches zijn behouden.";
+"stacks.sync.confirm.title" = "Synchroniseren en force-pushen?";
+"stacks.sync.confirm.message %ld %@" = "Synchroniseren force-pusht %ld branches en werkt de stapel op GitHub bij: %@\n\nIedereen die aan deze branches werkt, moet resetten.";
+"stacks.sync.confirm.button" = "Synchroniseren en pushen";
+
+/* Stacked pull requests — forge-level stack operations */
+"stacks.merge.stack" = "Stapel samenvoegen…";
+"stacks.merge.stack.title" = "Stapel samenvoegen?";
+"stacks.merge.stack.message %ld" = "Voegt %ld pull requests samen in de basisbranch.";
+"stacks.merge.stack.confirm %ld" = "%ld PR's samenvoegen";
+"stacks.merge.stack.method %@" = "Samenvoegmethode: %@ (standaard van deze repository)";
+"stacks.merge.stack.irreversible" = "Dit kan niet ongedaan worden gemaakt vanuit TermQ.";
+"stacks.merge.stack.done %ld" = "%ld pull requests samengevoegd.";
+"stacks.merge.stack.loading" = "Review- en CI-status controleren…";
+"stacks.merge.stack.not.submitted" = "Deze stapel is nog niet naar GitHub verzonden.";
+"stacks.merge.blocked.draft" = "Concept";
+"stacks.merge.blocked.closed" = "Gesloten";
+"stacks.merge.blocked.merged" = "Al samengevoegd";
+"stacks.merge.blocked.by %@" = "%@ blokkeert alles erboven, dus de hele stapel kan hier niet worden samengevoegd. Open hem op GitHub om tot dat punt samen te voegen.";
+"stacks.merge.open.on.github" = "Stapel op GitHub openen";
+"stacks.review.approved" = "Goedgekeurd";
+"stacks.review.changes.requested" = "Wijzigingen gevraagd";
+"stacks.review.required" = "Review vereist";
+"stacks.checks.passing" = "Controles geslaagd";
+"stacks.checks.failing" = "Controles mislukt";
+"stacks.checks.pending" = "Controles bezig";
+"stacks.link.stack" = "PR's tot een stapel koppelen…";
+"stacks.link.stack.title" = "PR's tot een stapel koppelen";
+"stacks.link.stack.will.create %ld" = "Maakt %ld nieuwe pull requests aan op GitHub.";
+"stacks.link.stack.existing" = "bestaand";
+"stacks.link.stack.new" = "maakt een PR aan";
+"stacks.link.stack.confirm %ld" = "%ld branches koppelen";
+"stacks.link.stack.done" = "Branches gekoppeld tot een stapel.";
+"stacks.checkout.stack %ld" = "Hele stapel uitchecken (%ld branches)";
+"stacks.checkout.stack.done %ld" = "%ld gestapelde branches uitgecheckt.";
+
+// MARK: - Wheelhouses sidebar tab
+"wheelhouse.title" = "Wheelhouses";
+"wheelhouse.all" = "Alle Wheelhouses";
+"wheelhouse.refresh.help" = "Wheelhouse-rosters opnieuw inlezen";
+"wheelhouse.empty.title" = "Geen Wheelhouses gevonden";
+"wheelhouse.empty.message" = "Een Wheelhouse is een repository met skills/roster/assets/roster.json. Voeg er een toe in het tabblad Repositories en het verschijnt hier.";
+"wheelhouse.seat.count %ld" = "%ld plekken";
+"wheelhouse.load.failed %@" = "Kan het roster van %@ niet lezen";
+"wheelhouse.reveal.in.finder" = "Harness tonen in Finder";
+"wheelhouse.copy.command" = "Startopdracht kopiëren";
+"wheelhouse.add" = "Wheelhouse toevoegen…";
+"wheelhouse.add.panel.message" = "Kies een Wheelhouse-repository: een map met skills/roster/assets/roster.json";
+"wheelhouse.add.path.placeholder" = "Plak een mappad, bijvoorbeeld ~/Workspace/ynw";
+"wheelhouse.add.choose.folder" = "Map kiezen…";
+"wheelhouse.add.button" = "Voeg toe";
+"wheelhouse.add.no.folder %@" = "Er is geen map op %@";
+"wheelhouse.add.failed.title" = "Kan het Wheelhouse niet toevoegen";
+"wheelhouse.not.a.wheelhouse %@" = "%@ is geen Wheelhouse: er is geen skills/roster/assets/roster.json.";
+"wheelhouse.group.desk" = "Desk";
+"wheelhouse.group.crew" = "Crew";
+"wheelhouse.group.standing" = "Standing";
+"wheelhouse.group.workers" = "Workers";
+"wheelhouse.group.other" = "Overig";
+"wheelhouse.group.desk.hint" = "jij praat ermee, het deelt werk uit";
+"wheelhouse.group.crew.hint" = "met deze praat jij";
+"wheelhouse.group.standing.hint" = "draaien zelfstandig";
+"wheelhouse.group.workers.hint" = "bouwen elk één bead";
+"wheelhouse.role.desk" = "Desk";
+"wheelhouse.role.designer" = "Ontwerper";
+"wheelhouse.role.reviewer" = "Reviewer";
+"wheelhouse.role.dispatcher" = "Dispatcher";
+"wheelhouse.role.ci.watcher" = "PR- en CI-bewaking";
+"wheelhouse.role.releaser" = "Releaser";
+"wheelhouse.role.verifier" = "Verifier";
+"wheelhouse.role.programme.manager" = "Roadmap";
+"wheelhouse.role.tutor" = "Tutor";
+"wheelhouse.role.builder" = "Builder";
+"wheelhouse.role.builder.any" = "Builder · willekeurig";
+"wheelhouse.work.unavailable" = "Werkgrafiek niet beschikbaar (bd niet gevonden of mislukt)";
+"wheelhouse.unborn.help" = "Nooit bezet: deze plek heeft nog geen eerste sessie gehad";
+"wheelhouse.waiting.on %@" = "wacht op %@";
+"wheelhouse.show.terminal" = "Terminal tonen";
+"wheelhouse.status.idle" = "inactief";
+"wheelhouse.working.help" = "Aan het werk: heeft de afgelopen 20 minuten ingecheckt bij een bead, maar heeft geen eigen terminal draaien";
+"wheelhouse.stop.session" = "Sessie stoppen…";
+"wheelhouse.stop.session.started" = "Sessie stoppen: %@…";
+"wheelhouse.stop.confirm.title" = "Sessie van %@ stoppen?";
+"wheelhouse.stop.confirm.message" = "ynh vraagt de sessie haar stap af te ronden en beëindigt haar als ze na %d seconden niet klaar is. Alles wat niet is opgeslagen gaat verloren. Start de plek opnieuw om weer verbinding te maken.";
+"wheelhouse.stop.confirm.button" = "Sessie stoppen";
+"wheelhouse.stop.failed" = "De sessie kon niet worden gestopt: %@";
+"wheelhouse.connected.help" = "Verbonden, inactief: ynh kan hem bereiken en er draait niets";
+"wheelhouse.background.help" = "Op de achtergrond: ynh heeft er een sessie voor open, zonder terminal hier";
+"wheelhouse.background.started.by.help" = "Op de achtergrond, gestart door %@";
+"wheelhouse.pin" = "Op het podium houden";
+"wheelhouse.keep.on.stage" = "Op het podium houden";
+"wheelhouse.seat.harness.title %@ %@" = "Het harness van %1$@, een plek van %2$@";
+"wheelhouse.seat.harness.running %@" = "%1$@ draait. Wijzigingen hier gelden voor de volgende sessie: vraag %1$@ om over te dragen en start het daarna opnieuw op.";
+"wheelhouse.seat.harness.handing.off %@" = "%1$@ is gevraagd over te dragen. Zodra het zijn notities heeft geschreven, start je het opnieuw op: het wordt wakker met zijn notities en het aangepaste harness.";
+"wheelhouse.step.handoff %@" = "① Vraag %@ om een Hand Off";
+"wheelhouse.step.restart %@" = "② %@ herstarten";
+"wheelhouse.seat.harness.idle %@" = "Wijzigingen hier gelden de volgende keer dat %@ start. Starten opent het op het podium.";
+"wheelhouse.restart.seat %@" = "%@ herstarten";
+"wheelhouse.restart.seat.help" = "Start de volgende sessie van de plek met het aangepaste harness; die wordt wakker met de overdrachtsnotities";
+"wheelhouse.unpin" = "Losmaken";
+"wheelhouse.stage.title" = "Podium";
+"wheelhouse.focus.enter" = "Focus";
+"wheelhouse.focus.exit" = "Focus verlaten";
+"wheelhouse.focus.help" = "Wheelhouse-focus: verberg alles behalve dit Wheelhouse (⌃⌘F)";
+"wheelhouse.bring.on.stage" = "Op het podium brengen";
+"wheelhouse.take.off.stage" = "Van het podium halen";
+"wheelhouse.zoom.terminal" = "Terminal zoomen";
+"wheelhouse.exit.zoom" = "Zoom verlaten";
+"wheelhouse.smart.close.help" = "Sluiten: een plek die nog draait verlaat het podium en blijft draaien; een gestopte plek wordt gesloten";
+"wheelhouse.show.quick.terminals" = "Snelle terminals tonen";
+"wheelhouse.hide.quick.terminals" = "Snelle terminals verbergen";
+"wheelhouse.install" = "Installeren";
+"wheelhouse.needs.first %@ %@" = "%1$@ (heeft eerst %2$@ nodig)";
+"wheelhouse.action.required" = "Actie vereist";
+"wheelhouse.action.required.help" = "Klik op de plek om te zien hoe je dit oplost.";
+"wheelhouse.fix.title %@" = "%@ heeft aandacht nodig";
+"wheelhouse.fix.all.clear" = "Niets houdt deze plek nu nog tegen.";
+"wheelhouse.issue.not.installed" = "Niet geïnstalleerd";
+"wheelhouse.issue.not.installed.detail %@" = "ynh heeft geen harness met de naam %@. Installeer het vanuit de map van de plek in de Wheelhouse.";
+"wheelhouse.issue.not.committed %@" = "Gedelegeerden niet gecommit: %@";
+"wheelhouse.issue.not.committed.detail" = "ynh leest deze gedelegeerden uit git, dus deze plek kan pas starten als ze gecommit zijn.";
+"wheelhouse.issue.missing %@" = "Gedelegeerden ontbreken: %@";
+"wheelhouse.issue.missing.detail" = "Het harness van de plek noemt gedelegeerdenmappen die niet in de Wheelhouse bestaan.";
+"wheelhouse.issue.launch.failed" = "Laatste start mislukt";
+"wheelhouse.copy.commit.command" = "Commit-opdracht kopiëren";
+"wheelhouse.try.again" = "Opnieuw proberen";
+"wheelhouse.open.anyway" = "Toch openen";
+"wheelhouse.needs.you" = "Heeft je nodig";
+"wheelhouse.nobody.waiting" = "niemand wacht";
+"wheelhouse.more.waiting %ld" = "+%ld meer";
+"wheelhouse.rang.the.bell" = "heeft gebeld";
+"wheelhouse.just.now" = "nu";
+"wheelhouse.seat.actions" = "Plekacties";
+"wheelhouse.stage.empty.title" = "Het podium is leeg";
+"wheelhouse.stage.empty.message" = "Klik op de desk of een crewplek om die hierheen te halen. Maak er maximaal drie naast elkaar vast; plekken die jou nodig hebben verschijnen erboven.";
+"wheelhouse.action.birth" = "Geboorte (eerste sessie)";
+"wheelhouse.action.handoff" = "Hand Off";
+"wheelhouse.action.close.terminal" = "Terminal sluiten";
+"wheelhouse.action.harness.details" = "Harness-details…";
+"wheelhouse.action.ask.focus" = "Vragen te focussen op";
+"settings.wheelhouse.enable.tab" = "Wheelhouses-tabblad in de navigatiekolom tonen";
+"settings.wheelhouse.enable.tab.help" = "Voegt een Wheelhouses-tabblad toe met de plekken van elk Wheelhouse in je repositories";
+"settings.wheelhouse.quick.terminal.placement" = "Plaatsing van snelle terminal";
+"settings.wheelhouse.quick.terminal.placement.help" = "Op het podium: elke snelle terminal krijgt een eigen plek op het podium. Gesplitst: de snelle terminals van een plek openen in een paneel onder de plek.";
+"settings.wheelhouse.placement.staged" = "Op het podium";
+"settings.wheelhouse.placement.split" = "Gesplitst";
+"settings.wheelhouse.inbox.human.name" = "Inboxnaam voor elk mens";
+"settings.wheelhouse.inbox.human.name.help" = "De naam waaraan een Wheelhouse beads toewijst wanneer elk mens ze kan oppakken. Klare beads voor deze naam verschijnen in je inbox.";
+"settings.wheelhouse.inbox.own.name" = "Je eigen inboxnaam";
+"settings.wheelhouse.inbox.own.name.help" = "De naam waaraan een Wheelhouse beads toewijst wanneer ze specifiek voor jou zijn. Laat leeg als je er geen hebt.";
+"wheelhouse.quick.terminal.title %ld" = "Terminal %ld";
+"wheelhouse.quick.terminal.help %ld %@" = "Snelle terminal %ld voor %@: klik om hem op het podium te brengen";
+"wheelhouse.inbox.title" = "Inbox";
+"wheelhouse.inbox.help %@" = "Beads die op jou wachten: klaar en toegewezen aan %@";
+"wheelhouse.inbox.empty" = "Niets wacht op jou";
+"wheelhouse.inbox.unavailable" = "De inbox kon niet worden gelezen met bd";
+"wheelhouse.inbox.for %@" = "voor %@";
+"wheelhouse.inbox.from %@" = "van %@";
+"wheelhouse.inbox.unblocks %ld" = "deblokkeert %ld";
+"wheelhouse.inbox.open.link" = "Link openen";
+"wheelhouse.inbox.copy.id" = "Bead-ID kopiëren";
+"wheelhouse.inbox.send.to" = "Verstuur naar";
+"wheelhouse.inbox.send.prompt %@ %@" = "Laten we kijken naar bead %@ uit mijn inbox: %@";
+"wheelhouse.inbox.show.details" = "Details tonen";
+"wheelhouse.inbox.hide.details" = "Details verbergen";
+"wheelhouse.inbox.comment" = "Commentaar geven…";
+"wheelhouse.inbox.close" = "Sluiten…";
+"wheelhouse.inbox.comment.button" = "Opmerking toevoegen";
+"wheelhouse.inbox.close.button" = "Bead sluiten";
+"wheelhouse.inbox.comment.placeholder" = "Je opmerking, bijvoorbeeld het antwoord op een beslissing";
+"wheelhouse.inbox.close.placeholder" = "Reden voor sluiten (optioneel)";
+"wheelhouse.inbox.respond.failed" = "bd kon de bead niet bijwerken";
+"wheelhouse.inbox.refresh.help" = "Inbox opnieuw lezen";
+"wheelhouse.inbox.filter.all" = "Alle";
+"wheelhouse.inbox.filter.help %@" = "Alleen %@-beads tonen";
+"wheelhouse.inbox.sent.to %@" = "verzonden naar %@";
+
+// MARK: - Actions (reviews waiting on the human)
+"actions.mode" = "Aandacht";
+"actions.termq.only" = "Alleen TermQ-repositories";
+"actions.empty" = "Geen PR's wachten op jouw beoordeling.";
+"actions.load.failed %@" = "Kan je beoordelingsverzoeken niet laden: %@";
+"actions.draft" = "Concept";
+"actions.copy.link" = "Link kopiëren";
+"actions.truncated %ld" = "De eerste %ld worden getoond; sommige ontbreken mogelijk.";
+"actions.wait.today" = "Vandaag";
+"actions.wait.this.week" = "Deze week";
+"actions.wait.this.month" = "Deze maand";
+"actions.wait.older" = "Ouder";
+
+// MARK: - Review checkouts — prune reasons
+"remote.prs.prune.reason.pr.open" = "PR nog open";
+"remote.prs.prune.reason.pr.closed" = "PR gesloten";
+"remote.prs.prune.reason.in.use" = "open in een terminal";
+"remote.prs.prune.reason.orphan" = "achtergebleven map";
+"remote.prs.prune.failed %@" = "Kon niet verwijderen: %@";
+
+// MARK: - Review checkouts — menu
+"remote.prs.remove.review.checkout" = "Reviewkopie verwijderen";
+"remote.prs.remove.review.checkout.title" = "Deze reviewkopie verwijderen?";
+"remote.prs.remove.review.checkout.dirty" = "Er zijn wijzigingen of commits die niet in de pull request staan. Verwijderen wist ze.";
+
+// MARK: - Review checkouts — checkout notes
+"remote.prs.carry.failed %@ %@" = "Uitgecheckt, maar de wijzigingen uit de reviewkopie konden niet worden toegepast en staan nog in %@. %@";
+"remote.prs.review.kept.changed %@" = "Uitgecheckt. %@ is tijdens het kopiëren gewijzigd en is daarom bewaard.";
+"remote.prs.review.kept.commits %@" = "Uitgecheckt. %@ bevat commits die niet in de pull request staan en is daarom bewaard.";
+"remote.prs.review.kept.in.use %@" = "%@ is open in een terminal en is daarom bewaard.";
+
+// MARK: - Attention — menus
+"actions.loading.pr" = "Pull request laden…";
+"actions.checkout.adding.repository" = "Deze PR uitchecken…";
+"actions.clone.here" = "Hier klonen";
+"actions.choose.clone.folder %@" = "Kies de map waarin %@ gekloond wordt. Deze wordt aan TermQ toegevoegd.";
+"actions.pr.not.found %lld" = "Pull request #%lld is niet open in die repository.";
+"actions.folder.not.repository %@ %@" = "%@ is geen kloon van %@ en is daarom niet toegevoegd. Kies een andere map.";

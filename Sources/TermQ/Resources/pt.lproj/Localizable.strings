@@ -81,7 +81,7 @@
 "toolbar.back.help" = "Voltar ao painel (Escape)";
 "toolbar.move.to" = "Mover para coluna";
 "toolbar.new.quick" = "Terminal rápido";
-"toolbar.new.quick.help" = "Novo terminal rápido (⌘T)";
+"toolbar.new.quick.help" = "Terminal rápido (⌘T)";
 "toolbar.edit" = "Editar";
 "toolbar.edit.help" = "Editar detalhes do terminal (⌘E)";
 "toolbar.pin" = "Fixar";
@@ -92,16 +92,12 @@
 "toolbar.delete.help" = "Apagar terminal";
 "toolbar.add" = "Adicionar";
 "toolbar.add.help" = "Adicionar novo terminal ou coluna";
-"toolbar.open.terminal.app" = "Abrir no Terminal";
 "toolbar.open.terminal.app.help" = "Abrir no Terminal.app";
-"toolbar.new.terminal" = "Novo terminal";
 "toolbar.new.column" = "Nova coluna";
 "toolbar.bin.count %lld" = "Lixeira (%lld)";
 
 // MARK: - Menu Commands
 "menu.help" = "TermQ Help";
-"menu.new.terminal.quick" = "Novo terminal rápido";
-"menu.new.terminal" = "Novo terminal...";
 "menu.new.terminal.dialog" = "Novo terminal";
 "menu.new.column" = "Nova coluna";
 "menu.back" = "Voltar ao painel";
@@ -153,7 +149,6 @@
 
 
 // MARK: - Command Palette
-"command.palette.new.terminal" = "New Terminal";
 "command.palette.new.column" = "New Column";
 "command.palette.toggle.zoom" = "Toggle Zoom Mode";
 "command.palette.find" = "Find in Terminal";
@@ -222,6 +217,9 @@
 "editor.allow.osc.clipboard.help" = "Permitir que este terminal acesse a área de transferência do sistema via sequências de escape OSC 52";
 "editor.confirm.external.modifications" = "Require Confirmation for CLI/MCP LLM Prompt Modifications";
 "editor.confirm.external.modifications.help" = "When disabled, CLI/MCP commands can modify this terminal's LLM prompts without confirmation";
+"editor.auto.resume.session" = "Retomar a sessão LLM anterior";
+"editor.auto.resume.session.help" = "Ao reabrir este terminal, a sessão LLM anterior continua em vez de iniciar uma nova";
+"editor.auto.resume.session.unavailable" = "Disponível apenas em terminais de conjunto cuja CLI de LLM permite retomar sessões";
 "editor.disabled.globally" = "Desativado globalmente";
 
 // Editor - Security section
@@ -282,7 +280,6 @@
 // MARK: - Settings
 "settings.title" = "Configurações";
 "settings.tab.general" = "Geral";
-"settings.tab.tools" = "Ferramentas";
 
 // Settings - Terminal section
 "settings.section.terminal" = "Terminal";
@@ -335,7 +332,6 @@
 "settings.cli.uninstall" = "Desinstalar";
 "settings.cli.installed" = "Instalado";
 "settings.cli.not.installed" = "Não instalado";
-"settings.cli.usage" = "Uso:";
 "settings.cli.location" = "Localização";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
@@ -623,7 +619,7 @@
 "sidebar.worktree.main.badge" = "main";
 "sidebar.worktrees.refresh" = "Atualizar árvores de trabalho";
 "sidebar.worktree.new" = "Nova Árvore de Trabalho";
-"sidebar.worktree.new.terminal" = "Novo Terminal";
+"sidebar.worktree.new.terminal" = "Terminal rápido";
 "sidebar.worktree.terminals.badge.help" = "Clique para acessar rapidamente os terminais";
 "sidebar.worktree.open.in.terminal" = "Abrir no Terminal";
 "sidebar.worktree.reveal.in.finder" = "Revelar no Finder";
@@ -635,7 +631,6 @@
 "sidebar.worktree.set.harness" = "Definir harness…";
 "sidebar.worktree.clear.harness" = "Limpar harness";
 "sidebar.worktree.linked.harness %@" = "Harness: %@";
-"sidebar.worktree.launch.harness %@" = "Iniciar %@";
 "sidebar.remove.worktree" = "Remover Árvore de Trabalho";
 "sidebar.remove.worktree.title" = "Remover Árvore de Trabalho?";
 "sidebar.remove.worktree.confirm" = "Remover";
@@ -733,18 +728,19 @@
 
 // Harnesses — launch
 "harnesses.launch.title" = "Iniciar harness";
-"harnesses.launch.vendor" = "Fornecedor";
+"launch.quick %@" = "Iniciar %@ rapidamente";
+"launch.sheet %@" = "Iniciar %@…";
+"launch.sheet.any" = "Iniciar harness…";
+"launch.sheet.short" = "Iniciar…";
+"launch.with.focus" = "Iniciar com foco";
 "harnesses.launch.vendor.unavailable" = "(não instalado)";
 "harnesses.launch.vendor.default" = "Padrão (%@)";
-"harnesses.launch.focus" = "Foco";
-"harnesses.launch.focus.none" = "Nenhum";
 "harnesses.launch.working.directory" = "Diretório de trabalho";
 "harnesses.launch.browse" = "Procurar…";
-"harnesses.launch.prompt" = "Prompt";
-"harnesses.launch.prompt.placeholder" = "Prompt opcional para passar ao agente…";
+"harnesses.launch.resume" = "Retomar a sessão anterior";
+"harnesses.launch.resume.help" = "Continua uma sessão anterior em vez de começar do zero. O Claude só continua a sessão iniciada por este cartão, então um novo cartão começa do zero; os outros fornecedores continuam a sessão mais recente no diretório de trabalho.";
 "harnesses.launch.button" = "Iniciar";
 "harnesses.launch.help" = "Iniciar este harness em um novo terminal";
-"harnesses.launch.cancel" = "Cancelar";
 "harnesses.launch.backend" = "Backend";
 
 "harnesses.linked.worktrees" = "Worktrees vinculados";
@@ -775,7 +771,7 @@
 
 "common.clear" = "Limpar";
 
-"sidebar.worktree.create.terminal" = "Criar Terminal…";
+"sidebar.worktree.create.terminal" = "Novo terminal…";
 
 "sidebar.worktree.copy.pathname" = "Copiar como caminho";
 
@@ -846,7 +842,6 @@
 "harnesses.delete.local.message" = "Isso desinstalará o harness do YNH e excluirá permanentemente seus arquivos. Esta ação não pode ser desfeita.";
 "harnesses.delete.local.confirm" = "Apagar harness";
 "harnesses.more.actions.help" = "Mais ações";
-"harnesses.copy.run.command" = "Copiar comando de execução";
 "harnesses.ynh.documentation" = "Documentação YNH";
 
 "harnesses.add.registry.title" = "Adicionar registro YNH";
@@ -858,6 +853,8 @@
 
 // MARK: - Settings — Marketplaces tab
 "settings.tab.marketplaces" = "Mercados";
+"settings.tab.git.and.stacks" = "Git e empilhamento";
+"settings.tab.integrations" = "Integrações";
 "settings.marketplaces.section.list" = "Mercados configurados";
 "settings.marketplaces.empty" = "Nenhum mercado adicionado ainda.";
 "settings.marketplaces.add" = "Adicionar mercado…";
@@ -909,6 +906,7 @@
 "marketplace.plugin.no.artifacts" = "Nenhum artefato listado para este plugin.";
 "marketplace.plugin.no.artifacts.hint" = "Todo o conteúdo do plugin será incluído.";
 "marketplace.plugin.artifacts.unavailable %@" = "Artefatos indisponíveis: %@";
+"marketplace.plugin.unsupported %@" = "Tipo de conteúdo não compatível: %@. Não é possível adicioná-lo a um harness.";
 "marketplace.picker.step.artifacts" = "Artefatos";
 "marketplace.picker.step.harness" = "Harness";
 "marketplace.picker.step.apply" = "Aplicar";
@@ -973,6 +971,19 @@
 "diagnostics.export.title" = "Relatório de diagnósticos do TermQ";
 "diagnostics.export.footer" = "Enviado pelo diagnóstico integrado do TermQ.";
 
+// MARK: - Memory Report
+"menu.memory.report" = "Relatório de memória…";
+"memory.report.window.title" = "Relatório de memória";
+"memory.report.collecting" = "Coletando informações de memória…";
+"memory.report.analysing" = "Analisando a memória…";
+"memory.report.pause.notice" = "O TermQ pode travar por alguns segundos enquanto sua memória é analisada.";
+"memory.report.ready" = "Relatório de memória pronto";
+"memory.report.summary %@ %@ %lld" = "Usando %1$@ (pico de %2$@) com %3$lld sessões de terminal na memória.";
+"memory.report.privacy" = "O relatório contém apenas tamanhos, contagens e nomes de tipos de objeto: nenhuma saída de terminal, título, caminho ou comando.";
+"memory.report.copy" = "Copiar para a Área de Transferência";
+"memory.report.copied" = "Copiado";
+"memory.report.save" = "Salvar…";
+
 // MARK: - Harness Duplicate (added sync)
 "harness.duplicate.button" = "Duplicar";
 "harness.duplicate.installing" = "Instalando duplicata…";
@@ -992,6 +1003,7 @@
 "harnesses.quarantine.drop" = "Remover…";
 "harnesses.group.menu.settings" = "Configurações…";
 "harnesses.group.registry %@" = "Registro: %@";
+"harnesses.group.wheelhouse %@" = "Wheelhouse: %@";
 "harnesses.install.browsing" = "Carregando harnesses disponíveis…";
 "harnesses.install.git.ref" = "Ref";
 "harnesses.install.git.ref.placeholder" = "Branch, tag ou SHA de commit (opcional)";
@@ -1007,6 +1019,10 @@
 
 // MARK: - Marketplace (added sync)
 "marketplace.add.ref.placeholder" = "Branch, tag ou SHA de commit (opcional)";
+"marketplace.add.folder.placeholder" = "Pasta dentro do repositório (opcional, vazio = nível superior)";
+"marketplace.add.import.copilot" = "Importar do Copilot CLI";
+"marketplace.add.import.copilot.help" = "Adicione os marketplaces configurados no GitHub Copilot CLI (~/.copilot/settings.json)";
+"marketplace.add.imported.copilot %lld" = "Importados: %lld";
 "marketplace.add.section.ref" = "Ref";
 "marketplace.refresh.all.help" = "Atualizar todos os marketplaces";
 "marketplace.restore.defaults" = "Restaurar padrões";
@@ -1181,6 +1197,8 @@
 "harnesses.manifest.edit.description" = "Descrição";
 "harnesses.manifest.edit.description.hint" = "Exibido na lista de harnesses e no cabeçalho de detalhes. Deixe vazio para omitir.";
 "harnesses.manifest.edit.save" = "Salvar alterações";
+"harnesses.layout.legacy %@" = "Usa o layout antigo .ynh-plugin/, que o YNH 0.14+ recusa. Execute: ynd migrate %@";
+"harnesses.layout.both" = "Tem .agents/harness/ e .ynh-plugin/ ao mesmo tempo, e o YNH 0.14+ recusa isso. Remova o diretório .ynh-plugin/.";
 
 // MARK: - Harnesses — unversioned drift (added sync)
 "harnesses.unversioned.drift.include.tooltip %@ %@" = "Commit upstream alterado: %@ → %@";
@@ -1230,6 +1248,14 @@
 "harnesses.focus.add.confirm" = "Adicionar";
 "harnesses.focus.save" = "Salvar";
 "harnesses.focus.cancel" = "Cancelar";
+
+// MARK: - Focus copy and paste between harnesses
+"harnesses.focus.copy.button" = "Copiar foco";
+"harnesses.focus.paste.button %@" = "Colar foco “%@”";
+
+// MARK: - Profile card — inline details
+"harnesses.profile.details.show" = "Mostrar detalhes";
+"harnesses.profile.details.hide" = "Ocultar detalhes";
 
 // MARK: - Profile editor — section header buttons
 "harnesses.profile.add.button" = "Adicionar perfil";
@@ -1283,7 +1309,7 @@
 "remote.prs.badge.draft" = "rascunho";
 "remote.prs.badge.review" = "revisão";
 "remote.prs.checking.out %lld" = "Obtendo PR #%lld…";
-"remote.prs.checkout.as.worktree" = "Obter como worktree";
+"remote.prs.checkout.as.worktree" = "Fazer checkout deste PR";
 "remote.prs.checkout.toast %@" = "Obtido como %@.";
 "remote.prs.clear.default.focus" = "Limpar foco padrão";
 "remote.prs.copy.branch.name" = "Copiar nome do branch";
@@ -1319,10 +1345,8 @@
 "remote.prs.prune.reason.ahead" = "commits não enviados";
 "remote.prs.prune.reason.dirty" = "alterações não confirmadas";
 "remote.prs.prune.remove" = "Remover";
-"remote.prs.quick.launch.focus" = "Início rápido de foco";
 "remote.prs.run.cancel" = "Cancelar";
 "remote.prs.run.customize" = "Personalizar";
-"remote.prs.run.focus.item %@" = "Executar %@";
 "remote.prs.run.focus.label" = "Foco";
 "remote.prs.run.focus.none" = "(nenhum — prompt ad hoc)";
 "remote.prs.run.harness.label" = "Harness";
@@ -1333,11 +1357,8 @@
 "remote.prs.run.profile.label" = "Perfil";
 "remote.prs.run.prompt.label" = "Prompt do foco";
 "remote.prs.run.refresh.detail" = "Recarregar focos e perfis do harness do disco";
-"remote.prs.run.run" = "Executar";
-"remote.prs.run.sheet.title" = "Executar com foco";
 "remote.prs.run.vendor.default" = "Padrão do harness";
 "remote.prs.run.vendor.label" = "Fornecedor";
-"remote.prs.run.with.focus" = "Executar com foco…";
 "remote.prs.set.default.focus" = "Definir foco padrão…";
 "remote.prs.show.in.local" = "Mostrar em local";
 "remote.prs.show.in.remote" = "Mostrar em remoto";
@@ -1348,16 +1369,15 @@
 "settings.github.feed.cap.label" = "PRs por repositório";
 
 // MARK: - Stacks
-"settings.gitspice.section" = "git-spice";
 "settings.gitspice.title" = "git-spice";
 "settings.gitspice.description" = "Potencializa branches empilhados e PRs empilhados na barra lateral.";
-"settings.gitspice.version" = "Versão:";
-"settings.gitspice.path" = "Caminho:";
+"settings.stacking.version" = "Versão:";
+"settings.stacking.path" = "Caminho:";
 "settings.gitspice.info" = "Os recursos de branches empilhados na barra lateral dependem de uma instalação funcional do git-spice. Ele reutiliza a autenticação da CLI gh.";
 "settings.gitspice.not.installed.description" = "O git-spice habilita branches empilhados e PRs empilhados. Sem ele, o TermQ mostra apenas worktrees simples.";
 "settings.gitspice.install.hint" = "Instale usando o Homebrew:";
-"settings.gitspice.check.again" = "Verificar novamente";
-"settings.gitspice.status.unusable %@" = "Detectado, mas inutilizável: %@";
+"settings.stacking.check.again" = "Verificar novamente";
+"settings.stacking.status.unusable %@" = "Detectado, mas inutilizável: %@";
 "stacks.enable" = "Ativar empilhamento…";
 "stacks.enable.help" = "Rastrear os branches deste repositório como um Stack com git-spice";
 "stacks.enable.failed %@" = "Não foi possível ativar o empilhamento: %@";
@@ -1450,7 +1470,238 @@
 "stacks.new.stack.first.branch.filled.hint" = "Este branch é criado empilhado sobre o branch de integração, e não diretamente sobre o branch base.";
 "stacks.new.stack.integration.note" = "Cria um branch de integração vazio a partir da base como raiz do stack — ele nunca carrega código próprio. Os branches do stack são construídos sobre ele em vez da base, e seus pull requests se encadeiam nele. Assim que tudo for mesclado no branch de integração, ele é enviado como um único pull request consolidado para a base — em vez de cada branch do stack ser mesclado individualmente na base.";
 "stacks.new.stack.name.exists %@" = "%@ já existe — escolha outro nome.";
-"settings.gitspice.new.stack.mode" = "Novo Stack começa como:";
-"settings.gitspice.new.stack.mode.help" = "Qual modo a planilha Novo Stack pré-seleciona — a planilha sempre oferece ambos.";
-"settings.gitspice.hide.stacked.worktrees" = "Ocultar worktrees da stack da seção Worktrees";
-"settings.gitspice.hide.stacked.worktrees.help" = "Worktrees cujo branch pertence a um stack rastreado já estão listados em Stacks — oculte-os da seção Worktrees para evitar a listagem duplicada.";
+"settings.stacking.new.stack.mode" = "Novo Stack começa como:";
+"settings.stacking.new.stack.mode.help" = "Qual modo a planilha Novo Stack pré-seleciona — a planilha sempre oferece ambos.";
+"settings.stacking.hide.stacked.worktrees" = "Ocultar worktrees da stack da seção Worktrees";
+"settings.stacking.hide.stacked.worktrees.help" = "Worktrees cujo branch pertence a um stack rastreado já estão listados em Stacks — oculte-os da seção Worktrees para evitar a listagem duplicada.";
+
+/* Stacked pull requests — provider-neutral settings and actions */
+"settings.stacking.section" = "Pull requests empilhados";
+"settings.stacking.preferred" = "Backend preferido:";
+"settings.stacking.preferred.help" = "Usado apenas em repositórios que nenhum backend reivindicou ainda. Um repositório já gerenciado por uma ferramenta sempre continua com ela.";
+"settings.stacking.preferred.automatic" = "Automático";
+"settings.ghstack.title" = "PRs empilhados do GitHub";
+"settings.ghstack.description" = "Os pull requests empilhados nativos do GitHub, via CLI do gh.";
+"settings.ghstack.info" = "As pilhas são rastreadas separadamente em cada worktree. Usa a autenticação da CLI do gh.";
+"settings.ghstack.not.installed.description" = "A extensão gh stack habilita branches e PRs empilhados usando as pilhas nativas do GitHub.";
+"settings.ghstack.install.hint" = "Instale a extensão da CLI do gh:";
+"settings.ghstack.needs.gh.cli" = "Instale e autentique primeiro a CLI do gh — esta extensão se baseia nela.";
+"stacks.untrack.stack" = "Parar de rastrear a pilha";
+"stacks.untrack.stack.title" = "Parar de rastrear a pilha?";
+"stacks.untrack.stack.message %ld %@" = "O TermQ vai parar de rastrear estes %ld branches como uma pilha: %@\n\nNenhum branch é excluído e nenhum trabalho é perdido.";
+"stacks.untrack.stack.confirm" = "Parar de rastrear";
+"stacks.untrack.stack.done" = "Pilha não rastreada. Todos os branches foram mantidos.";
+"stacks.sync.confirm.title" = "Sincronizar e forçar o push?";
+"stacks.sync.confirm.message %ld %@" = "Sincronizar força o push de %ld branches e atualiza a pilha no GitHub: %@\n\nQuem mais estiver trabalhando nestes branches precisará redefini-los.";
+"stacks.sync.confirm.button" = "Sincronizar e enviar";
+
+/* Stacked pull requests — forge-level stack operations */
+"stacks.merge.stack" = "Mesclar pilha…";
+"stacks.merge.stack.title" = "Mesclar a pilha?";
+"stacks.merge.stack.message %ld" = "Mescla %ld pull requests no branch base.";
+"stacks.merge.stack.confirm %ld" = "Mesclar %ld PRs";
+"stacks.merge.stack.method %@" = "Método de merge: %@ (padrão deste repositório)";
+"stacks.merge.stack.irreversible" = "Isso não pode ser desfeito pelo TermQ.";
+"stacks.merge.stack.done %ld" = "%ld pull requests mescladas.";
+"stacks.merge.stack.loading" = "Verificando revisões e estado da CI…";
+"stacks.merge.stack.not.submitted" = "Esta pilha ainda não foi enviada ao GitHub.";
+"stacks.merge.blocked.draft" = "Rascunho";
+"stacks.merge.blocked.closed" = "Fechada";
+"stacks.merge.blocked.merged" = "Já mesclada";
+"stacks.merge.blocked.by %@" = "%@ bloqueia tudo acima dela, então a pilha inteira não pode ser mesclada daqui. Abra no GitHub para mesclar até esse ponto.";
+"stacks.merge.open.on.github" = "Abrir a pilha no GitHub";
+"stacks.review.approved" = "Aprovada";
+"stacks.review.changes.requested" = "Alterações solicitadas";
+"stacks.review.required" = "Revisão necessária";
+"stacks.checks.passing" = "Verificações aprovadas";
+"stacks.checks.failing" = "Verificações falhando";
+"stacks.checks.pending" = "Verificações em execução";
+"stacks.link.stack" = "Vincular PRs em uma pilha…";
+"stacks.link.stack.title" = "Vincular PRs em uma pilha";
+"stacks.link.stack.will.create %ld" = "Cria %ld novas pull requests no GitHub.";
+"stacks.link.stack.existing" = "existente";
+"stacks.link.stack.new" = "vai criar um PR";
+"stacks.link.stack.confirm %ld" = "Vincular %ld branches";
+"stacks.link.stack.done" = "Branches vinculados em uma pilha.";
+"stacks.checkout.stack %ld" = "Fazer checkout da pilha inteira (%ld branches)";
+"stacks.checkout.stack.done %ld" = "Checkout de %ld branches empilhados.";
+
+// MARK: - Wheelhouses sidebar tab
+"wheelhouse.title" = "Wheelhouses";
+"wheelhouse.all" = "Todos os Wheelhouses";
+"wheelhouse.refresh.help" = "Reler os rosters dos Wheelhouses";
+"wheelhouse.empty.title" = "Nenhum Wheelhouse encontrado";
+"wheelhouse.empty.message" = "Um Wheelhouse é um repositório com skills/roster/assets/roster.json. Adicione um na aba Repositórios e ele aparecerá aqui.";
+"wheelhouse.seat.count %ld" = "%ld assentos";
+"wheelhouse.load.failed %@" = "Não foi possível ler o roster de %@";
+"wheelhouse.reveal.in.finder" = "Mostrar harness no Finder";
+"wheelhouse.copy.command" = "Copiar comando de inicialização";
+"wheelhouse.add" = "Adicionar Wheelhouse…";
+"wheelhouse.add.panel.message" = "Escolha um repositório Wheelhouse: uma pasta com skills/roster/assets/roster.json";
+"wheelhouse.add.path.placeholder" = "Cole o caminho de uma pasta, por exemplo ~/Workspace/ynw";
+"wheelhouse.add.choose.folder" = "Escolher pasta…";
+"wheelhouse.add.button" = "Adicionar";
+"wheelhouse.add.no.folder %@" = "Não há nenhuma pasta em %@";
+"wheelhouse.add.failed.title" = "Não foi possível adicionar o Wheelhouse";
+"wheelhouse.not.a.wheelhouse %@" = "%@ não é um Wheelhouse: não tem skills/roster/assets/roster.json.";
+"wheelhouse.group.desk" = "Desk";
+"wheelhouse.group.crew" = "Crew";
+"wheelhouse.group.standing" = "Standing";
+"wheelhouse.group.workers" = "Workers";
+"wheelhouse.group.other" = "Outros";
+"wheelhouse.group.desk.hint" = "você fala com ele, ele distribui o trabalho";
+"wheelhouse.group.crew.hint" = "você fala com estes";
+"wheelhouse.group.standing.hint" = "rodam por conta própria";
+"wheelhouse.group.workers.hint" = "constroem um bead cada";
+"wheelhouse.role.desk" = "Desk";
+"wheelhouse.role.designer" = "Designer";
+"wheelhouse.role.reviewer" = "Revisor";
+"wheelhouse.role.dispatcher" = "Dispatcher";
+"wheelhouse.role.ci.watcher" = "Monitor de PR e CI";
+"wheelhouse.role.releaser" = "Releaser";
+"wheelhouse.role.verifier" = "Verificador";
+"wheelhouse.role.programme.manager" = "Roadmap";
+"wheelhouse.role.tutor" = "Tutor";
+"wheelhouse.role.builder" = "Builder";
+"wheelhouse.role.builder.any" = "Builder · qualquer";
+"wheelhouse.work.unavailable" = "Grafo de trabalho indisponível (bd não encontrado ou falhou)";
+"wheelhouse.unborn.help" = "Nunca ocupado: este assento ainda não teve a primeira sessão";
+"wheelhouse.waiting.on %@" = "aguardando %@";
+"wheelhouse.show.terminal" = "Mostrar terminal";
+"wheelhouse.status.idle" = "inativo";
+"wheelhouse.working.help" = "Trabalhando: registrou atividade em um bead nos últimos 20 minutos, embora não tenha um terminal próprio em execução";
+"wheelhouse.stop.session" = "Parar sessão…";
+"wheelhouse.stop.session.started" = "Parar sessão: %@…";
+"wheelhouse.stop.confirm.title" = "Parar a sessão de %@?";
+"wheelhouse.stop.confirm.message" = "O ynh pede que ela conclua a etapa atual e, se ela não terminar após %d segundos, a encerra. Tudo o que não foi salvo será perdido. Inicie o assento novamente para reconectar.";
+"wheelhouse.stop.confirm.button" = "Parar sessão";
+"wheelhouse.stop.failed" = "Não foi possível parar a sessão: %@";
+"wheelhouse.connected.help" = "Conectado, ocioso: o ynh consegue alcançá-lo e nada está em execução";
+"wheelhouse.background.help" = "Em segundo plano: o ynh tem uma sessão aberta para ele, sem terminal aqui";
+"wheelhouse.background.started.by.help" = "Em segundo plano, iniciado por %@";
+"wheelhouse.pin" = "Manter no palco";
+"wheelhouse.keep.on.stage" = "Manter no palco";
+"wheelhouse.seat.harness.title %@ %@" = "O harness de %1$@, um assento de %2$@";
+"wheelhouse.seat.harness.running %@" = "%1$@ está em execução. As alterações aqui valem na próxima sessão: peça a %1$@ para passar o bastão e depois reinicie-o.";
+"wheelhouse.seat.harness.handing.off %@" = "Foi pedido a %1$@ que passasse o bastão. Quando ele tiver escrito suas notas, reinicie-o: ele acorda com as notas e o harness editado.";
+"wheelhouse.step.handoff %@" = "① Pedir a %@ um Hand Off";
+"wheelhouse.step.restart %@" = "② Reiniciar %@";
+"wheelhouse.seat.harness.idle %@" = "As alterações aqui valem na próxima vez que %@ iniciar. Iniciar o abre no palco.";
+"wheelhouse.restart.seat %@" = "Reiniciar %@";
+"wheelhouse.restart.seat.help" = "Iniciar a próxima sessão do assento com o harness editado; ele acorda com suas notas de passagem";
+"wheelhouse.unpin" = "Desafixar";
+"wheelhouse.stage.title" = "Palco";
+"wheelhouse.focus.enter" = "Foco";
+"wheelhouse.focus.exit" = "Sair do foco";
+"wheelhouse.focus.help" = "Foco do Wheelhouse: ocultar tudo exceto este Wheelhouse (⌃⌘F)";
+"wheelhouse.bring.on.stage" = "Trazer para o palco";
+"wheelhouse.take.off.stage" = "Tirar do palco";
+"wheelhouse.zoom.terminal" = "Ampliar terminal";
+"wheelhouse.exit.zoom" = "Sair do zoom";
+"wheelhouse.smart.close.help" = "Fechar: um assento ainda em execução sai do palco e continua rodando; um que parou é fechado";
+"wheelhouse.show.quick.terminals" = "Mostrar terminais rápidos";
+"wheelhouse.hide.quick.terminals" = "Ocultar terminais rápidos";
+"wheelhouse.install" = "Instalar";
+"wheelhouse.needs.first %@ %@" = "%1$@ (requer %2$@ primeiro)";
+"wheelhouse.action.required" = "Ação necessária";
+"wheelhouse.action.required.help" = "Clique no assento para ver como corrigir.";
+"wheelhouse.fix.title %@" = "%@ precisa de atenção";
+"wheelhouse.fix.all.clear" = "Nada impede este assento de iniciar agora.";
+"wheelhouse.issue.not.installed" = "Não instalado";
+"wheelhouse.issue.not.installed.detail %@" = "O ynh não tem nenhum harness chamado %@. Instale-o a partir da pasta do assento no Wheelhouse.";
+"wheelhouse.issue.not.committed %@" = "Delegados sem commit: %@";
+"wheelhouse.issue.not.committed.detail" = "O ynh lê esses delegados do git, então este assento não pode iniciar até que seja feito o commit deles.";
+"wheelhouse.issue.missing %@" = "Delegados ausentes: %@";
+"wheelhouse.issue.missing.detail" = "O harness do assento cita pastas de delegados que não existem no Wheelhouse.";
+"wheelhouse.issue.launch.failed" = "Falha no último lançamento";
+"wheelhouse.copy.commit.command" = "Copiar comando de commit";
+"wheelhouse.try.again" = "Tentar novamente";
+"wheelhouse.open.anyway" = "Abrir mesmo assim";
+"wheelhouse.needs.you" = "Precisa de você";
+"wheelhouse.nobody.waiting" = "ninguém esperando";
+"wheelhouse.more.waiting %ld" = "+%ld mais";
+"wheelhouse.rang.the.bell" = "tocou a campainha";
+"wheelhouse.just.now" = "agora";
+"wheelhouse.seat.actions" = "Ações do assento";
+"wheelhouse.stage.empty.title" = "O palco está vazio";
+"wheelhouse.stage.empty.message" = "Clique no desk ou em um assento da crew para trazê-lo aqui. Fixe até três lado a lado; os assentos que precisam de você aparecem acima.";
+"wheelhouse.action.birth" = "Nascimento (primeira sessão)";
+"wheelhouse.action.handoff" = "Hand Off";
+"wheelhouse.action.close.terminal" = "Fechar terminal";
+"wheelhouse.action.harness.details" = "Detalhes do harness…";
+"wheelhouse.action.ask.focus" = "Pedir para focar em";
+"settings.wheelhouse.enable.tab" = "Mostrar a aba Wheelhouses na barra lateral";
+"settings.wheelhouse.enable.tab.help" = "Adiciona uma aba Wheelhouses listando os assentos de cada Wheelhouse nos seus repositórios";
+"settings.wheelhouse.quick.terminal.placement" = "Posicionamento do terminal rápido";
+"settings.wheelhouse.quick.terminal.placement.help" = "No palco: cada terminal rápido ocupa seu próprio lugar no palco. Dividido: os terminais rápidos de um assento abrem em um painel abaixo do assento.";
+"settings.wheelhouse.placement.staged" = "No palco";
+"settings.wheelhouse.placement.split" = "Dividido";
+"settings.wheelhouse.inbox.human.name" = "Nome da caixa de entrada para qualquer pessoa";
+"settings.wheelhouse.inbox.human.name.help" = "O nome ao qual um Wheelhouse atribui beads quando qualquer pessoa pode cuidar deles. Os beads prontos para este nome aparecem na sua caixa de entrada.";
+"settings.wheelhouse.inbox.own.name" = "Seu próprio nome na caixa de entrada";
+"settings.wheelhouse.inbox.own.name.help" = "O nome ao qual um Wheelhouse atribui beads quando eles são para você em particular. Deixe vazio se não houver.";
+"wheelhouse.quick.terminal.title %ld" = "Terminal %ld";
+"wheelhouse.quick.terminal.help %ld %@" = "Terminal rápido %ld para %@: clique para trazê-lo ao palco";
+"wheelhouse.inbox.title" = "Caixa de entrada";
+"wheelhouse.inbox.help %@" = "Beads esperando por você: prontos e atribuídos a %@";
+"wheelhouse.inbox.empty" = "Nada esperando por você";
+"wheelhouse.inbox.unavailable" = "Não foi possível ler a caixa de entrada com o bd";
+"wheelhouse.inbox.for %@" = "para %@";
+"wheelhouse.inbox.from %@" = "de %@";
+"wheelhouse.inbox.unblocks %ld" = "desbloqueia %ld";
+"wheelhouse.inbox.open.link" = "Abrir link";
+"wheelhouse.inbox.copy.id" = "Copiar ID do bead";
+"wheelhouse.inbox.send.to" = "Enviar para";
+"wheelhouse.inbox.send.prompt %@ %@" = "Vamos olhar o bead %@ da minha caixa de entrada: %@";
+"wheelhouse.inbox.show.details" = "Mostrar detalhes";
+"wheelhouse.inbox.hide.details" = "Ocultar detalhes";
+"wheelhouse.inbox.comment" = "Comentar…";
+"wheelhouse.inbox.close" = "Fechar…";
+"wheelhouse.inbox.comment.button" = "Adicionar comentário";
+"wheelhouse.inbox.close.button" = "Fechar bead";
+"wheelhouse.inbox.comment.placeholder" = "Seu comentário, por exemplo a resposta a uma decisão";
+"wheelhouse.inbox.close.placeholder" = "Motivo do fechamento (opcional)";
+"wheelhouse.inbox.respond.failed" = "O bd não conseguiu atualizar o bead";
+"wheelhouse.inbox.refresh.help" = "Ler a caixa de entrada novamente";
+"wheelhouse.inbox.filter.all" = "Todos";
+"wheelhouse.inbox.filter.help %@" = "Mostrar apenas beads de %@";
+"wheelhouse.inbox.sent.to %@" = "enviado para %@";
+
+// MARK: - Actions (reviews waiting on the human)
+"actions.mode" = "AtenÃ§Ã£o";
+"actions.termq.only" = "Somente repositórios do TermQ";
+"actions.empty" = "Nenhuma PR está aguardando sua revisão.";
+"actions.load.failed %@" = "Não foi possível carregar suas solicitações de revisão: %@";
+"actions.draft" = "Rascunho";
+"actions.copy.link" = "Copiar link";
+"actions.truncated %ld" = "Mostrando os primeiros %ld; alguns podem estar faltando.";
+"actions.wait.today" = "Hoje";
+"actions.wait.this.week" = "Esta semana";
+"actions.wait.this.month" = "Este mês";
+"actions.wait.older" = "Mais antigas";
+
+// MARK: - Review checkouts — prune reasons
+"remote.prs.prune.reason.pr.open" = "PR ainda aberto";
+"remote.prs.prune.reason.pr.closed" = "PR fechado";
+"remote.prs.prune.reason.in.use" = "aberto em um terminal";
+"remote.prs.prune.reason.orphan" = "pasta remanescente";
+"remote.prs.prune.failed %@" = "Não foi possível remover: %@";
+
+// MARK: - Review checkouts — menu
+"remote.prs.remove.review.checkout" = "Remover cópia de revisão";
+"remote.prs.remove.review.checkout.title" = "Remover esta cópia de revisão?";
+"remote.prs.remove.review.checkout.dirty" = "Tem alterações ou commits que não estão no pull request. Removê-la apaga tudo isso.";
+
+// MARK: - Review checkouts — checkout notes
+"remote.prs.carry.failed %@ %@" = "Checkout feito, mas as alterações da cópia de revisão não puderam ser aplicadas, então continuam em %@. %@";
+"remote.prs.review.kept.changed %@" = "Checkout feito. %@ mudou durante a cópia, então foi mantida.";
+"remote.prs.review.kept.commits %@" = "Checkout feito. %@ tem commits que não estão no pull request, então foi mantida.";
+"remote.prs.review.kept.in.use %@" = "%@ está aberta em um terminal, então foi mantida.";
+
+// MARK: - Attention — menus
+"actions.loading.pr" = "Carregando pull request…";
+"actions.checkout.adding.repository" = "Fazer checkout deste PR…";
+"actions.clone.here" = "Clonar aqui";
+"actions.choose.clone.folder %@" = "Escolha a pasta onde clonar %@. Ele será adicionado ao TermQ.";
+"actions.pr.not.found %lld" = "O pull request #%lld não está aberto nesse repositório.";
+"actions.folder.not.repository %@ %@" = "%@ não é um clone de %@, então não foi adicionado. Escolha outra pasta.";

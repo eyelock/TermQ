@@ -78,7 +78,7 @@ If either is off, both tokens are replaced with empty strings, the Next Action f
 
 Open **Settings** (⌘,), go to the **Data & Security** tab, and enable **Enable Queued Actions**.
 
-![Settings Data & Security Tab](../Images/settings-tools-tab.png)
+![Settings Data & Security](../Images/settings-data-security.png)
 
 **Step 2 — Per-terminal switch:**
 

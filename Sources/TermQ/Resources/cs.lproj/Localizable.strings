@@ -81,7 +81,7 @@
 "toolbar.back.help" = "Zpět na nástěnku (Escape)";
 "toolbar.move.to" = "Přesunout do sloupce";
 "toolbar.new.quick" = "Rychlý terminál";
-"toolbar.new.quick.help" = "Nový rychlý terminál (⌘T)";
+"toolbar.new.quick.help" = "Rychlý terminál (⌘T)";
 "toolbar.edit" = "Upravit";
 "toolbar.edit.help" = "Upravit podrobnosti terminálu (⌘E)";
 "toolbar.pin" = "Připnout";
@@ -92,16 +92,12 @@
 "toolbar.delete.help" = "Smazat terminál";
 "toolbar.add" = "Přidat";
 "toolbar.add.help" = "Přidat nový terminál nebo sloupec";
-"toolbar.open.terminal.app" = "Otevřít v Terminálu";
 "toolbar.open.terminal.app.help" = "Otevřít v Terminal.app";
-"toolbar.new.terminal" = "Nový terminál";
 "toolbar.new.column" = "Nový sloupec";
 "toolbar.bin.count %lld" = "Koš (%lld)";
 
 // MARK: - Menu Commands
 "menu.help" = "TermQ Help";
-"menu.new.terminal.quick" = "Nový rychlý terminál";
-"menu.new.terminal" = "Nový terminál...";
 "menu.new.terminal.dialog" = "Nový terminál";
 "menu.new.column" = "Nový sloupec";
 "menu.back" = "Zpět na nástěnku";
@@ -153,7 +149,6 @@
 
 
 // MARK: - Command Palette
-"command.palette.new.terminal" = "New Terminal";
 "command.palette.new.column" = "New Column";
 "command.palette.toggle.zoom" = "Toggle Zoom Mode";
 "command.palette.find" = "Find in Terminal";
@@ -222,6 +217,9 @@
 "editor.allow.osc.clipboard.help" = "Povolit tomuto terminálu přístup ke schránce systému pomocí escape sekvencí OSC 52";
 "editor.confirm.external.modifications" = "Require Confirmation for CLI/MCP LLM Prompt Modifications";
 "editor.confirm.external.modifications.help" = "When disabled, CLI/MCP commands can modify this terminal's LLM prompts without confirmation";
+"editor.auto.resume.session" = "Obnovit předchozí relaci LLM";
+"editor.auto.resume.session.help" = "Při opětovném spuštění tohoto terminálu pokračuje předchozí relace LLM místo zahájení nové";
+"editor.auto.resume.session.unavailable" = "K dispozici pouze u terminálů sady, jejichž rozhraní LLM umí obnovit relace";
 "editor.disabled.globally" = "Globálně zakázáno";
 
 // Editor - Security section
@@ -282,7 +280,6 @@
 // MARK: - Settings
 "settings.title" = "Nastavení";
 "settings.tab.general" = "Obecné";
-"settings.tab.tools" = "Nástroje";
 
 // Settings - Terminal section
 "settings.section.terminal" = "Terminál";
@@ -329,13 +326,12 @@
 // Settings - CLI section
 "settings.section.cli" = "Příkazový řádek";
 "settings.cli.title" = "Nástroj CLI";
-"settings.cli.description" = "Nástroj příkazového řádku termqclicli umožňuje otevírat terminály z shellu.";
+"settings.cli.description" = "Nástroj příkazového řádku termqcli umožňuje otevírat terminály z shellu.";
 "settings.cli.path" = "Umístění instalace";
 "settings.cli.install" = "Nainstalovat CLI";
 "settings.cli.uninstall" = "Odinstalovat";
 "settings.cli.installed" = "Nainstalováno";
 "settings.cli.not.installed" = "Nenainstalováno";
-"settings.cli.usage" = "Použití:";
 "settings.cli.location" = "Umístění";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
@@ -625,7 +621,7 @@
 "sidebar.worktrees.refresh" = "Obnovit pracovní stromy";
 "sidebar.worktree.new" = "Nový pracovní strom";
 "sidebar.worktree.new.terminal" = "Rychlý terminál";
-"sidebar.worktree.create.terminal" = "Vytvořit terminál…";
+"sidebar.worktree.create.terminal" = "Nový terminál…";
 "sidebar.worktree.terminals.badge.help" = "Klikněte pro rychlé odkazy k otevření terminálů";
 "sidebar.worktree.open.in.terminal" = "Zobrazit v Terminálu";
 "sidebar.worktree.reveal.in.finder" = "Zobrazit ve Finderu";
@@ -638,7 +634,6 @@
 "sidebar.worktree.set.harness" = "Nastavit harness…";
 "sidebar.worktree.clear.harness" = "Odebrat harness";
 "sidebar.worktree.linked.harness %@" = "Harness: %@";
-"sidebar.worktree.launch.harness %@" = "Spustit %@";
 "sidebar.remove.worktree" = "Smazat pracovní strom";
 "sidebar.remove.worktree.title" = "Smazat pracovní strom?";
 "sidebar.remove.worktree.confirm" = "Smazat";
@@ -744,18 +739,19 @@
 
 // Harnesses — launch
 "harnesses.launch.title" = "Spustit postroj";
-"harnesses.launch.vendor" = "Dodavatel";
+"launch.quick %@" = "Rychlé spuštění %@";
+"launch.sheet %@" = "Spustit %@…";
+"launch.sheet.any" = "Spustit postroj…";
+"launch.sheet.short" = "Spustit…";
+"launch.with.focus" = "Spustit s fokusem";
 "harnesses.launch.vendor.unavailable" = "(není nainstalován)";
 "harnesses.launch.vendor.default" = "Výchozí (%@)";
-"harnesses.launch.focus" = "Fokus";
-"harnesses.launch.focus.none" = "Žádný";
 "harnesses.launch.working.directory" = "Pracovní adresář";
 "harnesses.launch.browse" = "Procházet…";
-"harnesses.launch.prompt" = "Výzva";
-"harnesses.launch.prompt.placeholder" = "Volitelná výzva pro agenta…";
+"harnesses.launch.resume" = "Obnovit předchozí relaci";
+"harnesses.launch.resume.help" = "Naváže na předchozí relaci místo spuštění od začátku. Claude navazuje pouze na relaci, kterou tato karta zahájila, takže nová karta začíná od začátku; ostatní poskytovatelé navazují na poslední relaci v pracovním adresáři.";
 "harnesses.launch.button" = "Spustit";
 "harnesses.launch.help" = "Spustit tento postroj v novém terminálu";
-"harnesses.launch.cancel" = "Zrušit";
 "harnesses.launch.backend" = "Backend";
 
 "harnesses.linked.worktrees" = "Propojené worktrees";
@@ -841,7 +837,6 @@
 "harnesses.delete.local.message" = "Tímto se harness odinstaluje z YNH a jeho soubory budou trvale smazány. Tuto akci nelze vrátit.";
 "harnesses.delete.local.confirm" = "Smazat harness";
 "harnesses.more.actions.help" = "Další akce";
-"harnesses.copy.run.command" = "Kopírovat příkaz spuštění";
 "harnesses.ynh.documentation" = "Dokumentace YNH";
 
 "harnesses.add.registry.title" = "Přidat registr YNH";
@@ -853,6 +848,8 @@
 
 // MARK: - Settings — Marketplaces tab
 "settings.tab.marketplaces" = "Tržiště";
+"settings.tab.git.and.stacks" = "Git a skládání";
+"settings.tab.integrations" = "Integrace";
 "settings.marketplaces.section.list" = "Nakonfigurovaná tržiště";
 "settings.marketplaces.empty" = "Zatím nebyla přidána žádná tržiště.";
 "settings.marketplaces.add" = "Přidat tržiště…";
@@ -904,6 +901,7 @@
 "marketplace.plugin.no.artifacts" = "Pro tento plugin nejsou uvedeny žádné artefakty.";
 "marketplace.plugin.no.artifacts.hint" = "Bude zahrnuto veškeré obsah pluginu.";
 "marketplace.plugin.artifacts.unavailable %@" = "Artefakty nedostupné: %@";
+"marketplace.plugin.unsupported %@" = "Nepodporovaný typ obsahu: %@. Nelze jej přidat do sady.";
 "marketplace.picker.step.artifacts" = "Artefakty";
 "marketplace.picker.step.harness" = "Sada";
 "marketplace.picker.step.apply" = "Použít";
@@ -968,6 +966,19 @@
 "diagnostics.export.title" = "Diagnostická zpráva TermQ";
 "diagnostics.export.footer" = "Odesláno prostřednictvím vestavěné diagnostiky TermQ.";
 
+// MARK: - Memory Report
+"menu.memory.report" = "Zpráva o paměti…";
+"memory.report.window.title" = "Zpráva o paměti";
+"memory.report.collecting" = "Shromažďování informací o paměti…";
+"memory.report.analysing" = "Analýza paměti…";
+"memory.report.pause.notice" = "Během analýzy paměti se TermQ může na několik sekund pozastavit.";
+"memory.report.ready" = "Zpráva o paměti je připravena";
+"memory.report.summary %@ %@ %lld" = "Využito %1$@ (maximum %2$@), relací terminálu v paměti: %3$lld.";
+"memory.report.privacy" = "Zpráva obsahuje pouze velikosti, počty a názvy typů objektů: žádný výstup terminálu, názvy, cesty ani příkazy.";
+"memory.report.copy" = "Kopírovat do schránky";
+"memory.report.copied" = "Zkopírováno";
+"memory.report.save" = "Uložit…";
+
 // MARK: - Harness Duplicate (added sync)
 "harness.duplicate.button" = "Duplikovat";
 "harness.duplicate.installing" = "Instaluji duplikát…";
@@ -987,6 +998,7 @@
 "harnesses.quarantine.drop" = "Odebrat…";
 "harnesses.group.menu.settings" = "Nastavení…";
 "harnesses.group.registry %@" = "Registr: %@";
+"harnesses.group.wheelhouse %@" = "Wheelhouse: %@";
 "harnesses.install.browsing" = "Načítání dostupných harnesů…";
 "harnesses.install.git.ref" = "Ref";
 "harnesses.install.git.ref.placeholder" = "Větev, tag nebo SHA commitu (volitelné)";
@@ -1002,6 +1014,10 @@
 
 // MARK: - Marketplace (added sync)
 "marketplace.add.ref.placeholder" = "Větev, tag nebo SHA commitu (volitelné)";
+"marketplace.add.folder.placeholder" = "Složka v repozitáři (volitelné, prázdné = nejvyšší úroveň)";
+"marketplace.add.import.copilot" = "Importovat z Copilot CLI";
+"marketplace.add.import.copilot.help" = "Přidat marketplaces nakonfigurované v GitHub Copilot CLI (~/.copilot/settings.json)";
+"marketplace.add.imported.copilot %lld" = "Importováno: %lld";
 "marketplace.add.section.ref" = "Ref";
 "marketplace.refresh.all.help" = "Obnovit všechny marketplace";
 "marketplace.restore.defaults" = "Obnovit výchozí";
@@ -1176,6 +1192,8 @@
 "harnesses.manifest.edit.description" = "Popis";
 "harnesses.manifest.edit.description.hint" = "Zobrazeno v seznamu setů a v záhlaví detailů. Ponechte prázdné pro vynechání.";
 "harnesses.manifest.edit.save" = "Uložit změny";
+"harnesses.layout.legacy %@" = "Používá starý formát .ynh-plugin/, který YNH 0.14+ odmítá. Spusťte: ynd migrate %@";
+"harnesses.layout.both" = "Obsahuje .agents/harness/ i .ynh-plugin/, což YNH 0.14+ odmítá. Odstraňte adresář .ynh-plugin/.";
 
 // MARK: - Harnesses — unversioned drift (added sync)
 "harnesses.unversioned.drift.include.tooltip %@ %@" = "Commit upstream se změnil: %@ → %@";
@@ -1225,6 +1243,14 @@
 "harnesses.focus.add.confirm" = "Přidat";
 "harnesses.focus.save" = "Uložit";
 "harnesses.focus.cancel" = "Zrušit";
+
+// MARK: - Focus copy and paste between harnesses
+"harnesses.focus.copy.button" = "Kopírovat fokus";
+"harnesses.focus.paste.button %@" = "Vložit fokus „%@“";
+
+// MARK: - Profile card — inline details
+"harnesses.profile.details.show" = "Zobrazit podrobnosti";
+"harnesses.profile.details.hide" = "Skrýt podrobnosti";
 
 // MARK: - Profile editor — section header buttons
 "harnesses.profile.add.button" = "Přidat profil";
@@ -1278,7 +1304,7 @@
 "remote.prs.badge.draft" = "návrh";
 "remote.prs.badge.review" = "recenze";
 "remote.prs.checking.out %lld" = "Odbočení PR #%lld…";
-"remote.prs.checkout.as.worktree" = "Odbočit jako worktree";
+"remote.prs.checkout.as.worktree" = "Načíst tento PR";
 "remote.prs.checkout.toast %@" = "Odbočeno jako %@.";
 "remote.prs.clear.default.focus" = "Vymazat výchozí fokus";
 "remote.prs.copy.branch.name" = "Zkopírovat název větve";
@@ -1314,10 +1340,8 @@
 "remote.prs.prune.reason.ahead" = "neodeslané commity";
 "remote.prs.prune.reason.dirty" = "nezachycené změny";
 "remote.prs.prune.remove" = "Odebrat";
-"remote.prs.quick.launch.focus" = "Rychlý start fokusu";
 "remote.prs.run.cancel" = "Zrušit";
 "remote.prs.run.customize" = "Přizpůsobit";
-"remote.prs.run.focus.item %@" = "Spustit %@";
 "remote.prs.run.focus.label" = "Fokus";
 "remote.prs.run.focus.none" = "(žádný — ad hoc výzva)";
 "remote.prs.run.harness.label" = "Harness";
@@ -1328,11 +1352,8 @@
 "remote.prs.run.profile.label" = "Profil";
 "remote.prs.run.prompt.label" = "Výzva fokusu";
 "remote.prs.run.refresh.detail" = "Znovu načíst fokusy a profily Harness z disku";
-"remote.prs.run.run" = "Spustit";
-"remote.prs.run.sheet.title" = "Spustit s fokusem";
 "remote.prs.run.vendor.default" = "Výchozí Harness";
 "remote.prs.run.vendor.label" = "Dodavatel";
-"remote.prs.run.with.focus" = "Spustit s fokusem…";
 "remote.prs.set.default.focus" = "Nastavit výchozí fokus…";
 "remote.prs.show.in.local" = "Zobrazit lokálně";
 "remote.prs.show.in.remote" = "Zobrazit na Remote";
@@ -1343,16 +1364,15 @@
 "settings.github.feed.cap.label" = "PR na repozitář";
 
 // MARK: - Stacks
-"settings.gitspice.section" = "git-spice";
 "settings.gitspice.title" = "git-spice";
 "settings.gitspice.description" = "Umožňuje skládané větve a skládané PR na postranním panelu.";
-"settings.gitspice.version" = "Verze:";
-"settings.gitspice.path" = "Cesta:";
+"settings.stacking.version" = "Verze:";
+"settings.stacking.path" = "Cesta:";
 "settings.gitspice.info" = "Funkce skládaných větví na postranním panelu závisí na funkční instalaci git-spice. Využívá stejné přihlášení jako gh CLI.";
 "settings.gitspice.not.installed.description" = "git-spice umožňuje skládané větve a skládané PR. Bez něj zobrazuje TermQ pouze běžné pracovní stromy.";
 "settings.gitspice.install.hint" = "Nainstalujte pomocí Homebrew:";
-"settings.gitspice.check.again" = "Zkontrolovat znovu";
-"settings.gitspice.status.unusable %@" = "Zjištěno, ale nepoužitelné: %@";
+"settings.stacking.check.again" = "Zkontrolovat znovu";
+"settings.stacking.status.unusable %@" = "Zjištěno, ale nepoužitelné: %@";
 "stacks.enable" = "Povolit skládání…";
 "stacks.enable.help" = "Sledovat větve tohoto repozitáře jako zásobník pomocí git-spice";
 "stacks.enable.failed %@" = "Skládání se nepodařilo povolit: %@";
@@ -1445,7 +1465,238 @@
 "stacks.new.stack.first.branch.filled.hint" = "Tato větev se vytvoří jako součást zásobníku nad integrační větví, ne přímo nad základní větví.";
 "stacks.new.stack.integration.note" = "Vytvoří prázdnou integrační větev ze základní větve jako kořen zásobníku — nikdy nenese žádný vlastní kód. Větve zásobníku se staví na ní místo na základní větvi a jejich pull requesty se řetězí do ní. Jakmile je vše sloučeno do integrační větve, je jako jedna konsolidovaná změna odeslána pull requestem do základní větve — místo aby se každá větev zásobníku slučovala do základní větve zvlášť.";
 "stacks.new.stack.name.exists %@" = "%@ už existuje — zvolte jiný název.";
-"settings.gitspice.new.stack.mode" = "Nový zásobník začíná jako:";
-"settings.gitspice.new.stack.mode.help" = "Který režim list Nový zásobník předvybere — list vždy nabízí oba.";
-"settings.gitspice.hide.stacked.worktrees" = "Skrýt větve zásobníku z oddílu Pracovní stromy";
-"settings.gitspice.hide.stacked.worktrees.help" = "Pracovní stromy, jejichž větev patří do sledovaného zásobníku, jsou už uvedeny v Zásobnících — skryjte je z oddílu Pracovní stromy, aby se nezobrazovaly duplicitně.";
+"settings.stacking.new.stack.mode" = "Nový zásobník začíná jako:";
+"settings.stacking.new.stack.mode.help" = "Který režim list Nový zásobník předvybere — list vždy nabízí oba.";
+"settings.stacking.hide.stacked.worktrees" = "Skrýt větve zásobníku z oddílu Pracovní stromy";
+"settings.stacking.hide.stacked.worktrees.help" = "Pracovní stromy, jejichž větev patří do sledovaného zásobníku, jsou už uvedeny v Zásobnících — skryjte je z oddílu Pracovní stromy, aby se nezobrazovaly duplicitně.";
+
+/* Stacked pull requests — provider-neutral settings and actions */
+"settings.stacking.section" = "Skládané pull requesty";
+"settings.stacking.preferred" = "Preferovaný backend:";
+"settings.stacking.preferred.help" = "Použije se jen u repozitářů, které si dosud nezabral žádný backend. Repozitář, který už spravuje jeden nástroj, u něj vždy zůstane.";
+"settings.stacking.preferred.automatic" = "Automaticky";
+"settings.ghstack.title" = "Skládané PR na GitHubu";
+"settings.ghstack.description" = "Nativní skládané pull requesty GitHubu přes gh CLI.";
+"settings.ghstack.info" = "Zásobníky se sledují samostatně v každém worktree. Používá ověření gh CLI.";
+"settings.ghstack.not.installed.description" = "Rozšíření gh stack umožňuje skládané větve a PR pomocí vlastních zásobníků GitHubu.";
+"settings.ghstack.install.hint" = "Nainstalujte rozšíření gh CLI:";
+"settings.ghstack.needs.gh.cli" = "Nejprve nainstalujte a ověřte gh CLI — toto rozšíření na něm staví.";
+"stacks.untrack.stack" = "Přestat sledovat zásobník";
+"stacks.untrack.stack.title" = "Přestat sledovat zásobník?";
+"stacks.untrack.stack.message %ld %@" = "TermQ přestane sledovat těchto %ld větví jako zásobník: %@\n\nŽádná větev se nesmaže a žádná práce se neztratí.";
+"stacks.untrack.stack.confirm" = "Přestat sledovat";
+"stacks.untrack.stack.done" = "Zásobník se už nesleduje. Všechny větve zůstaly zachovány.";
+"stacks.sync.confirm.title" = "Synchronizovat a vynutit push?";
+"stacks.sync.confirm.message %ld %@" = "Synchronizace vynutí push %ld větví a aktualizuje zásobník na GitHubu: %@\n\nKdokoli další, kdo na těchto větvích pracuje, je bude muset resetovat.";
+"stacks.sync.confirm.button" = "Synchronizovat a odeslat";
+
+/* Stacked pull requests — forge-level stack operations */
+"stacks.merge.stack" = "Sloučit zásobník…";
+"stacks.merge.stack.title" = "Sloučit zásobník?";
+"stacks.merge.stack.message %ld" = "Sloučí %ld pull requestů do základní větve.";
+"stacks.merge.stack.confirm %ld" = "Sloučit %ld PR";
+"stacks.merge.stack.method %@" = "Způsob sloučení: %@ (výchozí pro tento repozitář)";
+"stacks.merge.stack.irreversible" = "Tohle už z TermQ nevrátíš zpět.";
+"stacks.merge.stack.done %ld" = "Sloučeno %ld pull requestů.";
+"stacks.merge.stack.loading" = "Kontrola recenzí a stavu CI…";
+"stacks.merge.stack.not.submitted" = "Tento zásobník ještě nebyl odeslán na GitHub.";
+"stacks.merge.blocked.draft" = "Koncept";
+"stacks.merge.blocked.closed" = "Zavřený";
+"stacks.merge.blocked.merged" = "Už sloučený";
+"stacks.merge.blocked.by %@" = "%@ blokuje všechno nad sebou, takže celý zásobník odsud sloučit nejde. Otevři ho na GitHubu a sluč až po toto místo.";
+"stacks.merge.open.on.github" = "Otevřít zásobník na GitHubu";
+"stacks.review.approved" = "Schváleno";
+"stacks.review.changes.requested" = "Vyžádány změny";
+"stacks.review.required" = "Vyžadována recenze";
+"stacks.checks.passing" = "Kontroly prošly";
+"stacks.checks.failing" = "Kontroly selhávají";
+"stacks.checks.pending" = "Kontroly běží";
+"stacks.link.stack" = "Propojit PR do zásobníku…";
+"stacks.link.stack.title" = "Propojit PR do zásobníku";
+"stacks.link.stack.will.create %ld" = "Vytvoří %ld nových pull requestů na GitHubu.";
+"stacks.link.stack.existing" = "existující";
+"stacks.link.stack.new" = "vytvoří PR";
+"stacks.link.stack.confirm %ld" = "Propojit %ld větví";
+"stacks.link.stack.done" = "Větve propojeny do zásobníku.";
+"stacks.checkout.stack %ld" = "Načíst celý zásobník (%ld větví)";
+"stacks.checkout.stack.done %ld" = "Načteno %ld větví zásobníku.";
+
+// MARK: - Wheelhouses sidebar tab
+"wheelhouse.title" = "Wheelhouses";
+"wheelhouse.all" = "Všechny Wheelhouses";
+"wheelhouse.refresh.help" = "Znovu načíst rostery Wheelhouses";
+"wheelhouse.empty.title" = "Nenalezeny žádné Wheelhouses";
+"wheelhouse.empty.message" = "Wheelhouse je repozitář obsahující skills/roster/assets/roster.json. Přidejte jej na kartě Repozitáře a objeví se zde.";
+"wheelhouse.seat.count %ld" = "Míst: %ld";
+"wheelhouse.load.failed %@" = "Roster %@ se nepodařilo načíst";
+"wheelhouse.reveal.in.finder" = "Zobrazit harness ve Finderu";
+"wheelhouse.copy.command" = "Kopírovat příkaz ke spuštění";
+"wheelhouse.add" = "Přidat Wheelhouse…";
+"wheelhouse.add.panel.message" = "Vyberte repozitář Wheelhouse: složku obsahující skills/roster/assets/roster.json";
+"wheelhouse.add.path.placeholder" = "Vložte cestu ke složce, například ~/Workspace/ynw";
+"wheelhouse.add.choose.folder" = "Vybrat složku…";
+"wheelhouse.add.button" = "Přidat";
+"wheelhouse.add.no.folder %@" = "Na cestě %@ není žádná složka";
+"wheelhouse.add.failed.title" = "Wheelhouse se nepodařilo přidat";
+"wheelhouse.not.a.wheelhouse %@" = "%@ není Wheelhouse: neobsahuje skills/roster/assets/roster.json.";
+"wheelhouse.group.desk" = "Desk";
+"wheelhouse.group.crew" = "Crew";
+"wheelhouse.group.standing" = "Standing";
+"wheelhouse.group.workers" = "Workers";
+"wheelhouse.group.other" = "Ostatní";
+"wheelhouse.group.desk.hint" = "mluvíte s ním, on rozděluje práci";
+"wheelhouse.group.crew.hint" = "mluvíte s těmito";
+"wheelhouse.group.standing.hint" = "běží samostatně";
+"wheelhouse.group.workers.hint" = "každý staví jeden bead";
+"wheelhouse.role.desk" = "Desk";
+"wheelhouse.role.designer" = "Designér";
+"wheelhouse.role.reviewer" = "Recenzent";
+"wheelhouse.role.dispatcher" = "Dispečer";
+"wheelhouse.role.ci.watcher" = "Sledování PR a CI";
+"wheelhouse.role.releaser" = "Releaser";
+"wheelhouse.role.verifier" = "Verifikátor";
+"wheelhouse.role.programme.manager" = "Roadmapa";
+"wheelhouse.role.tutor" = "Tutor";
+"wheelhouse.role.builder" = "Builder";
+"wheelhouse.role.builder.any" = "Builder · libovolný";
+"wheelhouse.work.unavailable" = "Graf práce není k dispozici (bd nenalezen nebo selhal)";
+"wheelhouse.unborn.help" = "Nikdy neobsazeno: toto místo zatím nemělo první relaci";
+"wheelhouse.waiting.on %@" = "čeká na %@";
+"wheelhouse.show.terminal" = "Zobrazit terminál";
+"wheelhouse.status.idle" = "nečinný";
+"wheelhouse.working.help" = "Pracuje: za posledních 20 minut se přihlásil u beadu, ačkoli neběží jeho vlastní terminál";
+"wheelhouse.stop.session" = "Zastavit relaci…";
+"wheelhouse.stop.session.started" = "Zastavit relaci: %@…";
+"wheelhouse.stop.confirm.title" = "Zastavit relaci uživatele %@?";
+"wheelhouse.stop.confirm.message" = "ynh jí řekne, aby dokončila svůj krok, a pokud do %d s neskončí, ukončí ji. Vše neuložené bude ztraceno. Chcete-li se znovu připojit, spusťte místo znovu.";
+"wheelhouse.stop.confirm.button" = "Zastavit relaci";
+"wheelhouse.stop.failed" = "Relaci se nepodařilo zastavit: %@";
+"wheelhouse.connected.help" = "Připojeno, nečinné: ynh se k němu dostane a nic neběží";
+"wheelhouse.background.help" = "Na pozadí: ynh pro něj má otevřenou relaci, ale zde není žádný terminál";
+"wheelhouse.background.started.by.help" = "Na pozadí, spustil(a) %@";
+"wheelhouse.pin" = "Ponechat na pódiu";
+"wheelhouse.keep.on.stage" = "Ponechat na pódiu";
+"wheelhouse.seat.harness.title %@ %@" = "Harness %1$@, místo v %2$@";
+"wheelhouse.seat.harness.running %@" = "%1$@ běží. Změny zde se projeví v další relaci: požádejte %1$@ o předání práce a pak jej restartujte.";
+"wheelhouse.seat.harness.handing.off %@" = "%1$@ byl požádán o předání práce. Až zapíše své poznámky, restartujte jej: probudí se se svými poznámkami a upraveným harnessem.";
+"wheelhouse.step.handoff %@" = "① Požádat %@ o Hand Off";
+"wheelhouse.step.restart %@" = "② Restartovat %@";
+"wheelhouse.seat.harness.idle %@" = "Změny zde se projeví při příštím spuštění %@. Spuštěním se otevře na pódiu.";
+"wheelhouse.restart.seat %@" = "Restartovat %@";
+"wheelhouse.restart.seat.help" = "Zahájit další relaci místa s upraveným harnessem; probudí se se svými poznámkami k předání";
+"wheelhouse.unpin" = "Odepnout";
+"wheelhouse.stage.title" = "Pódium";
+"wheelhouse.focus.enter" = "Zaměření";
+"wheelhouse.focus.exit" = "Ukončit zaměření";
+"wheelhouse.focus.help" = "Zaměření Wheelhouse: skrýt vše kromě tohoto Wheelhouse (⌃⌘F)";
+"wheelhouse.bring.on.stage" = "Přenést na pódium";
+"wheelhouse.take.off.stage" = "Odebrat z pódia";
+"wheelhouse.zoom.terminal" = "Přiblížit terminál";
+"wheelhouse.exit.zoom" = "Ukončit přiblížení";
+"wheelhouse.smart.close.help" = "Zavřít: místo, které stále běží, opustí pódium a běží dál; zastavené se zavře";
+"wheelhouse.show.quick.terminals" = "Zobrazit rychlé terminály";
+"wheelhouse.hide.quick.terminals" = "Skrýt rychlé terminály";
+"wheelhouse.install" = "Nainstalovat";
+"wheelhouse.needs.first %@ %@" = "%1$@ (nejdřív vyžaduje: %2$@)";
+"wheelhouse.action.required" = "Vyžadována akce";
+"wheelhouse.action.required.help" = "Kliknutím na místo zjistíte, jak to opravit.";
+"wheelhouse.fix.title %@" = "%@ vyžaduje pozornost";
+"wheelhouse.fix.all.clear" = "Nic už tomuto místu nebrání.";
+"wheelhouse.issue.not.installed" = "Není nainstalováno";
+"wheelhouse.issue.not.installed.detail %@" = "ynh nemá žádný harness s názvem %@. Nainstalujte ho ze složky místa ve Wheelhouse.";
+"wheelhouse.issue.not.committed %@" = "Delegáti nejsou commitnuti: %@";
+"wheelhouse.issue.not.committed.detail" = "ynh načítá tyto delegáty z gitu, takže toto místo nemůže začít, dokud nejsou commitnuti.";
+"wheelhouse.issue.missing %@" = "Chybí delegáti: %@";
+"wheelhouse.issue.missing.detail" = "Harness místa uvádí složky delegátů, které ve Wheelhouse neexistují.";
+"wheelhouse.issue.launch.failed" = "Poslední spuštění selhalo";
+"wheelhouse.copy.commit.command" = "Kopírovat příkaz commit";
+"wheelhouse.try.again" = "Zkusit znovu";
+"wheelhouse.open.anyway" = "Přesto otevřít";
+"wheelhouse.needs.you" = "Potřebuje vás";
+"wheelhouse.nobody.waiting" = "nikdo nečeká";
+"wheelhouse.more.waiting %ld" = "+%ld dalších";
+"wheelhouse.rang.the.bell" = "zazvonil";
+"wheelhouse.just.now" = "právě teď";
+"wheelhouse.seat.actions" = "Akce místa";
+"wheelhouse.stage.empty.title" = "Pódium je prázdné";
+"wheelhouse.stage.empty.message" = "Kliknutím na desk nebo místo v crew je přenesete sem. Připněte až tři vedle sebe; místa, která vás potřebují, se zobrazí nahoře.";
+"wheelhouse.action.birth" = "Zrození (první relace)";
+"wheelhouse.action.handoff" = "Hand Off";
+"wheelhouse.action.close.terminal" = "Zavřít terminál";
+"wheelhouse.action.harness.details" = "Podrobnosti harnessu…";
+"wheelhouse.action.ask.focus" = "Požádat o zaměření na";
+"settings.wheelhouse.enable.tab" = "Zobrazit kartu Wheelhouses v postranním panelu";
+"settings.wheelhouse.enable.tab.help" = "Přidá kartu Wheelhouses se seznamem míst každého Wheelhouse ve vašich repozitářích";
+"settings.wheelhouse.quick.terminal.placement" = "Umístění rychlého terminálu";
+"settings.wheelhouse.quick.terminal.placement.help" = "Na pódiu: každý rychlý terminál zaujme na pódiu vlastní místo. Rozdělené: rychlé terminály místa se otevřou v panelu pod místem.";
+"settings.wheelhouse.placement.staged" = "Na pódiu";
+"settings.wheelhouse.placement.split" = "Rozdělené";
+"settings.wheelhouse.inbox.human.name" = "Název schránky pro kteréhokoli člověka";
+"settings.wheelhouse.inbox.human.name.help" = "Název, kterému Wheelhouse přiřazuje beady, když se jich může ujmout kterýkoli člověk. Připravené beady pro tento název se zobrazí ve vaší schránce.";
+"settings.wheelhouse.inbox.own.name" = "Váš vlastní název schránky";
+"settings.wheelhouse.inbox.own.name.help" = "Název, kterému Wheelhouse přiřazuje beady, když jsou určeny konkrétně vám. Pokud žádný nemáte, nechte prázdné.";
+"wheelhouse.quick.terminal.title %ld" = "Terminál %ld";
+"wheelhouse.quick.terminal.help %ld %@" = "Rychlý terminál %ld pro %@: kliknutím ho přenesete na pódium";
+"wheelhouse.inbox.title" = "Schránka";
+"wheelhouse.inbox.help %@" = "Beady, které na vás čekají: připravené a přiřazené %@";
+"wheelhouse.inbox.empty" = "Nic na vás nečeká";
+"wheelhouse.inbox.unavailable" = "Schránku se nepodařilo načíst pomocí bd";
+"wheelhouse.inbox.for %@" = "pro %@";
+"wheelhouse.inbox.from %@" = "od %@";
+"wheelhouse.inbox.unblocks %ld" = "odblokuje %ld";
+"wheelhouse.inbox.open.link" = "Otevřít odkaz";
+"wheelhouse.inbox.copy.id" = "Kopírovat ID beadu";
+"wheelhouse.inbox.send.to" = "Odeslat do";
+"wheelhouse.inbox.send.prompt %@ %@" = "Podívejme se na bead %@ z mé schránky: %@";
+"wheelhouse.inbox.show.details" = "Zobrazit podrobnosti";
+"wheelhouse.inbox.hide.details" = "Skrýt podrobnosti";
+"wheelhouse.inbox.comment" = "Komentovat…";
+"wheelhouse.inbox.close" = "Zavřít…";
+"wheelhouse.inbox.comment.button" = "Přidat komentář";
+"wheelhouse.inbox.close.button" = "Zavřít bead";
+"wheelhouse.inbox.comment.placeholder" = "Váš komentář, například odpověď na rozhodnutí";
+"wheelhouse.inbox.close.placeholder" = "Důvod zavření (volitelné)";
+"wheelhouse.inbox.respond.failed" = "bd nemohl bead aktualizovat";
+"wheelhouse.inbox.refresh.help" = "Znovu načíst schránku";
+"wheelhouse.inbox.filter.all" = "Vše";
+"wheelhouse.inbox.filter.help %@" = "Zobrazit pouze beady typu %@";
+"wheelhouse.inbox.sent.to %@" = "odesláno: %@";
+
+// MARK: - Actions (reviews waiting on the human)
+"actions.mode" = "Pozornost";
+"actions.termq.only" = "Pouze repozitáře TermQ";
+"actions.empty" = "Žádné PR nečeká na vaši recenzi.";
+"actions.load.failed %@" = "Nepodařilo se načíst vaše žádosti o recenzi: %@";
+"actions.draft" = "Návrh";
+"actions.copy.link" = "Kopírovat odkaz";
+"actions.truncated %ld" = "Zobrazuje se prvních %ld; některé mohou chybět.";
+"actions.wait.today" = "Dnes";
+"actions.wait.this.week" = "Tento týden";
+"actions.wait.this.month" = "Tento měsíc";
+"actions.wait.older" = "Starší";
+
+// MARK: - Review checkouts — prune reasons
+"remote.prs.prune.reason.pr.open" = "PR je stále otevřený";
+"remote.prs.prune.reason.pr.closed" = "PR uzavřen";
+"remote.prs.prune.reason.in.use" = "otevřeno v terminálu";
+"remote.prs.prune.reason.orphan" = "zbylá složka";
+"remote.prs.prune.failed %@" = "Nelze odstranit: %@";
+
+// MARK: - Review checkouts — menu
+"remote.prs.remove.review.checkout" = "Odstranit kontrolní kopii";
+"remote.prs.remove.review.checkout.title" = "Odstranit tuto kontrolní kopii?";
+"remote.prs.remove.review.checkout.dirty" = "Obsahuje změny nebo commity, které nejsou v pull requestu. Odstraněním je smažete.";
+
+// MARK: - Review checkouts — checkout notes
+"remote.prs.carry.failed %@ %@" = "Načteno, ale změny z kontrolní kopie nešly použít, takže zůstávají v %@. %@";
+"remote.prs.review.kept.changed %@" = "Načteno. %@ se během kopírování změnila, proto byla zachována.";
+"remote.prs.review.kept.commits %@" = "Načteno. %@ obsahuje commity, které nejsou v pull requestu, proto byla zachována.";
+"remote.prs.review.kept.in.use %@" = "%@ je otevřená v terminálu, proto byla zachována.";
+
+// MARK: - Attention — menus
+"actions.loading.pr" = "Načítání pull requestu…";
+"actions.checkout.adding.repository" = "Načíst tento PR…";
+"actions.clone.here" = "Klonovat sem";
+"actions.choose.clone.folder %@" = "Vyberte složku, do které se má %@ naklonovat. Bude přidán do TermQ.";
+"actions.pr.not.found %lld" = "Pull request #%lld v tomto repozitáři není otevřený.";
+"actions.folder.not.repository %@ %@" = "%@ není klonem %@, proto nebyl přidán. Vyberte jinou složku.";

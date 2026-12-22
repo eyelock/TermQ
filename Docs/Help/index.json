@@ -83,13 +83,19 @@
           "id": "tutorials/remote-prs",
           "title": "Remote PRs",
           "icon": "arrow.triangle.pull",
-          "keywords": ["github", "pr", "pull request", "remote", "review", "focus", "run", "feed", "worktree"]
+          "keywords": ["github", "pr", "pull request", "remote", "review", "focus", "run", "feed", "worktree", "attention", "review requested", "reviews waiting"]
         },
         {
           "id": "tutorials/stacked-branches",
           "title": "Stacked Branches & PRs",
           "icon": "square.stack.3d.up",
-          "keywords": ["stack", "stacked", "stacking", "git-spice", "spice", "gs", "restack", "submit", "sync", "break out", "breakout", "PR chain", "branch", "chain", "dependent", "rebase", "conflict", "trunk", "worktree"]
+          "keywords": ["stack", "stacked", "stacking", "git-spice", "spice", "gs", "gh stack", "gh-stack", "github stacked prs", "restack", "submit", "sync", "untrack", "break out", "breakout", "PR chain", "branch", "chain", "dependent", "rebase", "conflict", "trunk", "worktree"]
+        },
+        {
+          "id": "tutorials/wheelhouses",
+          "title": "Wheelhouses (Beta)",
+          "icon": "steeringwheel",
+          "keywords": ["wheelhouse", "seat", "seats", "desk", "crew", "standing", "worker", "dispatcher", "stage", "needs you", "attention", "bell", "focus mode", "handoff", "hand off", "birth", "roster", "beads", "yegge", "agents", "beta", "quick terminal", "inbox", "stakker", "pin", "resize", "zoom", "split", "install", "action required", "delegates"]
         }
       ]
     },
@@ -153,7 +159,7 @@
           "id": "reference/configuration",
           "title": "Configuration & Data",
           "icon": "gearshape",
-          "keywords": ["config", "settings", "data", "storage", "json", "backup", "preferences"]
+          "keywords": ["memory", "memory report", "config", "settings", "data", "storage", "json", "backup", "preferences", "wheelhouses", "integrations", "git & stacks"]
         },
         {
           "id": "reference/security",

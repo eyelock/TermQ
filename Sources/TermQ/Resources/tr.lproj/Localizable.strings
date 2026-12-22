@@ -81,7 +81,7 @@
 "toolbar.back.help" = "Panoya geri dön (Escape)";
 "toolbar.move.to" = "Sütuna taşı";
 "toolbar.new.quick" = "Hızlı Terminal";
-"toolbar.new.quick.help" = "Yeni hızlı terminal (⌘T)";
+"toolbar.new.quick.help" = "Hızlı Terminal (⌘T)";
 "toolbar.edit" = "Düzenle";
 "toolbar.edit.help" = "Terminal ayrıntılarını düzenle (⌘E)";
 "toolbar.pin" = "Sabitle";
@@ -92,16 +92,12 @@
 "toolbar.delete.help" = "Terminali sil";
 "toolbar.add" = "Ekle";
 "toolbar.add.help" = "Yeni terminal veya sütun ekle";
-"toolbar.open.terminal.app" = "Terminal'de Aç";
 "toolbar.open.terminal.app.help" = "Terminal.app'te aç";
-"toolbar.new.terminal" = "Yeni Terminal";
 "toolbar.new.column" = "Yeni Sütun";
 "toolbar.bin.count %lld" = "Çöp Kutusu (%lld)";
 
 // MARK: - Menu Commands
 "menu.help" = "TermQ Help";
-"menu.new.terminal.quick" = "Yeni Hızlı Terminal";
-"menu.new.terminal" = "Yeni Terminal...";
 "menu.new.terminal.dialog" = "Yeni Terminal";
 "menu.new.column" = "Yeni Sütun";
 "menu.back" = "Panoya Geri Dön";
@@ -154,7 +150,6 @@
 
 
 // MARK: - Command Palette
-"command.palette.new.terminal" = "New Terminal";
 "command.palette.new.column" = "New Column";
 "command.palette.toggle.zoom" = "Toggle Zoom Mode";
 "command.palette.find" = "Find in Terminal";
@@ -223,6 +218,9 @@
 "editor.allow.osc.clipboard.help" = "Bu terminalin OSC 52 kaçış dizileri aracılığıyla sistem panosuna erişmesine izin ver";
 "editor.confirm.external.modifications" = "Require Confirmation for CLI/MCP LLM Prompt Modifications";
 "editor.confirm.external.modifications.help" = "When disabled, CLI/MCP commands can modify this terminal's LLM prompts without confirmation";
+"editor.auto.resume.session" = "Önceki LLM oturumunu sürdür";
+"editor.auto.resume.session.help" = "Bu terminal yeniden başlatıldığında yeni bir oturum yerine önceki LLM oturumu sürdürülür";
+"editor.auto.resume.session.unavailable" = "Yalnızca LLM komut satırı oturum sürdürmeyi destekleyen takım seti terminallerinde kullanılabilir";
 "editor.disabled.globally" = "Genel olarak devre dışı";
 
 // Editor - Security section
@@ -283,7 +281,6 @@
 // MARK: - Settings
 "settings.title" = "Ayarlar";
 "settings.tab.general" = "Genel";
-"settings.tab.tools" = "Araçlar";
 
 // Settings - Terminal section
 "settings.section.terminal" = "Terminal";
@@ -336,7 +333,6 @@
 "settings.cli.uninstall" = "Kaldır";
 "settings.cli.installed" = "Yüklü";
 "settings.cli.not.installed" = "Yüklü değil";
-"settings.cli.usage" = "Kullanım:";
 "settings.cli.location" = "Konum";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
@@ -625,7 +621,7 @@
 "sidebar.worktree.main.badge" = "main";
 "sidebar.worktrees.refresh" = "Çalışma ağaçlarını yenile";
 "sidebar.worktree.new" = "Yeni Çalışma Ağacı";
-"sidebar.worktree.new.terminal" = "Yeni Terminal";
+"sidebar.worktree.new.terminal" = "Hızlı Terminal";
 "sidebar.worktree.terminals.badge.help" = "Terminal açmak için hızlı bağlantılar için tıklayın";
 "sidebar.worktree.open.in.terminal" = "Terminal'de Aç";
 "sidebar.worktree.reveal.in.finder" = "Finder'da Göster";
@@ -637,7 +633,6 @@
 "sidebar.worktree.set.harness" = "Harness ayarla…";
 "sidebar.worktree.clear.harness" = "Harness’i temizle";
 "sidebar.worktree.linked.harness %@" = "Harness: %@";
-"sidebar.worktree.launch.harness %@" = "Başlat %@";
 "sidebar.remove.worktree" = "Çalışma Ağacını Kaldır";
 "sidebar.remove.worktree.title" = "Çalışma Ağacı Kaldırılsın mı?";
 "sidebar.remove.worktree.confirm" = "Kaldır";
@@ -735,18 +730,19 @@
 
 // Harnesses — launch
 "harnesses.launch.title" = "Harness Başlat";
-"harnesses.launch.vendor" = "Sağlayıcı";
+"launch.quick %@" = "Hızlı Başlat %@";
+"launch.sheet %@" = "%@ Başlat…";
+"launch.sheet.any" = "Harness Başlat…";
+"launch.sheet.short" = "Başlat…";
+"launch.with.focus" = "Odakla Başlat";
 "harnesses.launch.vendor.unavailable" = "(yüklü değil)";
 "harnesses.launch.vendor.default" = "Varsayılan (%@)";
-"harnesses.launch.focus" = "Odak";
-"harnesses.launch.focus.none" = "Yok";
 "harnesses.launch.working.directory" = "Çalışma Dizini";
 "harnesses.launch.browse" = "Gözat…";
-"harnesses.launch.prompt" = "İstem";
-"harnesses.launch.prompt.placeholder" = "Ajana iletilecek isteğe bağlı istem…";
+"harnesses.launch.resume" = "Önceki oturuma devam et";
+"harnesses.launch.resume.help" = "Sıfırdan başlamak yerine önceki bir oturuma devam eder. Claude yalnızca bu kartın başlattığı oturuma devam eder, bu nedenle yeni bir kart sıfırdan başlar; diğer sağlayıcılar çalışma dizinindeki en son oturuma devam eder.";
 "harnesses.launch.button" = "Başlat";
 "harnesses.launch.help" = "Bu harness'i yeni terminalde başlat";
-"harnesses.launch.cancel" = "İptal";
 "harnesses.launch.backend" = "Backend";
 
 "harnesses.linked.worktrees" = "Bağlı worktree’ler";
@@ -777,7 +773,7 @@
 
 "common.clear" = "Temizle";
 
-"sidebar.worktree.create.terminal" = "Terminal Oluştur…";
+"sidebar.worktree.create.terminal" = "Yeni Terminal…";
 
 "sidebar.worktree.copy.pathname" = "Yol Adı Olarak Kopyala";
 
@@ -848,7 +844,6 @@
 "harnesses.delete.local.message" = "Bu, harness'i YNH'dan kaldıracak ve dosyalarını kalıcı olarak silecektir. Bu işlem geri alınamaz.";
 "harnesses.delete.local.confirm" = "Harness'i sil";
 "harnesses.more.actions.help" = "Daha fazla işlem";
-"harnesses.copy.run.command" = "Çalıştırma Komutunu Kopyala";
 "harnesses.ynh.documentation" = "YNH Belgeleri";
 
 "harnesses.add.registry.title" = "YNH Kayıt Defteri Ekle";
@@ -860,6 +855,8 @@
 
 // MARK: - Settings — Marketplaces tab
 "settings.tab.marketplaces" = "Pazar Yerleri";
+"settings.tab.git.and.stacks" = "Git ve Yığınlama";
+"settings.tab.integrations" = "Entegrasyonlar";
 "settings.marketplaces.section.list" = "Yapılandırılmış pazar yerleri";
 "settings.marketplaces.empty" = "Henüz pazar yeri eklenmedi.";
 "settings.marketplaces.add" = "Pazar yeri ekle…";
@@ -911,6 +908,7 @@
 "marketplace.plugin.no.artifacts" = "Bu eklenti için yapıt listelenmemiş.";
 "marketplace.plugin.no.artifacts.hint" = "Eklentinin tüm içeriği dahil edilecek.";
 "marketplace.plugin.artifacts.unavailable %@" = "Yapıtlar kullanılamıyor: %@";
+"marketplace.plugin.unsupported %@" = "Desteklenmeyen içerik türü: %@. Bir Harness'e eklenemez.";
 "marketplace.picker.step.artifacts" = "Yapıtlar";
 "marketplace.picker.step.harness" = "Harness";
 "marketplace.picker.step.apply" = "Uygula";
@@ -975,6 +973,19 @@
 "diagnostics.export.title" = "TermQ Tanılama Raporu";
 "diagnostics.export.footer" = "TermQ yerleşik tanılama aracıyla gönderildi.";
 
+// MARK: - Memory Report
+"menu.memory.report" = "Bellek Raporu…";
+"memory.report.window.title" = "Bellek Raporu";
+"memory.report.collecting" = "Bellek bilgileri toplanıyor…";
+"memory.report.analysing" = "Bellek analiz ediliyor…";
+"memory.report.pause.notice" = "Bellek analiz edilirken TermQ birkaç saniyeliğine duraklayabilir.";
+"memory.report.ready" = "Bellek raporu hazır";
+"memory.report.summary %@ %@ %lld" = "%1$@ kullanılıyor (tepe %2$@), bellekte %3$lld terminal oturumu var.";
+"memory.report.privacy" = "Rapor yalnızca boyutları, sayıları ve nesne türü adlarını içerir: terminal çıktısı, başlık, yol veya komut içermez.";
+"memory.report.copy" = "Panoya Kopyala";
+"memory.report.copied" = "Kopyalandı";
+"memory.report.save" = "Kaydet…";
+
 // MARK: - Harness Duplicate (added sync)
 "harness.duplicate.button" = "Çoğalt";
 "harness.duplicate.installing" = "Kopya yükleniyor…";
@@ -994,6 +1005,7 @@
 "harnesses.quarantine.drop" = "Kaldır…";
 "harnesses.group.menu.settings" = "Ayarlar…";
 "harnesses.group.registry %@" = "Kayıt Defteri: %@";
+"harnesses.group.wheelhouse %@" = "Wheelhouse: %@";
 "harnesses.install.browsing" = "Mevcut harness'ler yükleniyor…";
 "harnesses.install.git.ref" = "Ref";
 "harnesses.install.git.ref.placeholder" = "Dal, etiket veya commit SHA (isteğe bağlı)";
@@ -1009,6 +1021,10 @@
 
 // MARK: - Marketplace (added sync)
 "marketplace.add.ref.placeholder" = "Dal, etiket veya commit SHA (isteğe bağlı)";
+"marketplace.add.folder.placeholder" = "Depo içindeki klasör (isteğe bağlı, boş = üst düzey)";
+"marketplace.add.import.copilot" = "Copilot CLI'dan içe aktar";
+"marketplace.add.import.copilot.help" = "GitHub Copilot CLI'da yapılandırılmış marketplace'leri ekle (~/.copilot/settings.json)";
+"marketplace.add.imported.copilot %lld" = "%lld içe aktarıldı";
 "marketplace.add.section.ref" = "Ref";
 "marketplace.refresh.all.help" = "Tüm marketplace'leri yenile";
 "marketplace.restore.defaults" = "Varsayılanlara geri yükle";
@@ -1183,6 +1199,8 @@
 "harnesses.manifest.edit.description" = "Açıklama";
 "harnesses.manifest.edit.description.hint" = "Harness listesinde ve ayrıntı başlığında gösterilir. Atlamak için boş bırakın.";
 "harnesses.manifest.edit.save" = "Değişiklikleri Kaydet";
+"harnesses.layout.legacy %@" = "YNH 0.14+ tarafından reddedilen eski .ynh-plugin/ düzenini kullanıyor. Çalıştırın: ynd migrate %@";
+"harnesses.layout.both" = "Hem .agents/harness/ hem de .ynh-plugin/ var; YNH 0.14+ bunu reddeder. .ynh-plugin/ dizinini kaldırın.";
 
 // MARK: - Harnesses — unversioned drift (added sync)
 "harnesses.unversioned.drift.include.tooltip %@ %@" = "Upstream commit değişti: %@ → %@";
@@ -1232,6 +1250,14 @@
 "harnesses.focus.add.confirm" = "Ekle";
 "harnesses.focus.save" = "Kaydet";
 "harnesses.focus.cancel" = "İptal";
+
+// MARK: - Focus copy and paste between harnesses
+"harnesses.focus.copy.button" = "Odağı kopyala";
+"harnesses.focus.paste.button %@" = "“%@” odağını yapıştır";
+
+// MARK: - Profile card — inline details
+"harnesses.profile.details.show" = "Ayrıntıları göster";
+"harnesses.profile.details.hide" = "Ayrıntıları gizle";
 
 // MARK: - Profile editor — section header buttons
 "harnesses.profile.add.button" = "Profil ekle";
@@ -1285,7 +1311,7 @@
 "remote.prs.badge.draft" = "taslak";
 "remote.prs.badge.review" = "inceleme";
 "remote.prs.checking.out %lld" = "PR #%lld alınıyor…";
-"remote.prs.checkout.as.worktree" = "Worktree olarak al";
+"remote.prs.checkout.as.worktree" = "Bu PR'ı checkout et";
 "remote.prs.checkout.toast %@" = "%@ olarak alındı.";
 "remote.prs.clear.default.focus" = "Varsayılan odağı temizle";
 "remote.prs.copy.branch.name" = "Dal adını kopyala";
@@ -1321,10 +1347,8 @@
 "remote.prs.prune.reason.ahead" = "gönderilmemiş commitler";
 "remote.prs.prune.reason.dirty" = "kaydedilmemiş değişiklikler";
 "remote.prs.prune.remove" = "Kaldır";
-"remote.prs.quick.launch.focus" = "Hızlı odak başlatma";
 "remote.prs.run.cancel" = "İptal";
 "remote.prs.run.customize" = "Özelleştir";
-"remote.prs.run.focus.item %@" = "%@ çalıştır";
 "remote.prs.run.focus.label" = "Odak";
 "remote.prs.run.focus.none" = "(hiçbiri — geçici istem)";
 "remote.prs.run.harness.label" = "Harness";
@@ -1335,11 +1359,8 @@
 "remote.prs.run.profile.label" = "Profil";
 "remote.prs.run.prompt.label" = "Odak istemi";
 "remote.prs.run.refresh.detail" = "Harness odaklarını ve profillerini diskten yeniden yükle";
-"remote.prs.run.run" = "Çalıştır";
-"remote.prs.run.sheet.title" = "Odakla çalıştır";
 "remote.prs.run.vendor.default" = "Harness varsayılanı";
 "remote.prs.run.vendor.label" = "Satıcı";
-"remote.prs.run.with.focus" = "Odakla çalıştır…";
 "remote.prs.set.default.focus" = "Varsayılan odağı ayarla…";
 "remote.prs.show.in.local" = "Yerel olarak göster";
 "remote.prs.show.in.remote" = "Remote'da göster";
@@ -1350,16 +1371,15 @@
 "settings.github.feed.cap.label" = "Depo başına PR sayısı";
 
 // MARK: - Stacks
-"settings.gitspice.section" = "git-spice";
 "settings.gitspice.title" = "git-spice";
 "settings.gitspice.description" = "Kenar çubuğunda yığınlanmış dalları ve yığınlanmış PR'leri destekler.";
-"settings.gitspice.version" = "Sürüm:";
-"settings.gitspice.path" = "Yol:";
+"settings.stacking.version" = "Sürüm:";
+"settings.stacking.path" = "Yol:";
 "settings.gitspice.info" = "Kenar çubuğundaki yığınlanmış dal özellikleri, çalışan bir git-spice kurulumuna bağlıdır. gh CLI'nin kimlik doğrulamasını yeniden kullanır.";
 "settings.gitspice.not.installed.description" = "git-spice, yığınlanmış dalları ve yığınlanmış PR'leri etkinleştirir. Olmadan, TermQ yalnızca düz worktree'leri gösterir.";
 "settings.gitspice.install.hint" = "Homebrew ile kurun:";
-"settings.gitspice.check.again" = "Tekrar kontrol et";
-"settings.gitspice.status.unusable %@" = "Algılandı ama kullanılamıyor: %@";
+"settings.stacking.check.again" = "Tekrar kontrol et";
+"settings.stacking.status.unusable %@" = "Algılandı ama kullanılamıyor: %@";
 "stacks.enable" = "Yığınlamayı Etkinleştir…";
 "stacks.enable.help" = "Bu deponun dallarını git-spice ile bir yığın olarak izle";
 "stacks.enable.failed %@" = "Yığınlama etkinleştirilemedi: %@";
@@ -1452,7 +1472,238 @@
 "stacks.new.stack.first.branch.filled.hint" = "Bu dal, doğrudan temel dalın üzerinde değil, entegrasyon dalının üzerinde yığılmış olarak oluşturulur.";
 "stacks.new.stack.integration.note" = "Temel daldan, yığının kökü olarak boş bir entegrasyon dalı oluşturur — bu dal asla kendi koduna sahip olmaz. Yığın dalları temel dal yerine bunun üzerine inşa edilir ve pull request'leri buna zincirlenir. Her şey entegrasyon dalında birleştirildiğinde, tek bir konsolide değişiklik olarak temel dala pull request gönderilir — her yığın dalının ayrı ayrı temel dala birleştirilmesi yerine.";
 "stacks.new.stack.name.exists %@" = "%@ zaten mevcut — başka bir ad seçin.";
-"settings.gitspice.new.stack.mode" = "Yeni Yığın şu şekilde başlar:";
-"settings.gitspice.new.stack.mode.help" = "Yeni Yığın sayfasının önceden seçtiği mod — sayfa her zaman ikisini de sunar.";
-"settings.gitspice.hide.stacked.worktrees" = "Yığınlanmış worktree'leri Worktree'ler bölümünden gizle";
-"settings.gitspice.hide.stacked.worktrees.help" = "Dalı izlenen bir yığına ait olan worktree'ler zaten Yığınlar altında listelenir — yinelenen listelemeyi önlemek için bunları Worktree'ler bölümünden gizleyin.";
+"settings.stacking.new.stack.mode" = "Yeni Yığın şu şekilde başlar:";
+"settings.stacking.new.stack.mode.help" = "Yeni Yığın sayfasının önceden seçtiği mod — sayfa her zaman ikisini de sunar.";
+"settings.stacking.hide.stacked.worktrees" = "Yığınlanmış worktree'leri Worktree'ler bölümünden gizle";
+"settings.stacking.hide.stacked.worktrees.help" = "Dalı izlenen bir yığına ait olan worktree'ler zaten Yığınlar altında listelenir — yinelenen listelemeyi önlemek için bunları Worktree'ler bölümünden gizleyin.";
+
+/* Stacked pull requests — provider-neutral settings and actions */
+"settings.stacking.section" = "Yığın pull request'ler";
+"settings.stacking.preferred" = "Tercih edilen arka uç:";
+"settings.stacking.preferred.help" = "Yalnızca hiçbir arka ucun henüz sahiplenmediği depolar için kullanılır. Zaten bir araç tarafından izlenen bir depo her zaman onda kalır.";
+"settings.stacking.preferred.automatic" = "Otomatik";
+"settings.ghstack.title" = "GitHub yığın PR'leri";
+"settings.ghstack.description" = "GitHub'ın yerel yığın pull request'leri, gh CLI aracılığıyla.";
+"settings.ghstack.info" = "Yığınlar her worktree içinde ayrı ayrı izlenir. gh CLI'nin kimlik doğrulamasını kullanır.";
+"settings.ghstack.not.installed.description" = "gh stack uzantısı, GitHub'ın kendi yığınlarını kullanarak yığın dalları ve PR'leri sağlar.";
+"settings.ghstack.install.hint" = "gh CLI uzantısını kurun:";
+"settings.ghstack.needs.gh.cli" = "Önce gh CLI'yi kurup kimlik doğrulaması yapın — bu uzantı onun üzerine kuruludur.";
+"stacks.untrack.stack" = "Yığını izlemeyi bırak";
+"stacks.untrack.stack.title" = "Yığını izlemeyi bırakılsın mı?";
+"stacks.untrack.stack.message %ld %@" = "TermQ bu %ld dalı artık yığın olarak izlemeyecek: %@\n\nHiçbir dal silinmez ve hiçbir çalışma kaybolmaz.";
+"stacks.untrack.stack.confirm" = "İzlemeyi bırak";
+"stacks.untrack.stack.done" = "Yığın artık izlenmiyor. Tüm dallar yerinde bırakıldı.";
+"stacks.sync.confirm.title" = "Senkronize edilip zorla push yapılsın mı?";
+"stacks.sync.confirm.message %ld %@" = "Senkronizasyon %ld dalı zorla push eder ve GitHub'daki yığını günceller: %@\n\nBu dallarda çalışan herkesin sıfırlama yapması gerekir.";
+"stacks.sync.confirm.button" = "Senkronize et ve gönder";
+
+/* Stacked pull requests — forge-level stack operations */
+"stacks.merge.stack" = "Yığını birleştir…";
+"stacks.merge.stack.title" = "Yığın birleştirilsin mi?";
+"stacks.merge.stack.message %ld" = "%ld pull request'i temel dala birleştirir.";
+"stacks.merge.stack.confirm %ld" = "%ld PR'ı birleştir";
+"stacks.merge.stack.method %@" = "Birleştirme yöntemi: %@ (bu deponun varsayılanı)";
+"stacks.merge.stack.irreversible" = "Bu, TermQ'dan geri alınamaz.";
+"stacks.merge.stack.done %ld" = "%ld pull request birleştirildi.";
+"stacks.merge.stack.loading" = "İnceleme ve CI durumu kontrol ediliyor…";
+"stacks.merge.stack.not.submitted" = "Bu yığın henüz GitHub'a gönderilmedi.";
+"stacks.merge.blocked.draft" = "Taslak";
+"stacks.merge.blocked.closed" = "Kapalı";
+"stacks.merge.blocked.merged" = "Zaten birleştirilmiş";
+"stacks.merge.blocked.by %@" = "%@ üstündeki her şeyi engelliyor, bu yüzden yığının tamamı buradan birleştirilemez. O noktaya kadar birleştirmek için GitHub'da aç.";
+"stacks.merge.open.on.github" = "Yığını GitHub'da aç";
+"stacks.review.approved" = "Onaylandı";
+"stacks.review.changes.requested" = "Değişiklik istendi";
+"stacks.review.required" = "İnceleme gerekli";
+"stacks.checks.passing" = "Kontroller geçiyor";
+"stacks.checks.failing" = "Kontroller başarısız";
+"stacks.checks.pending" = "Kontroller çalışıyor";
+"stacks.link.stack" = "PR'ları bir yığına bağla…";
+"stacks.link.stack.title" = "PR'ları bir yığına bağla";
+"stacks.link.stack.will.create %ld" = "GitHub'da %ld yeni pull request oluşturur.";
+"stacks.link.stack.existing" = "mevcut";
+"stacks.link.stack.new" = "PR oluşturacak";
+"stacks.link.stack.confirm %ld" = "%ld dalı bağla";
+"stacks.link.stack.done" = "Dallar bir yığına bağlandı.";
+"stacks.checkout.stack %ld" = "Yığının tamamını çek (%ld dal)";
+"stacks.checkout.stack.done %ld" = "%ld yığın dalı çekildi.";
+
+// MARK: - Wheelhouses sidebar tab
+"wheelhouse.title" = "Wheelhouse’lar";
+"wheelhouse.all" = "Tüm Wheelhouse’lar";
+"wheelhouse.refresh.help" = "Wheelhouse roster’larını yeniden oku";
+"wheelhouse.empty.title" = "Wheelhouse bulunamadı";
+"wheelhouse.empty.message" = "Wheelhouse, skills/roster/assets/roster.json içeren bir depodur. Depolar sekmesinden bir tane ekleyin, burada görünür.";
+"wheelhouse.seat.count %ld" = "%ld koltuk";
+"wheelhouse.load.failed %@" = "%@ roster’ı okunamadı";
+"wheelhouse.reveal.in.finder" = "Harness’i Finder’da göster";
+"wheelhouse.copy.command" = "Başlatma komutunu kopyala";
+"wheelhouse.add" = "Wheelhouse Ekle…";
+"wheelhouse.add.panel.message" = "Bir Wheelhouse deposu seçin: skills/roster/assets/roster.json içeren bir klasör";
+"wheelhouse.add.path.placeholder" = "Bir klasör yolu yapıştırın, örneğin ~/Workspace/ynw";
+"wheelhouse.add.choose.folder" = "Klasör Seç…";
+"wheelhouse.add.button" = "Ekle";
+"wheelhouse.add.no.folder %@" = "%@ konumunda klasör yok";
+"wheelhouse.add.failed.title" = "Wheelhouse eklenemedi";
+"wheelhouse.not.a.wheelhouse %@" = "%@ bir Wheelhouse değil: skills/roster/assets/roster.json yok.";
+"wheelhouse.group.desk" = "Desk";
+"wheelhouse.group.crew" = "Crew";
+"wheelhouse.group.standing" = "Standing";
+"wheelhouse.group.workers" = "Workers";
+"wheelhouse.group.other" = "Diğer";
+"wheelhouse.group.desk.hint" = "onunla siz konuşursunuz, o işi dağıtır";
+"wheelhouse.group.crew.hint" = "bunlarla siz konuşursunuz";
+"wheelhouse.group.standing.hint" = "kendi başlarına çalışır";
+"wheelhouse.group.workers.hint" = "her biri bir bead inşa eder";
+"wheelhouse.role.desk" = "Desk";
+"wheelhouse.role.designer" = "Tasarımcı";
+"wheelhouse.role.reviewer" = "Gözden Geçiren";
+"wheelhouse.role.dispatcher" = "Dispatcher";
+"wheelhouse.role.ci.watcher" = "PR ve CI izleme";
+"wheelhouse.role.releaser" = "Releaser";
+"wheelhouse.role.verifier" = "Doğrulayıcı";
+"wheelhouse.role.programme.manager" = "Roadmap";
+"wheelhouse.role.tutor" = "Mentor";
+"wheelhouse.role.builder" = "Builder";
+"wheelhouse.role.builder.any" = "Builder · herhangi";
+"wheelhouse.work.unavailable" = "İş grafiği kullanılamıyor (bd bulunamadı veya başarısız oldu)";
+"wheelhouse.unborn.help" = "Hiç oturulmadı: bu koltuğun henüz ilk oturumu olmadı";
+"wheelhouse.waiting.on %@" = "%@ bekleniyor";
+"wheelhouse.show.terminal" = "Terminali Göster";
+"wheelhouse.status.idle" = "boşta";
+"wheelhouse.working.help" = "Çalışıyor: son 20 dakika içinde bir bead’e giriş yaptı, ancak kendi terminali çalışmıyor";
+"wheelhouse.stop.session" = "Oturumu Durdur…";
+"wheelhouse.stop.session.started" = "Oturumu Durdur: %@…";
+"wheelhouse.stop.confirm.title" = "%@ oturumu durdurulsun mu?";
+"wheelhouse.stop.confirm.message" = "ynh ondan adımını bitirmesini ister, %d saniye sonra hâlâ bitmediyse sonlandırır. Kaydedilmemiş her şey kaybolur. Yeniden bağlanmak için koltuğu tekrar başlatın.";
+"wheelhouse.stop.confirm.button" = "Oturumu Durdur";
+"wheelhouse.stop.failed" = "Oturum durdurulamadı: %@";
+"wheelhouse.connected.help" = "Bağlı, boşta: ynh ona ulaşabiliyor ve hiçbir şey çalışmıyor";
+"wheelhouse.background.help" = "Arka planda: ynh onun için bir oturum açtı, burada terminal yok";
+"wheelhouse.background.started.by.help" = "Arka planda, başlatan: %@";
+"wheelhouse.pin" = "Sahnede Tut";
+"wheelhouse.keep.on.stage" = "Sahnede Tut";
+"wheelhouse.seat.harness.title %@ %@" = "%1$@ harness’i, %2$@ koltuğu";
+"wheelhouse.seat.harness.running %@" = "%1$@ çalışıyor. Buradaki değişiklikler bir sonraki oturumda geçerli olur: %1$@ öğesinden devir yapmasını isteyin, sonra yeniden başlatın.";
+"wheelhouse.seat.harness.handing.off %@" = "%1$@ öğesinden devir yapması istendi. Notlarını yazdığında yeniden başlatın: notları ve düzenlenmiş harness ile uyanır.";
+"wheelhouse.step.handoff %@" = "① %@ öğesinden Hand Off isteyin";
+"wheelhouse.step.restart %@" = "② %@ öğesini yeniden başlat";
+"wheelhouse.seat.harness.idle %@" = "Buradaki değişiklikler %@ bir sonraki başlatıldığında geçerli olur. Başlat, onu sahnede açar.";
+"wheelhouse.restart.seat %@" = "%@ öğesini yeniden başlat";
+"wheelhouse.restart.seat.help" = "Koltuğun bir sonraki oturumunu düzenlenmiş harness ile başlat; devir notlarıyla uyanır";
+"wheelhouse.unpin" = "Sabitlemeyi Kaldır";
+"wheelhouse.stage.title" = "Sahne";
+"wheelhouse.focus.enter" = "Odak";
+"wheelhouse.focus.exit" = "Odaktan Çık";
+"wheelhouse.focus.help" = "Wheelhouse odağı: bu Wheelhouse dışındaki her şeyi gizle (⌃⌘F)";
+"wheelhouse.bring.on.stage" = "Sahneye getir";
+"wheelhouse.take.off.stage" = "Sahneden al";
+"wheelhouse.zoom.terminal" = "Terminali Yakınlaştır";
+"wheelhouse.exit.zoom" = "Yakınlaştırmadan Çık";
+"wheelhouse.smart.close.help" = "Kapat: hâlâ çalışan bir koltuk sahneden ayrılır ve çalışmaya devam eder; durmuş olan kapatılır";
+"wheelhouse.show.quick.terminals" = "Hızlı Terminalleri göster";
+"wheelhouse.hide.quick.terminals" = "Hızlı Terminalleri gizle";
+"wheelhouse.install" = "Kur";
+"wheelhouse.needs.first %@ %@" = "%1$@ (önce %2$@ gerekli)";
+"wheelhouse.action.required" = "Eylem gerekli";
+"wheelhouse.action.required.help" = "Nasıl düzelteceğinizi görmek için koltuğa tıklayın.";
+"wheelhouse.fix.title %@" = "%@ dikkat gerektiriyor";
+"wheelhouse.fix.all.clear" = "Artık bu koltuğun çalışmasını engelleyen bir şey yok.";
+"wheelhouse.issue.not.installed" = "Yüklü değil";
+"wheelhouse.issue.not.installed.detail %@" = "ynh’de %@ adlı bir harness yok. Wheelhouse’taki koltuğun klasöründen yükleyin.";
+"wheelhouse.issue.not.committed %@" = "Temsilciler commit edilmedi: %@";
+"wheelhouse.issue.not.committed.detail" = "ynh bu temsilcileri git’ten okur; bu yüzden commit edilene kadar bu koltuk başlayamaz.";
+"wheelhouse.issue.missing %@" = "Temsilciler eksik: %@";
+"wheelhouse.issue.missing.detail" = "Koltuğun harness’i, Wheelhouse’ta bulunmayan temsilci klasörlerini belirtiyor.";
+"wheelhouse.issue.launch.failed" = "Son başlatma başarısız oldu";
+"wheelhouse.copy.commit.command" = "Commit komutunu kopyala";
+"wheelhouse.try.again" = "Tekrar dene";
+"wheelhouse.open.anyway" = "Yine de aç";
+"wheelhouse.needs.you" = "Sizi bekliyor";
+"wheelhouse.nobody.waiting" = "kimse beklemiyor";
+"wheelhouse.more.waiting %ld" = "+%ld daha";
+"wheelhouse.rang.the.bell" = "zili çaldı";
+"wheelhouse.just.now" = "şimdi";
+"wheelhouse.seat.actions" = "Koltuk eylemleri";
+"wheelhouse.stage.empty.title" = "Sahne boş";
+"wheelhouse.stage.empty.message" = "Buraya getirmek için desk’e veya bir crew koltuğuna tıklayın. Yan yana en fazla üç tane sabitleyin; size ihtiyaç duyan koltuklar yukarıda görünür.";
+"wheelhouse.action.birth" = "Doğum (ilk oturum)";
+"wheelhouse.action.handoff" = "Hand Off";
+"wheelhouse.action.close.terminal" = "Terminali Kapat";
+"wheelhouse.action.harness.details" = "Harness Ayrıntıları…";
+"wheelhouse.action.ask.focus" = "Şuna odaklanmasını iste";
+"settings.wheelhouse.enable.tab" = "Wheelhouse’lar kenar çubuğu sekmesini göster";
+"settings.wheelhouse.enable.tab.help" = "Depolarınızdaki her Wheelhouse’un koltuklarını listeleyen bir Wheelhouse’lar sekmesi ekler";
+"settings.wheelhouse.quick.terminal.placement" = "Hızlı Terminal yerleşimi";
+"settings.wheelhouse.quick.terminal.placement.help" = "Sahnede: her Hızlı Terminal sahnede kendi yerini alır. Bölünmüş: bir koltuğun Hızlı Terminalleri koltuğun altındaki bir panelde açılır.";
+"settings.wheelhouse.placement.staged" = "Sahnede";
+"settings.wheelhouse.placement.split" = "Bölünmüş";
+"settings.wheelhouse.inbox.human.name" = "Herhangi bir insan için gelen kutusu adı";
+"settings.wheelhouse.inbox.human.name.help" = "Herhangi bir insan ilgilenebildiğinde bir Wheelhouse’un bead’leri atadığı ad. Bu ad için hazır bead’ler gelen kutunuzda görünür.";
+"settings.wheelhouse.inbox.own.name" = "Kendi gelen kutusu adınız";
+"settings.wheelhouse.inbox.own.name.help" = "Bir Wheelhouse’un bead’ler doğrudan sizin içinse onları atadığı ad. Yoksa boş bırakın.";
+"wheelhouse.quick.terminal.title %ld" = "Terminal %ld";
+"wheelhouse.quick.terminal.help %ld %@" = "Hızlı Terminal %ld (%@): sahneye getirmek için tıklayın";
+"wheelhouse.inbox.title" = "Gelen Kutusu";
+"wheelhouse.inbox.help %@" = "Sizi bekleyen bead’ler: hazır ve %@ adına atanmış";
+"wheelhouse.inbox.empty" = "Sizi bekleyen bir şey yok";
+"wheelhouse.inbox.unavailable" = "Gelen kutusu bd ile okunamadı";
+"wheelhouse.inbox.for %@" = "%@ için";
+"wheelhouse.inbox.from %@" = "%@ tarafından";
+"wheelhouse.inbox.unblocks %ld" = "%ld öğenin engelini kaldırır";
+"wheelhouse.inbox.open.link" = "Bağlantıyı Aç";
+"wheelhouse.inbox.copy.id" = "Bead Kimliğini Kopyala";
+"wheelhouse.inbox.send.to" = "Gönder";
+"wheelhouse.inbox.send.prompt %@ %@" = "Gelen kutumdaki %@ bead’ine bakalım: %@";
+"wheelhouse.inbox.show.details" = "Ayrıntıları göster";
+"wheelhouse.inbox.hide.details" = "Ayrıntıları gizle";
+"wheelhouse.inbox.comment" = "Yorum yap…";
+"wheelhouse.inbox.close" = "Kapat…";
+"wheelhouse.inbox.comment.button" = "Yorum Ekle";
+"wheelhouse.inbox.close.button" = "Bead'i Kapat";
+"wheelhouse.inbox.comment.placeholder" = "Yorumunuz, örneğin bir karara verilen yanıt";
+"wheelhouse.inbox.close.placeholder" = "Kapatma nedeni (isteğe bağlı)";
+"wheelhouse.inbox.respond.failed" = "bd, bead'i güncelleyemedi";
+"wheelhouse.inbox.refresh.help" = "Gelen kutusunu yeniden oku";
+"wheelhouse.inbox.filter.all" = "Tümü";
+"wheelhouse.inbox.filter.help %@" = "Yalnızca %@ bead'lerini göster";
+"wheelhouse.inbox.sent.to %@" = "%@ kişisine gönderildi";
+
+// MARK: - Actions (reviews waiting on the human)
+"actions.mode" = "Dikkat";
+"actions.termq.only" = "Yalnızca TermQ'nun depoları";
+"actions.empty" = "İncelemenizi bekleyen PR yok.";
+"actions.load.failed %@" = "İnceleme istekleriniz yüklenemedi: %@";
+"actions.draft" = "Taslak";
+"actions.copy.link" = "Bağlantıyı Kopyala";
+"actions.truncated %ld" = "İlk %ld gösteriliyor; bazıları eksik olabilir.";
+"actions.wait.today" = "Bugün";
+"actions.wait.this.week" = "Bu hafta";
+"actions.wait.this.month" = "Bu ay";
+"actions.wait.older" = "Daha eski";
+
+// MARK: - Review checkouts — prune reasons
+"remote.prs.prune.reason.pr.open" = "PR hâlâ açık";
+"remote.prs.prune.reason.pr.closed" = "PR kapalı";
+"remote.prs.prune.reason.in.use" = "bir terminalde açık";
+"remote.prs.prune.reason.orphan" = "geride kalan klasör";
+"remote.prs.prune.failed %@" = "Kaldırılamadı: %@";
+
+// MARK: - Review checkouts — menu
+"remote.prs.remove.review.checkout" = "İnceleme Kopyasını Kaldır";
+"remote.prs.remove.review.checkout.title" = "Bu inceleme kopyası kaldırılsın mı?";
+"remote.prs.remove.review.checkout.dirty" = "Pull request'te olmayan değişiklikler veya commit'ler içeriyor. Kaldırmak bunları siler.";
+
+// MARK: - Review checkouts — checkout notes
+"remote.prs.carry.failed %@ %@" = "Checkout yapıldı, ancak inceleme kopyasındaki değişiklikler uygulanamadı; hâlâ %@ içinde. %@";
+"remote.prs.review.kept.changed %@" = "Checkout yapıldı. %@ kopyalanırken değişti, bu yüzden tutuldu.";
+"remote.prs.review.kept.commits %@" = "Checkout yapıldı. %@ pull request'te olmayan commit'ler içeriyor, bu yüzden tutuldu.";
+"remote.prs.review.kept.in.use %@" = "%@ bir terminalde açık, bu yüzden tutuldu.";
+
+// MARK: - Attention — menus
+"actions.loading.pr" = "Pull request yükleniyor…";
+"actions.checkout.adding.repository" = "Bu PR'ı checkout et…";
+"actions.clone.here" = "Buraya Klonla";
+"actions.choose.clone.folder %@" = "%@ deposunun klonlanacağı klasörü seçin. TermQ'ya eklenecek.";
+"actions.pr.not.found %lld" = "#%lld numaralı pull request o depoda açık değil.";
+"actions.folder.not.repository %@ %@" = "%@, %@ deposunun bir klonu değil; bu yüzden eklenmedi. Başka bir klasör seçin.";

@@ -43,7 +43,7 @@ Drag column headers to reorder them. Columns can only be deleted when they conta
 
 ## 4.4 — Choose a theme
 
-Open **Settings** (⌘,) and go to the **Appearance** section. TermQ ships with eight themes — Dracula, Nord, Solarized Dark, Solarized Light, One Dark, Monokai, Gruvbox, and the default.
+Open **Settings** (⌘,) and go to the **Terminal** section. TermQ ships with eight themes — Dracula, Nord, Solarized Dark, Solarized Light, One Dark, Monokai, Gruvbox, and the default.
 
 ![Theme Picker](../Images/themes-picker.png)
 
@@ -53,7 +53,7 @@ The theme applies to all terminal views. Pick one that works well with your othe
 
 ## 4.5 — Set defaults for new terminals
 
-In **Settings > General**, you can set two defaults that apply whenever you create a new terminal:
+In **Settings > Terminal**, you can set two defaults that apply whenever you create a new terminal:
 
 **Default Working Directory** — If most of your work lives in one directory (e.g. `~/code`), set it here. New terminals open there unless you specify otherwise.
 
@@ -72,7 +72,7 @@ TermQ is designed to be keyboard-driven once you know it. The shortcuts you'll u
 | Action | Shortcut |
 |---|---|
 | New terminal (with dialog) | ⌘N |
-| Quick new terminal (same column/dir) | ⌘T |
+| Quick Terminal (same column/dir) | ⌘T |
 | New column | ⌘⇧N |
 | Command palette | ⌘K |
 | Back to board | ⌘B |

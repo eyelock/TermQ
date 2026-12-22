@@ -27,12 +27,19 @@ let package = Package(
         .library(name: "MCPServerLib", targets: ["MCPServerLib"])
     ],
     dependencies: [
-        // Pinned 2026-07-10 HEAD. Adds since the 2026-06-10 pin: CoreGraphics renderer dirty-region
-        // clear (fixes restricted-region artifacts, #582), immediate local-input rendering (#553),
-        // full-width (CJK) glyph centering (#578), DECRST 1005/1006/1015/1016 no longer disabling
-        // mouse tracking (#571), Mac word-mode drag selection seed-word fix (#576).
-        // Fork eyelock/SwiftTerm archived.
-        .package(url: "https://github.com/migueldeicaza/SwiftTerm.git", revision: "e0784f4291dcdae078b86f6182f32697b4a51c8d"),
+        // v1.20.0 (2026-08-18) is the last release on the 1.x API; upstream main is now
+        // 2.x (no getTerminal(), new IO pipeline) and needs a separate migration.
+        // Adds since the 2026-08-03 pin: Kitty keyboard text loss with alternate-key
+        // reporting (#624), stale rows when repainting in place while scrolled back
+        // (#620), Alternate Scroll Mode 1007 tracked and honoured by the wheel, full
+        // reset notifying the view, cursor refresh on focus change, link-open during
+        // drag regression, combining glyphs after cursor movement, dropped child-exit
+        // for fast-exiting processes (#617), OSC 8 print-time attribution (#635).
+        // 2.x: pinned to upstream main 2026-09-27 (no 2.0.0 tag yet). See the 2.x
+        // migration notes in the PR for what changed at the integration seam.
+        .package(
+            url: "https://github.com/migueldeicaza/SwiftTerm.git",
+            revision: "fe4fb45d5888ce33ff3788d6873870a73894a41b"),
         .package(url: "https://github.com/apple/swift-argument-parser", from: "1.2.0"),
         // MCP Swift SDK for Model Context Protocol support
         .package(url: "https://github.com/modelcontextprotocol/swift-sdk.git", from: "0.12.0"),

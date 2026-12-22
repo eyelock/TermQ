@@ -80,7 +80,7 @@
 "toolbar.back.help" = "返回看板 (Escape)";
 "toolbar.move.to" = "移至欄位";
 "toolbar.new.quick" = "快速終端機";
-"toolbar.new.quick.help" = "新增快速終端機 (⌘T)";
+"toolbar.new.quick.help" = "快速終端機 (⌘T)";
 "toolbar.edit" = "編輯";
 "toolbar.edit.help" = "編輯終端機詳細資訊 (⌘E)";
 "toolbar.pin" = "釘選";
@@ -91,16 +91,12 @@
 "toolbar.delete.help" = "刪除終端機";
 "toolbar.add" = "新增";
 "toolbar.add.help" = "新增終端機或欄位";
-"toolbar.open.terminal.app" = "在終端機中開啟";
 "toolbar.open.terminal.app.help" = "在 Terminal.app 中開啟";
-"toolbar.new.terminal" = "新增終端機";
 "toolbar.new.column" = "新增欄位";
 "toolbar.bin.count %lld" = "垃圾桶 (%lld)";
 
 // MARK: - Menu Commands
 "menu.help" = "TermQ Help";
-"menu.new.terminal.quick" = "快速新增終端機";
-"menu.new.terminal" = "新增終端機...";
 "menu.new.terminal.dialog" = "新增終端機";
 "menu.new.column" = "新增欄位";
 "menu.back" = "返回看板";
@@ -152,7 +148,6 @@
 
 
 // MARK: - Command Palette
-"command.palette.new.terminal" = "New Terminal";
 "command.palette.new.column" = "New Column";
 "command.palette.toggle.zoom" = "Toggle Zoom Mode";
 "command.palette.find" = "Find in Terminal";
@@ -221,6 +216,9 @@
 "editor.allow.osc.clipboard.help" = "允許此終端通過 OSC 52 跳脫序列存取系統剪貼簿";
 "editor.confirm.external.modifications" = "Require Confirmation for CLI/MCP LLM Prompt Modifications";
 "editor.confirm.external.modifications.help" = "When disabled, CLI/MCP commands can modify this terminal's LLM prompts without confirmation";
+"editor.auto.resume.session" = "恢復上一次 LLM 工作階段";
+"editor.auto.resume.session.help" = "重新啟動此終端機時繼續上一次的 LLM 工作階段，而不是開始新的工作階段";
+"editor.auto.resume.session.unavailable" = "僅適用於 LLM 命令列支援恢復工作階段的工具集終端機";
 "editor.disabled.globally" = "全域停用";
 
 // Editor - Security section
@@ -281,7 +279,6 @@
 // MARK: - Settings
 "settings.title" = "設定";
 "settings.tab.general" = "一般";
-"settings.tab.tools" = "工具";
 
 // Settings - Terminal section
 "settings.section.terminal" = "終端機";
@@ -328,13 +325,12 @@
 // Settings - CLI section
 "settings.section.cli" = "命令列";
 "settings.cli.title" = "CLI 工具";
-"settings.cli.description" = "termqclicli 命令列工具可讓您從 Shell 中開啟終端機。";
+"settings.cli.description" = "termqcli 命令列工具可讓您從 Shell 中開啟終端機。";
 "settings.cli.path" = "安裝位置";
 "settings.cli.install" = "安裝 CLI";
 "settings.cli.uninstall" = "解除安裝";
 "settings.cli.installed" = "已安裝";
 "settings.cli.not.installed" = "未安裝";
-"settings.cli.usage" = "用法：";
 "settings.cli.location" = "位置";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
@@ -623,7 +619,7 @@
 "sidebar.worktrees.refresh" = "重新整理工作樹";
 "sidebar.worktree.new" = "新建工作樹";
 "sidebar.worktree.new.terminal" = "快速終端機";
-"sidebar.worktree.create.terminal" = "建立終端機…";
+"sidebar.worktree.create.terminal" = "新增終端機…";
 "sidebar.worktree.terminals.badge.help" = "按一下以取得開啟終端機的快速連結";
 "sidebar.worktree.open.in.terminal" = "在 Terminal 中顯示";
 "sidebar.worktree.reveal.in.finder" = "在 Finder 中顯示";
@@ -636,7 +632,6 @@
 "sidebar.worktree.set.harness" = "設定 Harness…";
 "sidebar.worktree.clear.harness" = "清除 Harness";
 "sidebar.worktree.linked.harness %@" = "Harness：%@";
-"sidebar.worktree.launch.harness %@" = "啟動 %@";
 "sidebar.remove.worktree" = "刪除工作樹";
 "sidebar.remove.worktree.title" = "刪除工作樹？";
 "sidebar.remove.worktree.confirm" = "刪除";
@@ -744,18 +739,19 @@
 
 // Harnesses — launch
 "harnesses.launch.title" = "啟動 Harness";
-"harnesses.launch.vendor" = "供應商";
+"launch.quick %@" = "快速啟動 %@";
+"launch.sheet %@" = "啟動 %@…";
+"launch.sheet.any" = "啟動 Harness…";
+"launch.sheet.short" = "啟動…";
+"launch.with.focus" = "以焦點啟動";
 "harnesses.launch.vendor.unavailable" = "（未安裝）";
 "harnesses.launch.vendor.default" = "預設 (%@)";
-"harnesses.launch.focus" = "焦點";
-"harnesses.launch.focus.none" = "無";
 "harnesses.launch.working.directory" = "工作目錄";
 "harnesses.launch.browse" = "瀏覽…";
-"harnesses.launch.prompt" = "提示詞";
-"harnesses.launch.prompt.placeholder" = "傳遞給代理程式的選用提示詞…";
+"harnesses.launch.resume" = "恢復上一個工作階段";
+"harnesses.launch.resume.help" = "繼續先前的工作階段，而不是重新開始。Claude 只會繼續此卡片啟動的工作階段，因此新卡片會重新開始；其他供應商則繼續工作目錄中最近的工作階段。";
 "harnesses.launch.button" = "啟動";
 "harnesses.launch.help" = "在新終端機中啟動此 harness";
-"harnesses.launch.cancel" = "取消";
 "harnesses.launch.backend" = "後端";
 
 "harnesses.linked.worktrees" = "連結的 Worktree";
@@ -841,7 +837,6 @@
 "harnesses.delete.local.message" = "這將從 YNH 解除安裝 Harness 並永久刪除其檔案。此操作無法復原。";
 "harnesses.delete.local.confirm" = "刪除 Harness";
 "harnesses.more.actions.help" = "更多動作";
-"harnesses.copy.run.command" = "複製執行指令";
 "harnesses.ynh.documentation" = "YNH 文件";
 
 "harnesses.add.registry.title" = "新增 YNH 登錄檔";
@@ -853,6 +848,8 @@
 
 // MARK: - Settings — Marketplaces tab
 "settings.tab.marketplaces" = "市場";
+"settings.tab.git.and.stacks" = "Git 與堆疊";
+"settings.tab.integrations" = "整合";
 "settings.marketplaces.section.list" = "已設定的市場";
 "settings.marketplaces.empty" = "尚未新增任何市場。";
 "settings.marketplaces.add" = "新增市場…";
@@ -904,6 +901,7 @@
 "marketplace.plugin.no.artifacts" = "此外掛程式沒有列出成品。";
 "marketplace.plugin.no.artifacts.hint" = "將包含外掛程式的所有內容。";
 "marketplace.plugin.artifacts.unavailable %@" = "成品無法使用：%@";
+"marketplace.plugin.unsupported %@" = "不支援的內容類型:%@。無法新增至 Harness。";
 "marketplace.picker.step.artifacts" = "成品";
 "marketplace.picker.step.harness" = "Harness";
 "marketplace.picker.step.apply" = "套用";
@@ -968,6 +966,19 @@
 "diagnostics.export.title" = "TermQ 診斷報告";
 "diagnostics.export.footer" = "透過 TermQ 內建診斷工具提交。";
 
+// MARK: - Memory Report
+"menu.memory.report" = "記憶體報告…";
+"memory.report.window.title" = "記憶體報告";
+"memory.report.collecting" = "正在收集記憶體資訊…";
+"memory.report.analysing" = "正在分析記憶體…";
+"memory.report.pause.notice" = "分析記憶體期間，TermQ 可能會暫停數秒。";
+"memory.report.ready" = "記憶體報告已就緒";
+"memory.report.summary %@ %@ %lld" = "正在使用 %1$@（峰值 %2$@），記憶體中有 %3$lld 個終端機工作階段。";
+"memory.report.privacy" = "報告僅包含大小、數量和物件類型名稱：不含終端機輸出、標題、路徑或指令。";
+"memory.report.copy" = "複製到剪貼板";
+"memory.report.copied" = "已複製";
+"memory.report.save" = "儲存…";
+
 // MARK: - Harness Duplicate (added sync)
 "harness.duplicate.button" = "複製";
 "harness.duplicate.installing" = "正在安裝副本…";
@@ -987,6 +998,7 @@
 "harnesses.quarantine.drop" = "捨棄…";
 "harnesses.group.menu.settings" = "設定…";
 "harnesses.group.registry %@" = "登錄檔: %@";
+"harnesses.group.wheelhouse %@" = "Wheelhouse: %@";
 "harnesses.install.browsing" = "正在載入可用 Harness…";
 "harnesses.install.git.ref" = "參照";
 "harnesses.install.git.ref.placeholder" = "分支、標籤或提交 SHA（選填）";
@@ -1002,6 +1014,10 @@
 
 // MARK: - Marketplace (added sync)
 "marketplace.add.ref.placeholder" = "分支、標籤或提交 SHA（選填）";
+"marketplace.add.folder.placeholder" = "儲存庫內的資料夾（選填，留空 = 最上層）";
+"marketplace.add.import.copilot" = "從 Copilot CLI 匯入";
+"marketplace.add.import.copilot.help" = "加入在 GitHub Copilot CLI 中設定的市集（~/.copilot/settings.json）";
+"marketplace.add.imported.copilot %lld" = "已匯入 %lld 個";
 "marketplace.add.section.ref" = "參照";
 "marketplace.refresh.all.help" = "重新整理所有 Marketplace";
 "marketplace.restore.defaults" = "還原預設值";
@@ -1176,6 +1192,8 @@
 "harnesses.manifest.edit.description" = "描述";
 "harnesses.manifest.edit.description.hint" = "顯示在 harness 清單和詳情標題中。留空則省略。";
 "harnesses.manifest.edit.save" = "儲存變更";
+"harnesses.layout.legacy %@" = "使用舊版 .ynh-plugin/ 配置，YNH 0.14+ 會拒絕。請執行：ynd migrate %@";
+"harnesses.layout.both" = "同時存在 .agents/harness/ 和 .ynh-plugin/，YNH 0.14+ 會拒絕。請刪除 .ynh-plugin/ 目錄。";
 
 // MARK: - Harnesses — unversioned drift (added sync)
 "harnesses.unversioned.drift.include.tooltip %@ %@" = "上游提交已變更：%@ → %@";
@@ -1225,6 +1243,14 @@
 "harnesses.focus.add.confirm" = "新增";
 "harnesses.focus.save" = "儲存";
 "harnesses.focus.cancel" = "取消";
+
+// MARK: - Focus copy and paste between harnesses
+"harnesses.focus.copy.button" = "拷貝焦點";
+"harnesses.focus.paste.button %@" = "貼上焦點「%@」";
+
+// MARK: - Profile card — inline details
+"harnesses.profile.details.show" = "顯示詳細資訊";
+"harnesses.profile.details.hide" = "隱藏詳細資訊";
 
 // MARK: - Profile editor — section header buttons
 "harnesses.profile.add.button" = "新增設定檔";
@@ -1278,7 +1304,7 @@
 "remote.prs.badge.draft" = "草稿";
 "remote.prs.badge.review" = "審查";
 "remote.prs.checking.out %lld" = "正在簽出 PR #%lld…";
-"remote.prs.checkout.as.worktree" = "作為工作樹簽出";
+"remote.prs.checkout.as.worktree" = "簽出此 PR";
 "remote.prs.checkout.toast %@" = "已簽出為 %@。";
 "remote.prs.clear.default.focus" = "清除預設焦點";
 "remote.prs.copy.branch.name" = "複製分支名稱";
@@ -1314,10 +1340,8 @@
 "remote.prs.prune.reason.ahead" = "未推送的提交";
 "remote.prs.prune.reason.dirty" = "未提交的更改";
 "remote.prs.prune.remove" = "移除";
-"remote.prs.quick.launch.focus" = "快速啟動焦點";
 "remote.prs.run.cancel" = "取消";
 "remote.prs.run.customize" = "自訂";
-"remote.prs.run.focus.item %@" = "執行 %@";
 "remote.prs.run.focus.label" = "焦點";
 "remote.prs.run.focus.none" = "（無 — 即席提示）";
 "remote.prs.run.harness.label" = "Harness";
@@ -1328,11 +1352,8 @@
 "remote.prs.run.profile.label" = "設定檔";
 "remote.prs.run.prompt.label" = "焦點提示";
 "remote.prs.run.refresh.detail" = "從磁碟重新載入 Harness 焦點和設定檔";
-"remote.prs.run.run" = "執行";
-"remote.prs.run.sheet.title" = "使用焦點執行";
 "remote.prs.run.vendor.default" = "Harness 預設";
 "remote.prs.run.vendor.label" = "供應商";
-"remote.prs.run.with.focus" = "使用焦點執行…";
 "remote.prs.set.default.focus" = "設定預設焦點…";
 "remote.prs.show.in.local" = "在本機顯示";
 "remote.prs.show.in.remote" = "在遠端顯示";
@@ -1343,16 +1364,15 @@
 "settings.github.feed.cap.label" = "每個儲存庫的 PR 數";
 
 // MARK: - Stacks
-"settings.gitspice.section" = "git-spice";
 "settings.gitspice.title" = "git-spice";
 "settings.gitspice.description" = "為側邊欄中的堆疊分支和堆疊 PR 提供支援。";
-"settings.gitspice.version" = "版本：";
-"settings.gitspice.path" = "路徑：";
+"settings.stacking.version" = "版本：";
+"settings.stacking.path" = "路徑：";
 "settings.gitspice.info" = "側邊欄中的堆疊分支功能依賴於正常運作的 git-spice 安裝。它重複使用 gh CLI 的身分驗證。";
 "settings.gitspice.not.installed.description" = "git-spice 支援堆疊分支和堆疊 PR。沒有它，TermQ 只會顯示一般工作樹。";
 "settings.gitspice.install.hint" = "使用 Homebrew 安裝：";
-"settings.gitspice.check.again" = "再次檢查";
-"settings.gitspice.status.unusable %@" = "已偵測到但無法使用：%@";
+"settings.stacking.check.again" = "再次檢查";
+"settings.stacking.status.unusable %@" = "已偵測到但無法使用：%@";
 "stacks.enable" = "啟用堆疊…";
 "stacks.enable.help" = "使用 git-spice 將此儲存庫的分支作為堆疊進行追蹤";
 "stacks.enable.failed %@" = "無法啟用堆疊：%@";
@@ -1445,7 +1465,238 @@
 "stacks.new.stack.first.branch.filled.hint" = "此分支將建立在整合分支之上並加入堆疊，而非直接建立在基礎分支之上。";
 "stacks.new.stack.integration.note" = "從基礎分支建立一個空的整合分支作為堆疊的根 — 它本身永遠不帶有程式碼。堆疊分支會以它為基礎而非基礎分支進行建構，其拉取請求會依序串連到它。一旦所有內容都合併到整合分支，就會以單一整合後的變更提交拉取請求到基礎分支 — 而不是每個堆疊分支個別合併到基礎分支。";
 "stacks.new.stack.name.exists %@" = "%@ 已存在 — 請選擇其他名稱。";
-"settings.gitspice.new.stack.mode" = "新增堆疊的起始模式：";
-"settings.gitspice.new.stack.mode.help" = "「新增堆疊」表單預先選取的模式 — 該表單一律同時提供兩種模式。";
-"settings.gitspice.hide.stacked.worktrees" = "在工作樹區段隱藏已加入堆疊的工作樹";
-"settings.gitspice.hide.stacked.worktrees.help" = "分支屬於受追蹤堆疊的工作樹已在堆疊區段列出 — 請在工作樹區段將其隱藏，以避免重複顯示。";
+"settings.stacking.new.stack.mode" = "新增堆疊的起始模式：";
+"settings.stacking.new.stack.mode.help" = "「新增堆疊」表單預先選取的模式 — 該表單一律同時提供兩種模式。";
+"settings.stacking.hide.stacked.worktrees" = "在工作樹區段隱藏已加入堆疊的工作樹";
+"settings.stacking.hide.stacked.worktrees.help" = "分支屬於受追蹤堆疊的工作樹已在堆疊區段列出 — 請在工作樹區段將其隱藏，以避免重複顯示。";
+
+/* Stacked pull requests — provider-neutral settings and actions */
+"settings.stacking.section" = "堆疊拉取請求";
+"settings.stacking.preferred" = "偏好後端：";
+"settings.stacking.preferred.help" = "僅用於兩種後端都尚未接手的儲存庫。已由某個工具追蹤的儲存庫一律歸它管理。";
+"settings.stacking.preferred.automatic" = "自動";
+"settings.ghstack.title" = "GitHub 堆疊 PR";
+"settings.ghstack.description" = "GitHub 原生的堆疊拉取請求，透過 gh CLI 使用。";
+"settings.ghstack.info" = "每個工作樹各自追蹤自己的堆疊。使用 gh CLI 的驗證。";
+"settings.ghstack.not.installed.description" = "gh stack 擴充功能以 GitHub 自有的堆疊為基礎，提供堆疊分支與堆疊 PR。";
+"settings.ghstack.install.hint" = "安裝 gh CLI 擴充功能：";
+"settings.ghstack.needs.gh.cli" = "請先安裝並登入 gh CLI，此擴充功能建立在它之上。";
+"stacks.untrack.stack" = "取消追蹤堆疊";
+"stacks.untrack.stack.title" = "取消追蹤堆疊？";
+"stacks.untrack.stack.message %ld %@" = "TermQ 將不再把這 %ld 個分支當作堆疊追蹤：%@\n\n不會刪除任何分支，也不會遺失任何工作。";
+"stacks.untrack.stack.confirm" = "取消追蹤";
+"stacks.untrack.stack.done" = "已取消追蹤堆疊。所有分支都保持原樣。";
+"stacks.sync.confirm.title" = "同步並強制推送？";
+"stacks.sync.confirm.message %ld %@" = "同步會強制推送 %ld 個分支，並更新 GitHub 上的堆疊：%@\n\n其他正在這些分支上工作的人需要重設。";
+"stacks.sync.confirm.button" = "同步並推送";
+
+/* Stacked pull requests — forge-level stack operations */
+"stacks.merge.stack" = "合併堆疊…";
+"stacks.merge.stack.title" = "合併堆疊？";
+"stacks.merge.stack.message %ld" = "將 %ld 個拉取請求合併到基礎分支。";
+"stacks.merge.stack.confirm %ld" = "合併 %ld 個 PR";
+"stacks.merge.stack.method %@" = "合併方式：%@（此儲存庫的預設值）";
+"stacks.merge.stack.irreversible" = "此操作無法在 TermQ 中復原。";
+"stacks.merge.stack.done %ld" = "已合併 %ld 個拉取請求。";
+"stacks.merge.stack.loading" = "正在檢查審查與 CI 狀態…";
+"stacks.merge.stack.not.submitted" = "此堆疊尚未提交至 GitHub。";
+"stacks.merge.blocked.draft" = "草稿";
+"stacks.merge.blocked.closed" = "已關閉";
+"stacks.merge.blocked.merged" = "已合併";
+"stacks.merge.blocked.by %@" = "%@ 阻擋了其上方的所有內容，因此無法在此合併整個堆疊。請在 GitHub 上開啟，合併到該處為止。";
+"stacks.merge.open.on.github" = "在 GitHub 上開啟堆疊";
+"stacks.review.approved" = "已核准";
+"stacks.review.changes.requested" = "已要求修改";
+"stacks.review.required" = "需要審查";
+"stacks.checks.passing" = "檢查通過";
+"stacks.checks.failing" = "檢查失敗";
+"stacks.checks.pending" = "檢查進行中";
+"stacks.link.stack" = "將 PR 連結為堆疊…";
+"stacks.link.stack.title" = "將 PR 連結為堆疊";
+"stacks.link.stack.will.create %ld" = "將在 GitHub 上建立 %ld 個新的拉取請求。";
+"stacks.link.stack.existing" = "已存在";
+"stacks.link.stack.new" = "將建立 PR";
+"stacks.link.stack.confirm %ld" = "連結 %ld 個分支";
+"stacks.link.stack.done" = "已將分支連結為堆疊。";
+"stacks.checkout.stack %ld" = "簽出整個堆疊（%ld 個分支）";
+"stacks.checkout.stack.done %ld" = "已簽出 %ld 個堆疊分支。";
+
+// MARK: - Wheelhouses sidebar tab
+"wheelhouse.title" = "Wheelhouse";
+"wheelhouse.all" = "所有 Wheelhouse";
+"wheelhouse.refresh.help" = "重新讀取 Wheelhouse 名冊";
+"wheelhouse.empty.title" = "找不到 Wheelhouse";
+"wheelhouse.empty.message" = "Wheelhouse 是包含 skills/roster/assets/roster.json 的儲存庫。在「儲存庫」分頁中加入後，它就會顯示在這裡。";
+"wheelhouse.seat.count %ld" = "%ld 個席位";
+"wheelhouse.load.failed %@" = "無法讀取 %@ 的名冊";
+"wheelhouse.reveal.in.finder" = "在 Finder 中顯示 Harness";
+"wheelhouse.copy.command" = "拷貝啟動指令";
+"wheelhouse.add" = "加入 Wheelhouse…";
+"wheelhouse.add.panel.message" = "選擇一個 Wheelhouse 儲存庫：包含 skills/roster/assets/roster.json 的資料夾";
+"wheelhouse.add.path.placeholder" = "貼上資料夾路徑，例如 ~/Workspace/ynw";
+"wheelhouse.add.choose.folder" = "選擇資料夾…";
+"wheelhouse.add.button" = "新增";
+"wheelhouse.add.no.folder %@" = "%@ 沒有資料夾";
+"wheelhouse.add.failed.title" = "無法加入 Wheelhouse";
+"wheelhouse.not.a.wheelhouse %@" = "%@ 不是 Wheelhouse：它沒有 skills/roster/assets/roster.json。";
+"wheelhouse.group.desk" = "Desk";
+"wheelhouse.group.crew" = "Crew";
+"wheelhouse.group.standing" = "Standing";
+"wheelhouse.group.workers" = "Workers";
+"wheelhouse.group.other" = "其他";
+"wheelhouse.group.desk.hint" = "你與它對話，由它分派工作";
+"wheelhouse.group.crew.hint" = "你與這些對話";
+"wheelhouse.group.standing.hint" = "自行運作";
+"wheelhouse.group.workers.hint" = "每個負責建置一個 bead";
+"wheelhouse.role.desk" = "Desk";
+"wheelhouse.role.designer" = "設計師";
+"wheelhouse.role.reviewer" = "審閱者";
+"wheelhouse.role.dispatcher" = "調度員";
+"wheelhouse.role.ci.watcher" = "PR 與 CI 監看";
+"wheelhouse.role.releaser" = "發佈者";
+"wheelhouse.role.verifier" = "驗證者";
+"wheelhouse.role.programme.manager" = "路線圖";
+"wheelhouse.role.tutor" = "導師";
+"wheelhouse.role.builder" = "建置者";
+"wheelhouse.role.builder.any" = "建置者 · 任意";
+"wheelhouse.work.unavailable" = "工作圖無法使用（找不到 bd 或執行失敗）";
+"wheelhouse.unborn.help" = "從未入席：此席位尚未進行首次工作階段";
+"wheelhouse.waiting.on %@" = "正在等待 %@";
+"wheelhouse.show.terminal" = "顯示終端機";
+"wheelhouse.status.idle" = "閒置";
+"wheelhouse.working.help" = "工作中：過去 20 分鐘內曾在某個 bead 上簽到，但沒有執行自己的終端機";
+"wheelhouse.stop.session" = "停止工作階段…";
+"wheelhouse.stop.session.started" = "停止工作階段: %@…";
+"wheelhouse.stop.confirm.title" = "停止 %@ 的工作階段？";
+"wheelhouse.stop.confirm.message" = "ynh 會請它完成目前的步驟，若 %d 秒後仍未完成，便會將其結束。其中未儲存的內容將會遺失。再次啟動該席位即可重新連線。";
+"wheelhouse.stop.confirm.button" = "停止工作階段";
+"wheelhouse.stop.failed" = "無法停止工作階段：%@";
+"wheelhouse.connected.help" = "已連線，閒置：ynh 可以聯繫到它，且沒有任何項目正在執行";
+"wheelhouse.background.help" = "背景執行：ynh 已為它開啟工作階段，但此處沒有終端機";
+"wheelhouse.background.started.by.help" = "背景執行，由 %@ 啟動";
+"wheelhouse.pin" = "保留在舞台";
+"wheelhouse.keep.on.stage" = "保留在舞台";
+"wheelhouse.seat.harness.title %@ %@" = "%1$@ 的 Harness，屬於 %2$@ 的席位";
+"wheelhouse.seat.harness.running %@" = "%1$@ 正在執行。此處的更動將於其下一次工作階段生效：請要求 %1$@ 進行交接，然後重新啟動它。";
+"wheelhouse.seat.harness.handing.off %@" = "已要求 %1$@ 進行交接。待其寫完筆記後重新啟動它：它會帶著筆記和編輯後的 Harness 醒來。";
+"wheelhouse.step.handoff %@" = "① 請 %@ 進行 Hand Off";
+"wheelhouse.step.restart %@" = "② 重新啟動 %@";
+"wheelhouse.seat.harness.idle %@" = "此處的更動將於 %@ 下次啟動時生效。啟動後會在舞台上開啟。";
+"wheelhouse.restart.seat %@" = "重新啟動 %@";
+"wheelhouse.restart.seat.help" = "以編輯後的 Harness 開始該席位的下一次工作階段；它會帶著交接筆記醒來";
+"wheelhouse.unpin" = "取消固定";
+"wheelhouse.stage.title" = "舞台";
+"wheelhouse.focus.enter" = "聚焦";
+"wheelhouse.focus.exit" = "結束聚焦";
+"wheelhouse.focus.help" = "Wheelhouse 聚焦：隱藏除此 Wheelhouse 以外的所有內容 (⌃⌘F)";
+"wheelhouse.bring.on.stage" = "帶到舞台";
+"wheelhouse.take.off.stage" = "移出舞台";
+"wheelhouse.zoom.terminal" = "縮放終端機";
+"wheelhouse.exit.zoom" = "結束縮放";
+"wheelhouse.smart.close.help" = "關閉：仍在執行的席位會離開舞台並繼續執行；已停止的席位則會被關閉";
+"wheelhouse.show.quick.terminals" = "顯示快速終端機";
+"wheelhouse.hide.quick.terminals" = "隱藏快速終端機";
+"wheelhouse.install" = "安裝";
+"wheelhouse.needs.first %@ %@" = "%1$@(需先 %2$@)";
+"wheelhouse.action.required" = "需要處理";
+"wheelhouse.action.required.help" = "點一下席位即可查看修復方式。";
+"wheelhouse.fix.title %@" = "%@ 需要處理";
+"wheelhouse.fix.all.clear" = "目前沒有任何問題阻止此席位執行。";
+"wheelhouse.issue.not.installed" = "未安裝";
+"wheelhouse.issue.not.installed.detail %@" = "ynh 中沒有名為 %@ 的 Harness。請從 Wheelhouse 中該席位的資料夾安裝。";
+"wheelhouse.issue.not.committed %@" = "委託未提交：%@";
+"wheelhouse.issue.not.committed.detail" = "ynh 會從 git 讀取這些委託，因此在提交之前，此席位無法啟動。";
+"wheelhouse.issue.missing %@" = "缺少委託：%@";
+"wheelhouse.issue.missing.detail" = "該席位的 Harness 指定了 Wheelhouse 中不存在的委託資料夾。";
+"wheelhouse.issue.launch.failed" = "上次啟動失敗";
+"wheelhouse.copy.commit.command" = "複製提交指令";
+"wheelhouse.try.again" = "重試";
+"wheelhouse.open.anyway" = "仍要開啟";
+"wheelhouse.needs.you" = "需要你";
+"wheelhouse.nobody.waiting" = "無人等待";
+"wheelhouse.more.waiting %ld" = "還有 +%ld";
+"wheelhouse.rang.the.bell" = "搖了鈴";
+"wheelhouse.just.now" = "剛剛";
+"wheelhouse.seat.actions" = "席位動作";
+"wheelhouse.stage.empty.title" = "舞台是空的";
+"wheelhouse.stage.empty.message" = "點按 Desk 或某個 Crew 席位即可將其帶到此處。最多可並排固定三個；需要你的席位會顯示在上方。";
+"wheelhouse.action.birth" = "誕生（首次工作階段）";
+"wheelhouse.action.handoff" = "Hand Off";
+"wheelhouse.action.close.terminal" = "關閉終端機";
+"wheelhouse.action.harness.details" = "Harness 詳細資訊…";
+"wheelhouse.action.ask.focus" = "要求專注於";
+"settings.wheelhouse.enable.tab" = "顯示 Wheelhouse 側邊欄分頁";
+"settings.wheelhouse.enable.tab.help" = "加入一個 Wheelhouse 分頁，列出你儲存庫中每個 Wheelhouse 的席位";
+"settings.wheelhouse.quick.terminal.placement" = "快速終端機位置";
+"settings.wheelhouse.quick.terminal.placement.help" = "舞台：每個快速終端機在舞台上佔據自己的位置。分割：席位的快速終端機會在該席位下方的面板中開啟。";
+"settings.wheelhouse.placement.staged" = "舞台";
+"settings.wheelhouse.placement.split" = "分割";
+"settings.wheelhouse.inbox.human.name" = "任何人的收件匣名稱";
+"settings.wheelhouse.inbox.human.name.help" = "當任何人都可以處理時，Wheelhouse 用來指派 bead 的名稱。該名稱下已就緒的 bead 會顯示在你的收件匣中。";
+"settings.wheelhouse.inbox.own.name" = "你自己的收件匣名稱";
+"settings.wheelhouse.inbox.own.name.help" = "當 bead 專屬於你時，Wheelhouse 用來指派它們的名稱。如果沒有，請留空。";
+"wheelhouse.quick.terminal.title %ld" = "終端機 %ld";
+"wheelhouse.quick.terminal.help %ld %@" = "快速終端機 %ld（%@）：點按以將其帶到舞台";
+"wheelhouse.inbox.title" = "收件匣";
+"wheelhouse.inbox.help %@" = "等待你處理的 bead：已就緒並指派給 %@";
+"wheelhouse.inbox.empty" = "沒有等待你處理的事項";
+"wheelhouse.inbox.unavailable" = "無法使用 bd 讀取收件匣";
+"wheelhouse.inbox.for %@" = "給 %@";
+"wheelhouse.inbox.from %@" = "來自 %@";
+"wheelhouse.inbox.unblocks %ld" = "解除 %ld 項阻擋";
+"wheelhouse.inbox.open.link" = "打開連結";
+"wheelhouse.inbox.copy.id" = "複製 bead ID";
+"wheelhouse.inbox.send.to" = "傳送到";
+"wheelhouse.inbox.send.prompt %@ %@" = "我們來看看收件匣中的 bead %@：%@";
+"wheelhouse.inbox.show.details" = "顯示詳細資訊";
+"wheelhouse.inbox.hide.details" = "隱藏詳細資訊";
+"wheelhouse.inbox.comment" = "留言…";
+"wheelhouse.inbox.close" = "關閉…";
+"wheelhouse.inbox.comment.button" = "新增留言";
+"wheelhouse.inbox.close.button" = "關閉 bead";
+"wheelhouse.inbox.comment.placeholder" = "你的留言，例如對某項決定的回覆";
+"wheelhouse.inbox.close.placeholder" = "關閉原因（選填）";
+"wheelhouse.inbox.respond.failed" = "bd 無法更新該 bead";
+"wheelhouse.inbox.refresh.help" = "重新讀取收件匣";
+"wheelhouse.inbox.filter.all" = "全部";
+"wheelhouse.inbox.filter.help %@" = "僅顯示 %@ bead";
+"wheelhouse.inbox.sent.to %@" = "已傳送給 %@";
+
+// MARK: - Actions (reviews waiting on the human)
+"actions.mode" = "ééæ³¨";
+"actions.termq.only" = "僅限 TermQ 的儲存庫";
+"actions.empty" = "沒有等待你審查的 PR。";
+"actions.load.failed %@" = "無法載入你的審查請求：%@";
+"actions.draft" = "草稿";
+"actions.copy.link" = "複製連結";
+"actions.truncated %ld" = "顯示前 %ld 項;可能有部分遺漏。";
+"actions.wait.today" = "今天";
+"actions.wait.this.week" = "本週";
+"actions.wait.this.month" = "本月";
+"actions.wait.older" = "更早";
+
+// MARK: - Review checkouts — prune reasons
+"remote.prs.prune.reason.pr.open" = "PR 仍未關閉";
+"remote.prs.prune.reason.pr.closed" = "PR 已關閉";
+"remote.prs.prune.reason.in.use" = "正在終端機中使用";
+"remote.prs.prune.reason.orphan" = "殘留的資料夾";
+"remote.prs.prune.failed %@" = "無法移除：%@";
+
+// MARK: - Review checkouts — menu
+"remote.prs.remove.review.checkout" = "移除審閱簽出";
+"remote.prs.remove.review.checkout.title" = "要移除此審閱簽出嗎？";
+"remote.prs.remove.review.checkout.dirty" = "其中有不在拉取請求中的變更或提交。移除後它們將被刪除。";
+
+// MARK: - Review checkouts — checkout notes
+"remote.prs.carry.failed %@ %@" = "已簽出，但審閱簽出中的變更無法套用，因此仍保留在 %@ 中。%@";
+"remote.prs.review.kept.changed %@" = "已簽出。%@ 在複製期間有所變更，因此已保留。";
+"remote.prs.review.kept.commits %@" = "已簽出。%@ 中有不在拉取請求中的提交，因此已保留。";
+"remote.prs.review.kept.in.use %@" = "%@ 正在終端機中使用，因此已保留。";
+
+// MARK: - Attention — menus
+"actions.loading.pr" = "正在載入拉取請求…";
+"actions.checkout.adding.repository" = "簽出此 PR…";
+"actions.clone.here" = "複製到此處";
+"actions.choose.clone.folder %@" = "選擇要將 %@ 複製到的資料夾。它會被加入 TermQ。";
+"actions.pr.not.found %lld" = "拉取請求 #%lld 在該儲存庫中未處於開啟狀態。";
+"actions.folder.not.repository %@ %@" = "%@ 不是 %@ 的複製，因此未加入。請選擇其他資料夾。";

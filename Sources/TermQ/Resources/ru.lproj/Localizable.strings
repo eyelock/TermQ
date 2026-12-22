@@ -80,7 +80,7 @@
 "toolbar.back.help" = "Вернуться к доске (Escape)";
 "toolbar.move.to" = "Переместить в колонку";
 "toolbar.new.quick" = "Быстрый терминал";
-"toolbar.new.quick.help" = "Новый быстрый терминал (⌘T)";
+"toolbar.new.quick.help" = "Быстрый терминал (⌘T)";
 "toolbar.edit" = "Изменить";
 "toolbar.edit.help" = "Изменить детали терминала (⌘E)";
 "toolbar.pin" = "Закрепить";
@@ -91,16 +91,12 @@
 "toolbar.delete.help" = "Удалить терминал";
 "toolbar.add" = "Добавить";
 "toolbar.add.help" = "Добавить новый терминал или колонку";
-"toolbar.open.terminal.app" = "Открыть в Терминале";
 "toolbar.open.terminal.app.help" = "Открыть в Terminal.app";
-"toolbar.new.terminal" = "Новый терминал";
 "toolbar.new.column" = "Новая колонка";
 "toolbar.bin.count %lld" = "Корзина (%lld)";
 
 // MARK: - Menu Commands
 "menu.help" = "TermQ Help";
-"menu.new.terminal.quick" = "Новый быстрый терминал";
-"menu.new.terminal" = "Новый терминал...";
 "menu.new.terminal.dialog" = "Новый терминал";
 "menu.new.column" = "Новая колонка";
 "menu.back" = "Вернуться к доске";
@@ -152,7 +148,6 @@
 
 
 // MARK: - Command Palette
-"command.palette.new.terminal" = "New Terminal";
 "command.palette.new.column" = "New Column";
 "command.palette.toggle.zoom" = "Toggle Zoom Mode";
 "command.palette.find" = "Find in Terminal";
@@ -221,6 +216,9 @@
 "editor.allow.osc.clipboard.help" = "Разрешить этому терминалу доступ к системному буферу обмена через escape-последовательности OSC 52";
 "editor.confirm.external.modifications" = "Require Confirmation for CLI/MCP LLM Prompt Modifications";
 "editor.confirm.external.modifications.help" = "When disabled, CLI/MCP commands can modify this terminal's LLM prompts without confirmation";
+"editor.auto.resume.session" = "Возобновлять предыдущий сеанс LLM";
+"editor.auto.resume.session.help" = "При повторном запуске терминала продолжается предыдущий сеанс LLM, а не начинается новый";
+"editor.auto.resume.session.unavailable" = "Доступно только для терминалов набора, чей интерфейс LLM поддерживает возобновление сеансов";
 "editor.disabled.globally" = "Отключено глобально";
 
 // Editor - Security section
@@ -281,7 +279,6 @@
 // MARK: - Settings
 "settings.title" = "Настройки";
 "settings.tab.general" = "Основные";
-"settings.tab.tools" = "Инструменты";
 
 // Settings - Terminal section
 "settings.section.terminal" = "Терминал";
@@ -334,7 +331,6 @@
 "settings.cli.uninstall" = "Удалить";
 "settings.cli.installed" = "Установлено";
 "settings.cli.not.installed" = "Не установлено";
-"settings.cli.usage" = "Использование:";
 "settings.cli.location" = "Расположение";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
@@ -623,7 +619,7 @@
 "sidebar.worktrees.refresh" = "Обновить рабочие деревья";
 "sidebar.worktree.new" = "Новое рабочее дерево";
 "sidebar.worktree.new.terminal" = "Быстрый Terminal";
-"sidebar.worktree.create.terminal" = "Создать Terminal…";
+"sidebar.worktree.create.terminal" = "Новый терминал…";
 "sidebar.worktree.terminals.badge.help" = "Нажмите для быстрого доступа к терминалам";
 "sidebar.worktree.open.in.terminal" = "Показать в Terminal";
 "sidebar.worktree.reveal.in.finder" = "Показать в Finder";
@@ -636,7 +632,6 @@
 "sidebar.worktree.set.harness" = "Установить harness…";
 "sidebar.worktree.clear.harness" = "Очистить harness";
 "sidebar.worktree.linked.harness %@" = "Harness: %@";
-"sidebar.worktree.launch.harness %@" = "Запустить %@";
 "sidebar.remove.worktree" = "Удалить рабочее дерево";
 "sidebar.remove.worktree.title" = "Удалить рабочее дерево?";
 "sidebar.remove.worktree.confirm" = "Удалить";
@@ -744,18 +739,19 @@
 
 // Harnesses — launch
 "harnesses.launch.title" = "Запустить упряжку";
-"harnesses.launch.vendor" = "Поставщик";
+"launch.quick %@" = "Быстрый запуск %@";
+"launch.sheet %@" = "Запустить %@…";
+"launch.sheet.any" = "Запустить упряжку…";
+"launch.sheet.short" = "Запустить…";
+"launch.with.focus" = "Запустить с фокусом";
 "harnesses.launch.vendor.unavailable" = "(не установлен)";
 "harnesses.launch.vendor.default" = "По умолчанию (%@)";
-"harnesses.launch.focus" = "Фокус";
-"harnesses.launch.focus.none" = "Нет";
 "harnesses.launch.working.directory" = "Рабочий каталог";
 "harnesses.launch.browse" = "Обзор…";
-"harnesses.launch.prompt" = "Запрос";
-"harnesses.launch.prompt.placeholder" = "Необязательный запрос для агента…";
+"harnesses.launch.resume" = "Возобновить предыдущий сеанс";
+"harnesses.launch.resume.help" = "Продолжает предыдущий сеанс вместо запуска с нуля. Claude продолжает только сеанс, запущенный этой карточкой, поэтому новая карточка начинает с нуля; другие поставщики продолжают последний сеанс в рабочем каталоге.";
 "harnesses.launch.button" = "Запустить";
 "harnesses.launch.help" = "Запустить эту упряжку в новом терминале";
-"harnesses.launch.cancel" = "Отмена";
 "harnesses.launch.backend" = "Бэкенд";
 
 "harnesses.linked.worktrees" = "Связанные worktree";
@@ -841,7 +837,6 @@
 "harnesses.delete.local.message" = "Это удалит harness из YNH и безвозвратно удалит его файлы. Это действие нельзя отменить.";
 "harnesses.delete.local.confirm" = "Удалить harness";
 "harnesses.more.actions.help" = "Другие действия";
-"harnesses.copy.run.command" = "Копировать команду запуска";
 "harnesses.ynh.documentation" = "Документация YNH";
 
 "harnesses.add.registry.title" = "Добавить реестр YNH";
@@ -853,6 +848,8 @@
 
 // MARK: - Settings — Marketplaces tab
 "settings.tab.marketplaces" = "Маркетплейсы";
+"settings.tab.git.and.stacks" = "Git и стек";
+"settings.tab.integrations" = "Интеграции";
 "settings.marketplaces.section.list" = "Настроенные маркетплейсы";
 "settings.marketplaces.empty" = "Маркетплейсы ещё не добавлены.";
 "settings.marketplaces.add" = "Добавить маркетплейс…";
@@ -904,6 +901,7 @@
 "marketplace.plugin.no.artifacts" = "Для этого плагина не указаны артефакты.";
 "marketplace.plugin.no.artifacts.hint" = "Всё содержимое плагина будет включено.";
 "marketplace.plugin.artifacts.unavailable %@" = "Артефакты недоступны: %@";
+"marketplace.plugin.unsupported %@" = "Неподдерживаемый тип содержимого: %@. Его нельзя добавить в харнесс.";
 "marketplace.picker.step.artifacts" = "Артефакты";
 "marketplace.picker.step.harness" = "Харнесс";
 "marketplace.picker.step.apply" = "Применить";
@@ -968,6 +966,19 @@
 "diagnostics.export.title" = "Отчёт диагностики TermQ";
 "diagnostics.export.footer" = "Отправлено через встроенную диагностику TermQ.";
 
+// MARK: - Memory Report
+"menu.memory.report" = "Отчёт о памяти…";
+"memory.report.window.title" = "Отчёт о памяти";
+"memory.report.collecting" = "Сбор информации о памяти…";
+"memory.report.analysing" = "Анализ памяти…";
+"memory.report.pause.notice" = "Во время анализа памяти TermQ может приостановиться на несколько секунд.";
+"memory.report.ready" = "Отчёт о памяти готов";
+"memory.report.summary %@ %@ %lld" = "Используется %1$@ (пик %2$@), сеансов терминала в памяти: %3$lld.";
+"memory.report.privacy" = "Отчёт содержит только размеры, количества и названия типов объектов: без вывода терминала, заголовков, путей и команд.";
+"memory.report.copy" = "Скопировать в буфер обмена";
+"memory.report.copied" = "Скопировано";
+"memory.report.save" = "Сохранить…";
+
 // MARK: - Harness Duplicate (added sync)
 "harness.duplicate.button" = "Дублировать";
 "harness.duplicate.installing" = "Установка копии…";
@@ -987,6 +998,7 @@
 "harnesses.quarantine.drop" = "Удалить…";
 "harnesses.group.menu.settings" = "Настройки…";
 "harnesses.group.registry %@" = "Реестр: %@";
+"harnesses.group.wheelhouse %@" = "Wheelhouse: %@";
 "harnesses.install.browsing" = "Загрузка доступных harness-ов…";
 "harnesses.install.git.ref" = "Ref";
 "harnesses.install.git.ref.placeholder" = "Ветка, тег или SHA коммита (необязательно)";
@@ -1002,6 +1014,10 @@
 
 // MARK: - Marketplace (added sync)
 "marketplace.add.ref.placeholder" = "Ветка, тег или SHA коммита (необязательно)";
+"marketplace.add.folder.placeholder" = "Папка в репозитории (необязательно, пусто = верхний уровень)";
+"marketplace.add.import.copilot" = "Импортировать из Copilot CLI";
+"marketplace.add.import.copilot.help" = "Добавить маркетплейсы, настроенные в GitHub Copilot CLI (~/.copilot/settings.json)";
+"marketplace.add.imported.copilot %lld" = "Импортировано: %lld";
 "marketplace.add.section.ref" = "Ref";
 "marketplace.refresh.all.help" = "Обновить все marketplace";
 "marketplace.restore.defaults" = "Восстановить по умолчанию";
@@ -1176,6 +1192,8 @@
 "harnesses.manifest.edit.description" = "Описание";
 "harnesses.manifest.edit.description.hint" = "Отображается в списке наборов и заголовке деталей. Оставьте пустым, чтобы не указывать.";
 "harnesses.manifest.edit.save" = "Сохранить изменения";
+"harnesses.layout.legacy %@" = "Использует устаревшую структуру .ynh-plugin/, которую YNH 0.14+ отклоняет. Выполните: ynd migrate %@";
+"harnesses.layout.both" = "Содержит и .agents/harness/, и .ynh-plugin/, что YNH 0.14+ отклоняет. Удалите каталог .ynh-plugin/.";
 
 // MARK: - Harnesses — unversioned drift (added sync)
 "harnesses.unversioned.drift.include.tooltip %@ %@" = "Коммит upstream изменился: %@ → %@";
@@ -1225,6 +1243,14 @@
 "harnesses.focus.add.confirm" = "Добавить";
 "harnesses.focus.save" = "Сохранить";
 "harnesses.focus.cancel" = "Отмена";
+
+// MARK: - Focus copy and paste between harnesses
+"harnesses.focus.copy.button" = "Копировать фокус";
+"harnesses.focus.paste.button %@" = "Вставить фокус «%@»";
+
+// MARK: - Profile card — inline details
+"harnesses.profile.details.show" = "Показать подробности";
+"harnesses.profile.details.hide" = "Скрыть подробности";
 
 // MARK: - Profile editor — section header buttons
 "harnesses.profile.add.button" = "Добавить профиль";
@@ -1278,7 +1304,7 @@
 "remote.prs.badge.draft" = "черновик";
 "remote.prs.badge.review" = "ревью";
 "remote.prs.checking.out %lld" = "Извлечение PR #%lld…";
-"remote.prs.checkout.as.worktree" = "Извлечь как worktree";
+"remote.prs.checkout.as.worktree" = "Извлечь этот PR";
 "remote.prs.checkout.toast %@" = "Извлечено как %@.";
 "remote.prs.clear.default.focus" = "Очистить фокус по умолчанию";
 "remote.prs.copy.branch.name" = "Копировать имя ветки";
@@ -1314,10 +1340,8 @@
 "remote.prs.prune.reason.ahead" = "неотправленные коммиты";
 "remote.prs.prune.reason.dirty" = "незафиксированные изменения";
 "remote.prs.prune.remove" = "Удалить";
-"remote.prs.quick.launch.focus" = "Быстрый запуск фокуса";
 "remote.prs.run.cancel" = "Отмена";
 "remote.prs.run.customize" = "Настроить";
-"remote.prs.run.focus.item %@" = "Запустить %@";
 "remote.prs.run.focus.label" = "Фокус";
 "remote.prs.run.focus.none" = "(нет — нерегулярный запрос)";
 "remote.prs.run.harness.label" = "Harness";
@@ -1328,11 +1352,8 @@
 "remote.prs.run.profile.label" = "Профиль";
 "remote.prs.run.prompt.label" = "Запрос фокуса";
 "remote.prs.run.refresh.detail" = "Перезагрузить фокусы и профили Harness с диска";
-"remote.prs.run.run" = "Запустить";
-"remote.prs.run.sheet.title" = "Запустить с фокусом";
 "remote.prs.run.vendor.default" = "По умолчанию Harness";
 "remote.prs.run.vendor.label" = "Поставщик";
-"remote.prs.run.with.focus" = "Запустить с фокусом…";
 "remote.prs.set.default.focus" = "Задать фокус по умолчанию…";
 "remote.prs.show.in.local" = "Показать локально";
 "remote.prs.show.in.remote" = "Показать на Remote";
@@ -1343,16 +1364,15 @@
 "settings.github.feed.cap.label" = "PR на репозиторий";
 
 // MARK: - Stacks
-"settings.gitspice.section" = "git-spice";
 "settings.gitspice.title" = "git-spice";
 "settings.gitspice.description" = "Обеспечивает стек веток и стек PR в боковой панели.";
-"settings.gitspice.version" = "Версия:";
-"settings.gitspice.path" = "Путь:";
+"settings.stacking.version" = "Версия:";
+"settings.stacking.path" = "Путь:";
 "settings.gitspice.info" = "Функции стека веток в боковой панели зависят от рабочей установки git-spice. Используется та же аутентификация, что и у gh CLI.";
 "settings.gitspice.not.installed.description" = "git-spice включает стек веток и стек PR. Без него TermQ показывает только обычные рабочие деревья.";
 "settings.gitspice.install.hint" = "Установите с помощью Homebrew:";
-"settings.gitspice.check.again" = "Проверить снова";
-"settings.gitspice.status.unusable %@" = "Обнаружено, но непригодно для использования: %@";
+"settings.stacking.check.again" = "Проверить снова";
+"settings.stacking.status.unusable %@" = "Обнаружено, но непригодно для использования: %@";
 "stacks.enable" = "Включить стек…";
 "stacks.enable.help" = "Отслеживать ветки этого репозитория как стек с помощью git-spice";
 "stacks.enable.failed %@" = "Не удалось включить стек: %@";
@@ -1445,7 +1465,238 @@
 "stacks.new.stack.first.branch.filled.hint" = "Эта ветка создаётся поверх интеграционной ветки, а не непосредственно поверх базовой.";
 "stacks.new.stack.integration.note" = "Создаёт пустую интеграционную ветку от базовой как корень стека — она никогда не содержит собственного кода. Ветки стека строятся на ней, а не на базовой, и их pull request'ы цепочкой идут в неё. Как только всё объединено в интеграционную ветку, она отправляется как единый консолидированный pull request в базовую — вместо слияния каждой ветки стека по отдельности.";
 "stacks.new.stack.name.exists %@" = "%@ уже существует — выберите другое имя.";
-"settings.gitspice.new.stack.mode" = "Новый стек начинается как:";
-"settings.gitspice.new.stack.mode.help" = "Какой режим лист Новый стек выбирает заранее — лист всегда предлагает оба варианта.";
-"settings.gitspice.hide.stacked.worktrees" = "Скрыть ветки стека из раздела Рабочие деревья";
-"settings.gitspice.hide.stacked.worktrees.help" = "Рабочие деревья, ветка которых принадлежит отслеживаемому стеку, уже отображаются в разделе Стеки — скройте их из раздела Рабочие деревья, чтобы избежать дублирования.";
+"settings.stacking.new.stack.mode" = "Новый стек начинается как:";
+"settings.stacking.new.stack.mode.help" = "Какой режим лист Новый стек выбирает заранее — лист всегда предлагает оба варианта.";
+"settings.stacking.hide.stacked.worktrees" = "Скрыть ветки стека из раздела Рабочие деревья";
+"settings.stacking.hide.stacked.worktrees.help" = "Рабочие деревья, ветка которых принадлежит отслеживаемому стеку, уже отображаются в разделе Стеки — скройте их из раздела Рабочие деревья, чтобы избежать дублирования.";
+
+/* Stacked pull requests — provider-neutral settings and actions */
+"settings.stacking.section" = "Стек пул-реквестов";
+"settings.stacking.preferred" = "Предпочитаемый бэкенд:";
+"settings.stacking.preferred.help" = "Используется только для репозиториев, которые ещё не занял ни один бэкенд. Репозиторий, уже отслеживаемый одним инструментом, всегда остаётся за ним.";
+"settings.stacking.preferred.automatic" = "Автоматически";
+"settings.ghstack.title" = "Стек PR в GitHub";
+"settings.ghstack.description" = "Встроенные стеки пул-реквестов GitHub через gh CLI.";
+"settings.ghstack.info" = "Стеки отслеживаются отдельно в каждом worktree. Используется аутентификация gh CLI.";
+"settings.ghstack.not.installed.description" = "Расширение gh stack включает стеки веток и пул-реквестов на основе собственных стеков GitHub.";
+"settings.ghstack.install.hint" = "Установите расширение gh CLI:";
+"settings.ghstack.needs.gh.cli" = "Сначала установите и авторизуйте gh CLI — это расширение работает поверх него.";
+"stacks.untrack.stack" = "Перестать отслеживать стек";
+"stacks.untrack.stack.title" = "Перестать отслеживать стек?";
+"stacks.untrack.stack.message %ld %@" = "TermQ перестанет отслеживать эти %ld веток как стек: %@\n\nНи одна ветка не будет удалена, и никакая работа не пропадёт.";
+"stacks.untrack.stack.confirm" = "Перестать отслеживать";
+"stacks.untrack.stack.done" = "Стек больше не отслеживается. Все ветки остались на месте.";
+"stacks.sync.confirm.title" = "Синхронизировать с принудительной отправкой?";
+"stacks.sync.confirm.message %ld %@" = "Синхронизация принудительно отправит %ld веток и обновит стек на GitHub: %@\n\nВсем, кто работает с этими ветками, придётся сделать сброс.";
+"stacks.sync.confirm.button" = "Синхронизировать и отправить";
+
+/* Stacked pull requests — forge-level stack operations */
+"stacks.merge.stack" = "Слить стек…";
+"stacks.merge.stack.title" = "Слить стек?";
+"stacks.merge.stack.message %ld" = "Сольёт %ld пул-реквестов в базовую ветку.";
+"stacks.merge.stack.confirm %ld" = "Слить %ld PR";
+"stacks.merge.stack.method %@" = "Способ слияния: %@ (по умолчанию для этого репозитория)";
+"stacks.merge.stack.irreversible" = "Это нельзя отменить из TermQ.";
+"stacks.merge.stack.done %ld" = "Слито пул-реквестов: %ld.";
+"stacks.merge.stack.loading" = "Проверка ревью и состояния CI…";
+"stacks.merge.stack.not.submitted" = "Этот стек ещё не отправлен на GitHub.";
+"stacks.merge.blocked.draft" = "Черновик";
+"stacks.merge.blocked.closed" = "Закрыт";
+"stacks.merge.blocked.merged" = "Уже слит";
+"stacks.merge.blocked.by %@" = "%@ блокирует всё, что выше, поэтому весь стек нельзя слить отсюда. Откройте его на GitHub, чтобы слить до этого места.";
+"stacks.merge.open.on.github" = "Открыть стек на GitHub";
+"stacks.review.approved" = "Одобрен";
+"stacks.review.changes.requested" = "Запрошены изменения";
+"stacks.review.required" = "Требуется ревью";
+"stacks.checks.passing" = "Проверки пройдены";
+"stacks.checks.failing" = "Проверки не проходят";
+"stacks.checks.pending" = "Проверки выполняются";
+"stacks.link.stack" = "Связать PR в стек…";
+"stacks.link.stack.title" = "Связать PR в стек";
+"stacks.link.stack.will.create %ld" = "Создаст новых пул-реквестов на GitHub: %ld.";
+"stacks.link.stack.existing" = "существующий";
+"stacks.link.stack.new" = "создаст PR";
+"stacks.link.stack.confirm %ld" = "Связать %ld веток";
+"stacks.link.stack.done" = "Ветки связаны в стек.";
+"stacks.checkout.stack %ld" = "Переключиться на весь стек (%ld веток)";
+"stacks.checkout.stack.done %ld" = "Переключено веток стека: %ld.";
+
+// MARK: - Wheelhouses sidebar tab
+"wheelhouse.title" = "Wheelhouse";
+"wheelhouse.all" = "Все Wheelhouse";
+"wheelhouse.refresh.help" = "Перечитать ростеры Wheelhouse";
+"wheelhouse.empty.title" = "Wheelhouse не найдены";
+"wheelhouse.empty.message" = "Wheelhouse — это репозиторий с файлом skills/roster/assets/roster.json. Добавьте его на вкладке «Репозитории», и он появится здесь.";
+"wheelhouse.seat.count %ld" = "Мест: %ld";
+"wheelhouse.load.failed %@" = "Не удалось прочитать ростер %@";
+"wheelhouse.reveal.in.finder" = "Показать harness в Finder";
+"wheelhouse.copy.command" = "Скопировать команду запуска";
+"wheelhouse.add" = "Добавить Wheelhouse…";
+"wheelhouse.add.panel.message" = "Выберите репозиторий Wheelhouse: папку с skills/roster/assets/roster.json";
+"wheelhouse.add.path.placeholder" = "Вставьте путь к папке, например ~/Workspace/ynw";
+"wheelhouse.add.choose.folder" = "Выбрать папку…";
+"wheelhouse.add.button" = "Добавить";
+"wheelhouse.add.no.folder %@" = "По адресу %@ нет папки";
+"wheelhouse.add.failed.title" = "Не удалось добавить Wheelhouse";
+"wheelhouse.not.a.wheelhouse %@" = "%@ не является Wheelhouse: в нём нет skills/roster/assets/roster.json.";
+"wheelhouse.group.desk" = "Desk";
+"wheelhouse.group.crew" = "Crew";
+"wheelhouse.group.standing" = "Standing";
+"wheelhouse.group.workers" = "Workers";
+"wheelhouse.group.other" = "Другие";
+"wheelhouse.group.desk.hint" = "вы говорите с ним, он раздаёт работу";
+"wheelhouse.group.crew.hint" = "вы говорите с ними";
+"wheelhouse.group.standing.hint" = "работают сами по себе";
+"wheelhouse.group.workers.hint" = "каждый собирает один bead";
+"wheelhouse.role.desk" = "Desk";
+"wheelhouse.role.designer" = "Дизайнер";
+"wheelhouse.role.reviewer" = "Ревьюер";
+"wheelhouse.role.dispatcher" = "Диспетчер";
+"wheelhouse.role.ci.watcher" = "Слежение за PR и CI";
+"wheelhouse.role.releaser" = "Релизер";
+"wheelhouse.role.verifier" = "Верификатор";
+"wheelhouse.role.programme.manager" = "Дорожная карта";
+"wheelhouse.role.tutor" = "Наставник";
+"wheelhouse.role.builder" = "Билдер";
+"wheelhouse.role.builder.any" = "Билдер · любой";
+"wheelhouse.work.unavailable" = "Граф работы недоступен (bd не найден или завершился с ошибкой)";
+"wheelhouse.unborn.help" = "Ещё не занято: у этого места не было первой сессии";
+"wheelhouse.waiting.on %@" = "ожидает: %@";
+"wheelhouse.show.terminal" = "Показать терминал";
+"wheelhouse.status.idle" = "простаивает";
+"wheelhouse.working.help" = "Работает: отметился на bead за последние 20 минут, хотя собственный терминал не запущен";
+"wheelhouse.stop.session" = "Остановить сеанс…";
+"wheelhouse.stop.session.started" = "Остановить сеанс: %@…";
+"wheelhouse.stop.confirm.title" = "Остановить сеанс «%@»?";
+"wheelhouse.stop.confirm.message" = "ynh просит его завершить текущий шаг, а если он не завершится через %d с, принудительно прекращает его. Всё несохранённое будет потеряно. Чтобы подключиться снова, запустите место ещё раз.";
+"wheelhouse.stop.confirm.button" = "Остановить сеанс";
+"wheelhouse.stop.failed" = "Не удалось остановить сеанс: %@";
+"wheelhouse.connected.help" = "Подключено, простаивает: ynh может с ним связаться, и ничего не запущено";
+"wheelhouse.background.help" = "В фоне: у ynh открыт для него сеанс, но терминала здесь нет";
+"wheelhouse.background.started.by.help" = "В фоне, запущено: %@";
+"wheelhouse.pin" = "Оставить на сцене";
+"wheelhouse.keep.on.stage" = "Оставить на сцене";
+"wheelhouse.seat.harness.title %@ %@" = "Harness для %1$@, место в %2$@";
+"wheelhouse.seat.harness.running %@" = "%1$@ запущен. Изменения здесь применятся в его следующей сессии: попросите %1$@ передать дела, затем перезапустите его.";
+"wheelhouse.seat.harness.handing.off %@" = "%1$@ попросили передать дела. Когда он запишет заметки, перезапустите его: он проснётся со своими заметками и изменённым harness.";
+"wheelhouse.step.handoff %@" = "① Попросить %@ сделать Hand Off";
+"wheelhouse.step.restart %@" = "② Перезапустить %@";
+"wheelhouse.seat.harness.idle %@" = "Изменения здесь применятся при следующем запуске %@. Запуск открывает его на сцене.";
+"wheelhouse.restart.seat %@" = "Перезапустить %@";
+"wheelhouse.restart.seat.help" = "Начать следующую сессию места с изменённым harness; оно проснётся с заметками о передаче дел";
+"wheelhouse.unpin" = "Открепить";
+"wheelhouse.stage.title" = "Сцена";
+"wheelhouse.focus.enter" = "Фокус";
+"wheelhouse.focus.exit" = "Выйти из фокуса";
+"wheelhouse.focus.help" = "Фокус Wheelhouse: скрыть всё, кроме этого Wheelhouse (⌃⌘F)";
+"wheelhouse.bring.on.stage" = "Вывести на сцену";
+"wheelhouse.take.off.stage" = "Убрать со сцены";
+"wheelhouse.zoom.terminal" = "Масштабировать терминал";
+"wheelhouse.exit.zoom" = "Выйти из масштабирования";
+"wheelhouse.smart.close.help" = "Закрыть: место, которое ещё работает, уходит со сцены и продолжает работу; остановленное закрывается";
+"wheelhouse.show.quick.terminals" = "Показать быстрые терминалы";
+"wheelhouse.hide.quick.terminals" = "Скрыть быстрые терминалы";
+"wheelhouse.install" = "Установить";
+"wheelhouse.needs.first %@ %@" = "%1$@ (сначала нужно: %2$@)";
+"wheelhouse.action.required" = "Требуется действие";
+"wheelhouse.action.required.help" = "Нажмите на место, чтобы узнать, как это исправить.";
+"wheelhouse.fix.title %@" = "%@ требует внимания";
+"wheelhouse.fix.all.clear" = "Теперь ничто не мешает этому месту.";
+"wheelhouse.issue.not.installed" = "Не установлено";
+"wheelhouse.issue.not.installed.detail %@" = "В ynh нет harness с именем %@. Установите его из папки места в Wheelhouse.";
+"wheelhouse.issue.not.committed %@" = "Делегаты не закоммичены: %@";
+"wheelhouse.issue.not.committed.detail" = "ynh читает этих делегатов из git, поэтому это место не запустится, пока они не будут закоммичены.";
+"wheelhouse.issue.missing %@" = "Делегаты отсутствуют: %@";
+"wheelhouse.issue.missing.detail" = "Harness места указывает папки делегатов, которых нет в Wheelhouse.";
+"wheelhouse.issue.launch.failed" = "Последний запуск не удался";
+"wheelhouse.copy.commit.command" = "Скопировать команду commit";
+"wheelhouse.try.again" = "Повторить";
+"wheelhouse.open.anyway" = "Всё равно открыть";
+"wheelhouse.needs.you" = "Ждёт вас";
+"wheelhouse.nobody.waiting" = "никто не ждёт";
+"wheelhouse.more.waiting %ld" = "ещё +%ld";
+"wheelhouse.rang.the.bell" = "позвонил в звонок";
+"wheelhouse.just.now" = "сейчас";
+"wheelhouse.seat.actions" = "Действия места";
+"wheelhouse.stage.empty.title" = "Сцена пуста";
+"wheelhouse.stage.empty.message" = "Нажмите на desk или место в crew, чтобы вывести его сюда. Закрепите до трёх рядом; места, которым нужны вы, появляются выше.";
+"wheelhouse.action.birth" = "Рождение (первая сессия)";
+"wheelhouse.action.handoff" = "Hand Off";
+"wheelhouse.action.close.terminal" = "Закрыть терминал";
+"wheelhouse.action.harness.details" = "Сведения о harness…";
+"wheelhouse.action.ask.focus" = "Попросить сосредоточиться на";
+"settings.wheelhouse.enable.tab" = "Показать вкладку Wheelhouse в боковой панели";
+"settings.wheelhouse.enable.tab.help" = "Добавляет вкладку Wheelhouse со списком мест каждого Wheelhouse в ваших репозиториях";
+"settings.wheelhouse.quick.terminal.placement" = "Размещение быстрого терминала";
+"settings.wheelhouse.quick.terminal.placement.help" = "На сцене: каждый быстрый терминал занимает собственное место на сцене. Разделение: быстрые терминалы места открываются в панели под этим местом.";
+"settings.wheelhouse.placement.staged" = "На сцене";
+"settings.wheelhouse.placement.split" = "Разделение";
+"settings.wheelhouse.inbox.human.name" = "Имя входящих для любого человека";
+"settings.wheelhouse.inbox.human.name.help" = "Имя, на которое Wheelhouse назначает bead, когда с ними может справиться любой человек. Готовые bead для этого имени появляются в ваших входящих.";
+"settings.wheelhouse.inbox.own.name" = "Ваше собственное имя входящих";
+"settings.wheelhouse.inbox.own.name.help" = "Имя, на которое Wheelhouse назначает bead, когда они предназначены именно вам. Оставьте пустым, если его нет.";
+"wheelhouse.quick.terminal.title %ld" = "Терминал %ld";
+"wheelhouse.quick.terminal.help %ld %@" = "Быстрый терминал %ld для %@: нажмите, чтобы вывести его на сцену";
+"wheelhouse.inbox.title" = "Входящие";
+"wheelhouse.inbox.help %@" = "Bead, ожидающие вас: готовы и назначены на %@";
+"wheelhouse.inbox.empty" = "Вас ничего не ждёт";
+"wheelhouse.inbox.unavailable" = "Не удалось прочитать входящие через bd";
+"wheelhouse.inbox.for %@" = "для %@";
+"wheelhouse.inbox.from %@" = "от %@";
+"wheelhouse.inbox.unblocks %ld" = "разблокирует %ld";
+"wheelhouse.inbox.open.link" = "Открыть ссылку";
+"wheelhouse.inbox.copy.id" = "Копировать ID bead";
+"wheelhouse.inbox.send.to" = "Отправить в";
+"wheelhouse.inbox.send.prompt %@ %@" = "Давай посмотрим bead %@ из моих входящих: %@";
+"wheelhouse.inbox.show.details" = "Показать подробности";
+"wheelhouse.inbox.hide.details" = "Скрыть подробности";
+"wheelhouse.inbox.comment" = "Комментировать…";
+"wheelhouse.inbox.close" = "Закрыть…";
+"wheelhouse.inbox.comment.button" = "Добавить комментарий";
+"wheelhouse.inbox.close.button" = "Закрыть bead";
+"wheelhouse.inbox.comment.placeholder" = "Ваш комментарий, например ответ на решение";
+"wheelhouse.inbox.close.placeholder" = "Причина закрытия (необязательно)";
+"wheelhouse.inbox.respond.failed" = "bd не удалось обновить bead";
+"wheelhouse.inbox.refresh.help" = "Перечитать входящие";
+"wheelhouse.inbox.filter.all" = "Все";
+"wheelhouse.inbox.filter.help %@" = "Показывать только bead типа %@";
+"wheelhouse.inbox.sent.to %@" = "отправлено: %@";
+
+// MARK: - Actions (reviews waiting on the human)
+"actions.mode" = "ÐÐ½Ð¸Ð¼Ð°Ð½Ð¸Ðµ";
+"actions.termq.only" = "Только репозитории TermQ";
+"actions.empty" = "Нет PR, ожидающих вашего ревью.";
+"actions.load.failed %@" = "Не удалось загрузить запросы на ревью: %@";
+"actions.draft" = "Черновик";
+"actions.copy.link" = "Копировать ссылку";
+"actions.truncated %ld" = "Показаны первые %ld; некоторые могут отсутствовать.";
+"actions.wait.today" = "Сегодня";
+"actions.wait.this.week" = "На этой неделе";
+"actions.wait.this.month" = "В этом месяце";
+"actions.wait.older" = "Ранее";
+
+// MARK: - Review checkouts — prune reasons
+"remote.prs.prune.reason.pr.open" = "PR ещё открыт";
+"remote.prs.prune.reason.pr.closed" = "PR закрыт";
+"remote.prs.prune.reason.in.use" = "открыт в терминале";
+"remote.prs.prune.reason.orphan" = "оставшаяся папка";
+"remote.prs.prune.failed %@" = "Не удалось удалить: %@";
+
+// MARK: - Review checkouts — menu
+"remote.prs.remove.review.checkout" = "Удалить копию для ревью";
+"remote.prs.remove.review.checkout.title" = "Удалить эту копию для ревью?";
+"remote.prs.remove.review.checkout.dirty" = "В ней есть изменения или коммиты, которых нет в pull request. При удалении они будут потеряны.";
+
+// MARK: - Review checkouts — checkout notes
+"remote.prs.carry.failed %@ %@" = "PR извлечён, но изменения из копии для ревью применить не удалось, поэтому они остались в %@. %@";
+"remote.prs.review.kept.changed %@" = "PR извлечён. %@ изменилась во время копирования, поэтому она сохранена.";
+"remote.prs.review.kept.commits %@" = "PR извлечён. В %@ есть коммиты, которых нет в pull request, поэтому она сохранена.";
+"remote.prs.review.kept.in.use %@" = "%@ открыта в терминале, поэтому она сохранена.";
+
+// MARK: - Attention — menus
+"actions.loading.pr" = "Загрузка pull request…";
+"actions.checkout.adding.repository" = "Извлечь этот PR…";
+"actions.clone.here" = "Клонировать сюда";
+"actions.choose.clone.folder %@" = "Выберите папку для клонирования %@. Репозиторий будет добавлен в TermQ.";
+"actions.pr.not.found %lld" = "Pull request #%lld не открыт в этом репозитории.";
+"actions.folder.not.repository %@ %@" = "%@ не является клоном %@, поэтому не добавлен. Выберите другую папку.";

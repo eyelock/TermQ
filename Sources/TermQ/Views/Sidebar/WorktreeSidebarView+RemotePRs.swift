@@ -28,6 +28,23 @@ extension WorktreeSidebarView {
             .padding(.leading, 4)
         case .ready:
             remotePRList(for: repo)
+                // One request per repo, only while Remote mode is actually showing, and
+                // only when the backend that could act on the result is installed.
+                // `stack(containingPR:)` is a pure lookup, so nothing fetches from a
+                // view body on redraw.
+                .task(id: repo.path) {
+                    guard stackService.availability(for: .gitHub).isReady else { return }
+                    await remoteStackDiscovery.refresh(repoPath: repo.path)
+                }
+                // Each new open-PR list clears review checkouts whose PR has closed,
+                // that no terminal is using and that have no changes. The rest wait
+                // for the Prune sheet.
+                .task(id: prService.prsByRepo[repo.path]?.map(\.number)) {
+                    guard let prs = prService.prsByRepo[repo.path] else { return }
+                    await viewModel.autoPruneReviewCheckouts(
+                        repo: repo, openPRs: prs, listIsComplete: prs.count < GitHubPRService.listLimit,
+                        cardDirectories: { boardVM.board.activeCards.map(\.workingDirectory) })
+                }
         }
     }
 
@@ -193,7 +210,7 @@ extension WorktreeSidebarView {
         }
         .padding(.leading, 4)
         .contextMenu {
-            prRowContextMenu(pr, repo: repo, worktreePath: worktreePath)
+            prContextMenu(pr, repo: repo, worktreePath: worktreePath)
         }
         .task(id: repo.path) {
             // Pre-fetch harness detail so the focuses submenu is ready when the user right-clicks.
@@ -202,173 +219,6 @@ extension WorktreeSidebarView {
                 ?? ynhPersistence.repoDefaultHarness(for: repo.path)
             if let id = harnessId, harnessRepository.cachedDetail(for: id) == nil {
                 await harnessRepository.fetchDetail(for: id)
-            }
-        }
-    }
-
-    @ViewBuilder
-    private func prRowContextMenu(
-        _ pr: GitHubPR, repo: ObservableRepository, worktreePath: String?
-    ) -> some View {
-        let worktree = worktreePath.flatMap { path in
-            (viewModel.worktrees[repo.id] ?? []).first(where: { $0.path == path })
-        }
-        let harnessId =
-            ynhPersistence.runHarness(for: repo.path)
-            ?? ynhPersistence.repoDefaultHarness(for: repo.path)
-        let cachedFocuses: [String] =
-            harnessId.flatMap { id in
-                harnessRepository.cachedDetail(for: id)?.composition.focuses
-            }.map { $0.keys.sorted() } ?? []
-
-        // ─── Group 1: Primary harness action ───
-        if let worktree {
-            Button {
-                runWithFocusContext = RunWithFocusContext(
-                    worktree: worktree, repo: repo, prNumber: pr.number)
-            } label: {
-                Label(Strings.RemotePRs.runWithFocus, systemImage: "eye")
-            }
-
-            if let harnessId, !cachedFocuses.isEmpty {
-                Menu(Strings.RemotePRs.quickLaunchFocus) {
-                    ForEach(cachedFocuses, id: \.self) { focusName in
-                        Button(Strings.RemotePRs.runFocusItem(focusName)) {
-                            quickLaunchFocus(
-                                focusName, worktree: worktree, repo: repo,
-                                prNumber: pr.number, harnessId: harnessId)
-                        }
-                    }
-                }
-            }
-
-            Divider()
-
-            // ─── Group 2: Terminal ───
-            Button {
-                boardVM.newTerminal(
-                    at: worktree.path, branch: worktree.branch,
-                    repoName: orgRepoName(repoPath: repo.path))
-            } label: {
-                Label(Strings.Sidebar.newTerminal, systemImage: "terminal")
-            }
-            Button {
-                boardVM.addTerminal(
-                    workingDirectory: worktree.path, branch: worktree.branch,
-                    repoName: orgRepoName(repoPath: repo.path))
-            } label: {
-                Label(Strings.Sidebar.createTerminal, systemImage: "plus.rectangle")
-            }
-
-            Divider()
-
-            // ─── Group 3: Reveal / copy ───
-            Button {
-                revealInFinder(path: worktree.path)
-            } label: {
-                Label(Strings.Sidebar.revealInFinder, systemImage: "folder")
-            }
-            Button {
-                openInTerminal(path: worktree.path)
-            } label: {
-                Label(Strings.Sidebar.openInTerminal, systemImage: "apple.terminal")
-            }
-            Button {
-                NSPasteboard.general.clearContents()
-                NSPasteboard.general.setString(pr.headRefName, forType: .string)
-            } label: {
-                Label(Strings.RemotePRs.copyBranchName, systemImage: "doc.on.clipboard")
-            }
-
-            Divider()
-        } else if case .ready(let ghPath, _) = ghProbe.status {
-            Button {
-                Task { await checkoutAndRunFocus(pr, repo: repo, ghPath: ghPath) }
-            } label: {
-                Label(Strings.RemotePRs.runWithFocus, systemImage: "eye")
-            }
-            Divider()
-        }
-
-        // ─── Group 4: Remote links ───
-        Button {
-            openPROnRemote(prNumber: pr.number, repo: repo)
-        } label: {
-            Label(Strings.RemotePRs.openPROnRemote, systemImage: "network")
-        }
-        Button {
-            copyPRURL(prNumber: pr.number, repo: repo)
-        } label: {
-            Label(Strings.RemotePRs.copyPRURL, systemImage: "doc.on.clipboard")
-        }
-
-        if let worktree {
-            Button {
-                Task {
-                    do { try await viewModel.pullBranch(worktree: worktree, repo: repo) } catch {
-                        viewModel.operationError = error.localizedDescription
-                    }
-                }
-            } label: {
-                Label(Strings.Sidebar.updateFromOrigin, systemImage: "arrow.down.circle")
-            }
-        }
-
-        Divider()
-
-        // ─── Group 5: Navigation / checkout ───
-        if worktree != nil {
-            Button {
-                sidebarMode = .local
-            } label: {
-                Label(Strings.RemotePRs.showInLocal, systemImage: "arrow.turn.up.left")
-            }
-        } else {
-            if case .ready(let ghPath, _) = ghProbe.status {
-                let localBranch = pr.localBranchName()
-                let existingPath = viewModel.existingWorktreePath(for: localBranch, repoID: repo.id)
-                if existingPath != nil {
-                    Text(Strings.RemotePRs.worktreeExists).foregroundColor(.secondary)
-                    Button {
-                        sidebarMode = .local
-                    } label: {
-                        Label(Strings.RemotePRs.switchToExisting, systemImage: "arrow.turn.up.left")
-                    }
-                } else {
-                    Button {
-                        Task { await checkoutPRFromRemote(pr, repo: repo, ghPath: ghPath) }
-                    } label: {
-                        Label(Strings.RemotePRs.checkoutAsWorktree, systemImage: "square.and.arrow.down")
-                    }
-                }
-            }
-        }
-
-        // ─── Group 6: Focus default (only when focuses are available) ───
-        if !cachedFocuses.isEmpty {
-            Divider()
-            prFocusDefaultItems(for: repo, focuses: cachedFocuses)
-        }
-    }
-
-    @ViewBuilder
-    private func prFocusDefaultItems(for repo: ObservableRepository, focuses: [String]) -> some View {
-        let currentFocus = ynhPersistence.runFocus(for: repo.path) ?? ""
-        Menu {
-            if !currentFocus.isEmpty {
-                Button(Strings.RemotePRs.clearDefaultFocus) {
-                    ynhPersistence.setRunFocus(nil, for: repo.path)
-                }
-                Divider()
-            }
-            ForEach(focuses, id: \.self) { name in
-                Button(name) { ynhPersistence.setRunFocus(name, for: repo.path) }
-            }
-        } label: {
-            if currentFocus.isEmpty {
-                Label(Strings.RemotePRs.setDefaultFocus, systemImage: "scope")
-            } else {
-                Label(Strings.RemotePRs.defaultFocusSet(currentFocus), systemImage: "scope")
             }
         }
     }
@@ -443,7 +293,7 @@ extension WorktreeSidebarView {
         }
     }
 
-    private func copyPRURL(prNumber: Int, repo: ObservableRepository) {
+    func copyPRURL(prNumber: Int, repo: ObservableRepository) {
         Task {
             guard let raw = try? await GitService.shared.remoteURL(repoPath: repo.path),
                 let base = remoteWebURL(from: raw)
@@ -456,13 +306,24 @@ extension WorktreeSidebarView {
 
     /// Three-step PR checkout: detach → cd → `gh pr checkout <n>`.
     /// Shows a cross-link toast on success; sets `operationError` on failure.
-    private func checkoutPRFromRemote(
+    /// With a review checkout, its changes are carried into the new worktree and
+    /// the review checkout is removed.
+    func checkoutPRFromRemote(
         _ pr: GitHubPR,
         repo: ObservableRepository,
-        ghPath: String
+        ghPath: String,
+        review: GitWorktree? = nil
     ) async {
         do {
-            let path = try await viewModel.checkoutPR(pr, repo: repo, ghPath: ghPath)
+            var note: String?
+            let path: String
+            if let review {
+                (path, note) = try await viewModel.checkoutPR(
+                    pr, repo: repo, ghPath: ghPath, carryingChangesFrom: review)
+            } else {
+                path = try await viewModel.checkoutPR(pr, repo: repo, ghPath: ghPath)
+            }
+            if let note { viewModel.operationError = note }
             let branchName = URL(fileURLWithPath: path).lastPathComponent
             pendingToast = SidebarToast(
                 message: Strings.RemotePRs.checkoutToast(branchName),
@@ -477,7 +338,8 @@ extension WorktreeSidebarView {
     /// Collect closed-PR worktrees and focus worktrees, then open the combined prune sheet.
     private func analyseAndPrune(repo: ObservableRepository) async {
         let (closedCandidates, focusCandidates) = await viewModel.collectPRPruneCandidates(
-            repo: repo, prService: prService)
+            repo: repo, prService: prService,
+            cardDirectories: boardVM.board.activeCards.map(\.workingDirectory))
         guard prService.prsByRepo[repo.path] != nil else {
             viewModel.operationError =
                 prService.errorByRepo[repo.path] ?? Strings.RemotePRs.ghAuthCheckFailed
@@ -493,12 +355,69 @@ extension WorktreeSidebarView {
     }
 
     /// Create (or reuse) a focus worktree for `pr` then open the Run with Focus sheet.
-    private func checkoutAndRunFocus(
+    func checkoutAndRunFocus(
         _ pr: GitHubPR, repo: ObservableRepository, ghPath: String
     ) async {
         do {
             let worktree = try await viewModel.checkoutPRForFocus(pr, repo: repo, ghPath: ghPath)
             runWithFocusContext = RunWithFocusContext(worktree: worktree, repo: repo, prNumber: pr.number)
+        } catch {
+            viewModel.operationError = error.localizedDescription
+        }
+    }
+}
+
+// MARK: - Stacked PR Grouping
+
+/// A forge stack that one of the feed's pull requests belongs to.
+struct RemoteStackTarget: Equatable {
+    let remoteStackID: String
+    let branchCount: Int
+}
+
+extension WorktreeSidebarView {
+    /// The forge stack `pr` belongs to, if any.
+    ///
+    /// Reads the FORGE's view (`RemoteStackDiscoveryService`) rather than the local stack
+    /// graph. The graph is built from gh-stack's local tracking file, so it only knows
+    /// about stacks this machine already has — which are exactly the ones that do not need
+    /// checking out. A colleague's stack, or one just registered by `gh stack link`
+    /// (which writes no local tracking at all), is invisible to it.
+    ///
+    /// Gated on the GitHub backend being READY rather than on it owning this repository.
+    /// A repo with no local stacking evidence resolves to whichever backend comes first,
+    /// which says nothing about whether the stack on the forge is a GitHub one. Checking
+    /// out is what creates the local evidence.
+    ///
+    /// It is still refused when a DIFFERENT backend already claims the repo: adopting a
+    /// gh-stack stack into a repository git-spice is tracking would leave two backends
+    /// with metadata in one place.
+    func stackContaining(pr: GitHubPR, repo: ObservableRepository) -> RemoteStackTarget? {
+        guard stackService.availability(for: .gitHub).isReady else { return nil }
+        let owner = stackService.providerIDByRepo[repo.path]
+        guard owner == nil || owner == .gitHub else { return nil }
+        guard let stack = remoteStackDiscovery.stack(containingPR: pr.number, repoPath: repo.path),
+            stack.pullRequests.count > 1
+        else { return nil }
+        return RemoteStackTarget(
+            remoteStackID: stack.remoteStackID, branchCount: stack.pullRequests.count)
+    }
+
+    /// Fetch every branch of `stack` and establish local tracking, so the sidebar's stack
+    /// UI works for it rather than showing an orphaned branch.
+    /// Re-read the forge after an operation that changes stacks there but writes nothing
+    /// locally. `gh stack link` is exactly that case.
+    func rediscoverRemoteStacks(for repo: ObservableRepository) async {
+        await remoteStackDiscovery.refresh(repoPath: repo.path)
+    }
+
+    func checkoutWholeStack(_ stack: RemoteStackTarget, repo: ObservableRepository) async {
+        guard let main = viewModel.mainWorktree(for: repo) else { return }
+        do {
+            try await viewModel.checkoutStack(
+                repo: repo, worktree: main, remoteStackID: stack.remoteStackID)
+            await remoteStackDiscovery.refresh(repoPath: repo.path)
+            showStackToast(Strings.Stacks.checkoutStackDone(stack.branchCount))
         } catch {
             viewModel.operationError = error.localizedDescription
         }

@@ -72,24 +72,9 @@ enum CommandRunner {
                 let stdoutLines = LineBuffer(onLine: onStdoutLine)
                 let stderrLines = LineBuffer(onLine: onStderrLine)
 
-                stdoutPipe.fileHandleForReading.readabilityHandler = { handle in
-                    let chunk = handle.availableData
-                    if chunk.isEmpty { return }
-                    stdoutAccum.append(chunk)
-                    stdoutLines.append(chunk)
-                }
-                stderrPipe.fileHandleForReading.readabilityHandler = { handle in
-                    let chunk = handle.availableData
-                    if chunk.isEmpty { return }
-                    stderrAccum.append(chunk)
-                    stderrLines.append(chunk)
-                }
-
                 do {
                     try process.run()
                 } catch {
-                    stdoutPipe.fileHandleForReading.readabilityHandler = nil
-                    stderrPipe.fileHandleForReading.readabilityHandler = nil
                     TermQLogger.process.error(
                         "command name=\(commandName) launch_failed=\(error.localizedDescription)"
                     )
@@ -99,23 +84,17 @@ enum CommandRunner {
                     return
                 }
 
+                // Each handler reads its pipe to end-of-file and only then leaves the
+                // group. The process exiting doesn't mean its output has been collected:
+                // a handler can still be holding the last chunk, and reading the result
+                // then loses it. Attached after launch, so a failed launch leaves no
+                // group unbalanced; the pipe keeps anything written in the meantime.
+                let drained = DispatchGroup()
+                drain(stdoutPipe, into: stdoutAccum, lines: stdoutLines, group: drained)
+                drain(stderrPipe, into: stderrAccum, lines: stderrLines, group: drained)
+
                 process.waitUntilExit()
-
-                stdoutPipe.fileHandleForReading.readabilityHandler = nil
-                stderrPipe.fileHandleForReading.readabilityHandler = nil
-
-                // Drain anything that arrived between the last readability
-                // callback and process exit.
-                let tailOut = stdoutPipe.fileHandleForReading.readDataToEndOfFile()
-                if !tailOut.isEmpty {
-                    stdoutAccum.append(tailOut)
-                    stdoutLines.append(tailOut)
-                }
-                let tailErr = stderrPipe.fileHandleForReading.readDataToEndOfFile()
-                if !tailErr.isEmpty {
-                    stderrAccum.append(tailErr)
-                    stderrLines.append(tailErr)
-                }
+                drained.wait()
                 stdoutLines.flush()
                 stderrLines.flush()
 
@@ -146,6 +125,26 @@ enum CommandRunner {
                 )
                 continuation.resume(returning: result)
             }
+        }
+    }
+
+    /// Collect everything `pipe` produces, leaving `group` once it reaches end-of-file.
+    private static func drain(
+        _ pipe: Pipe,
+        into accumulator: ByteAccumulator,
+        lines: LineBuffer,
+        group: DispatchGroup
+    ) {
+        group.enter()
+        pipe.fileHandleForReading.readabilityHandler = { handle in
+            let chunk = handle.availableData
+            guard !chunk.isEmpty else {
+                handle.readabilityHandler = nil
+                group.leave()
+                return
+            }
+            accumulator.append(chunk)
+            lines.append(chunk)
         }
     }
 }

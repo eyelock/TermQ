@@ -80,7 +80,7 @@
 "toolbar.back.help" = "ボードに戻る (Escape)";
 "toolbar.move.to" = "カラムに移動";
 "toolbar.new.quick" = "クイックターミナル";
-"toolbar.new.quick.help" = "新規クイックターミナル (⌘T)";
+"toolbar.new.quick.help" = "クイックターミナル (⌘T)";
 "toolbar.edit" = "編集";
 "toolbar.edit.help" = "ターミナルの詳細を編集 (⌘E)";
 "toolbar.pin" = "ピン留め";
@@ -91,16 +91,12 @@
 "toolbar.delete.help" = "ターミナルを削除";
 "toolbar.add" = "追加";
 "toolbar.add.help" = "新しいターミナルまたはカラムを追加";
-"toolbar.open.terminal.app" = "ターミナルで開く";
 "toolbar.open.terminal.app.help" = "Terminal.appで開く";
-"toolbar.new.terminal" = "新規ターミナル";
 "toolbar.new.column" = "新規カラム";
 "toolbar.bin.count %lld" = "ゴミ箱 (%lld)";
 
 // MARK: - Menu Commands
 "menu.help" = "TermQ Help";
-"menu.new.terminal.quick" = "クイック新規ターミナル";
-"menu.new.terminal" = "新規ターミナル...";
 "menu.new.terminal.dialog" = "新規ターミナル";
 "menu.new.column" = "新規カラム";
 "menu.back" = "ボードに戻る";
@@ -152,7 +148,6 @@
 
 
 // MARK: - Command Palette
-"command.palette.new.terminal" = "New Terminal";
 "command.palette.new.column" = "New Column";
 "command.palette.toggle.zoom" = "Toggle Zoom Mode";
 "command.palette.find" = "Find in Terminal";
@@ -221,6 +216,9 @@
 "editor.allow.osc.clipboard.help" = "このターミナルがOSC 52エスケープシーケンスを介してシステムクリップボードにアクセスすることを許可します";
 "editor.confirm.external.modifications" = "Require Confirmation for CLI/MCP LLM Prompt Modifications";
 "editor.confirm.external.modifications.help" = "When disabled, CLI/MCP commands can modify this terminal's LLM prompts without confirmation";
+"editor.auto.resume.session" = "前回の LLM セッションを再開";
+"editor.auto.resume.session.help" = "このターミナルを再起動すると、新しいセッションではなく前回の LLM セッションを再開します";
+"editor.auto.resume.session.unavailable" = "LLM CLI がセッションの再開に対応しているハーネス端末でのみ利用できます";
 "editor.disabled.globally" = "グローバルに無効";
 
 // Editor - Security section
@@ -281,7 +279,6 @@
 // MARK: - Settings
 "settings.title" = "設定";
 "settings.tab.general" = "一般";
-"settings.tab.tools" = "ツール";
 
 // Settings - Terminal section
 "settings.section.terminal" = "ターミナル";
@@ -334,7 +331,6 @@
 "settings.cli.uninstall" = "アンインストール";
 "settings.cli.installed" = "インストール済み";
 "settings.cli.not.installed" = "未インストール";
-"settings.cli.usage" = "使用方法：";
 "settings.cli.location" = "場所";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
@@ -623,7 +619,7 @@
 "sidebar.worktrees.refresh" = "ワークツリーを更新";
 "sidebar.worktree.new" = "新しいワークツリー";
 "sidebar.worktree.new.terminal" = "クイックターミナル";
-"sidebar.worktree.create.terminal" = "ターミナルを作成…";
+"sidebar.worktree.create.terminal" = "新規ターミナル…";
 "sidebar.worktree.terminals.badge.help" = "クリックしてターミナルを開くクイックリンクにアクセス";
 "sidebar.worktree.open.in.terminal" = "Terminalで表示";
 "sidebar.worktree.reveal.in.finder" = "Finderで表示";
@@ -636,7 +632,6 @@
 "sidebar.worktree.set.harness" = "Harness を設定…";
 "sidebar.worktree.clear.harness" = "Harness をクリア";
 "sidebar.worktree.linked.harness %@" = "Harness: %@";
-"sidebar.worktree.launch.harness %@" = "%@ を起動";
 "sidebar.remove.worktree" = "ワークツリーを削除";
 "sidebar.remove.worktree.title" = "ワークツリーを削除しますか？";
 "sidebar.remove.worktree.confirm" = "削除";
@@ -744,18 +739,19 @@
 
 // Harnesses — launch
 "harnesses.launch.title" = "ハーネスを起動";
-"harnesses.launch.vendor" = "ベンダー";
+"launch.quick %@" = "%@をクイック起動";
+"launch.sheet %@" = "%@を起動…";
+"launch.sheet.any" = "ハーネスを起動…";
+"launch.sheet.short" = "起動…";
+"launch.with.focus" = "フォーカス付きで起動";
 "harnesses.launch.vendor.unavailable" = "（未インストール）";
 "harnesses.launch.vendor.default" = "デフォルト (%@)";
-"harnesses.launch.focus" = "フォーカス";
-"harnesses.launch.focus.none" = "なし";
 "harnesses.launch.working.directory" = "作業ディレクトリ";
 "harnesses.launch.browse" = "参照…";
-"harnesses.launch.prompt" = "プロンプト";
-"harnesses.launch.prompt.placeholder" = "エージェントに渡すオプションのプロンプト…";
+"harnesses.launch.resume" = "前回のセッションを再開";
+"harnesses.launch.resume.help" = "最初からやり直す代わりに、以前のセッションを続行します。Claude はこのカードが開始したセッションのみを続行するため、新しいカードは最初から始まります。他のベンダーは作業ディレクトリの最新のセッションを続行します。";
 "harnesses.launch.button" = "起動";
 "harnesses.launch.help" = "新しいターミナルでこのハーネスを起動";
-"harnesses.launch.cancel" = "キャンセル";
 "harnesses.launch.backend" = "バックエンド";
 
 "harnesses.linked.worktrees" = "リンク済み Worktree";
@@ -841,7 +837,6 @@
 "harnesses.delete.local.message" = "YNHからHarnessをアンインストールし、ファイルを完全に削除します。この操作は元に戻せません。";
 "harnesses.delete.local.confirm" = "Harnessを削除";
 "harnesses.more.actions.help" = "その他の操作";
-"harnesses.copy.run.command" = "実行コマンドをコピー";
 "harnesses.ynh.documentation" = "YNHドキュメント";
 
 "harnesses.add.registry.title" = "YNH レジストリを追加";
@@ -853,6 +848,8 @@
 
 // MARK: - Settings — Marketplaces tab
 "settings.tab.marketplaces" = "マーケットプレイス";
+"settings.tab.git.and.stacks" = "Git とスタック";
+"settings.tab.integrations" = "連携";
 "settings.marketplaces.section.list" = "設定済みのマーケットプレイス";
 "settings.marketplaces.empty" = "マーケットプレイスはまだ追加されていません。";
 "settings.marketplaces.add" = "マーケットプレイスを追加…";
@@ -904,6 +901,7 @@
 "marketplace.plugin.no.artifacts" = "このプラグインにはアーティファクトが列挙されていません。";
 "marketplace.plugin.no.artifacts.hint" = "プラグインのすべてのコンテンツが含まれます。";
 "marketplace.plugin.artifacts.unavailable %@" = "アーティファクトが利用できません: %@";
+"marketplace.plugin.unsupported %@" = "サポートされていないコンテンツタイプ: %@。ハーネスには追加できません。";
 "marketplace.picker.step.artifacts" = "アーティファクト";
 "marketplace.picker.step.harness" = "ハーネス";
 "marketplace.picker.step.apply" = "適用";
@@ -968,6 +966,19 @@
 "diagnostics.export.title" = "TermQ 診断レポート";
 "diagnostics.export.footer" = "TermQ 内蔵診断ツール経由で提出。";
 
+// MARK: - Memory Report
+"menu.memory.report" = "メモリレポート…";
+"memory.report.window.title" = "メモリレポート";
+"memory.report.collecting" = "メモリ情報を収集中…";
+"memory.report.analysing" = "メモリを分析中…";
+"memory.report.pause.notice" = "メモリの分析中、TermQ が数秒間停止することがあります。";
+"memory.report.ready" = "メモリレポートの準備ができました";
+"memory.report.summary %@ %@ %lld" = "%1$@ を使用中（ピーク %2$@）、メモリ内のターミナルセッションは %3$lld 件です。";
+"memory.report.privacy" = "レポートにはサイズ、件数、オブジェクトの型名のみが含まれます。ターミナルの出力、タイトル、パス、コマンドは含まれません。";
+"memory.report.copy" = "クリップボードにコピー";
+"memory.report.copied" = "コピーしました";
+"memory.report.save" = "保存…";
+
 // MARK: - Harness Duplicate (added sync)
 "harness.duplicate.button" = "複製";
 "harness.duplicate.installing" = "複製をインストール中…";
@@ -987,6 +998,7 @@
 "harnesses.quarantine.drop" = "削除…";
 "harnesses.group.menu.settings" = "設定…";
 "harnesses.group.registry %@" = "レジストリ: %@";
+"harnesses.group.wheelhouse %@" = "Wheelhouse: %@";
 "harnesses.install.browsing" = "利用可能なハーネスを読み込み中…";
 "harnesses.install.git.ref" = "Ref";
 "harnesses.install.git.ref.placeholder" = "ブランチ、タグ、またはコミットSHA（任意）";
@@ -1002,6 +1014,10 @@
 
 // MARK: - Marketplace (added sync)
 "marketplace.add.ref.placeholder" = "ブランチ、タグ、またはコミットSHA（任意）";
+"marketplace.add.folder.placeholder" = "リポジトリ内のフォルダ（任意、空欄 = 最上位）";
+"marketplace.add.import.copilot" = "Copilot CLI からインポート";
+"marketplace.add.import.copilot.help" = "GitHub Copilot CLI で設定されているマーケットプレイスを追加します（~/.copilot/settings.json）";
+"marketplace.add.imported.copilot %lld" = "%lld 件をインポートしました";
 "marketplace.add.section.ref" = "Ref";
 "marketplace.refresh.all.help" = "すべてのマーケットプレイスを更新";
 "marketplace.restore.defaults" = "デフォルトに戻す";
@@ -1176,6 +1192,8 @@
 "harnesses.manifest.edit.description" = "説明";
 "harnesses.manifest.edit.description.hint" = "harness リストとdetailヘッダーに表示されます。省略する場合は空のままにしてください。";
 "harnesses.manifest.edit.save" = "変更を保存";
+"harnesses.layout.legacy %@" = "従来の .ynh-plugin/ レイアウトを使用しており、YNH 0.14+ は受け付けません。実行してください: ynd migrate %@";
+"harnesses.layout.both" = "新旧両方の .agents/harness/ と .ynh-plugin/ が存在し、YNH 0.14+ は受け付けません。.ynh-plugin/ ディレクトリを削除してください。";
 
 // MARK: - Harnesses — unversioned drift (added sync)
 "harnesses.unversioned.drift.include.tooltip %@ %@" = "上流のコミットが変更されました：%@ → %@";
@@ -1225,6 +1243,14 @@
 "harnesses.focus.add.confirm" = "追加";
 "harnesses.focus.save" = "保存";
 "harnesses.focus.cancel" = "キャンセル";
+
+// MARK: - Focus copy and paste between harnesses
+"harnesses.focus.copy.button" = "フォーカスをコピー";
+"harnesses.focus.paste.button %@" = "フォーカス「%@」をペースト";
+
+// MARK: - Profile card — inline details
+"harnesses.profile.details.show" = "詳細を表示";
+"harnesses.profile.details.hide" = "詳細を非表示";
 
 // MARK: - Profile editor — section header buttons
 "harnesses.profile.add.button" = "プロファイルを追加";
@@ -1278,7 +1304,7 @@
 "remote.prs.badge.draft" = "下書き";
 "remote.prs.badge.review" = "レビュー";
 "remote.prs.checking.out %lld" = "PR #%lldをチェックアウト中…";
-"remote.prs.checkout.as.worktree" = "Worktreeとしてチェックアウト";
+"remote.prs.checkout.as.worktree" = "このPRをチェックアウト";
 "remote.prs.checkout.toast %@" = "%@としてチェックアウトしました。";
 "remote.prs.clear.default.focus" = "デフォルトフォーカスをクリア";
 "remote.prs.copy.branch.name" = "ブランチ名をコピー";
@@ -1314,10 +1340,8 @@
 "remote.prs.prune.reason.ahead" = "未プッシュのcommit";
 "remote.prs.prune.reason.dirty" = "未commit の変更";
 "remote.prs.prune.remove" = "削除";
-"remote.prs.quick.launch.focus" = "フォーカスをクイック起動";
 "remote.prs.run.cancel" = "キャンセル";
 "remote.prs.run.customize" = "カスタマイズ";
-"remote.prs.run.focus.item %@" = "%@を実行";
 "remote.prs.run.focus.label" = "フォーカス";
 "remote.prs.run.focus.none" = "（なし — アドホックプロンプト）";
 "remote.prs.run.harness.label" = "Harness";
@@ -1328,11 +1352,8 @@
 "remote.prs.run.profile.label" = "プロファイル";
 "remote.prs.run.prompt.label" = "フォーカスプロンプト";
 "remote.prs.run.refresh.detail" = "ディスクからHarnessフォーカスとプロファイルを再読み込み";
-"remote.prs.run.run" = "実行";
-"remote.prs.run.sheet.title" = "フォーカスで実行";
 "remote.prs.run.vendor.default" = "Harnessデフォルト";
 "remote.prs.run.vendor.label" = "ベンダー";
-"remote.prs.run.with.focus" = "フォーカスで実行…";
 "remote.prs.set.default.focus" = "デフォルトフォーカスを設定…";
 "remote.prs.show.in.local" = "ローカルに表示";
 "remote.prs.show.in.remote" = "リモートに表示";
@@ -1343,16 +1364,15 @@
 "settings.github.feed.cap.label" = "リポジトリごとのPR数";
 
 // MARK: - Stacks
-"settings.gitspice.section" = "git-spice";
 "settings.gitspice.title" = "git-spice";
 "settings.gitspice.description" = "サイドバーでのスタックされたブランチとスタックされた PR を実現します。";
-"settings.gitspice.version" = "バージョン:";
-"settings.gitspice.path" = "パス:";
+"settings.stacking.version" = "バージョン:";
+"settings.stacking.path" = "パス:";
 "settings.gitspice.info" = "サイドバーのスタックされたブランチ機能は、正常に動作する git-spice のインストールに依存します。gh CLI の認証を再利用します。";
 "settings.gitspice.not.installed.description" = "git-spice はスタックされたブランチとスタックされた PR を実現します。インストールされていない場合、TermQ は通常のワークツリーのみを表示します。";
 "settings.gitspice.install.hint" = "Homebrew でインストール:";
-"settings.gitspice.check.again" = "再確認";
-"settings.gitspice.status.unusable %@" = "検出されましたが使用できません: %@";
+"settings.stacking.check.again" = "再確認";
+"settings.stacking.status.unusable %@" = "検出されましたが使用できません: %@";
 "stacks.enable" = "スタックを有効化…";
 "stacks.enable.help" = "git-spice でこのリポジトリのブランチをスタックとして追跡する";
 "stacks.enable.failed %@" = "スタックを有効化できませんでした: %@";
@@ -1445,7 +1465,238 @@
 "stacks.new.stack.first.branch.filled.hint" = "このブランチはベースブランチの直接上ではなく、統合ブランチの上にスタックされて作成されます。";
 "stacks.new.stack.integration.note" = "ベースから空の統合ブランチをスタックのルートとして作成します — 統合ブランチ自体がコードを持つことはありません。スタックブランチはベースの代わりにこの統合ブランチの上に構築され、そのプルリクエストはここに連鎖します。すべてが統合ブランチにマージされると、統合ブランチはひとつのまとまった変更としてベースへプルリクエストされます — 各スタックブランチが個別にベースへマージされる代わりに。";
 "stacks.new.stack.name.exists %@" = "%@はすでに存在します — 別の名前を選んでください。";
-"settings.gitspice.new.stack.mode" = "新しいスタックの開始モード:";
-"settings.gitspice.new.stack.mode.help" = "「新しいスタック」シートが事前に選択するモード — シートは常に両方を提供します。";
-"settings.gitspice.hide.stacked.worktrees" = "スタックされたワークツリーをワークツリーセクションから非表示にする";
-"settings.gitspice.hide.stacked.worktrees.help" = "ブランチが追跡中のスタックに属するワークツリーは、すでにスタックの下に表示されています — 重複を避けるため、ワークツリーセクションから非表示にします。";
+"settings.stacking.new.stack.mode" = "新しいスタックの開始モード:";
+"settings.stacking.new.stack.mode.help" = "「新しいスタック」シートが事前に選択するモード — シートは常に両方を提供します。";
+"settings.stacking.hide.stacked.worktrees" = "スタックされたワークツリーをワークツリーセクションから非表示にする";
+"settings.stacking.hide.stacked.worktrees.help" = "ブランチが追跡中のスタックに属するワークツリーは、すでにスタックの下に表示されています — 重複を避けるため、ワークツリーセクションから非表示にします。";
+
+/* Stacked pull requests — provider-neutral settings and actions */
+"settings.stacking.section" = "スタックされたプルリクエスト";
+"settings.stacking.preferred" = "優先するバックエンド:";
+"settings.stacking.preferred.help" = "どちらのバックエンドもまだ管理していないリポジトリにのみ使用されます。すでにいずれかのツールが管理しているリポジトリは、常にそのツールのままです。";
+"settings.stacking.preferred.automatic" = "自動";
+"settings.ghstack.title" = "GitHub スタック PR";
+"settings.ghstack.description" = "GitHub ネイティブのスタックされたプルリクエストを gh CLI 経由で利用します。";
+"settings.ghstack.info" = "スタックはワークツリーごとに個別に管理されます。gh CLI の認証を使用します。";
+"settings.ghstack.not.installed.description" = "gh stack 拡張機能は、GitHub 独自のスタックを使ってスタックされたブランチと PR を有効にします。";
+"settings.ghstack.install.hint" = "gh CLI 拡張機能をインストール:";
+"settings.ghstack.needs.gh.cli" = "先に gh CLI をインストールして認証してください。この拡張機能はその上で動作します。";
+"stacks.untrack.stack" = "スタックの追跡を解除";
+"stacks.untrack.stack.title" = "スタックの追跡を解除しますか？";
+"stacks.untrack.stack.message %ld %@" = "TermQ はこれら %ld 個のブランチをスタックとして追跡しなくなります: %@\n\nブランチは削除されず、作業内容も失われません。";
+"stacks.untrack.stack.confirm" = "追跡を解除";
+"stacks.untrack.stack.done" = "スタックの追跡を解除しました。すべてのブランチはそのまま残っています。";
+"stacks.sync.confirm.title" = "同期して強制プッシュしますか？";
+"stacks.sync.confirm.message %ld %@" = "同期すると %ld 個のブランチが強制プッシュされ、GitHub 上のスタックが更新されます: %@\n\nこれらのブランチで作業している他の人はリセットが必要になります。";
+"stacks.sync.confirm.button" = "同期してプッシュ";
+
+/* Stacked pull requests — forge-level stack operations */
+"stacks.merge.stack" = "スタックをマージ…";
+"stacks.merge.stack.title" = "スタックをマージしますか？";
+"stacks.merge.stack.message %ld" = "%ld 件のプルリクエストをベースブランチにマージします。";
+"stacks.merge.stack.confirm %ld" = "%ld 件のPRをマージ";
+"stacks.merge.stack.method %@" = "マージ方法: %@（このリポジトリの既定）";
+"stacks.merge.stack.irreversible" = "この操作は TermQ からは取り消せません。";
+"stacks.merge.stack.done %ld" = "%ld 件のプルリクエストをマージしました。";
+"stacks.merge.stack.loading" = "レビューと CI の状態を確認しています…";
+"stacks.merge.stack.not.submitted" = "このスタックはまだ GitHub に送信されていません。";
+"stacks.merge.blocked.draft" = "ドラフト";
+"stacks.merge.blocked.closed" = "クローズ済み";
+"stacks.merge.blocked.merged" = "マージ済み";
+"stacks.merge.blocked.by %@" = "%@ がその上のすべてをブロックしているため、スタック全体をここからマージできません。そこまでマージするには GitHub で開いてください。";
+"stacks.merge.open.on.github" = "GitHub でスタックを開く";
+"stacks.review.approved" = "承認済み";
+"stacks.review.changes.requested" = "変更が要求されています";
+"stacks.review.required" = "レビューが必要";
+"stacks.checks.passing" = "チェック成功";
+"stacks.checks.failing" = "チェック失敗";
+"stacks.checks.pending" = "チェック実行中";
+"stacks.link.stack" = "PR をスタックにリンク…";
+"stacks.link.stack.title" = "PR をスタックにリンク";
+"stacks.link.stack.will.create %ld" = "GitHub に %ld 件の新しいプルリクエストを作成します。";
+"stacks.link.stack.existing" = "既存";
+"stacks.link.stack.new" = "PR を作成します";
+"stacks.link.stack.confirm %ld" = "%ld 件のブランチをリンク";
+"stacks.link.stack.done" = "ブランチをスタックにリンクしました。";
+"stacks.checkout.stack %ld" = "スタック全体をチェックアウト（%ld ブランチ）";
+"stacks.checkout.stack.done %ld" = "%ld 件のスタックブランチをチェックアウトしました。";
+
+// MARK: - Wheelhouses sidebar tab
+"wheelhouse.title" = "Wheelhouse";
+"wheelhouse.all" = "すべての Wheelhouse";
+"wheelhouse.refresh.help" = "Wheelhouse のロスターを再読み込み";
+"wheelhouse.empty.title" = "Wheelhouse が見つかりません";
+"wheelhouse.empty.message" = "Wheelhouse は skills/roster/assets/roster.json を含むリポジトリです。「リポジトリ」タブで追加すると、ここに表示されます。";
+"wheelhouse.seat.count %ld" = "%ld 席";
+"wheelhouse.load.failed %@" = "%@ のロスターを読み込めませんでした";
+"wheelhouse.reveal.in.finder" = "Finder でハーネスを表示";
+"wheelhouse.copy.command" = "起動コマンドをコピー";
+"wheelhouse.add" = "Wheelhouse を追加…";
+"wheelhouse.add.panel.message" = "Wheelhouse リポジトリを選択してください: skills/roster/assets/roster.json を含むフォルダ";
+"wheelhouse.add.path.placeholder" = "フォルダのパスを貼り付けてください。例: ~/Workspace/ynw";
+"wheelhouse.add.choose.folder" = "フォルダを選択…";
+"wheelhouse.add.button" = "追加";
+"wheelhouse.add.no.folder %@" = "%@ にフォルダがありません";
+"wheelhouse.add.failed.title" = "Wheelhouse を追加できませんでした";
+"wheelhouse.not.a.wheelhouse %@" = "%@ は Wheelhouse ではありません: skills/roster/assets/roster.json がありません。";
+"wheelhouse.group.desk" = "Desk";
+"wheelhouse.group.crew" = "Crew";
+"wheelhouse.group.standing" = "Standing";
+"wheelhouse.group.workers" = "Workers";
+"wheelhouse.group.other" = "その他";
+"wheelhouse.group.desk.hint" = "あなたが話しかけ、仕事を振り分ける";
+"wheelhouse.group.crew.hint" = "あなたが話しかける相手";
+"wheelhouse.group.standing.hint" = "自律的に動作する";
+"wheelhouse.group.workers.hint" = "それぞれ 1 つの bead を作る";
+"wheelhouse.role.desk" = "Desk";
+"wheelhouse.role.designer" = "デザイナー";
+"wheelhouse.role.reviewer" = "レビュアー";
+"wheelhouse.role.dispatcher" = "ディスパッチャー";
+"wheelhouse.role.ci.watcher" = "PR と CI の監視";
+"wheelhouse.role.releaser" = "リリーサー";
+"wheelhouse.role.verifier" = "ベリファイア";
+"wheelhouse.role.programme.manager" = "ロードマップ";
+"wheelhouse.role.tutor" = "チューター";
+"wheelhouse.role.builder" = "ビルダー";
+"wheelhouse.role.builder.any" = "ビルダー · 任意";
+"wheelhouse.work.unavailable" = "作業グラフを利用できません (bd が見つからないか失敗しました)";
+"wheelhouse.unborn.help" = "未着席: この席はまだ最初のセッションを行っていません";
+"wheelhouse.waiting.on %@" = "%@ を待機中";
+"wheelhouse.show.terminal" = "ターミナルを表示";
+"wheelhouse.status.idle" = "アイドル";
+"wheelhouse.working.help" = "作業中: 過去 20 分以内に bead にチェックインしていますが、専用のターミナルは実行されていません";
+"wheelhouse.stop.session" = "セッションを停止…";
+"wheelhouse.stop.session.started" = "セッションを停止: %@…";
+"wheelhouse.stop.confirm.title" = "%@ のセッションを停止しますか？";
+"wheelhouse.stop.confirm.message" = "ynh が現在のステップを完了するよう指示し、%d 秒経っても完了しない場合は終了させます。保存されていない内容は失われます。再接続するには、席をもう一度起動してください。";
+"wheelhouse.stop.confirm.button" = "セッションを停止";
+"wheelhouse.stop.failed" = "セッションを停止できませんでした: %@";
+"wheelhouse.connected.help" = "接続済み、アイドル: ynh から到達でき、何も実行されていません";
+"wheelhouse.background.help" = "バックグラウンド: ynh がセッションを開いていますが、ここにはターミナルがありません";
+"wheelhouse.background.started.by.help" = "バックグラウンド、%@ が開始";
+"wheelhouse.pin" = "ステージに固定";
+"wheelhouse.keep.on.stage" = "ステージに固定";
+"wheelhouse.seat.harness.title %@ %@" = "%1$@ のハーネス (%2$@ の席)";
+"wheelhouse.seat.harness.running %@" = "%1$@ は実行中です。ここでの変更は次のセッションから反映されます: %1$@ に引き継ぎを依頼してから、再起動してください。";
+"wheelhouse.seat.harness.handing.off %@" = "%1$@ に引き継ぎを依頼しました。ノートの記入が終わったら再起動してください: ノートと編集済みのハーネスで目を覚まします。";
+"wheelhouse.step.handoff %@" = "① %@ に Hand Off を依頼";
+"wheelhouse.step.restart %@" = "② %@ を再起動";
+"wheelhouse.seat.harness.idle %@" = "ここでの変更は、次に %@ が起動したときに反映されます。起動するとステージで開きます。";
+"wheelhouse.restart.seat %@" = "%@ を再起動";
+"wheelhouse.restart.seat.help" = "編集済みのハーネスでこの席の次のセッションを開始します。引き継ぎノートとともに目を覚まします";
+"wheelhouse.unpin" = "固定を解除";
+"wheelhouse.stage.title" = "ステージ";
+"wheelhouse.focus.enter" = "フォーカス";
+"wheelhouse.focus.exit" = "フォーカスを終了";
+"wheelhouse.focus.help" = "Wheelhouse フォーカス: この Wheelhouse 以外をすべて隠す (⌃⌘F)";
+"wheelhouse.bring.on.stage" = "ステージに上げる";
+"wheelhouse.take.off.stage" = "ステージから降ろす";
+"wheelhouse.zoom.terminal" = "ターミナルをズーム";
+"wheelhouse.exit.zoom" = "ズームを終了";
+"wheelhouse.smart.close.help" = "閉じる: 実行中の席はステージから外れて実行を続け、停止した席は閉じられます";
+"wheelhouse.show.quick.terminals" = "クイックターミナルを表示";
+"wheelhouse.hide.quick.terminals" = "クイックターミナルを非表示";
+"wheelhouse.install" = "インストール";
+"wheelhouse.needs.first %@ %@" = "%1$@(先に %2$@ が必要)";
+"wheelhouse.action.required" = "対応が必要";
+"wheelhouse.action.required.help" = "席をクリックすると、解決方法が表示されます。";
+"wheelhouse.fix.title %@" = "%@ に対応が必要です";
+"wheelhouse.fix.all.clear" = "今、この席の起動を妨げているものはありません。";
+"wheelhouse.issue.not.installed" = "未インストール";
+"wheelhouse.issue.not.installed.detail %@" = "ynh には %@ という名前のハーネスがありません。Wheelhouse 内のこの席のフォルダからインストールしてください。";
+"wheelhouse.issue.not.committed %@" = "デリゲートが未コミット: %@";
+"wheelhouse.issue.not.committed.detail" = "ynh はこれらのデリゲートを git から読み込むため、コミットされるまでこの席は起動できません。";
+"wheelhouse.issue.missing %@" = "デリゲートが見つかりません: %@";
+"wheelhouse.issue.missing.detail" = "この席のハーネスが指定しているデリゲートのフォルダが、Wheelhouse に存在しません。";
+"wheelhouse.issue.launch.failed" = "前回の起動に失敗";
+"wheelhouse.copy.commit.command" = "コミットコマンドをコピー";
+"wheelhouse.try.again" = "再試行";
+"wheelhouse.open.anyway" = "とにかく開く";
+"wheelhouse.needs.you" = "あなたを待っています";
+"wheelhouse.nobody.waiting" = "待っている人はいません";
+"wheelhouse.more.waiting %ld" = "他 +%ld";
+"wheelhouse.rang.the.bell" = "ベルを鳴らしました";
+"wheelhouse.just.now" = "今";
+"wheelhouse.seat.actions" = "席のアクション";
+"wheelhouse.stage.empty.title" = "ステージは空です";
+"wheelhouse.stage.empty.message" = "Desk または Crew の席をクリックするとここに表示されます。最大 3 つまで並べて固定できます。あなたを待っている席は上に表示されます。";
+"wheelhouse.action.birth" = "誕生 (最初のセッション)";
+"wheelhouse.action.handoff" = "Hand Off";
+"wheelhouse.action.close.terminal" = "ターミナルを閉じる";
+"wheelhouse.action.harness.details" = "ハーネスの詳細…";
+"wheelhouse.action.ask.focus" = "次に集中するよう依頼";
+"settings.wheelhouse.enable.tab" = "Wheelhouse サイドバータブを表示";
+"settings.wheelhouse.enable.tab.help" = "リポジトリ内のすべての Wheelhouse の席を一覧表示する Wheelhouse タブを追加します";
+"settings.wheelhouse.quick.terminal.placement" = "クイックターミナルの配置";
+"settings.wheelhouse.quick.terminal.placement.help" = "ステージ: 各クイックターミナルはステージ上に専用の場所を持ちます。分割: 席のクイックターミナルは、その席の下のパネルで開きます。";
+"settings.wheelhouse.placement.staged" = "ステージ";
+"settings.wheelhouse.placement.split" = "分割";
+"settings.wheelhouse.inbox.human.name" = "すべての人向けの受信トレイ名";
+"settings.wheelhouse.inbox.human.name.help" = "誰でも対応できる bead を Wheelhouse が割り当てる名前です。この名前宛ての準備完了の bead が受信トレイに表示されます。";
+"settings.wheelhouse.inbox.own.name" = "あなた専用の受信トレイ名";
+"settings.wheelhouse.inbox.own.name.help" = "あなた個人宛ての bead を Wheelhouse が割り当てる名前です。ない場合は空のままにしてください。";
+"wheelhouse.quick.terminal.title %ld" = "ターミナル %ld";
+"wheelhouse.quick.terminal.help %ld %@" = "クイックターミナル %ld（%@）: クリックしてステージに表示";
+"wheelhouse.inbox.title" = "受信トレイ";
+"wheelhouse.inbox.help %@" = "あなたを待っている bead: 準備完了で %@ に割り当て済み";
+"wheelhouse.inbox.empty" = "待っているものはありません";
+"wheelhouse.inbox.unavailable" = "bd で受信トレイを読み取れませんでした";
+"wheelhouse.inbox.for %@" = "%@ 宛て";
+"wheelhouse.inbox.from %@" = "%@ から";
+"wheelhouse.inbox.unblocks %ld" = "%ld 件のブロックを解除";
+"wheelhouse.inbox.open.link" = "リンクを開く";
+"wheelhouse.inbox.copy.id" = "bead ID をコピー";
+"wheelhouse.inbox.send.to" = "送信先";
+"wheelhouse.inbox.send.prompt %@ %@" = "受信トレイの bead %@ を見てみましょう: %@";
+"wheelhouse.inbox.show.details" = "詳細を表示";
+"wheelhouse.inbox.hide.details" = "詳細を非表示";
+"wheelhouse.inbox.comment" = "コメント…";
+"wheelhouse.inbox.close" = "クローズ…";
+"wheelhouse.inbox.comment.button" = "コメントを追加";
+"wheelhouse.inbox.close.button" = "bead をクローズ";
+"wheelhouse.inbox.comment.placeholder" = "コメントを入力してください。たとえば、判断に対する回答など";
+"wheelhouse.inbox.close.placeholder" = "クローズの理由（任意）";
+"wheelhouse.inbox.respond.failed" = "bd が bead を更新できませんでした";
+"wheelhouse.inbox.refresh.help" = "受信トレイを再読み込み";
+"wheelhouse.inbox.filter.all" = "すべて";
+"wheelhouse.inbox.filter.help %@" = "%@ の bead のみ表示";
+"wheelhouse.inbox.sent.to %@" = "%@ に送信済み";
+
+// MARK: - Actions (reviews waiting on the human)
+"actions.mode" = "è¦å¯¾å¿";
+"actions.termq.only" = "TermQのリポジトリのみ";
+"actions.empty" = "レビュー待ちのPRはありません。";
+"actions.load.failed %@" = "レビュー依頼を読み込めませんでした：%@";
+"actions.draft" = "下書き";
+"actions.copy.link" = "リンクをコピー";
+"actions.truncated %ld" = "最初の %ld 件を表示しています。一部が表示されていない可能性があります。";
+"actions.wait.today" = "今日";
+"actions.wait.this.week" = "今週";
+"actions.wait.this.month" = "今月";
+"actions.wait.older" = "それ以前";
+
+// MARK: - Review checkouts — prune reasons
+"remote.prs.prune.reason.pr.open" = "PRはまだオープン";
+"remote.prs.prune.reason.pr.closed" = "PRはクローズ済み";
+"remote.prs.prune.reason.in.use" = "ターミナルで使用中";
+"remote.prs.prune.reason.orphan" = "残ったフォルダ";
+"remote.prs.prune.failed %@" = "削除できませんでした: %@";
+
+// MARK: - Review checkouts — menu
+"remote.prs.remove.review.checkout" = "レビュー用チェックアウトを削除";
+"remote.prs.remove.review.checkout.title" = "このレビュー用チェックアウトを削除しますか？";
+"remote.prs.remove.review.checkout.dirty" = "プルリクエストにない変更やコミットがあります。削除するとそれらも消えます。";
+
+// MARK: - Review checkouts — checkout notes
+"remote.prs.carry.failed %@ %@" = "チェックアウトしましたが、レビュー用チェックアウトの変更を適用できなかったため、変更は %@ に残っています。%@";
+"remote.prs.review.kept.changed %@" = "チェックアウトしました。コピー中に %@ が変更されたため、残しました。";
+"remote.prs.review.kept.commits %@" = "チェックアウトしました。%@ にプルリクエストにないコミットがあるため、残しました。";
+"remote.prs.review.kept.in.use %@" = "%@ はターミナルで使用中のため、残しました。";
+
+// MARK: - Attention — menus
+"actions.loading.pr" = "プルリクエストを読み込み中…";
+"actions.checkout.adding.repository" = "このPRをチェックアウト…";
+"actions.clone.here" = "ここにクローン";
+"actions.choose.clone.folder %@" = "%@ をクローンするフォルダを選択してください。TermQ に追加されます。";
+"actions.pr.not.found %lld" = "プルリクエスト #%lld はそのリポジトリでオープンになっていません。";
+"actions.folder.not.repository %@ %@" = "%@ は %@ のクローンではないため、追加しませんでした。別のフォルダを選択してください。";

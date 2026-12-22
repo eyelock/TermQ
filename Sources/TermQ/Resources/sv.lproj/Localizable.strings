@@ -81,7 +81,7 @@
 "toolbar.back.help" = "Tillbaka till tavlan (Escape)";
 "toolbar.move.to" = "Flytta till kolumn";
 "toolbar.new.quick" = "Snabbterminal";
-"toolbar.new.quick.help" = "Ny snabbterminal (⌘T)";
+"toolbar.new.quick.help" = "Snabbterminal (⌘T)";
 "toolbar.edit" = "Redigera";
 "toolbar.edit.help" = "Redigera terminaldetaljer (⌘E)";
 "toolbar.pin" = "Fäst";
@@ -92,16 +92,12 @@
 "toolbar.delete.help" = "Radera terminal";
 "toolbar.add" = "Lägg till";
 "toolbar.add.help" = "Lägg till ny terminal eller kolumn";
-"toolbar.open.terminal.app" = "Öppna i Terminal";
 "toolbar.open.terminal.app.help" = "Öppna i Terminal.app";
-"toolbar.new.terminal" = "Ny terminal";
 "toolbar.new.column" = "Ny kolumn";
 "toolbar.bin.count %lld" = "Papperskorg (%lld)";
 
 // MARK: - Menu Commands
 "menu.help" = "TermQ Help";
-"menu.new.terminal.quick" = "Ny snabbterminal";
-"menu.new.terminal" = "Ny terminal...";
 "menu.new.terminal.dialog" = "Ny terminal";
 "menu.new.column" = "Ny kolumn";
 "menu.back" = "Tillbaka till tavlan";
@@ -154,7 +150,6 @@
 
 
 // MARK: - Command Palette
-"command.palette.new.terminal" = "New Terminal";
 "command.palette.new.column" = "New Column";
 "command.palette.toggle.zoom" = "Toggle Zoom Mode";
 "command.palette.find" = "Find in Terminal";
@@ -223,6 +218,9 @@
 "editor.allow.osc.clipboard.help" = "Tillåt denna terminal att komma åt systemets urklipp via OSC 52-escape-sekvenser";
 "editor.confirm.external.modifications" = "Require Confirmation for CLI/MCP LLM Prompt Modifications";
 "editor.confirm.external.modifications.help" = "When disabled, CLI/MCP commands can modify this terminal's LLM prompts without confirmation";
+"editor.auto.resume.session" = "Återuppta föregående LLM-session";
+"editor.auto.resume.session.help" = "När terminalen startas om fortsätter den föregående LLM-sessionen i stället för att en ny startas";
+"editor.auto.resume.session.unavailable" = "Endast tillgängligt för sele-terminaler vars LLM-CLI kan återuppta sessioner";
 "editor.disabled.globally" = "Inaktiverad globalt";
 
 // Editor - Security section
@@ -283,7 +281,6 @@
 // MARK: - Settings
 "settings.title" = "Inställningar";
 "settings.tab.general" = "Allmänt";
-"settings.tab.tools" = "Verktyg";
 
 // Settings - Terminal section
 "settings.section.terminal" = "Terminal";
@@ -336,7 +333,6 @@
 "settings.cli.uninstall" = "Avinstallera";
 "settings.cli.installed" = "Installerad";
 "settings.cli.not.installed" = "Ej installerad";
-"settings.cli.usage" = "Användning:";
 "settings.cli.location" = "Plats";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
@@ -625,7 +621,7 @@
 "sidebar.worktree.main.badge" = "main";
 "sidebar.worktrees.refresh" = "Uppdatera arbetsträd";
 "sidebar.worktree.new" = "Nytt arbetstråd";
-"sidebar.worktree.new.terminal" = "Nytt Terminal";
+"sidebar.worktree.new.terminal" = "Snabbterminal";
 "sidebar.worktree.terminals.badge.help" = "Klicka för snabblänkar för att öppna terminaler";
 "sidebar.worktree.open.in.terminal" = "Öppna i Terminal";
 "sidebar.worktree.reveal.in.finder" = "Visa i Finder";
@@ -637,7 +633,6 @@
 "sidebar.worktree.set.harness" = "Ställ in harness…";
 "sidebar.worktree.clear.harness" = "Rensa harness";
 "sidebar.worktree.linked.harness %@" = "Harness: %@";
-"sidebar.worktree.launch.harness %@" = "Starta %@";
 "sidebar.remove.worktree" = "Ta bort arbetstråd";
 "sidebar.remove.worktree.title" = "Ta bort arbetstråd?";
 "sidebar.remove.worktree.confirm" = "Ta bort";
@@ -735,18 +730,19 @@
 
 // Harnesses — launch
 "harnesses.launch.title" = "Starta harness";
-"harnesses.launch.vendor" = "Leverantör";
+"launch.quick %@" = "Snabbstarta %@";
+"launch.sheet %@" = "Starta %@…";
+"launch.sheet.any" = "Starta harness…";
+"launch.sheet.short" = "Starta…";
+"launch.with.focus" = "Starta med fokus";
 "harnesses.launch.vendor.unavailable" = "(ej installerad)";
 "harnesses.launch.vendor.default" = "Standard (%@)";
-"harnesses.launch.focus" = "Fokus";
-"harnesses.launch.focus.none" = "Ingen";
 "harnesses.launch.working.directory" = "Arbetskatalog";
 "harnesses.launch.browse" = "Bläddra…";
-"harnesses.launch.prompt" = "Prompt";
-"harnesses.launch.prompt.placeholder" = "Valfri prompt att skicka till agenten…";
+"harnesses.launch.resume" = "Återuppta föregående session";
+"harnesses.launch.resume.help" = "Fortsätter en tidigare session i stället för att börja om. Claude fortsätter bara den session som det här kortet startade, så ett nytt kort börjar om; andra leverantörer fortsätter den senaste sessionen i arbetskatalogen.";
 "harnesses.launch.button" = "Starta";
 "harnesses.launch.help" = "Starta denna harness i en ny terminal";
-"harnesses.launch.cancel" = "Avbryt";
 "harnesses.launch.backend" = "Backend";
 
 "harnesses.linked.worktrees" = "Länkade worktrees";
@@ -777,7 +773,7 @@
 
 "common.clear" = "Rensa";
 
-"sidebar.worktree.create.terminal" = "Skapa Terminal…";
+"sidebar.worktree.create.terminal" = "Ny terminal…";
 
 "sidebar.worktree.copy.pathname" = "Kopiera som sökväg";
 
@@ -848,7 +844,6 @@
 "harnesses.delete.local.message" = "Detta avinstallerar harness från YNH och tar permanent bort dess filer. Åtgärden kan inte ångras.";
 "harnesses.delete.local.confirm" = "Ta bort harness";
 "harnesses.more.actions.help" = "Fler åtgärder";
-"harnesses.copy.run.command" = "Kopiera körkommando";
 "harnesses.ynh.documentation" = "YNH-dokumentation";
 
 "harnesses.add.registry.title" = "Lägg till YNH-register";
@@ -860,6 +855,8 @@
 
 // MARK: - Settings — Marketplaces tab
 "settings.tab.marketplaces" = "Marknadsplatser";
+"settings.tab.git.and.stacks" = "Git och stapling";
+"settings.tab.integrations" = "Integrationer";
 "settings.marketplaces.section.list" = "Konfigurerade marknadsplatser";
 "settings.marketplaces.empty" = "Inga marknadsplatser har lagts till ännu.";
 "settings.marketplaces.add" = "Lägg till marknadsplats…";
@@ -911,6 +908,7 @@
 "marketplace.plugin.no.artifacts" = "Inga artefakter listade för detta plugin.";
 "marketplace.plugin.no.artifacts.hint" = "Allt plugininnehåll inkluderas.";
 "marketplace.plugin.artifacts.unavailable %@" = "Artefakter ej tillgängliga: %@";
+"marketplace.plugin.unsupported %@" = "Innehållstypen stöds inte: %@. Den kan inte läggas till i ett harness.";
 "marketplace.picker.step.artifacts" = "Artefakter";
 "marketplace.picker.step.harness" = "Harness";
 "marketplace.picker.step.apply" = "Tillämpa";
@@ -975,6 +973,19 @@
 "diagnostics.export.title" = "TermQ Diagnostikrapport";
 "diagnostics.export.footer" = "Inskickad via TermQs inbyggda diagnostik.";
 
+// MARK: - Memory Report
+"menu.memory.report" = "Minnesrapport…";
+"memory.report.window.title" = "Minnesrapport";
+"memory.report.collecting" = "Samlar in minnesinformation…";
+"memory.report.analysing" = "Analyserar minne…";
+"memory.report.pause.notice" = "TermQ kan frysa några sekunder medan minnet analyseras.";
+"memory.report.ready" = "Minnesrapporten är klar";
+"memory.report.summary %@ %@ %lld" = "Använder %1$@ (högst %2$@) med %3$lld terminalsessioner i minnet.";
+"memory.report.privacy" = "Rapporten innehåller bara storlekar, antal och objekttypnamn: ingen terminalutdata, inga titlar, sökvägar eller kommandon.";
+"memory.report.copy" = "Kopiera till Urklipp";
+"memory.report.copied" = "Kopierat";
+"memory.report.save" = "Spara…";
+
 // MARK: - Harness Duplicate (added sync)
 "harness.duplicate.button" = "Duplicera";
 "harness.duplicate.installing" = "Installerar duplikat…";
@@ -994,6 +1005,7 @@
 "harnesses.quarantine.drop" = "Ta bort…";
 "harnesses.group.menu.settings" = "Inställningar…";
 "harnesses.group.registry %@" = "Register: %@";
+"harnesses.group.wheelhouse %@" = "Wheelhouse: %@";
 "harnesses.install.browsing" = "Laddar tillgängliga harnesses…";
 "harnesses.install.git.ref" = "Ref";
 "harnesses.install.git.ref.placeholder" = "Branch, tagg eller commit-SHA (valfritt)";
@@ -1009,6 +1021,10 @@
 
 // MARK: - Marketplace (added sync)
 "marketplace.add.ref.placeholder" = "Branch, tagg eller commit-SHA (valfritt)";
+"marketplace.add.folder.placeholder" = "Mapp i repositoryt (valfritt, tomt = översta nivån)";
+"marketplace.add.import.copilot" = "Importera från Copilot CLI";
+"marketplace.add.import.copilot.help" = "Lägg till de marketplaces som är konfigurerade i GitHub Copilot CLI (~/.copilot/settings.json)";
+"marketplace.add.imported.copilot %lld" = "%lld importerade";
 "marketplace.add.section.ref" = "Ref";
 "marketplace.refresh.all.help" = "Uppdatera alla marketplaces";
 "marketplace.restore.defaults" = "Återställ standardvärden";
@@ -1183,6 +1199,8 @@
 "harnesses.manifest.edit.description" = "Beskrivning";
 "harnesses.manifest.edit.description.hint" = "Visas i harness-listan och detaljrubriken. Lämna tomt för att utelämna.";
 "harnesses.manifest.edit.save" = "Spara ändringar";
+"harnesses.layout.legacy %@" = "Använder den gamla layouten .ynh-plugin/, som YNH 0.14+ avvisar. Kör: ynd migrate %@";
+"harnesses.layout.both" = "Har både .agents/harness/ och .ynh-plugin/, vilket YNH 0.14+ avvisar. Ta bort katalogen .ynh-plugin/.";
 
 // MARK: - Harnesses — unversioned drift (added sync)
 "harnesses.unversioned.drift.include.tooltip %@ %@" = "Upstream commit ändrad: %@ → %@";
@@ -1232,6 +1250,14 @@
 "harnesses.focus.add.confirm" = "Lägg till";
 "harnesses.focus.save" = "Spara";
 "harnesses.focus.cancel" = "Avbryt";
+
+// MARK: - Focus copy and paste between harnesses
+"harnesses.focus.copy.button" = "Kopiera fokus";
+"harnesses.focus.paste.button %@" = "Klistra in fokus ”%@”";
+
+// MARK: - Profile card — inline details
+"harnesses.profile.details.show" = "Visa detaljer";
+"harnesses.profile.details.hide" = "Dölj detaljer";
 
 // MARK: - Profile editor — section header buttons
 "harnesses.profile.add.button" = "Lägg till profil";
@@ -1285,7 +1311,7 @@
 "remote.prs.badge.draft" = "utkast";
 "remote.prs.badge.review" = "granskning";
 "remote.prs.checking.out %lld" = "Checkar ut PR #%lld…";
-"remote.prs.checkout.as.worktree" = "Checka ut som worktree";
+"remote.prs.checkout.as.worktree" = "Checka ut denna PR";
 "remote.prs.checkout.toast %@" = "Utcheckad som %@.";
 "remote.prs.clear.default.focus" = "Rensa standardfokus";
 "remote.prs.copy.branch.name" = "Kopiera grennamn";
@@ -1321,10 +1347,8 @@
 "remote.prs.prune.reason.ahead" = "opushade commits";
 "remote.prs.prune.reason.dirty" = "ocommittade ändringar";
 "remote.prs.prune.remove" = "Ta bort";
-"remote.prs.quick.launch.focus" = "Snabbstarta fokus";
 "remote.prs.run.cancel" = "Avbryt";
 "remote.prs.run.customize" = "Anpassa";
-"remote.prs.run.focus.item %@" = "Kör %@";
 "remote.prs.run.focus.label" = "Fokus";
 "remote.prs.run.focus.none" = "(inget — ad hoc-prompt)";
 "remote.prs.run.harness.label" = "Harness";
@@ -1335,11 +1359,8 @@
 "remote.prs.run.profile.label" = "Profil";
 "remote.prs.run.prompt.label" = "Fokusprompt";
 "remote.prs.run.refresh.detail" = "Ladda om harness-fokus och -profiler från disk";
-"remote.prs.run.run" = "Kör";
-"remote.prs.run.sheet.title" = "Kör med fokus";
 "remote.prs.run.vendor.default" = "Harness-standard";
 "remote.prs.run.vendor.label" = "Leverantör";
-"remote.prs.run.with.focus" = "Kör med fokus…";
 "remote.prs.set.default.focus" = "Ange standardfokus…";
 "remote.prs.show.in.local" = "Visa lokalt";
 "remote.prs.show.in.remote" = "Visa på remote";
@@ -1350,16 +1371,15 @@
 "settings.github.feed.cap.label" = "PRs per databas";
 
 // MARK: - Stacks
-"settings.gitspice.section" = "git-spice";
 "settings.gitspice.title" = "git-spice";
 "settings.gitspice.description" = "Driver staplade grenar och staplade PR:ar i sidofältet.";
-"settings.gitspice.version" = "Version:";
-"settings.gitspice.path" = "Sökväg:";
+"settings.stacking.version" = "Version:";
+"settings.stacking.path" = "Sökväg:";
 "settings.gitspice.info" = "Staplade-grenfunktioner i sidofältet kräver en fungerande git-spice-installation. Den återanvänder gh CLI:ns autentisering.";
 "settings.gitspice.not.installed.description" = "git-spice möjliggör staplade grenar och staplade PR:ar. Utan det visar TermQ endast enkla arbetsträd.";
 "settings.gitspice.install.hint" = "Installera med Homebrew:";
-"settings.gitspice.check.again" = "Kontrollera igen";
-"settings.gitspice.status.unusable %@" = "Upptäckt men oanvändbar: %@";
+"settings.stacking.check.again" = "Kontrollera igen";
+"settings.stacking.status.unusable %@" = "Upptäckt men oanvändbar: %@";
 "stacks.enable" = "Aktivera stapling…";
 "stacks.enable.help" = "Spåra det här arkivets grenar som en stapel med git-spice";
 "stacks.enable.failed %@" = "Kunde inte aktivera stapling: %@";
@@ -1452,7 +1472,238 @@
 "stacks.new.stack.first.branch.filled.hint" = "Denna gren skapas staplad ovanpå integrationsgrenen, inte direkt ovanpå basgrenen.";
 "stacks.new.stack.integration.note" = "Skapar en tom integrationsgren från basen som stapelns rot — den bär aldrig egen kod. Stapelgrenar byggs ovanpå den istället för basen, och deras pull requests kedjas in i den. När allt har slagits samman till integrationsgrenen skickas den som en enda konsoliderad pull request till basen — i stället för att varje stapelgren slås samman separat i basen.";
 "stacks.new.stack.name.exists %@" = "%@ finns redan — välj ett annat namn.";
-"settings.gitspice.new.stack.mode" = "Ny stapel startar som:";
-"settings.gitspice.new.stack.mode.help" = "Vilket läge arket Ny stapel förväljer — arket erbjuder alltid båda.";
-"settings.gitspice.hide.stacked.worktrees" = "Dölj staplade worktrees från sektionen Arbetsträd";
-"settings.gitspice.hide.stacked.worktrees.help" = "Arbetsträd vars gren tillhör en spårad stapel visas redan under Staplar — dölj dem från sektionen Arbetsträd för att undvika dubblettvisning.";
+"settings.stacking.new.stack.mode" = "Ny stapel startar som:";
+"settings.stacking.new.stack.mode.help" = "Vilket läge arket Ny stapel förväljer — arket erbjuder alltid båda.";
+"settings.stacking.hide.stacked.worktrees" = "Dölj staplade worktrees från sektionen Arbetsträd";
+"settings.stacking.hide.stacked.worktrees.help" = "Arbetsträd vars gren tillhör en spårad stapel visas redan under Staplar — dölj dem från sektionen Arbetsträd för att undvika dubblettvisning.";
+
+/* Stacked pull requests — provider-neutral settings and actions */
+"settings.stacking.section" = "Staplade pull requests";
+"settings.stacking.preferred" = "Föredragen backend:";
+"settings.stacking.preferred.help" = "Används bara för utvecklingskataloger som ingen backend ännu har tagit hand om. Ett repo som redan hanteras av ett verktyg stannar alltid hos det.";
+"settings.stacking.preferred.automatic" = "Automatisk";
+"settings.ghstack.title" = "GitHub staplade PR";
+"settings.ghstack.description" = "GitHubs inbyggda staplade pull requests, via gh-CLI:t.";
+"settings.ghstack.info" = "Staplar spåras separat i varje worktree. Använder gh-CLI:ts autentisering.";
+"settings.ghstack.not.installed.description" = "Tillägget gh stack möjliggör staplade grenar och PR med GitHubs egna staplar.";
+"settings.ghstack.install.hint" = "Installera gh-CLI-tillägget:";
+"settings.ghstack.needs.gh.cli" = "Installera och autentisera gh-CLI:t först – det här tillägget bygger på det.";
+"stacks.untrack.stack" = "Sluta spåra stapeln";
+"stacks.untrack.stack.title" = "Sluta spåra stapeln?";
+"stacks.untrack.stack.message %ld %@" = "TermQ slutar spåra dessa %ld grenar som en stapel: %@\n\nIngen gren tas bort och inget arbete går förlorat.";
+"stacks.untrack.stack.confirm" = "Sluta spåra";
+"stacks.untrack.stack.done" = "Stapeln spåras inte längre. Alla grenar finns kvar.";
+"stacks.sync.confirm.title" = "Synkronisera och tvinga push?";
+"stacks.sync.confirm.message %ld %@" = "Synkronisering tvingar push av %ld grenar och uppdaterar stapeln på GitHub: %@\n\nAlla andra som arbetar med grenarna måste återställa.";
+"stacks.sync.confirm.button" = "Synkronisera och pusha";
+
+/* Stacked pull requests — forge-level stack operations */
+"stacks.merge.stack" = "Slå ihop stapeln…";
+"stacks.merge.stack.title" = "Slå ihop stapeln?";
+"stacks.merge.stack.message %ld" = "Slår ihop %ld pull requests till basgrenen.";
+"stacks.merge.stack.confirm %ld" = "Slå ihop %ld PR";
+"stacks.merge.stack.method %@" = "Sammanslagningsmetod: %@ (repots standard)";
+"stacks.merge.stack.irreversible" = "Det här går inte att ångra från TermQ.";
+"stacks.merge.stack.done %ld" = "%ld pull requests sammanslagna.";
+"stacks.merge.stack.loading" = "Kontrollerar granskning och CI-status…";
+"stacks.merge.stack.not.submitted" = "Stapeln har ännu inte skickats till GitHub.";
+"stacks.merge.blocked.draft" = "Utkast";
+"stacks.merge.blocked.closed" = "Stängd";
+"stacks.merge.blocked.merged" = "Redan sammanslagen";
+"stacks.merge.blocked.by %@" = "%@ blockerar allt ovanför, så hela stapeln kan inte slås ihop härifrån. Öppna den på GitHub för att slå ihop fram till den punkten.";
+"stacks.merge.open.on.github" = "Öppna stapeln på GitHub";
+"stacks.review.approved" = "Godkänd";
+"stacks.review.changes.requested" = "Ändringar begärda";
+"stacks.review.required" = "Granskning krävs";
+"stacks.checks.passing" = "Kontroller godkända";
+"stacks.checks.failing" = "Kontroller misslyckas";
+"stacks.checks.pending" = "Kontroller pågår";
+"stacks.link.stack" = "Länka PR till en stapel…";
+"stacks.link.stack.title" = "Länka PR till en stapel";
+"stacks.link.stack.will.create %ld" = "Skapar %ld nya pull requests på GitHub.";
+"stacks.link.stack.existing" = "befintlig";
+"stacks.link.stack.new" = "skapar en PR";
+"stacks.link.stack.confirm %ld" = "Länka %ld grenar";
+"stacks.link.stack.done" = "Grenar länkade till en stapel.";
+"stacks.checkout.stack %ld" = "Checka ut hela stapeln (%ld grenar)";
+"stacks.checkout.stack.done %ld" = "%ld staplade grenar utcheckade.";
+
+// MARK: - Wheelhouses sidebar tab
+"wheelhouse.title" = "Wheelhouses";
+"wheelhouse.all" = "Alla Wheelhouses";
+"wheelhouse.refresh.help" = "Läs om Wheelhouse-rosters";
+"wheelhouse.empty.title" = "Inga Wheelhouses hittades";
+"wheelhouse.empty.message" = "Ett Wheelhouse är ett repository med skills/roster/assets/roster.json. Lägg till ett i fliken Repositories så visas det här.";
+"wheelhouse.seat.count %ld" = "%ld platser";
+"wheelhouse.load.failed %@" = "Kunde inte läsa rostern för %@";
+"wheelhouse.reveal.in.finder" = "Visa harness i Finder";
+"wheelhouse.copy.command" = "Kopiera startkommando";
+"wheelhouse.add" = "Lägg till Wheelhouse…";
+"wheelhouse.add.panel.message" = "Välj ett Wheelhouse-repository: en mapp med skills/roster/assets/roster.json";
+"wheelhouse.add.path.placeholder" = "Klistra in en mappsökväg, till exempel ~/Workspace/ynw";
+"wheelhouse.add.choose.folder" = "Välj mapp…";
+"wheelhouse.add.button" = "Lägg till";
+"wheelhouse.add.no.folder %@" = "Det finns ingen mapp på %@";
+"wheelhouse.add.failed.title" = "Kunde inte lägga till Wheelhouse";
+"wheelhouse.not.a.wheelhouse %@" = "%@ är inte ett Wheelhouse: det saknar skills/roster/assets/roster.json.";
+"wheelhouse.group.desk" = "Desk";
+"wheelhouse.group.crew" = "Crew";
+"wheelhouse.group.standing" = "Standing";
+"wheelhouse.group.workers" = "Workers";
+"wheelhouse.group.other" = "Övrigt";
+"wheelhouse.group.desk.hint" = "du pratar med den, den delar ut arbete";
+"wheelhouse.group.crew.hint" = "du pratar med dessa";
+"wheelhouse.group.standing.hint" = "körs på egen hand";
+"wheelhouse.group.workers.hint" = "bygger en bead var";
+"wheelhouse.role.desk" = "Desk";
+"wheelhouse.role.designer" = "Designer";
+"wheelhouse.role.reviewer" = "Granskare";
+"wheelhouse.role.dispatcher" = "Dispatcher";
+"wheelhouse.role.ci.watcher" = "PR- och CI-bevakning";
+"wheelhouse.role.releaser" = "Releaser";
+"wheelhouse.role.verifier" = "Verifierare";
+"wheelhouse.role.programme.manager" = "Roadmap";
+"wheelhouse.role.tutor" = "Handledare";
+"wheelhouse.role.builder" = "Builder";
+"wheelhouse.role.builder.any" = "Builder · valfri";
+"wheelhouse.work.unavailable" = "Arbetsgrafen är inte tillgänglig (bd hittades inte eller misslyckades)";
+"wheelhouse.unborn.help" = "Aldrig bemannad: den här platsen har inte haft sin första session";
+"wheelhouse.waiting.on %@" = "väntar på %@";
+"wheelhouse.show.terminal" = "Visa terminal";
+"wheelhouse.status.idle" = "inaktiv";
+"wheelhouse.working.help" = "Arbetar: har checkat in på en bead de senaste 20 minuterna, trots att den inte har någon egen terminal igång";
+"wheelhouse.stop.session" = "Stoppa sessionen…";
+"wheelhouse.stop.session.started" = "Stoppa sessionen: %@…";
+"wheelhouse.stop.confirm.title" = "Stoppa %@s session?";
+"wheelhouse.stop.confirm.message" = "ynh ber den slutföra sitt steg och avslutar den om den inte är klar efter %d sekunder. Allt som inte är sparat går förlorat. Starta platsen igen för att ansluta på nytt.";
+"wheelhouse.stop.confirm.button" = "Stoppa sessionen";
+"wheelhouse.stop.failed" = "Det gick inte att stoppa sessionen: %@";
+"wheelhouse.connected.help" = "Ansluten, inaktiv: ynh kan nå den och inget körs";
+"wheelhouse.background.help" = "I bakgrunden: ynh har en session öppen för den, utan terminal här";
+"wheelhouse.background.started.by.help" = "I bakgrunden, startad av %@";
+"wheelhouse.pin" = "Behåll på scenen";
+"wheelhouse.keep.on.stage" = "Behåll på scenen";
+"wheelhouse.seat.harness.title %@ %@" = "%1$@s harness, en plats i %2$@";
+"wheelhouse.seat.harness.running %@" = "%1$@ körs. Ändringar här gäller nästa session: be %1$@ att lämna över och starta sedan om den.";
+"wheelhouse.seat.harness.handing.off %@" = "%1$@ har ombetts lämna över. När den har skrivit sina anteckningar, starta om den: den vaknar med sina anteckningar och det ändrade harnesset.";
+"wheelhouse.step.handoff %@" = "① Be %@ göra en Hand Off";
+"wheelhouse.step.restart %@" = "② Starta om %@";
+"wheelhouse.seat.harness.idle %@" = "Ändringar här gäller nästa gång %@ startar. Start öppnar den på scenen.";
+"wheelhouse.restart.seat %@" = "Starta om %@";
+"wheelhouse.restart.seat.help" = "Starta platsens nästa session med det ändrade harnesset; den vaknar med sina överlämningsanteckningar";
+"wheelhouse.unpin" = "Lösgör";
+"wheelhouse.stage.title" = "Scen";
+"wheelhouse.focus.enter" = "Fokus";
+"wheelhouse.focus.exit" = "Lämna fokus";
+"wheelhouse.focus.help" = "Wheelhouse-fokus: dölj allt utom detta Wheelhouse (⌃⌘F)";
+"wheelhouse.bring.on.stage" = "Ta upp på scenen";
+"wheelhouse.take.off.stage" = "Ta bort från scenen";
+"wheelhouse.zoom.terminal" = "Zooma terminal";
+"wheelhouse.exit.zoom" = "Avsluta zoom";
+"wheelhouse.smart.close.help" = "Stäng: en plats som fortfarande körs lämnar scenen och fortsätter köra; en som har stoppat stängs";
+"wheelhouse.show.quick.terminals" = "Visa snabbterminaler";
+"wheelhouse.hide.quick.terminals" = "Dölj snabbterminaler";
+"wheelhouse.install" = "Installera";
+"wheelhouse.needs.first %@ %@" = "%1$@ (kräver %2$@ först)";
+"wheelhouse.action.required" = "Åtgärd krävs";
+"wheelhouse.action.required.help" = "Klicka på platsen för att se hur du åtgärdar det.";
+"wheelhouse.fix.title %@" = "%@ behöver uppmärksamhet";
+"wheelhouse.fix.all.clear" = "Inget hindrar den här platsen längre.";
+"wheelhouse.issue.not.installed" = "Inte installerat";
+"wheelhouse.issue.not.installed.detail %@" = "ynh har inget harness med namnet %@. Installera det från platsens mapp i Wheelhouse.";
+"wheelhouse.issue.not.committed %@" = "Delegater som inte är committade: %@";
+"wheelhouse.issue.not.committed.detail" = "ynh läser de här delegaterna från git, så den här platsen kan inte starta förrän de har committats.";
+"wheelhouse.issue.missing %@" = "Delegater saknas: %@";
+"wheelhouse.issue.missing.detail" = "Platsens harness anger delegatmappar som inte finns i Wheelhouse.";
+"wheelhouse.issue.launch.failed" = "Senaste start misslyckades";
+"wheelhouse.copy.commit.command" = "Kopiera commit-kommando";
+"wheelhouse.try.again" = "Försök igen";
+"wheelhouse.open.anyway" = "Öppna ändå";
+"wheelhouse.needs.you" = "Behöver dig";
+"wheelhouse.nobody.waiting" = "ingen väntar";
+"wheelhouse.more.waiting %ld" = "+%ld till";
+"wheelhouse.rang.the.bell" = "ringde på klockan";
+"wheelhouse.just.now" = "nu";
+"wheelhouse.seat.actions" = "Platsåtgärder";
+"wheelhouse.stage.empty.title" = "Scenen är tom";
+"wheelhouse.stage.empty.message" = "Klicka på deskn eller en crewplats för att ta hit den. Fäst upp till tre bredvid varandra; platser som behöver dig visas ovanför.";
+"wheelhouse.action.birth" = "Födelse (första sessionen)";
+"wheelhouse.action.handoff" = "Hand Off";
+"wheelhouse.action.close.terminal" = "Stäng terminal";
+"wheelhouse.action.harness.details" = "Harness-detaljer…";
+"wheelhouse.action.ask.focus" = "Be den fokusera på";
+"settings.wheelhouse.enable.tab" = "Visa fliken Wheelhouses i sidofältet";
+"settings.wheelhouse.enable.tab.help" = "Lägger till en Wheelhouses-flik som listar platserna i varje Wheelhouse i dina repositories";
+"settings.wheelhouse.quick.terminal.placement" = "Placering av snabbterminal";
+"settings.wheelhouse.quick.terminal.placement.help" = "På scenen: varje snabbterminal får en egen plats på scenen. Delad: snabbterminalerna för en plats öppnas i en panel under platsen.";
+"settings.wheelhouse.placement.staged" = "På scenen";
+"settings.wheelhouse.placement.split" = "Delad";
+"settings.wheelhouse.inbox.human.name" = "Inkorgsnamn för vilken människa som helst";
+"settings.wheelhouse.inbox.human.name.help" = "Namnet som en Wheelhouse tilldelar beads till när vilken människa som helst kan ta sig an dem. Klara beads för detta namn visas i din inkorg.";
+"settings.wheelhouse.inbox.own.name" = "Ditt eget inkorgsnamn";
+"settings.wheelhouse.inbox.own.name.help" = "Namnet som en Wheelhouse tilldelar beads till när de är till just dig. Lämna tomt om du inte har något.";
+"wheelhouse.quick.terminal.title %ld" = "Terminal %ld";
+"wheelhouse.quick.terminal.help %ld %@" = "Snabbterminal %ld för %@: klicka för att ta fram den på scenen";
+"wheelhouse.inbox.title" = "Inkorg";
+"wheelhouse.inbox.help %@" = "Beads som väntar på dig: klara och tilldelade till %@";
+"wheelhouse.inbox.empty" = "Inget väntar på dig";
+"wheelhouse.inbox.unavailable" = "Inkorgen kunde inte läsas med bd";
+"wheelhouse.inbox.for %@" = "för %@";
+"wheelhouse.inbox.from %@" = "från %@";
+"wheelhouse.inbox.unblocks %ld" = "låser upp %ld";
+"wheelhouse.inbox.open.link" = "Öppna länk";
+"wheelhouse.inbox.copy.id" = "Kopiera bead-ID";
+"wheelhouse.inbox.send.to" = "Skicka till";
+"wheelhouse.inbox.send.prompt %@ %@" = "Låt oss titta på bead %@ från min inkorg: %@";
+"wheelhouse.inbox.show.details" = "Visa detaljer";
+"wheelhouse.inbox.hide.details" = "Dölj detaljer";
+"wheelhouse.inbox.comment" = "Kommentera…";
+"wheelhouse.inbox.close" = "Stäng…";
+"wheelhouse.inbox.comment.button" = "Lägg till kommentar";
+"wheelhouse.inbox.close.button" = "Stäng bead";
+"wheelhouse.inbox.comment.placeholder" = "Din kommentar, till exempel svaret på ett beslut";
+"wheelhouse.inbox.close.placeholder" = "Orsak till stängning (valfritt)";
+"wheelhouse.inbox.respond.failed" = "bd kunde inte uppdatera beaden";
+"wheelhouse.inbox.refresh.help" = "Läs inkorgen igen";
+"wheelhouse.inbox.filter.all" = "Alla";
+"wheelhouse.inbox.filter.help %@" = "Visa bara %@-beads";
+"wheelhouse.inbox.sent.to %@" = "skickad till %@";
+
+// MARK: - Actions (reviews waiting on the human)
+"actions.mode" = "VÃ¤ntar";
+"actions.termq.only" = "Endast TermQ:s repositorier";
+"actions.empty" = "Inga PR väntar på din granskning.";
+"actions.load.failed %@" = "Det gick inte att läsa in dina granskningsförfrågningar: %@";
+"actions.draft" = "Utkast";
+"actions.copy.link" = "Kopiera länk";
+"actions.truncated %ld" = "Visar de första %ld; vissa kan saknas.";
+"actions.wait.today" = "Idag";
+"actions.wait.this.week" = "Den här veckan";
+"actions.wait.this.month" = "Den här månaden";
+"actions.wait.older" = "Äldre";
+
+// MARK: - Review checkouts — prune reasons
+"remote.prs.prune.reason.pr.open" = "PR fortfarande öppen";
+"remote.prs.prune.reason.pr.closed" = "PR stängd";
+"remote.prs.prune.reason.in.use" = "öppen i en terminal";
+"remote.prs.prune.reason.orphan" = "kvarlämnad mapp";
+"remote.prs.prune.failed %@" = "Kunde inte ta bort: %@";
+
+// MARK: - Review checkouts — menu
+"remote.prs.remove.review.checkout" = "Ta bort granskningskopia";
+"remote.prs.remove.review.checkout.title" = "Ta bort den här granskningskopian?";
+"remote.prs.remove.review.checkout.dirty" = "Den har ändringar eller commits som inte finns i pull requesten. Om du tar bort den raderas de.";
+
+// MARK: - Review checkouts — checkout notes
+"remote.prs.carry.failed %@ %@" = "Utcheckad, men ändringarna från granskningskopian kunde inte tillämpas, så de finns kvar i %@. %@";
+"remote.prs.review.kept.changed %@" = "Utcheckad. %@ ändrades under kopieringen, så den behölls.";
+"remote.prs.review.kept.commits %@" = "Utcheckad. %@ har commits som inte finns i pull requesten, så den behölls.";
+"remote.prs.review.kept.in.use %@" = "%@ är öppen i en terminal, så den behölls.";
+
+// MARK: - Attention — menus
+"actions.loading.pr" = "Läser in pull request…";
+"actions.checkout.adding.repository" = "Checka ut denna PR…";
+"actions.clone.here" = "Klona hit";
+"actions.choose.clone.folder %@" = "Välj mappen som %@ ska klonas till. Den läggs till i TermQ.";
+"actions.pr.not.found %lld" = "Pull request #%lld är inte öppen i det repot.";
+"actions.folder.not.repository %@ %@" = "%@ är inte en klon av %@, så den lades inte till. Välj en annan mapp.";

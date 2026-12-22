@@ -81,7 +81,7 @@
 "toolbar.back.help" = "बोर्ड पर वापस जाएं (Escape)";
 "toolbar.move.to" = "कॉलम में ले जाएं";
 "toolbar.new.quick" = "त्वरित टर्मिनल";
-"toolbar.new.quick.help" = "नया त्वरित टर्मिनल (⌘T)";
+"toolbar.new.quick.help" = "त्वरित टर्मिनल (⌘T)";
 "toolbar.edit" = "संपादित करें";
 "toolbar.edit.help" = "टर्मिनल विवरण संपादित करें (⌘E)";
 "toolbar.pin" = "पिन करें";
@@ -92,16 +92,12 @@
 "toolbar.delete.help" = "टर्मिनल हटाएं";
 "toolbar.add" = "जोड़ें";
 "toolbar.add.help" = "नया टर्मिनल या कॉलम जोड़ें";
-"toolbar.open.terminal.app" = "Terminal में खोलें";
 "toolbar.open.terminal.app.help" = "Terminal.app में खोलें";
-"toolbar.new.terminal" = "नया टर्मिनल";
 "toolbar.new.column" = "नया कॉलम";
 "toolbar.bin.count %lld" = "ट्रैश (%lld)";
 
 // MARK: - Menu Commands
 "menu.help" = "TermQ Help";
-"menu.new.terminal.quick" = "त्वरित नया टर्मिनल";
-"menu.new.terminal" = "नया टर्मिनल...";
 "menu.new.terminal.dialog" = "नया टर्मिनल";
 "menu.new.column" = "नया कॉलम";
 "menu.back" = "बोर्ड पर वापस जाएं";
@@ -153,7 +149,6 @@
 
 
 // MARK: - Command Palette
-"command.palette.new.terminal" = "New Terminal";
 "command.palette.new.column" = "New Column";
 "command.palette.toggle.zoom" = "Toggle Zoom Mode";
 "command.palette.find" = "Find in Terminal";
@@ -222,6 +217,9 @@
 "editor.allow.osc.clipboard.help" = "इस टर्मिनल को OSC 52 एस्केप सीक्वेंस के माध्यम से सिस्टम क्लिपबोर्ड तक पहुंचने की अनुमति दें";
 "editor.confirm.external.modifications" = "Require Confirmation for CLI/MCP LLM Prompt Modifications";
 "editor.confirm.external.modifications.help" = "When disabled, CLI/MCP commands can modify this terminal's LLM prompts without confirmation";
+"editor.auto.resume.session" = "पिछला LLM सत्र फिर से शुरू करें";
+"editor.auto.resume.session.help" = "इस टर्मिनल को दोबारा चलाने पर नया सत्र शुरू करने के बजाय पिछला LLM सत्र जारी रहता है";
+"editor.auto.resume.session.unavailable" = "केवल उन हार्नेस टर्मिनल के लिए उपलब्ध जिनका LLM CLI सत्र फिर से शुरू करने का समर्थन करता है";
 "editor.disabled.globally" = "वैश्विक रूप से अक्षम";
 
 // Editor - Security section
@@ -282,7 +280,6 @@
 // MARK: - Settings
 "settings.title" = "सेटिंग्स";
 "settings.tab.general" = "सामान्य";
-"settings.tab.tools" = "उपकरण";
 
 // Settings - Terminal section
 "settings.section.terminal" = "टर्मिनल";
@@ -335,7 +332,6 @@
 "settings.cli.uninstall" = "अनइंस्टॉल करें";
 "settings.cli.installed" = "इंस्टॉल हो गया";
 "settings.cli.not.installed" = "इंस्टॉल नहीं है";
-"settings.cli.usage" = "उपयोग:";
 "settings.cli.location" = "स्थान";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
@@ -624,7 +620,7 @@
 "sidebar.worktree.main.badge" = "main";
 "sidebar.worktrees.refresh" = "Worktrees ताज़ा करें";
 "sidebar.worktree.new" = "नया Worktree";
-"sidebar.worktree.new.terminal" = "नया Terminal";
+"sidebar.worktree.new.terminal" = "त्वरित टर्मिनल";
 "sidebar.worktree.terminals.badge.help" = "Terminal खोलने के लिए त्वरित लिंक हेतु क्लिक करें";
 "sidebar.worktree.open.in.terminal" = "Terminal में खोलें";
 "sidebar.worktree.reveal.in.finder" = "Finder में दिखाएँ";
@@ -636,7 +632,6 @@
 "sidebar.worktree.set.harness" = "Harness सेट करें…";
 "sidebar.worktree.clear.harness" = "Harness हटाएं";
 "sidebar.worktree.linked.harness %@" = "Harness: %@";
-"sidebar.worktree.launch.harness %@" = "लॉन्च करें %@";
 "sidebar.remove.worktree" = "Worktree हटाएं";
 "sidebar.remove.worktree.title" = "Worktree हटाएं?";
 "sidebar.remove.worktree.confirm" = "हटाएं";
@@ -734,18 +729,19 @@
 
 // Harnesses — launch
 "harnesses.launch.title" = "Harness लॉन्च करें";
-"harnesses.launch.vendor" = "विक्रेता";
+"launch.quick %@" = "%@ त्वरित लॉन्च करें";
+"launch.sheet %@" = "%@ लॉन्च करें…";
+"launch.sheet.any" = "Harness लॉन्च करें…";
+"launch.sheet.short" = "लॉन्च करें…";
+"launch.with.focus" = "फ़ोकस के साथ लॉन्च करें";
 "harnesses.launch.vendor.unavailable" = "(स्थापित नहीं)";
 "harnesses.launch.vendor.default" = "डिफ़ॉल्ट (%@)";
-"harnesses.launch.focus" = "फ़ोकस";
-"harnesses.launch.focus.none" = "कोई नहीं";
 "harnesses.launch.working.directory" = "कार्य निर्देशिका";
 "harnesses.launch.browse" = "ब्राउज़ करें…";
-"harnesses.launch.prompt" = "प्रॉम्प्ट";
-"harnesses.launch.prompt.placeholder" = "एजेंट को भेजने के लिए वैकल्पिक प्रॉम्प्ट…";
+"harnesses.launch.resume" = "पिछला सत्र फिर शुरू करें";
+"harnesses.launch.resume.help" = "नए सिरे से शुरू करने के बजाय पिछला सत्र जारी रखता है। Claude केवल उसी सत्र को जारी रखता है जिसे यह कार्ड शुरू करता है, इसलिए नया कार्ड नए सिरे से शुरू होता है; अन्य विक्रेता कार्य निर्देशिका के सबसे हाल के सत्र को जारी रखते हैं।";
 "harnesses.launch.button" = "लॉन्च करें";
 "harnesses.launch.help" = "नए टर्मिनल में यह harness लॉन्च करें";
-"harnesses.launch.cancel" = "रद्द करें";
 "harnesses.launch.backend" = "बैकएंड";
 
 "harnesses.linked.worktrees" = "लिंक किए गए Worktree";
@@ -776,7 +772,7 @@
 
 "common.clear" = "साफ़ करें";
 
-"sidebar.worktree.create.terminal" = "Terminal बनाएं…";
+"sidebar.worktree.create.terminal" = "नया टर्मिनल…";
 
 "sidebar.worktree.copy.pathname" = "पथनाम के रूप में कॉपी करें";
 
@@ -847,7 +843,6 @@
 "harnesses.delete.local.message" = "यह YNH से harness को अनइंस्टॉल करेगा और इसकी फ़ाइलों को स्थायी रूप से मिटा देगा। यह क्रिया पूर्ववत नहीं की जा सकती।";
 "harnesses.delete.local.confirm" = "Harness हटाएं";
 "harnesses.more.actions.help" = "अधिक क्रियाएं";
-"harnesses.copy.run.command" = "रन कमांड कॉपी करें";
 "harnesses.ynh.documentation" = "YNH दस्तावेज़ीकरण";
 
 "harnesses.add.registry.title" = "YNH रजिस्ट्री जोड़ें";
@@ -859,6 +854,8 @@
 
 // MARK: - Settings — Marketplaces tab
 "settings.tab.marketplaces" = "मार्केटप्लेस";
+"settings.tab.git.and.stacks" = "Git और स्टैकिंग";
+"settings.tab.integrations" = "इंटीग्रेशन";
 "settings.marketplaces.section.list" = "कॉन्फ़िगर किए गए मार्केटप्लेस";
 "settings.marketplaces.empty" = "अभी तक कोई मार्केटप्लेस नहीं जोड़ा गया।";
 "settings.marketplaces.add" = "मार्केटप्लेस जोड़ें…";
@@ -910,6 +907,7 @@
 "marketplace.plugin.no.artifacts" = "इस प्लगइन के लिए कोई आर्टिफैक्ट सूचीबद्ध नहीं।";
 "marketplace.plugin.no.artifacts.hint" = "प्लगइन की सभी सामग्री शामिल की जाएगी।";
 "marketplace.plugin.artifacts.unavailable %@" = "आर्टिफैक्ट उपलब्ध नहीं: %@";
+"marketplace.plugin.unsupported %@" = "असमर्थित सामग्री प्रकार: %@। इसे Harness में नहीं जोड़ा जा सकता।";
 "marketplace.picker.step.artifacts" = "आर्टिफैक्ट";
 "marketplace.picker.step.harness" = "Harness";
 "marketplace.picker.step.apply" = "लागू करें";
@@ -974,6 +972,19 @@
 "diagnostics.export.title" = "TermQ निदान रिपोर्ट";
 "diagnostics.export.footer" = "TermQ के अंतर्निहित निदान के माध्यम से दर्ज किया गया।";
 
+// MARK: - Memory Report
+"menu.memory.report" = "मेमोरी रिपोर्ट…";
+"memory.report.window.title" = "मेमोरी रिपोर्ट";
+"memory.report.collecting" = "मेमोरी की जानकारी एकत्र की जा रही है…";
+"memory.report.analysing" = "मेमोरी का विश्लेषण किया जा रहा है…";
+"memory.report.pause.notice" = "मेमोरी का विश्लेषण होने के दौरान TermQ कुछ सेकंड के लिए रुक सकता है।";
+"memory.report.ready" = "मेमोरी रिपोर्ट तैयार है";
+"memory.report.summary %@ %@ %lld" = "%1$@ उपयोग में (अधिकतम %2$@), मेमोरी में %3$lld टर्मिनल सत्र हैं।";
+"memory.report.privacy" = "रिपोर्ट में केवल आकार, गिनती और ऑब्जेक्ट प्रकार के नाम शामिल हैं: टर्मिनल आउटपुट, शीर्षक, पथ या कमांड नहीं।";
+"memory.report.copy" = "क्लिपबोर्ड पर कॉपी करें";
+"memory.report.copied" = "कॉपी हो गया";
+"memory.report.save" = "सहेजें…";
+
 // MARK: - Harness Duplicate (added sync)
 "harness.duplicate.button" = "डुप्लिकेट करें";
 "harness.duplicate.installing" = "डुप्लिकेट इंस्टॉल हो रहा है…";
@@ -993,6 +1004,7 @@
 "harnesses.quarantine.drop" = "हटाएं…";
 "harnesses.group.menu.settings" = "सेटिंग्स…";
 "harnesses.group.registry %@" = "Registry: %@";
+"harnesses.group.wheelhouse %@" = "Wheelhouse: %@";
 "harnesses.install.browsing" = "उपलब्ध harness लोड हो रहे हैं…";
 "harnesses.install.git.ref" = "संदर्भ";
 "harnesses.install.git.ref.placeholder" = "शाखा, टैग या commit SHA (वैकल्पिक)";
@@ -1008,6 +1020,10 @@
 
 // MARK: - Marketplace (added sync)
 "marketplace.add.ref.placeholder" = "शाखा, टैग या commit SHA (वैकल्पिक)";
+"marketplace.add.folder.placeholder" = "रिपॉज़िटरी के भीतर फ़ोल्डर (वैकल्पिक, खाली = शीर्ष स्तर)";
+"marketplace.add.import.copilot" = "Copilot CLI से आयात करें";
+"marketplace.add.import.copilot.help" = "GitHub Copilot CLI में कॉन्फ़िगर किए गए मार्केटप्लेस जोड़ें (~/.copilot/settings.json)";
+"marketplace.add.imported.copilot %lld" = "%lld आयात किए गए";
 "marketplace.add.section.ref" = "संदर्भ";
 "marketplace.refresh.all.help" = "सभी marketplace रिफ्रेश करें";
 "marketplace.restore.defaults" = "डिफ़ॉल्ट पुनर्स्थापित करें";
@@ -1182,6 +1198,8 @@
 "harnesses.manifest.edit.description" = "विवरण";
 "harnesses.manifest.edit.description.hint" = "harness सूची और विवरण हेडर में दिखाया गया। छोड़ने के लिए खाली रखें।";
 "harnesses.manifest.edit.save" = "परिवर्तन सहेजें";
+"harnesses.layout.legacy %@" = "पुराने .ynh-plugin/ लेआउट का उपयोग करता है, जिसे YNH 0.14+ अस्वीकार करता है। चलाएँ: ynd migrate %@";
+"harnesses.layout.both" = "इसमें .agents/harness/ और .ynh-plugin/ दोनों हैं, जिसे YNH 0.14+ अस्वीकार करता है। .ynh-plugin/ डायरेक्टरी हटाएँ।";
 
 // MARK: - Harnesses — unversioned drift (added sync)
 "harnesses.unversioned.drift.include.tooltip %@ %@" = "Upstream commit बदल गया: %@ → %@";
@@ -1231,6 +1249,14 @@
 "harnesses.focus.add.confirm" = "जोड़ें";
 "harnesses.focus.save" = "सहेजें";
 "harnesses.focus.cancel" = "रद्द करें";
+
+// MARK: - Focus copy and paste between harnesses
+"harnesses.focus.copy.button" = "फ़ोकस कॉपी करें";
+"harnesses.focus.paste.button %@" = "फ़ोकस “%@” पेस्ट करें";
+
+// MARK: - Profile card — inline details
+"harnesses.profile.details.show" = "विवरण दिखाएँ";
+"harnesses.profile.details.hide" = "विवरण छिपाएँ";
 
 // MARK: - Profile editor — section header buttons
 "harnesses.profile.add.button" = "प्रोफ़ाइल जोड़ें";
@@ -1284,7 +1310,7 @@
 "remote.prs.badge.draft" = "मसौदा";
 "remote.prs.badge.review" = "समीक्षा";
 "remote.prs.checking.out %lld" = "PR #%lld प्राप्त किया जा रहा है…";
-"remote.prs.checkout.as.worktree" = "worktree के रूप में प्राप्त करें";
+"remote.prs.checkout.as.worktree" = "यह PR चेकआउट करें";
 "remote.prs.checkout.toast %@" = "%@ के रूप में प्राप्त किया गया।";
 "remote.prs.clear.default.focus" = "डिफ़ॉल्ट फ़ोकस साफ़ करें";
 "remote.prs.copy.branch.name" = "शाखा नाम कॉपी करें";
@@ -1320,10 +1346,8 @@
 "remote.prs.prune.reason.ahead" = "न पुश किए गए commit";
 "remote.prs.prune.reason.dirty" = "बिना commit की गई परिवर्तन";
 "remote.prs.prune.remove" = "हटाएं";
-"remote.prs.quick.launch.focus" = "फ़ोकस त्वरित लॉन्च";
 "remote.prs.run.cancel" = "रद्द करें";
 "remote.prs.run.customize" = "अनुकूलित करें";
-"remote.prs.run.focus.item %@" = "%@ चलाएं";
 "remote.prs.run.focus.label" = "फ़ोकस";
 "remote.prs.run.focus.none" = "(कोई नहीं — तदर्थ प्रॉम्प्ट)";
 "remote.prs.run.harness.label" = "Harness";
@@ -1334,11 +1358,8 @@
 "remote.prs.run.profile.label" = "प्रोफ़ाइल";
 "remote.prs.run.prompt.label" = "फ़ोकस प्रॉम्प्ट";
 "remote.prs.run.refresh.detail" = "डिस्क से Harness फ़ोकस और प्रोफ़ाइल पुनः लोड करें";
-"remote.prs.run.run" = "चलाएं";
-"remote.prs.run.sheet.title" = "फ़ोकस के साथ चलाएं";
 "remote.prs.run.vendor.default" = "Harness डिफ़ॉल्ट";
 "remote.prs.run.vendor.label" = "विक्रेता";
-"remote.prs.run.with.focus" = "फ़ोकस के साथ चलाएं…";
 "remote.prs.set.default.focus" = "डिफ़ॉल्ट फ़ोकस सेट करें…";
 "remote.prs.show.in.local" = "स्थानीय रूप से दिखाएं";
 "remote.prs.show.in.remote" = "Remote पर दिखाएं";
@@ -1349,16 +1370,15 @@
 "settings.github.feed.cap.label" = "PR प्रति रिपॉजिटरी";
 
 // MARK: - Stacks
-"settings.gitspice.section" = "git-spice";
 "settings.gitspice.title" = "git-spice";
 "settings.gitspice.description" = "साइडबार में स्टैक की गई शाखाओं और स्टैक किए गए PR को सक्षम करता है।";
-"settings.gitspice.version" = "संस्करण:";
-"settings.gitspice.path" = "पथ:";
+"settings.stacking.version" = "संस्करण:";
+"settings.stacking.path" = "पथ:";
 "settings.gitspice.info" = "साइडबार में स्टैक शाखा सुविधाएँ एक काम कर रहे git-spice इंस्टॉलेशन पर निर्भर करती हैं। यह gh CLI के प्रमाणीकरण का पुन: उपयोग करता है।";
 "settings.gitspice.not.installed.description" = "git-spice स्टैक की गई शाखाओं और स्टैक किए गए PR को सक्षम करता है। इसके बिना, TermQ केवल सामान्य worktrees दिखाता है।";
 "settings.gitspice.install.hint" = "Homebrew का उपयोग करके इंस्टॉल करें:";
-"settings.gitspice.check.again" = "फिर से जाँचें";
-"settings.gitspice.status.unusable %@" = "पता चला लेकिन उपयोग करने योग्य नहीं: %@";
+"settings.stacking.check.again" = "फिर से जाँचें";
+"settings.stacking.status.unusable %@" = "पता चला लेकिन उपयोग करने योग्य नहीं: %@";
 "stacks.enable" = "स्टैकिंग सक्षम करें…";
 "stacks.enable.help" = "git-spice के साथ इस रिपॉजिटरी की शाखाओं को एक स्टैक के रूप में ट्रैक करें";
 "stacks.enable.failed %@" = "स्टैकिंग सक्षम नहीं की जा सकी: %@";
@@ -1451,7 +1471,238 @@
 "stacks.new.stack.first.branch.filled.hint" = "यह शाखा इंटीग्रेशन शाखा के ऊपर स्टैक की हुई बनाई जाती है, सीधे आधार शाखा के ऊपर नहीं।";
 "stacks.new.stack.integration.note" = "आधार से एक खाली इंटीग्रेशन शाखा को स्टैक की जड़ के रूप में बनाता है — इसमें कभी अपना कोड नहीं होता। स्टैक शाखाएं आधार के बजाय इसके ऊपर बनती हैं, और उनके pull request इसमें जुड़ते चले जाते हैं। जब सब कुछ इंटीग्रेशन शाखा में मर्ज हो जाता है, तो इसे एक समेकित बदलाव के रूप में आधार में pull request किया जाता है — हर स्टैक शाखा को अलग-अलग आधार में मर्ज करने के बजाय।";
 "stacks.new.stack.name.exists %@" = "%@ पहले से मौजूद है — कोई और नाम चुनें।";
-"settings.gitspice.new.stack.mode" = "नया स्टैक इस रूप में शुरू होता है:";
-"settings.gitspice.new.stack.mode.help" = "नया स्टैक शीट कौन-सा मोड पहले से चुनती है — शीट हमेशा दोनों विकल्प देती है।";
-"settings.gitspice.hide.stacked.worktrees" = "स्टैक शाखाओं वाली worktrees को Worktrees अनुभाग से छिपाएं";
-"settings.gitspice.hide.stacked.worktrees.help" = "जिन worktrees की शाखा किसी ट्रैक किए गए स्टैक से संबंधित है वे पहले से ही स्टैक्स के अंतर्गत सूचीबद्ध हैं — दोहराव से बचने के लिए उन्हें Worktrees अनुभाग से छिपाएं।";
+"settings.stacking.new.stack.mode" = "नया स्टैक इस रूप में शुरू होता है:";
+"settings.stacking.new.stack.mode.help" = "नया स्टैक शीट कौन-सा मोड पहले से चुनती है — शीट हमेशा दोनों विकल्प देती है।";
+"settings.stacking.hide.stacked.worktrees" = "स्टैक शाखाओं वाली worktrees को Worktrees अनुभाग से छिपाएं";
+"settings.stacking.hide.stacked.worktrees.help" = "जिन worktrees की शाखा किसी ट्रैक किए गए स्टैक से संबंधित है वे पहले से ही स्टैक्स के अंतर्गत सूचीबद्ध हैं — दोहराव से बचने के लिए उन्हें Worktrees अनुभाग से छिपाएं।";
+
+/* Stacked pull requests — provider-neutral settings and actions */
+"settings.stacking.section" = "स्टैक्ड पुल रिक्वेस्ट";
+"settings.stacking.preferred" = "पसंदीदा बैकएंड:";
+"settings.stacking.preferred.help" = "केवल उन रिपॉज़िटरी के लिए जिन्हें अभी तक किसी बैकएंड ने नहीं संभाला है। जिस रिपॉज़िटरी को कोई टूल पहले से ट्रैक कर रहा है, वह हमेशा उसी के पास रहती है।";
+"settings.stacking.preferred.automatic" = "स्वचालित";
+"settings.ghstack.title" = "GitHub स्टैक्ड PR";
+"settings.ghstack.description" = "gh CLI के ज़रिए GitHub की अपनी स्टैक्ड पुल रिक्वेस्ट।";
+"settings.ghstack.info" = "स्टैक हर worktree में अलग-अलग ट्रैक होते हैं। gh CLI का प्रमाणीकरण इस्तेमाल होता है।";
+"settings.ghstack.not.installed.description" = "gh stack एक्सटेंशन GitHub के अपने स्टैक का उपयोग करके स्टैक्ड ब्रांच और PR सक्षम करता है।";
+"settings.ghstack.install.hint" = "gh CLI एक्सटेंशन इंस्टॉल करें:";
+"settings.ghstack.needs.gh.cli" = "पहले gh CLI इंस्टॉल करें और प्रमाणित करें — यह एक्सटेंशन उसी पर बना है।";
+"stacks.untrack.stack" = "स्टैक ट्रैक करना बंद करें";
+"stacks.untrack.stack.title" = "स्टैक ट्रैक करना बंद करें?";
+"stacks.untrack.stack.message %ld %@" = "TermQ इन %ld ब्रांच को स्टैक के रूप में ट्रैक करना बंद कर देगा: %@\n\nकोई ब्रांच नहीं हटाई जाती और कोई काम नहीं खोता।";
+"stacks.untrack.stack.confirm" = "ट्रैक करना बंद करें";
+"stacks.untrack.stack.done" = "स्टैक अब ट्रैक नहीं हो रहा। सभी ब्रांच अपनी जगह पर बनी रहीं।";
+"stacks.sync.confirm.title" = "सिंक करके फ़ोर्स-पुश करें?";
+"stacks.sync.confirm.message %ld %@" = "सिंक करने पर %ld ब्रांच फ़ोर्स-पुश होंगी और GitHub पर स्टैक अपडेट होगा: %@\n\nइन ब्रांच पर काम कर रहे बाकी लोगों को रीसेट करना होगा।";
+"stacks.sync.confirm.button" = "सिंक करें और पुश करें";
+
+/* Stacked pull requests — forge-level stack operations */
+"stacks.merge.stack" = "स्टैक मर्ज करें…";
+"stacks.merge.stack.title" = "स्टैक मर्ज करें?";
+"stacks.merge.stack.message %ld" = "%ld पुल रिक्वेस्ट बेस ब्रांच में मर्ज करता है।";
+"stacks.merge.stack.confirm %ld" = "%ld PR मर्ज करें";
+"stacks.merge.stack.method %@" = "मर्ज विधि: %@ (इस रिपॉज़िटरी की डिफ़ॉल्ट)";
+"stacks.merge.stack.irreversible" = "इसे TermQ से पूर्ववत नहीं किया जा सकता।";
+"stacks.merge.stack.done %ld" = "%ld पुल रिक्वेस्ट मर्ज हो गईं।";
+"stacks.merge.stack.loading" = "समीक्षा और CI स्थिति जाँची जा रही है…";
+"stacks.merge.stack.not.submitted" = "यह स्टैक अभी GitHub पर नहीं भेजा गया है।";
+"stacks.merge.blocked.draft" = "ड्राफ़्ट";
+"stacks.merge.blocked.closed" = "बंद";
+"stacks.merge.blocked.merged" = "पहले ही मर्ज";
+"stacks.merge.blocked.by %@" = "%@ अपने ऊपर की हर चीज़ रोक रहा है, इसलिए पूरा स्टैक यहाँ से मर्ज नहीं हो सकता। उस बिंदु तक मर्ज करने के लिए इसे GitHub पर खोलें।";
+"stacks.merge.open.on.github" = "स्टैक GitHub पर खोलें";
+"stacks.review.approved" = "स्वीकृत";
+"stacks.review.changes.requested" = "बदलाव माँगे गए";
+"stacks.review.required" = "समीक्षा आवश्यक";
+"stacks.checks.passing" = "जाँचें पास";
+"stacks.checks.failing" = "जाँचें विफल";
+"stacks.checks.pending" = "जाँचें चल रही हैं";
+"stacks.link.stack" = "PR को स्टैक में जोड़ें…";
+"stacks.link.stack.title" = "PR को स्टैक में जोड़ें";
+"stacks.link.stack.will.create %ld" = "GitHub पर %ld नई पुल रिक्वेस्ट बनाता है।";
+"stacks.link.stack.existing" = "मौजूदा";
+"stacks.link.stack.new" = "PR बनाएगा";
+"stacks.link.stack.confirm %ld" = "%ld ब्रांच जोड़ें";
+"stacks.link.stack.done" = "ब्रांच स्टैक में जुड़ गईं।";
+"stacks.checkout.stack %ld" = "पूरा स्टैक चेक आउट करें (%ld ब्रांच)";
+"stacks.checkout.stack.done %ld" = "%ld स्टैक ब्रांच चेक आउट हुईं।";
+
+// MARK: - Wheelhouses sidebar tab
+"wheelhouse.title" = "Wheelhouses";
+"wheelhouse.all" = "सभी Wheelhouses";
+"wheelhouse.refresh.help" = "Wheelhouse रोस्टर फिर से पढ़ें";
+"wheelhouse.empty.title" = "कोई Wheelhouse नहीं मिला";
+"wheelhouse.empty.message" = "Wheelhouse एक रिपॉज़िटरी है जिसमें skills/roster/assets/roster.json होता है। रिपॉज़िटरी टैब में एक जोड़ें और वह यहाँ दिखाई देगा।";
+"wheelhouse.seat.count %ld" = "%ld सीटें";
+"wheelhouse.load.failed %@" = "%@ का रोस्टर पढ़ा नहीं जा सका";
+"wheelhouse.reveal.in.finder" = "Finder में Harness दिखाएँ";
+"wheelhouse.copy.command" = "लॉन्च कमांड कॉपी करें";
+"wheelhouse.add" = "Wheelhouse जोड़ें…";
+"wheelhouse.add.panel.message" = "एक Wheelhouse रिपॉज़िटरी चुनें: skills/roster/assets/roster.json वाला फ़ोल्डर";
+"wheelhouse.add.path.placeholder" = "फ़ोल्डर का पाथ पेस्ट करें, जैसे ~/Workspace/ynw";
+"wheelhouse.add.choose.folder" = "फ़ोल्डर चुनें…";
+"wheelhouse.add.button" = "जोड़ें";
+"wheelhouse.add.no.folder %@" = "%@ पर कोई फ़ोल्डर नहीं है";
+"wheelhouse.add.failed.title" = "Wheelhouse जोड़ा नहीं जा सका";
+"wheelhouse.not.a.wheelhouse %@" = "%@ Wheelhouse नहीं है: इसमें skills/roster/assets/roster.json नहीं है।";
+"wheelhouse.group.desk" = "Desk";
+"wheelhouse.group.crew" = "Crew";
+"wheelhouse.group.standing" = "Standing";
+"wheelhouse.group.workers" = "Workers";
+"wheelhouse.group.other" = "अन्य";
+"wheelhouse.group.desk.hint" = "आप इससे बात करते हैं, यह काम बाँटता है";
+"wheelhouse.group.crew.hint" = "आप इनसे बात करते हैं";
+"wheelhouse.group.standing.hint" = "अपने आप चलते हैं";
+"wheelhouse.group.workers.hint" = "हर एक एक bead बनाता है";
+"wheelhouse.role.desk" = "Desk";
+"wheelhouse.role.designer" = "डिज़ाइनर";
+"wheelhouse.role.reviewer" = "समीक्षक";
+"wheelhouse.role.dispatcher" = "डिस्पैचर";
+"wheelhouse.role.ci.watcher" = "PR और CI निगरानी";
+"wheelhouse.role.releaser" = "Releaser";
+"wheelhouse.role.verifier" = "सत्यापनकर्ता";
+"wheelhouse.role.programme.manager" = "रोडमैप";
+"wheelhouse.role.tutor" = "ट्यूटर";
+"wheelhouse.role.builder" = "Builder";
+"wheelhouse.role.builder.any" = "Builder · कोई भी";
+"wheelhouse.work.unavailable" = "कार्य ग्राफ़ उपलब्ध नहीं है (bd नहीं मिला या विफल रहा)";
+"wheelhouse.unborn.help" = "कभी नहीं बैठा: इस सीट का पहला सत्र अभी नहीं हुआ है";
+"wheelhouse.waiting.on %@" = "%@ की प्रतीक्षा में";
+"wheelhouse.show.terminal" = "टर्मिनल दिखाएँ";
+"wheelhouse.status.idle" = "निष्क्रिय";
+"wheelhouse.working.help" = "काम कर रहा है: पिछले 20 मिनट में किसी bead पर चेक-इन किया, हालाँकि उसका अपना कोई टर्मिनल नहीं चल रहा";
+"wheelhouse.stop.session" = "सत्र रोकें…";
+"wheelhouse.stop.session.started" = "सत्र रोकें: %@…";
+"wheelhouse.stop.confirm.title" = "%@ का सत्र रोकें?";
+"wheelhouse.stop.confirm.message" = "ynh उससे अपना चरण पूरा करने को कहता है, फिर %d सेकंड बाद भी पूरा न होने पर उसे समाप्त कर देता है। उसमें जो कुछ सहेजा नहीं गया है, वह खो जाएगा। दोबारा कनेक्ट करने के लिए सीट को फिर से लॉन्च करें।";
+"wheelhouse.stop.confirm.button" = "सत्र रोकें";
+"wheelhouse.stop.failed" = "सत्र नहीं रोका जा सका: %@";
+"wheelhouse.connected.help" = "कनेक्टेड, निष्क्रिय: ynh उस तक पहुँच सकता है और कुछ भी नहीं चल रहा है";
+"wheelhouse.background.help" = "बैकग्राउंड में: ynh ने इसके लिए एक सत्र खोल रखा है, यहाँ कोई टर्मिनल नहीं है";
+"wheelhouse.background.started.by.help" = "बैकग्राउंड में, %@ द्वारा शुरू किया गया";
+"wheelhouse.pin" = "मंच पर रखें";
+"wheelhouse.keep.on.stage" = "मंच पर रखें";
+"wheelhouse.seat.harness.title %@ %@" = "%1$@ का Harness, %2$@ की एक सीट";
+"wheelhouse.seat.harness.running %@" = "%1$@ चल रहा है। यहाँ के बदलाव इसके अगले सत्र में लागू होंगे: %1$@ से हैंडऑफ़ करने को कहें, फिर इसे फिर से शुरू करें।";
+"wheelhouse.seat.harness.handing.off %@" = "%1$@ से हैंडऑफ़ करने को कहा गया। जब यह अपने नोट्स लिख ले, इसे फिर से शुरू करें: यह अपने नोट्स और संपादित Harness के साथ जागता है।";
+"wheelhouse.step.handoff %@" = "① %@ से Hand Off करने को कहें";
+"wheelhouse.step.restart %@" = "② %@ को फिर से शुरू करें";
+"wheelhouse.seat.harness.idle %@" = "यहाँ के बदलाव अगली बार %@ के शुरू होने पर लागू होंगे। लॉन्च करने पर यह मंच पर खुलता है।";
+"wheelhouse.restart.seat %@" = "%@ को फिर से शुरू करें";
+"wheelhouse.restart.seat.help" = "संपादित Harness पर सीट का अगला सत्र शुरू करें; यह अपने हैंडऑफ़ नोट्स के साथ जागता है";
+"wheelhouse.unpin" = "अनपिन करें";
+"wheelhouse.stage.title" = "मंच";
+"wheelhouse.focus.enter" = "फ़ोकस";
+"wheelhouse.focus.exit" = "फ़ोकस से बाहर निकलें";
+"wheelhouse.focus.help" = "Wheelhouse फ़ोकस: इस Wheelhouse के अलावा सब कुछ छिपाएँ (⌃⌘F)";
+"wheelhouse.bring.on.stage" = "मंच पर लाएँ";
+"wheelhouse.take.off.stage" = "मंच से हटाएँ";
+"wheelhouse.zoom.terminal" = "टर्मिनल ज़ूम करें";
+"wheelhouse.exit.zoom" = "ज़ूम से बाहर निकलें";
+"wheelhouse.smart.close.help" = "बंद करें: जो सीट अब भी चल रही है वह मंच से हट जाती है और चलती रहती है; जो रुक चुकी है उसे बंद कर दिया जाता है";
+"wheelhouse.show.quick.terminals" = "त्वरित टर्मिनल दिखाएँ";
+"wheelhouse.hide.quick.terminals" = "त्वरित टर्मिनल छिपाएँ";
+"wheelhouse.install" = "इंस्टॉल करें";
+"wheelhouse.needs.first %@ %@" = "%1$@ (पहले %2$@ आवश्यक)";
+"wheelhouse.action.required" = "कार्रवाई आवश्यक";
+"wheelhouse.action.required.help" = "इसे ठीक करने का तरीका देखने के लिए सीट पर क्लिक करें।";
+"wheelhouse.fix.title %@" = "%@ पर ध्यान देने की ज़रूरत है";
+"wheelhouse.fix.all.clear" = "अब इस सीट को कुछ भी नहीं रोक रहा है।";
+"wheelhouse.issue.not.installed" = "इंस्टॉल नहीं है";
+"wheelhouse.issue.not.installed.detail %@" = "ynh में %@ नाम का कोई Harness नहीं है। इसे Wheelhouse में सीट के फ़ोल्डर से इंस्टॉल करें।";
+"wheelhouse.issue.not.committed %@" = "प्रतिनिधि कमिट नहीं हुए: %@";
+"wheelhouse.issue.not.committed.detail" = "ynh इन प्रतिनिधियों को git से पढ़ता है, इसलिए जब तक वे कमिट नहीं हो जाते, यह सीट शुरू नहीं हो सकती।";
+"wheelhouse.issue.missing %@" = "प्रतिनिधि गायब हैं: %@";
+"wheelhouse.issue.missing.detail" = "सीट का Harness ऐसे प्रतिनिधि फ़ोल्डरों का नाम देता है जो Wheelhouse में मौजूद नहीं हैं।";
+"wheelhouse.issue.launch.failed" = "पिछला लॉन्च विफल रहा";
+"wheelhouse.copy.commit.command" = "कमिट कमांड कॉपी करें";
+"wheelhouse.try.again" = "फिर कोशिश करें";
+"wheelhouse.open.anyway" = "फिर भी खोलें";
+"wheelhouse.needs.you" = "आपकी ज़रूरत है";
+"wheelhouse.nobody.waiting" = "कोई प्रतीक्षा में नहीं";
+"wheelhouse.more.waiting %ld" = "+%ld और";
+"wheelhouse.rang.the.bell" = "घंटी बजाई";
+"wheelhouse.just.now" = "अभी";
+"wheelhouse.seat.actions" = "सीट की क्रियाएँ";
+"wheelhouse.stage.empty.title" = "मंच खाली है";
+"wheelhouse.stage.empty.message" = "इसे यहाँ लाने के लिए desk या किसी crew सीट पर क्लिक करें। तीन तक साथ-साथ पिन करें; जिन सीटों को आपकी ज़रूरत है वे ऊपर दिखती हैं।";
+"wheelhouse.action.birth" = "जन्म (पहला सत्र)";
+"wheelhouse.action.handoff" = "Hand Off";
+"wheelhouse.action.close.terminal" = "टर्मिनल बंद करें";
+"wheelhouse.action.harness.details" = "Harness विवरण…";
+"wheelhouse.action.ask.focus" = "इस पर ध्यान देने को कहें";
+"settings.wheelhouse.enable.tab" = "Wheelhouses साइडबार टैब दिखाएँ";
+"settings.wheelhouse.enable.tab.help" = "एक Wheelhouses टैब जोड़ता है जो आपकी रिपॉज़िटरी के हर Wheelhouse की सीटें सूचीबद्ध करता है";
+"settings.wheelhouse.quick.terminal.placement" = "त्वरित टर्मिनल की स्थिति";
+"settings.wheelhouse.quick.terminal.placement.help" = "मंच पर: हर त्वरित टर्मिनल मंच पर अपनी जगह लेता है। विभाजित: किसी सीट के त्वरित टर्मिनल उस सीट के नीचे एक पैनल में खुलते हैं।";
+"settings.wheelhouse.placement.staged" = "मंच पर";
+"settings.wheelhouse.placement.split" = "विभाजित";
+"settings.wheelhouse.inbox.human.name" = "किसी भी व्यक्ति के लिए इनबॉक्स नाम";
+"settings.wheelhouse.inbox.human.name.help" = "वह नाम जिसे Wheelhouse bead सौंपता है जब कोई भी व्यक्ति उन्हें संभाल सकता है। इस नाम के लिए तैयार bead आपके इनबॉक्स में दिखाई देते हैं।";
+"settings.wheelhouse.inbox.own.name" = "आपका अपना इनबॉक्स नाम";
+"settings.wheelhouse.inbox.own.name.help" = "वह नाम जिसे Wheelhouse bead सौंपता है जब वे विशेष रूप से आपके लिए हों। यदि कोई नहीं है तो खाली छोड़ें।";
+"wheelhouse.quick.terminal.title %ld" = "टर्मिनल %ld";
+"wheelhouse.quick.terminal.help %ld %@" = "त्वरित टर्मिनल %ld (%@): मंच पर लाने के लिए क्लिक करें";
+"wheelhouse.inbox.title" = "इनबॉक्स";
+"wheelhouse.inbox.help %@" = "आपकी प्रतीक्षा कर रहे bead: तैयार और %@ को सौंपे गए";
+"wheelhouse.inbox.empty" = "आपकी प्रतीक्षा में कुछ नहीं है";
+"wheelhouse.inbox.unavailable" = "bd से इनबॉक्स पढ़ा नहीं जा सका";
+"wheelhouse.inbox.for %@" = "%@ के लिए";
+"wheelhouse.inbox.from %@" = "%@ से";
+"wheelhouse.inbox.unblocks %ld" = "%ld को अनब्लॉक करता है";
+"wheelhouse.inbox.open.link" = "लिंक खोलें";
+"wheelhouse.inbox.copy.id" = "bead ID कॉपी करें";
+"wheelhouse.inbox.send.to" = "इसे भेजें";
+"wheelhouse.inbox.send.prompt %@ %@" = "आइए मेरे इनबॉक्स से bead %@ देखें: %@";
+"wheelhouse.inbox.show.details" = "विवरण दिखाएँ";
+"wheelhouse.inbox.hide.details" = "विवरण छिपाएँ";
+"wheelhouse.inbox.comment" = "टिप्पणी करें…";
+"wheelhouse.inbox.close" = "बंद करें…";
+"wheelhouse.inbox.comment.button" = "टिप्पणी जोड़ें";
+"wheelhouse.inbox.close.button" = "bead बंद करें";
+"wheelhouse.inbox.comment.placeholder" = "आपकी टिप्पणी, जैसे किसी निर्णय का उत्तर";
+"wheelhouse.inbox.close.placeholder" = "बंद करने का कारण (वैकल्पिक)";
+"wheelhouse.inbox.respond.failed" = "bd, bead को अपडेट नहीं कर सका";
+"wheelhouse.inbox.refresh.help" = "इनबॉक्स फिर से पढ़ें";
+"wheelhouse.inbox.filter.all" = "सभी";
+"wheelhouse.inbox.filter.help %@" = "केवल %@ bead दिखाएँ";
+"wheelhouse.inbox.sent.to %@" = "%@ को भेजा गया";
+
+// MARK: - Actions (reviews waiting on the human)
+"actions.mode" = "à¤§à¥à¤¯à¤¾à¤¨ à¤¦à¥à¤";
+"actions.termq.only" = "केवल TermQ की रिपॉजिटरी";
+"actions.empty" = "कोई PR आपकी समीक्षा की प्रतीक्षा में नहीं है।";
+"actions.load.failed %@" = "आपके समीक्षा अनुरोध लोड नहीं हो सके: %@";
+"actions.draft" = "मसौदा";
+"actions.copy.link" = "लिंक कॉपी करें";
+"actions.truncated %ld" = "पहले %ld दिखाए जा रहे हैं; कुछ छूट सकते हैं।";
+"actions.wait.today" = "आज";
+"actions.wait.this.week" = "इस सप्ताह";
+"actions.wait.this.month" = "इस महीने";
+"actions.wait.older" = "पुराने";
+
+// MARK: - Review checkouts — prune reasons
+"remote.prs.prune.reason.pr.open" = "PR अभी भी खुला है";
+"remote.prs.prune.reason.pr.closed" = "PR बंद है";
+"remote.prs.prune.reason.in.use" = "टर्मिनल में खुला है";
+"remote.prs.prune.reason.orphan" = "बचा हुआ फ़ोल्डर";
+"remote.prs.prune.failed %@" = "हटाया नहीं जा सका: %@";
+
+// MARK: - Review checkouts — menu
+"remote.prs.remove.review.checkout" = "समीक्षा प्रति हटाएँ";
+"remote.prs.remove.review.checkout.title" = "यह समीक्षा प्रति हटाएँ?";
+"remote.prs.remove.review.checkout.dirty" = "इसमें ऐसे बदलाव या commits हैं जो pull request में नहीं हैं। इसे हटाने से वे मिट जाएँगे।";
+
+// MARK: - Review checkouts — checkout notes
+"remote.prs.carry.failed %@ %@" = "चेकआउट हो गया, लेकिन समीक्षा प्रति के बदलाव लागू नहीं हो सके, इसलिए वे अभी भी %@ में हैं। %@";
+"remote.prs.review.kept.changed %@" = "चेकआउट हो गया। कॉपी होते समय %@ बदल गया, इसलिए उसे रखा गया।";
+"remote.prs.review.kept.commits %@" = "चेकआउट हो गया। %@ में ऐसे commits हैं जो pull request में नहीं हैं, इसलिए उसे रखा गया।";
+"remote.prs.review.kept.in.use %@" = "%@ एक टर्मिनल में खुला है, इसलिए उसे रखा गया।";
+
+// MARK: - Attention — menus
+"actions.loading.pr" = "pull request लोड हो रहा है…";
+"actions.checkout.adding.repository" = "यह PR चेकआउट करें…";
+"actions.clone.here" = "यहाँ क्लोन करें";
+"actions.choose.clone.folder %@" = "वह फ़ोल्डर चुनें जिसमें %@ क्लोन करना है। इसे TermQ में जोड़ा जाएगा।";
+"actions.pr.not.found %lld" = "pull request #%lld उस रिपॉज़िटरी में खुला नहीं है।";
+"actions.folder.not.repository %@ %@" = "%@ %@ का क्लोन नहीं है, इसलिए इसे नहीं जोड़ा गया। कोई दूसरा फ़ोल्डर चुनें।";

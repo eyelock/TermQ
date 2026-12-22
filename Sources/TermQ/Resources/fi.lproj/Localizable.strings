@@ -81,7 +81,7 @@
 "toolbar.back.help" = "Takaisin tauluun (Escape)";
 "toolbar.move.to" = "Siirrä sarakkeeseen";
 "toolbar.new.quick" = "Pikateminaali";
-"toolbar.new.quick.help" = "Uusi pikaterminaali (⌘T)";
+"toolbar.new.quick.help" = "Pikaterminaali (⌘T)";
 "toolbar.edit" = "Muokkaa";
 "toolbar.edit.help" = "Muokkaa terminaalin tietoja (⌘E)";
 "toolbar.pin" = "Kiinnitä";
@@ -92,16 +92,12 @@
 "toolbar.delete.help" = "Poista terminaali";
 "toolbar.add" = "Lisää";
 "toolbar.add.help" = "Lisää uusi terminaali tai sarake";
-"toolbar.open.terminal.app" = "Avaa Terminaalissa";
 "toolbar.open.terminal.app.help" = "Avaa Terminal.appissa";
-"toolbar.new.terminal" = "Uusi terminaali";
 "toolbar.new.column" = "Uusi sarake";
 "toolbar.bin.count %lld" = "Roskakori (%lld)";
 
 // MARK: - Menu Commands
 "menu.help" = "TermQ Help";
-"menu.new.terminal.quick" = "Uusi pikaterminaali";
-"menu.new.terminal" = "Uusi terminaali...";
 "menu.new.terminal.dialog" = "Uusi terminaali";
 "menu.new.column" = "Uusi sarake";
 "menu.back" = "Takaisin tauluun";
@@ -153,7 +149,6 @@
 
 
 // MARK: - Command Palette
-"command.palette.new.terminal" = "New Terminal";
 "command.palette.new.column" = "New Column";
 "command.palette.toggle.zoom" = "Toggle Zoom Mode";
 "command.palette.find" = "Find in Terminal";
@@ -222,6 +217,9 @@
 "editor.allow.osc.clipboard.help" = "Salli tämän päätteen käyttää järjestelmän leikepöytää OSC 52 -pakosarjojen kautta";
 "editor.confirm.external.modifications" = "Require Confirmation for CLI/MCP LLM Prompt Modifications";
 "editor.confirm.external.modifications.help" = "When disabled, CLI/MCP commands can modify this terminal's LLM prompts without confirmation";
+"editor.auto.resume.session" = "Jatka edellistä LLM-istuntoa";
+"editor.auto.resume.session.help" = "Kun tämä pääte käynnistetään uudelleen, edellinen LLM-istunto jatkuu uuden aloittamisen sijaan";
+"editor.auto.resume.session.unavailable" = "Käytettävissä vain valjasterminaaleissa, joiden LLM-komentorivi tukee istuntojen jatkamista";
 "editor.disabled.globally" = "Poistettu käytöstä globaalisti";
 
 // Editor - Security section
@@ -282,7 +280,6 @@
 // MARK: - Settings
 "settings.title" = "Asetukset";
 "settings.tab.general" = "Yleiset";
-"settings.tab.tools" = "Työkalut";
 
 // Settings - Terminal section
 "settings.section.terminal" = "Terminaali";
@@ -335,7 +332,6 @@
 "settings.cli.uninstall" = "Poista asennus";
 "settings.cli.installed" = "Asennettu";
 "settings.cli.not.installed" = "Ei asennettu";
-"settings.cli.usage" = "Käyttö:";
 "settings.cli.location" = "Sijainti";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
@@ -624,7 +620,7 @@
 "sidebar.worktree.main.badge" = "main";
 "sidebar.worktrees.refresh" = "Päivitä työskentelypuut";
 "sidebar.worktree.new" = "Uusi työskentelypuu";
-"sidebar.worktree.new.terminal" = "Uusi Terminal";
+"sidebar.worktree.new.terminal" = "Pikaterminaali";
 "sidebar.worktree.terminals.badge.help" = "Napsauta pikalinkkejä terminaalien avaamiseksi";
 "sidebar.worktree.open.in.terminal" = "Avaa Terminaalissa";
 "sidebar.worktree.reveal.in.finder" = "Näytä Finderissä";
@@ -636,7 +632,6 @@
 "sidebar.worktree.set.harness" = "Määritä harness…";
 "sidebar.worktree.clear.harness" = "Poista harness";
 "sidebar.worktree.linked.harness %@" = "Harness: %@";
-"sidebar.worktree.launch.harness %@" = "Käynnistä %@";
 "sidebar.remove.worktree" = "Poista työskentelypuu";
 "sidebar.remove.worktree.title" = "Poistetaanko työskentelypuu?";
 "sidebar.remove.worktree.confirm" = "Poista";
@@ -734,18 +729,19 @@
 
 // Harnesses — launch
 "harnesses.launch.title" = "Käynnistä harness";
-"harnesses.launch.vendor" = "Toimittaja";
+"launch.quick %@" = "Pikakäynnistä %@";
+"launch.sheet %@" = "Käynnistä %@…";
+"launch.sheet.any" = "Käynnistä harness…";
+"launch.sheet.short" = "Käynnistä…";
+"launch.with.focus" = "Käynnistä tarkennuksella";
 "harnesses.launch.vendor.unavailable" = "(ei asennettu)";
 "harnesses.launch.vendor.default" = "Oletus (%@)";
-"harnesses.launch.focus" = "Fokus";
-"harnesses.launch.focus.none" = "Ei mitään";
 "harnesses.launch.working.directory" = "Työkansio";
 "harnesses.launch.browse" = "Selaa…";
-"harnesses.launch.prompt" = "Kehote";
-"harnesses.launch.prompt.placeholder" = "Valinnainen kehote agentille…";
+"harnesses.launch.resume" = "Jatka edellistä istuntoa";
+"harnesses.launch.resume.help" = "Jatkaa aiempaa istuntoa sen sijaan, että aloittaisi alusta. Claude jatkaa vain istuntoa, jonka tämä kortti aloitti, joten uusi kortti aloittaa alusta; muut toimittajat jatkavat työhakemiston viimeisintä istuntoa.";
 "harnesses.launch.button" = "Käynnistä";
 "harnesses.launch.help" = "Käynnistä tämä harness uudessa päätteessä";
-"harnesses.launch.cancel" = "Peruuta";
 "harnesses.launch.backend" = "Backend";
 
 "harnesses.linked.worktrees" = "Linkitetyt worktreest";
@@ -776,7 +772,7 @@
 
 "common.clear" = "Tyhjennä";
 
-"sidebar.worktree.create.terminal" = "Luo Terminal…";
+"sidebar.worktree.create.terminal" = "Uusi terminaali…";
 
 "sidebar.worktree.copy.pathname" = "Kopioi polkuna";
 
@@ -847,7 +843,6 @@
 "harnesses.delete.local.message" = "Tämä poistaa harnessin asennuksen YNH:sta ja poistaa sen tiedostot pysyvästi. Tätä ei voi perua.";
 "harnesses.delete.local.confirm" = "Poista harness";
 "harnesses.more.actions.help" = "Lisää toimintoja";
-"harnesses.copy.run.command" = "Kopioi suorituskomento";
 "harnesses.ynh.documentation" = "YNH-dokumentaatio";
 
 "harnesses.add.registry.title" = "Lisää YNH-rekisteri";
@@ -859,6 +854,8 @@
 
 // MARK: - Settings — Marketplaces tab
 "settings.tab.marketplaces" = "Markkinapaikat";
+"settings.tab.git.and.stacks" = "Git ja pinoaminen";
+"settings.tab.integrations" = "Integraatiot";
 "settings.marketplaces.section.list" = "Määritetyt markkinapaikat";
 "settings.marketplaces.empty" = "Markkinapaikkoja ei ole vielä lisätty.";
 "settings.marketplaces.add" = "Lisää markkinapaikka…";
@@ -910,6 +907,7 @@
 "marketplace.plugin.no.artifacts" = "Tälle laajennukselle ei ole lueteltu artefakteja.";
 "marketplace.plugin.no.artifacts.hint" = "Kaikki laajennuksen sisältö sisällytetään.";
 "marketplace.plugin.artifacts.unavailable %@" = "Artefaktit ei saatavilla: %@";
+"marketplace.plugin.unsupported %@" = "Sisältötyyppiä ei tueta: %@. Sitä ei voi lisätä harnessiin.";
 "marketplace.picker.step.artifacts" = "Artefaktit";
 "marketplace.picker.step.harness" = "Harness";
 "marketplace.picker.step.apply" = "Käytä";
@@ -974,6 +972,19 @@
 "diagnostics.export.title" = "TermQ-diagnostiikkaraportti";
 "diagnostics.export.footer" = "Lähetetty TermQ:n sisäänrakennetun diagnostiikan kautta.";
 
+// MARK: - Memory Report
+"menu.memory.report" = "Muistiraportti…";
+"memory.report.window.title" = "Muistiraportti";
+"memory.report.collecting" = "Kerätään muistitietoja…";
+"memory.report.analysing" = "Analysoidaan muistia…";
+"memory.report.pause.notice" = "TermQ saattaa pysähtyä muutamaksi sekunniksi muistin analysoinnin ajaksi.";
+"memory.report.ready" = "Muistiraportti valmis";
+"memory.report.summary %@ %@ %lld" = "Käytössä %1$@ (huippu %2$@) ja %3$lld päätteen istuntoa muistissa.";
+"memory.report.privacy" = "Raportti sisältää vain kokoja, lukumääriä ja objektityyppien nimiä: ei päätteen tulostetta, otsikoita, polkuja tai komentoja.";
+"memory.report.copy" = "Kopioi leikepöydälle";
+"memory.report.copied" = "Kopioitu";
+"memory.report.save" = "Tallenna…";
+
 // MARK: - Harness Duplicate (added sync)
 "harness.duplicate.button" = "Kopioi";
 "harness.duplicate.installing" = "Asennetaan kopiota…";
@@ -993,6 +1004,7 @@
 "harnesses.quarantine.drop" = "Poista…";
 "harnesses.group.menu.settings" = "Asetukset…";
 "harnesses.group.registry %@" = "Rekisteri: %@";
+"harnesses.group.wheelhouse %@" = "Wheelhouse: %@";
 "harnesses.install.browsing" = "Ladataan saatavilla olevia harnessia…";
 "harnesses.install.git.ref" = "Viite";
 "harnesses.install.git.ref.placeholder" = "Haara, tagi tai commit-SHA (valinnainen)";
@@ -1008,6 +1020,10 @@
 
 // MARK: - Marketplace (added sync)
 "marketplace.add.ref.placeholder" = "Haara, tagi tai commit-SHA (valinnainen)";
+"marketplace.add.folder.placeholder" = "Kansio repositoriossa (valinnainen, tyhjä = ylin taso)";
+"marketplace.add.import.copilot" = "Tuo Copilot CLI:stä";
+"marketplace.add.import.copilot.help" = "Lisää GitHub Copilot CLI:ssä määritetyt marketplacet (~/.copilot/settings.json)";
+"marketplace.add.imported.copilot %lld" = "Tuotu: %lld";
 "marketplace.add.section.ref" = "Viite";
 "marketplace.refresh.all.help" = "Päivitä kaikki marketplacet";
 "marketplace.restore.defaults" = "Palauta oletukset";
@@ -1182,6 +1198,8 @@
 "harnesses.manifest.edit.description" = "Kuvaus";
 "harnesses.manifest.edit.description.hint" = "Näytetään harness-listassa ja yksityiskohtien otsikossa. Jätä tyhjäksi jättääksesi pois.";
 "harnesses.manifest.edit.save" = "Tallenna muutokset";
+"harnesses.layout.legacy %@" = "Käyttää vanhaa .ynh-plugin/-rakennetta, jonka YNH 0.14+ hylkää. Suorita: ynd migrate %@";
+"harnesses.layout.both" = "Sisältää sekä .agents/harness/ että .ynh-plugin/, minkä YNH 0.14+ hylkää. Poista .ynh-plugin/-hakemisto.";
 
 // MARK: - Harnesses — unversioned drift (added sync)
 "harnesses.unversioned.drift.include.tooltip %@ %@" = "Upstream commit muuttunut: %@ → %@";
@@ -1231,6 +1249,14 @@
 "harnesses.focus.add.confirm" = "Lisää";
 "harnesses.focus.save" = "Tallenna";
 "harnesses.focus.cancel" = "Peruuta";
+
+// MARK: - Focus copy and paste between harnesses
+"harnesses.focus.copy.button" = "Kopioi tarkennos";
+"harnesses.focus.paste.button %@" = "Liitä tarkennos ”%@”";
+
+// MARK: - Profile card — inline details
+"harnesses.profile.details.show" = "Näytä tiedot";
+"harnesses.profile.details.hide" = "Piilota tiedot";
 
 // MARK: - Profile editor — section header buttons
 "harnesses.profile.add.button" = "Lisää profiili";
@@ -1284,7 +1310,7 @@
 "remote.prs.badge.draft" = "luonnos";
 "remote.prs.badge.review" = "katsaus";
 "remote.prs.checking.out %lld" = "Kaivetaan PR #%lld…";
-"remote.prs.checkout.as.worktree" = "Kaiva worktreeksi";
+"remote.prs.checkout.as.worktree" = "Hae tämä PR";
 "remote.prs.checkout.toast %@" = "Kaivettu nimellä %@.";
 "remote.prs.clear.default.focus" = "Tyhjennä oletustarkennus";
 "remote.prs.copy.branch.name" = "Kopioi haaran nimi";
@@ -1320,10 +1346,8 @@
 "remote.prs.prune.reason.ahead" = "lähettämättömiä committeja";
 "remote.prs.prune.reason.dirty" = "committoimattomia muutoksia";
 "remote.prs.prune.remove" = "Poista";
-"remote.prs.quick.launch.focus" = "Pikastartta tarkennus";
 "remote.prs.run.cancel" = "Peruuta";
 "remote.prs.run.customize" = "Mukauta";
-"remote.prs.run.focus.item %@" = "Suorita %@";
 "remote.prs.run.focus.label" = "Tarkennus";
 "remote.prs.run.focus.none" = "(ei mitään — ad hoc -kehote)";
 "remote.prs.run.harness.label" = "Harness";
@@ -1334,11 +1358,8 @@
 "remote.prs.run.profile.label" = "Profiili";
 "remote.prs.run.prompt.label" = "Tarkennus-kehote";
 "remote.prs.run.refresh.detail" = "Lataa harness-tarkennokset ja -profiilit uudelleen levyltä";
-"remote.prs.run.run" = "Suorita";
-"remote.prs.run.sheet.title" = "Suorita tarkennuksella";
 "remote.prs.run.vendor.default" = "Harness-oletus";
 "remote.prs.run.vendor.label" = "Toimittaja";
-"remote.prs.run.with.focus" = "Suorita tarkennuksella…";
 "remote.prs.set.default.focus" = "Aseta oletustarkennus…";
 "remote.prs.show.in.local" = "Näytä paikallisesti";
 "remote.prs.show.in.remote" = "Näytä etänä";
@@ -1349,16 +1370,15 @@
 "settings.github.feed.cap.label" = "PR:iä per tietovarasto";
 
 // MARK: - Stacks
-"settings.gitspice.section" = "git-spice";
 "settings.gitspice.title" = "git-spice";
 "settings.gitspice.description" = "Mahdollistaa pinotut haarat ja pinotut PR:t sivupalkissa.";
-"settings.gitspice.version" = "Versio:";
-"settings.gitspice.path" = "Polku:";
+"settings.stacking.version" = "Versio:";
+"settings.stacking.path" = "Polku:";
 "settings.gitspice.info" = "Pinottujen haarojen ominaisuudet sivupalkissa vaativat toimivan git-spice-asennuksen. Se käyttää gh CLI:n todennusta uudelleen.";
 "settings.gitspice.not.installed.description" = "git-spice mahdollistaa pinotut haarat ja pinotut PR:t. Ilman sitä TermQ näyttää vain tavalliset worktreet.";
 "settings.gitspice.install.hint" = "Asenna Homebrew'lla:";
-"settings.gitspice.check.again" = "Tarkista uudelleen";
-"settings.gitspice.status.unusable %@" = "Havaittu, mutta käyttökelvoton: %@";
+"settings.stacking.check.again" = "Tarkista uudelleen";
+"settings.stacking.status.unusable %@" = "Havaittu, mutta käyttökelvoton: %@";
 "stacks.enable" = "Ota pinoaminen käyttöön…";
 "stacks.enable.help" = "Seuraa tämän repositorion haaroja Stackina git-spicellä";
 "stacks.enable.failed %@" = "Pinoamisen käyttöönotto epäonnistui: %@";
@@ -1451,7 +1471,238 @@
 "stacks.new.stack.first.branch.filled.hint" = "Tämä haara luodaan pinottuna integraatiohaaran päälle, ei suoraan pohjahaaran päälle.";
 "stacks.new.stack.integration.note" = "Luo tyhjän integraatiohaaran pohjasta stackin juureksi — se ei koskaan sisällä omaa koodia. Stack-haarat rakentuvat sen päälle pohjahaaran sijaan, ja niiden pull requestit ketjuuntuvat siihen. Kun kaikki on yhdistetty integraatiohaaraan, se viedään pull requestina pohjaan yhtenä koottuna muutoksena — sen sijaan että jokainen stack-haara yhdistettäisiin pohjaan erikseen.";
 "stacks.new.stack.name.exists %@" = "%@ on jo olemassa — valitse toinen nimi.";
-"settings.gitspice.new.stack.mode" = "Uusi Stack alkaa muodossa:";
-"settings.gitspice.new.stack.mode.help" = "Kumman tilan Uusi Stack -lomake esivalitsee — lomake tarjoaa aina molemmat.";
-"settings.gitspice.hide.stacked.worktrees" = "Piilota pinotut worktreet Worktreet-osiosta";
-"settings.gitspice.hide.stacked.worktrees.help" = "Worktreet, joiden haara kuuluu seurattuun stackiin, näkyvät jo Stackit-osiossa — piilota ne Worktreet-osiosta, ettei sama asia näy kahdesti.";
+"settings.stacking.new.stack.mode" = "Uusi Stack alkaa muodossa:";
+"settings.stacking.new.stack.mode.help" = "Kumman tilan Uusi Stack -lomake esivalitsee — lomake tarjoaa aina molemmat.";
+"settings.stacking.hide.stacked.worktrees" = "Piilota pinotut worktreet Worktreet-osiosta";
+"settings.stacking.hide.stacked.worktrees.help" = "Worktreet, joiden haara kuuluu seurattuun stackiin, näkyvät jo Stackit-osiossa — piilota ne Worktreet-osiosta, ettei sama asia näy kahdesti.";
+
+/* Stacked pull requests — provider-neutral settings and actions */
+"settings.stacking.section" = "Pinotut pull requestit";
+"settings.stacking.preferred" = "Ensisijainen taustajärjestelmä:";
+"settings.stacking.preferred.help" = "Käytetään vain repositorioihin, joita kumpikaan taustajärjestelmä ei ole vielä ottanut haltuunsa. Yhden työkalun jo hallinnoima repositorio pysyy aina sillä.";
+"settings.stacking.preferred.automatic" = "Automaattinen";
+"settings.ghstack.title" = "GitHubin pinotut PR:t";
+"settings.ghstack.description" = "GitHubin natiivit pinotut pull requestit gh-komentorivityökalun kautta.";
+"settings.ghstack.info" = "Pinot seurataan erikseen jokaisessa worktreessä. Käyttää gh-komentorivityökalun todennusta.";
+"settings.ghstack.not.installed.description" = "gh stack -laajennus mahdollistaa pinotut haarat ja PR:t GitHubin omilla pinoilla.";
+"settings.ghstack.install.hint" = "Asenna gh-komentorivityökalun laajennus:";
+"settings.ghstack.needs.gh.cli" = "Asenna ja todenna ensin gh-komentorivityökalu – tämä laajennus rakentuu sen päälle.";
+"stacks.untrack.stack" = "Lopeta pinon seuranta";
+"stacks.untrack.stack.title" = "Lopetetaanko pinon seuranta?";
+"stacks.untrack.stack.message %ld %@" = "TermQ lopettaa näiden %ld haaran seurannan pinona: %@\n\nYhtään haaraa ei poisteta eikä työtä menetetä.";
+"stacks.untrack.stack.confirm" = "Lopeta seuranta";
+"stacks.untrack.stack.done" = "Pinon seuranta lopetettu. Kaikki haarat säilytettiin.";
+"stacks.sync.confirm.title" = "Synkronoidaanko ja pakotetaanko push?";
+"stacks.sync.confirm.message %ld %@" = "Synkronointi pakottaa %ld haaran pushin ja päivittää pinon GitHubissa: %@\n\nMuiden näitä haaroja työstävien on nollattava ne.";
+"stacks.sync.confirm.button" = "Synkronoi ja pushaa";
+
+/* Stacked pull requests — forge-level stack operations */
+"stacks.merge.stack" = "Yhdistä pino…";
+"stacks.merge.stack.title" = "Yhdistetäänkö pino?";
+"stacks.merge.stack.message %ld" = "Yhdistää %ld pull requestia perushaaraan.";
+"stacks.merge.stack.confirm %ld" = "Yhdistä %ld PR:ää";
+"stacks.merge.stack.method %@" = "Yhdistämistapa: %@ (tämän repositorion oletus)";
+"stacks.merge.stack.irreversible" = "Tätä ei voi perua TermQ:sta.";
+"stacks.merge.stack.done %ld" = "%ld pull requestia yhdistetty.";
+"stacks.merge.stack.loading" = "Tarkistetaan katselmoinnit ja CI-tila…";
+"stacks.merge.stack.not.submitted" = "Tätä pinoa ei ole vielä lähetetty GitHubiin.";
+"stacks.merge.blocked.draft" = "Luonnos";
+"stacks.merge.blocked.closed" = "Suljettu";
+"stacks.merge.blocked.merged" = "Jo yhdistetty";
+"stacks.merge.blocked.by %@" = "%@ estää kaiken yläpuolellaan, joten koko pinoa ei voi yhdistää täältä. Avaa se GitHubissa yhdistääksesi siihen asti.";
+"stacks.merge.open.on.github" = "Avaa pino GitHubissa";
+"stacks.review.approved" = "Hyväksytty";
+"stacks.review.changes.requested" = "Muutoksia pyydetty";
+"stacks.review.required" = "Katselmointi vaaditaan";
+"stacks.checks.passing" = "Tarkistukset läpäisty";
+"stacks.checks.failing" = "Tarkistukset epäonnistuvat";
+"stacks.checks.pending" = "Tarkistukset käynnissä";
+"stacks.link.stack" = "Linkitä PR:t pinoksi…";
+"stacks.link.stack.title" = "Linkitä PR:t pinoksi";
+"stacks.link.stack.will.create %ld" = "Luo %ld uutta pull requestia GitHubiin.";
+"stacks.link.stack.existing" = "olemassa";
+"stacks.link.stack.new" = "luo PR:n";
+"stacks.link.stack.confirm %ld" = "Linkitä %ld haaraa";
+"stacks.link.stack.done" = "Haarat linkitetty pinoksi.";
+"stacks.checkout.stack %ld" = "Hae koko pino (%ld haaraa)";
+"stacks.checkout.stack.done %ld" = "Haettu %ld pinottua haaraa.";
+
+// MARK: - Wheelhouses sidebar tab
+"wheelhouse.title" = "Wheelhouset";
+"wheelhouse.all" = "Kaikki Wheelhousit";
+"wheelhouse.refresh.help" = "Lue Wheelhouse-rosterit uudelleen";
+"wheelhouse.empty.title" = "Wheelhouseja ei löytynyt";
+"wheelhouse.empty.message" = "Wheelhouse on repository, jossa on skills/roster/assets/roster.json. Lisää sellainen Repositories-välilehdellä, niin se näkyy tässä.";
+"wheelhouse.seat.count %ld" = "%ld paikkaa";
+"wheelhouse.load.failed %@" = "Kohteen %@ rosteria ei voitu lukea";
+"wheelhouse.reveal.in.finder" = "Näytä harness Finderissa";
+"wheelhouse.copy.command" = "Kopioi käynnistyskomento";
+"wheelhouse.add" = "Lisää Wheelhouse…";
+"wheelhouse.add.panel.message" = "Valitse Wheelhouse-repository: kansio, jossa on skills/roster/assets/roster.json";
+"wheelhouse.add.path.placeholder" = "Liitä kansion polku, esimerkiksi ~/Workspace/ynw";
+"wheelhouse.add.choose.folder" = "Valitse kansio…";
+"wheelhouse.add.button" = "Lisää";
+"wheelhouse.add.no.folder %@" = "Polussa %@ ei ole kansiota";
+"wheelhouse.add.failed.title" = "Wheelhousen lisääminen epäonnistui";
+"wheelhouse.not.a.wheelhouse %@" = "%@ ei ole Wheelhouse: siinä ei ole tiedostoa skills/roster/assets/roster.json.";
+"wheelhouse.group.desk" = "Desk";
+"wheelhouse.group.crew" = "Crew";
+"wheelhouse.group.standing" = "Standing";
+"wheelhouse.group.workers" = "Workers";
+"wheelhouse.group.other" = "Muut";
+"wheelhouse.group.desk.hint" = "puhut sille, se jakaa työt";
+"wheelhouse.group.crew.hint" = "näille puhut";
+"wheelhouse.group.standing.hint" = "toimivat itsenäisesti";
+"wheelhouse.group.workers.hint" = "rakentavat yhden beadin kukin";
+"wheelhouse.role.desk" = "Desk";
+"wheelhouse.role.designer" = "Suunnittelija";
+"wheelhouse.role.reviewer" = "Tarkastaja";
+"wheelhouse.role.dispatcher" = "Dispatcher";
+"wheelhouse.role.ci.watcher" = "PR- ja CI-seuranta";
+"wheelhouse.role.releaser" = "Releaser";
+"wheelhouse.role.verifier" = "Varmentaja";
+"wheelhouse.role.programme.manager" = "Roadmap";
+"wheelhouse.role.tutor" = "Ohjaaja";
+"wheelhouse.role.builder" = "Builder";
+"wheelhouse.role.builder.any" = "Builder · mikä tahansa";
+"wheelhouse.work.unavailable" = "Työgraafi ei ole käytettävissä (bd ei löytynyt tai epäonnistui)";
+"wheelhouse.unborn.help" = "Ei koskaan miehitetty: tällä paikalla ei ole ollut ensimmäistä istuntoa";
+"wheelhouse.waiting.on %@" = "odottaa: %@";
+"wheelhouse.show.terminal" = "Näytä pääte";
+"wheelhouse.status.idle" = "joutilas";
+"wheelhouse.working.help" = "Työskentelee: on kirjautunut beadiin viimeisen 20 minuutin aikana, vaikka sillä ei ole omaa päätettä käynnissä";
+"wheelhouse.stop.session" = "Pysäytä istunto…";
+"wheelhouse.stop.session.started" = "Pysäytä istunto: %@…";
+"wheelhouse.stop.confirm.title" = "Pysäytetäänkö kohteen %@ istunto?";
+"wheelhouse.stop.confirm.message" = "ynh pyytää sitä viimeistelemään vaiheensa ja päättää istunnon, jos se ei ole valmis %d sekunnin kuluttua. Tallentamattomat muutokset menetetään. Käynnistä paikka uudelleen yhdistääksesi uudelleen.";
+"wheelhouse.stop.confirm.button" = "Pysäytä istunto";
+"wheelhouse.stop.failed" = "Istuntoa ei voitu pysäyttää: %@";
+"wheelhouse.connected.help" = "Yhdistetty, joutilas: ynh tavoittaa sen eikä mitään ole käynnissä";
+"wheelhouse.background.help" = "Taustalla: ynhllä on sille avoin istunto, mutta täällä ei ole päätettä";
+"wheelhouse.background.started.by.help" = "Taustalla, käynnistänyt %@";
+"wheelhouse.pin" = "Pidä lavalla";
+"wheelhouse.keep.on.stage" = "Pidä lavalla";
+"wheelhouse.seat.harness.title %@ %@" = "Kohteen %1$@ harness, paikka kohteessa %2$@";
+"wheelhouse.seat.harness.running %@" = "%1$@ on käynnissä. Muutokset tulevat voimaan seuraavassa istunnossa: pyydä kohdetta %1$@ luovuttamaan työ ja käynnistä se sitten uudelleen.";
+"wheelhouse.seat.harness.handing.off %@" = "Kohdetta %1$@ on pyydetty luovuttamaan työ. Kun se on kirjoittanut muistiinpanonsa, käynnistä se uudelleen: se herää muistiinpanojensa ja muokatun harnessin kanssa.";
+"wheelhouse.step.handoff %@" = "① Pyydä kohdetta %@ tekemään Hand Off";
+"wheelhouse.step.restart %@" = "② Käynnistä %@ uudelleen";
+"wheelhouse.seat.harness.idle %@" = "Muutokset tulevat voimaan, kun %@ käynnistyy seuraavan kerran. Käynnistys avaa sen lavalle.";
+"wheelhouse.restart.seat %@" = "Käynnistä %@ uudelleen";
+"wheelhouse.restart.seat.help" = "Aloita paikan seuraava istunto muokatulla harnessilla; se herää luovutusmuistiinpanojensa kanssa";
+"wheelhouse.unpin" = "Irrota kiinnitys";
+"wheelhouse.stage.title" = "Lava";
+"wheelhouse.focus.enter" = "Keskitys";
+"wheelhouse.focus.exit" = "Poistu keskityksestä";
+"wheelhouse.focus.help" = "Wheelhouse-keskitys: piilota kaikki paitsi tämä Wheelhouse (⌃⌘F)";
+"wheelhouse.bring.on.stage" = "Tuo lavalle";
+"wheelhouse.take.off.stage" = "Poista lavalta";
+"wheelhouse.zoom.terminal" = "Zoomaa pääte";
+"wheelhouse.exit.zoom" = "Poistu zoomauksesta";
+"wheelhouse.smart.close.help" = "Sulje: paikka, joka on yhä käynnissä, poistuu lavalta ja jatkaa toimintaansa; pysähtynyt paikka suljetaan";
+"wheelhouse.show.quick.terminals" = "Näytä pikateminaalit";
+"wheelhouse.hide.quick.terminals" = "Piilota pikateminaalit";
+"wheelhouse.install" = "Asenna";
+"wheelhouse.needs.first %@ %@" = "%1$@ (vaatii ensin: %2$@)";
+"wheelhouse.action.required" = "Toimenpide vaaditaan";
+"wheelhouse.action.required.help" = "Napsauta paikkaa nähdäksesi, miten ongelma korjataan.";
+"wheelhouse.fix.title %@" = "%@ vaatii huomiota";
+"wheelhouse.fix.all.clear" = "Mikään ei enää estä tätä paikkaa.";
+"wheelhouse.issue.not.installed" = "Ei asennettu";
+"wheelhouse.issue.not.installed.detail %@" = "ynh:lla ei ole harnessia nimeltä %@. Asenna se paikan kansiosta Wheelhousessa.";
+"wheelhouse.issue.not.committed %@" = "Delegaatteja ei ole commitoitu: %@";
+"wheelhouse.issue.not.committed.detail" = "ynh lukee nämä delegaatit gitistä, joten tämä paikka ei voi käynnistyä, ennen kuin ne on commitoitu.";
+"wheelhouse.issue.missing %@" = "Delegaatteja puuttuu: %@";
+"wheelhouse.issue.missing.detail" = "Paikan harness viittaa delegaattikansioihin, joita ei ole Wheelhousessa.";
+"wheelhouse.issue.launch.failed" = "Viimeisin käynnistys epäonnistui";
+"wheelhouse.copy.commit.command" = "Kopioi commit-komento";
+"wheelhouse.try.again" = "Yritä uudelleen";
+"wheelhouse.open.anyway" = "Avaa silti";
+"wheelhouse.needs.you" = "Tarvitsee sinua";
+"wheelhouse.nobody.waiting" = "kukaan ei odota";
+"wheelhouse.more.waiting %ld" = "+%ld lisää";
+"wheelhouse.rang.the.bell" = "soitti kelloa";
+"wheelhouse.just.now" = "nyt";
+"wheelhouse.seat.actions" = "Paikan toiminnot";
+"wheelhouse.stage.empty.title" = "Lava on tyhjä";
+"wheelhouse.stage.empty.message" = "Tuo desk tai crew-paikka tänne napsauttamalla sitä. Kiinnitä enintään kolme rinnakkain; sinua tarvitsevat paikat näkyvät yläpuolella.";
+"wheelhouse.action.birth" = "Syntymä (ensimmäinen istunto)";
+"wheelhouse.action.handoff" = "Hand Off";
+"wheelhouse.action.close.terminal" = "Sulje pääte";
+"wheelhouse.action.harness.details" = "Harnessin tiedot…";
+"wheelhouse.action.ask.focus" = "Pyydä keskittymään kohteeseen";
+"settings.wheelhouse.enable.tab" = "Näytä Wheelhouses-välilehti sivupalkissa";
+"settings.wheelhouse.enable.tab.help" = "Lisää Wheelhouses-välilehden, jossa luetellaan repositorioidesi jokaisen Wheelhousen paikat";
+"settings.wheelhouse.quick.terminal.placement" = "Pikateminaalin sijoittelu";
+"settings.wheelhouse.quick.terminal.placement.help" = "Lavalla: jokainen pikateminaali saa oman paikkansa lavalla. Jaettu: paikan pikateminaalit avautuvat paikan alapuolella olevaan paneeliin.";
+"settings.wheelhouse.placement.staged" = "Lavalla";
+"settings.wheelhouse.placement.split" = "Jaettu";
+"settings.wheelhouse.inbox.human.name" = "Postilaatikon nimi kenelle tahansa ihmiselle";
+"settings.wheelhouse.inbox.human.name.help" = "Nimi, jolle Wheelhouse osoittaa beadeja, kun kuka tahansa ihminen voi hoitaa ne. Tälle nimelle valmiit beadit näkyvät postilaatikossasi.";
+"settings.wheelhouse.inbox.own.name" = "Oma postilaatikon nimesi";
+"settings.wheelhouse.inbox.own.name.help" = "Nimi, jolle Wheelhouse osoittaa beadeja, kun ne on tarkoitettu juuri sinulle. Jätä tyhjäksi, jos sinulla ei ole sellaista.";
+"wheelhouse.quick.terminal.title %ld" = "Pääte %ld";
+"wheelhouse.quick.terminal.help %ld %@" = "Pikateminaali %ld: %@. Napsauta tuodaksesi lavalle";
+"wheelhouse.inbox.title" = "Postilaatikko";
+"wheelhouse.inbox.help %@" = "Beadit, jotka odottavat sinua: valmiit ja osoitettu nimelle %@";
+"wheelhouse.inbox.empty" = "Mikään ei odota sinua";
+"wheelhouse.inbox.unavailable" = "Postilaatikkoa ei voitu lukea bd:llä";
+"wheelhouse.inbox.for %@" = "kenelle: %@";
+"wheelhouse.inbox.from %@" = "keneltä: %@";
+"wheelhouse.inbox.unblocks %ld" = "vapauttaa %ld";
+"wheelhouse.inbox.open.link" = "Avaa linkki";
+"wheelhouse.inbox.copy.id" = "Kopioi beadin tunnus";
+"wheelhouse.inbox.send.to" = "Lähetä kohteeseen";
+"wheelhouse.inbox.send.prompt %@ %@" = "Katsotaan beadia %@ postilaatikostani: %@";
+"wheelhouse.inbox.show.details" = "Näytä tiedot";
+"wheelhouse.inbox.hide.details" = "Piilota tiedot";
+"wheelhouse.inbox.comment" = "Kommentoi…";
+"wheelhouse.inbox.close" = "Sulje…";
+"wheelhouse.inbox.comment.button" = "Lisää kommentti";
+"wheelhouse.inbox.close.button" = "Sulje bead";
+"wheelhouse.inbox.comment.placeholder" = "Kommenttisi, esimerkiksi vastaus päätökseen";
+"wheelhouse.inbox.close.placeholder" = "Sulkemisen syy (valinnainen)";
+"wheelhouse.inbox.respond.failed" = "bd ei voinut päivittää beadia";
+"wheelhouse.inbox.refresh.help" = "Lue postilaatikko uudelleen";
+"wheelhouse.inbox.filter.all" = "Kaikki";
+"wheelhouse.inbox.filter.help %@" = "Näytä vain %@-beadit";
+"wheelhouse.inbox.sent.to %@" = "lähetetty: %@";
+
+// MARK: - Actions (reviews waiting on the human)
+"actions.mode" = "Huomio";
+"actions.termq.only" = "Vain TermQ:n repositoriot";
+"actions.empty" = "Mikään PR ei odota katselmointiasi.";
+"actions.load.failed %@" = "Katselmointipyyntöjäsi ei voitu ladata: %@";
+"actions.draft" = "Luonnos";
+"actions.copy.link" = "Kopioi linkki";
+"actions.truncated %ld" = "Näytetään ensimmäiset %ld; joitakin voi puuttua.";
+"actions.wait.today" = "Tänään";
+"actions.wait.this.week" = "Tällä viikolla";
+"actions.wait.this.month" = "Tässä kuussa";
+"actions.wait.older" = "Vanhemmat";
+
+// MARK: - Review checkouts — prune reasons
+"remote.prs.prune.reason.pr.open" = "PR on yhä auki";
+"remote.prs.prune.reason.pr.closed" = "PR suljettu";
+"remote.prs.prune.reason.in.use" = "auki päätteessä";
+"remote.prs.prune.reason.orphan" = "jäljelle jäänyt kansio";
+"remote.prs.prune.failed %@" = "Ei voitu poistaa: %@";
+
+// MARK: - Review checkouts — menu
+"remote.prs.remove.review.checkout" = "Poista tarkistuskopio";
+"remote.prs.remove.review.checkout.title" = "Poistetaanko tämä tarkistuskopio?";
+"remote.prs.remove.review.checkout.dirty" = "Siinä on muutoksia tai committeja, jotka eivät ole pull requestissa. Poistaminen poistaa ne.";
+
+// MARK: - Review checkouts — checkout notes
+"remote.prs.carry.failed %@ %@" = "Haettu, mutta tarkistuskopion muutoksia ei voitu ottaa käyttöön, joten ne ovat yhä kohteessa %@. %@";
+"remote.prs.review.kept.changed %@" = "Haettu. %@ muuttui kopioinnin aikana, joten se säilytettiin.";
+"remote.prs.review.kept.commits %@" = "Haettu. Kohteessa %@ on committeja, jotka eivät ole pull requestissa, joten se säilytettiin.";
+"remote.prs.review.kept.in.use %@" = "%@ on auki päätteessä, joten se säilytettiin.";
+
+// MARK: - Attention — menus
+"actions.loading.pr" = "Ladataan pull requestia…";
+"actions.checkout.adding.repository" = "Hae tämä PR…";
+"actions.clone.here" = "Kloonaa tähän";
+"actions.choose.clone.folder %@" = "Valitse kansio, johon %@ kloonataan. Se lisätään TermQ:hun.";
+"actions.pr.not.found %lld" = "Pull request #%lld ei ole auki tässä repositoriossa.";
+"actions.folder.not.repository %@ %@" = "%@ ei ole kohteen %@ klooni, joten sitä ei lisätty. Valitse toinen kansio.";

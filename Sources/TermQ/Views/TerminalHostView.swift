@@ -51,6 +51,14 @@ class TermQTerminalView: LocalProcessTerminalView {
     /// Event monitor for tracking key input
     private var keyInputMonitor: Any?
 
+    /// Keeps the OSC observation (notifications, theme protection) alive for the
+    /// view's lifetime. The token cancels itself when released.
+    private var oscObservation: TerminalOscObservation?
+
+    /// Theme most recently applied by `TerminalThemeManager`. Re-applied when a
+    /// child process tries to override the colours through OSC 10/11/12.
+    var appliedTheme: TerminalTheme?
+
     /// Drag-to-select controller — manages NSEvent monitors, allowMouseReporting
     /// toggle, and auto-scroll during selection. Created lazily so the `self`
     /// reference is valid.
@@ -165,37 +173,61 @@ class TermQTerminalView: LocalProcessTerminalView {
         }
     }
 
-    /// Set up custom OSC handlers after the terminal is initialized
+    /// Observe the OSC sequences SwiftTerm does not surface through its delegate.
+    ///
+    /// SwiftTerm 2.x owns the parser, so TermQ no longer registers handlers that
+    /// replace built-in behaviour. OSC 52 (clipboard) is gated in
+    /// `TermQLinkDelegate.clipboardCopy`. OSC 10/11/12 colour *queries* are
+    /// answered by SwiftTerm from the installed theme colours. What remains is
+    /// passive observation: desktop notifications (OSC 777, OSC 9) and undoing
+    /// colour *set* requests, see `handleColorOsc`.
+    ///
+    /// Events arrive on a private serial queue; every handler hops to the main
+    /// actor before touching the view.
     func setupOscHandlers() {
-        let terminal = getTerminal()
-
-        // OSC 52 - Clipboard: ESC ] 52 ; c ; <base64> BEL
-        // Only register if user has allowed OSC 52 clipboard access.
-        // The runtime gate now reads through `SettingsStore.shared` so it
-        // matches what Settings → Data & Security displays. Previously
-        // these two paths disagreed: the runtime defaulted to `true` on
-        // unset, the Settings UI defaulted to `false`, so a never-touched
-        // user saw "Off" in Settings while OSC 52 silently worked.
-        if SettingsStore.shared.allowOscClipboard {
-            terminal.registerOscHandler(code: 52) { [weak self] data in
-                self?.handleClipboardOsc(data)
+        oscObservation = observeOscEvents { [weak self] event in
+            Task { @MainActor [weak self] in
+                self?.handleOscEvent(event)
             }
-        }
-
-        // OSC 777 - Notification: ESC ] 777 ; notify ; <title> ; <body> BEL
-        terminal.registerOscHandler(code: 777) { [weak self] data in
-            self?.handleNotificationOsc(data)
-        }
-
-        // OSC 9 - Windows Terminal notification: ESC ] 9 ; <message> BEL
-        terminal.registerOscHandler(code: 9) { [weak self] data in
-            self?.handleSimpleNotificationOsc(data)
         }
     }
 
-    /// Called when the terminal receives a bell character (ASCII 7 / \a)
-    override func bell(source: Terminal) {
-        super.bell(source: source)
+    private func handleOscEvent(_ event: TerminalOscEvent) {
+        switch event.code {
+        case 777:
+            handleNotificationOsc(event.payload[...])
+        case 9:
+            handleSimpleNotificationOsc(event.payload[...])
+        case 10, 11, 12:
+            handleColorOsc(event.payload[...])
+        default:
+            break
+        }
+    }
+
+    /// Re-applies the theme after a child process issued an OSC 10/11/12 *set*.
+    ///
+    /// Some CLIs (GitHub Copilot CLI emits one on startup) set the background
+    /// colour and would otherwise override TermQ's theme for the rest of the
+    /// session. Queries ("?") are answered by SwiftTerm and need nothing from
+    /// us. SwiftTerm applies the requested colour on the main queue from the
+    /// parse thread; the observation reaches us through one more queue hop, and
+    /// the short delay guarantees the theme is re-applied after that, so the
+    /// theme wins.
+    private func handleColorOsc(_ data: ArraySlice<UInt8>) {
+        guard data.first != UInt8(ascii: "?"), let theme = appliedTheme else { return }
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .milliseconds(50))
+            guard let self else { return }
+            TerminalSessionManager.shared.themeManager.applyTheme(to: self, theme: theme)
+        }
+    }
+
+    /// Bell delivered by SwiftTerm through `TerminalViewDelegate`, see
+    /// `TermQLinkDelegate.bell`. Audible beep (what SwiftTerm's default delegate
+    /// does), card callback, visual flash.
+    fileprivate func handleBell() {
+        NSSound.beep()
         onBell?()
         showVisualBell()
     }
@@ -212,20 +244,6 @@ class TermQTerminalView: LocalProcessTerminalView {
     /// and from `deinit`.
     func cleanupAutoScrollDuringSelection() {
         dragController.stop()
-    }
-
-    /// Called by SwiftTerm when the terminal engine resets yDisp (e.g. on each linefeed).
-    /// Re-applies our scroll target so upward auto-scroll is not undone by streaming output.
-    override func scrolled(source: Terminal, yDisp: Int) {
-        super.scrolled(source: source, yDisp: yDisp)
-        dragController.handleScrolled(yDisp: yDisp)
-    }
-
-    /// Track selection state transitions for diagnostics — surfaces any path that
-    /// activates/deactivates selection (feedPrepare, resize, keyDown, etc.).
-    override func selectionChanged(source: Terminal) {
-        super.selectionChanged(source: source)
-        dragController.handleSelectionChanged()
     }
 
     // MARK: - Copy on Select
@@ -323,37 +341,37 @@ class TermQTerminalView: LocalProcessTerminalView {
     private func appendPathActionItems(to menu: NSMenu, resolved: ResolvedSelectionPath) {
         menu.addItem(.separator())
 
+        // The same labels and symbols as the sidebar menus (`LaunchMenuItems`).
         if let harnessName = YNHPersistence.shared.harness(for: resolved.directory) {
             menu.addItem(
-                NSMenuItem(
-                    title: Strings.Sidebar.launchHarness(harnessName),
-                    action: #selector(launchHarnessAtSelection(_:)),
-                    keyEquivalent: ""))
+                Self.menuItem(
+                    Strings.Launch.quick(harnessName), symbol: LaunchMenuIcon.quickLaunch,
+                    action: #selector(launchHarnessAtSelection(_:))))
+            menu.addItem(.separator())
         }
 
         menu.addItem(
-            NSMenuItem(
-                title: Strings.Sidebar.newTerminal, action: #selector(quickTerminalAtSelection(_:)),
-                keyEquivalent: ""))
+            Self.menuItem(
+                Strings.Sidebar.newTerminal, symbol: LaunchMenuIcon.quickTerminal,
+                action: #selector(quickTerminalAtSelection(_:))))
         menu.addItem(
-            NSMenuItem(
-                title: Strings.Sidebar.createTerminal, action: #selector(createTerminalAtSelection(_:)),
-                keyEquivalent: ""))
+            Self.menuItem(
+                Strings.Sidebar.createTerminal, symbol: LaunchMenuIcon.newTerminal,
+                action: #selector(createTerminalAtSelection(_:))))
 
         menu.addItem(.separator())
 
         menu.addItem(
-            NSMenuItem(
-                title: Strings.Sidebar.revealInFinder, action: #selector(revealSelectionInFinder(_:)),
-                keyEquivalent: ""))
+            Self.menuItem(
+                Strings.Sidebar.revealInFinder, symbol: "folder", action: #selector(revealSelectionInFinder(_:))))
         menu.addItem(
-            NSMenuItem(
-                title: Strings.Sidebar.openInTerminal, action: #selector(openSelectionInTerminal(_:)),
-                keyEquivalent: ""))
+            Self.menuItem(
+                Strings.Sidebar.openInTerminal, symbol: "apple.terminal",
+                action: #selector(openSelectionInTerminal(_:))))
         menu.addItem(
-            NSMenuItem(
-                title: Strings.Sidebar.copyPathname, action: #selector(copySelectionPathname(_:)),
-                keyEquivalent: ""))
+            Self.menuItem(
+                Strings.Sidebar.copyPathname, symbol: "doc.on.clipboard",
+                action: #selector(copySelectionPathname(_:))))
 
         let editors = EditorRegistry.shared.available
         if !editors.isEmpty {
@@ -368,6 +386,12 @@ class TermQTerminalView: LocalProcessTerminalView {
             openInItem.submenu = submenu
             menu.addItem(openInItem)
         }
+    }
+
+    private static func menuItem(_ title: String, symbol: String, action: Selector) -> NSMenuItem {
+        let item = NSMenuItem(title: title, action: action, keyEquivalent: "")
+        item.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
+        return item
     }
 
     @objc private func launchHarnessAtSelection(_ sender: Any) {
@@ -456,6 +480,16 @@ class TermQTerminalView: LocalProcessTerminalView {
         }
     }
 
+    // MARK: - Copy
+
+    /// Standard copy, then drop the border or scrollbar glyph a TUI positioned
+    /// with a cursor jump (see `TerminalSelectionGapTrimmer`). Runs for Cmd+C,
+    /// copy-on-select, and the context menu's copy variants alike.
+    override func copy(_ sender: Any) {
+        super.copy(sender)
+        rewritePasteboardTrimmingUnwrittenGaps()
+    }
+
     // MARK: - Smart Paste
 
     /// Override paste to warn about potentially dangerous content
@@ -480,13 +514,15 @@ class TermQTerminalView: LocalProcessTerminalView {
         } else {
             // Show warning dialog
             let decision = SafePasteAnalyzer.showWarningDialog(text: text, warnings: warnings)
+            // `pasteText` goes through SwiftTerm's paste path (bracketed paste,
+            // control-byte filtering) rather than pretending the text was typed.
             switch decision {
             case .paste:
-                insertText(text, replacementRange: NSRange(location: 0, length: 0))
+                pasteText(text)
             case .disableAndPaste:
                 safePasteEnabled = false
                 onDisableSafePaste?()
-                insertText(text, replacementRange: NSRange(location: 0, length: 0))
+                pasteText(text)
             case .cancel:
                 break
             }
@@ -494,30 +530,6 @@ class TermQTerminalView: LocalProcessTerminalView {
     }
 
     // MARK: - OSC Handlers
-
-    /// Handle OSC 52 clipboard command
-    private func handleClipboardOsc(_ data: ArraySlice<UInt8>) {
-        // Format: c;<base64-data> (c = clipboard target)
-        guard data.count >= 2,
-            data[data.startIndex] == UInt8(ascii: "c"),
-            data[data.startIndex + 1] == UInt8(ascii: ";")
-        else {
-            return
-        }
-
-        let base64Data = Data(data[(data.startIndex + 2)...])
-        guard let decoded = Data(base64Encoded: base64Data),
-            let string = String(data: decoded, encoding: .utf8)
-        else {
-            return
-        }
-
-        DispatchQueue.main.async {
-            let pasteboard = NSPasteboard.general
-            pasteboard.clearContents()
-            pasteboard.setString(string, forType: .string)
-        }
-    }
 
     /// Handle OSC 777 notification command
     private func handleNotificationOsc(_ data: ArraySlice<UInt8>) {
@@ -529,20 +541,21 @@ class TermQTerminalView: LocalProcessTerminalView {
 
         let title = parts[1]
         let body = parts[2...].joined(separator: ";")
-
-        DispatchQueue.main.async { [weak self] in
-            self?.showDesktopNotification(title: title, body: body)
-        }
+        showDesktopNotification(title: title, body: body)
+        // A CLI asking for a notification wants the human: same as a bell.
+        onBell?()
     }
 
     /// Handle OSC 9 simple notification (Windows Terminal format)
     private func handleSimpleNotificationOsc(_ data: ArraySlice<UInt8>) {
-        // Format: just the message text
-        guard let message = String(bytes: data, encoding: .utf8) else { return }
-
-        DispatchQueue.main.async { [weak self] in
-            self?.showDesktopNotification(title: self?.terminalTitle ?? "Terminal", body: message)
-        }
+        // Format: just the message text. "9;4;…" is the ConEmu progress-bar
+        // sub-command, which SwiftTerm renders itself and which is not a
+        // notification.
+        guard let message = String(bytes: data, encoding: .utf8),
+            !message.hasPrefix("4;")
+        else { return }
+        showDesktopNotification(title: terminalTitle, body: message)
+        onBell?()
     }
 
     // MARK: - Visual Bell
@@ -631,13 +644,13 @@ extension TermQTerminalView {
     }
 }
 
-/// Full-proxy `TerminalViewDelegate` that intercepts `requestOpenLink` and forwards
-/// every other method to `LocalProcessTerminalView`'s own implementations.
+/// Full-proxy `TerminalViewDelegate` that intercepts `requestOpenLink`, `bell` and
+/// `clipboardCopy`, and forwards every other method to `LocalProcessTerminalView`'s
+/// own implementations.
 ///
-/// `TerminalViewDelegate` isn't annotated `@MainActor`, but SwiftTerm only ever calls
-/// it from `TerminalView` (NSView → `@MainActor`). The class is marked `@MainActor`
-/// to reflect that reality; each protocol method is `nonisolated` to satisfy the
-/// conformance and uses `assumeIsolated` to re-enter the main actor for forwarded calls.
+/// `TerminalViewDelegate` is `@MainActor` in SwiftTerm 2.x: parsing happens on the
+/// IO thread, and the view marshals these callbacks onto the main actor before
+/// calling them.
 ///
 /// Per SwiftTerm's docs: "If you must change the delegate make sure that you proxy
 /// the values in your implementation to the values set after initializing this instance."
@@ -650,41 +663,48 @@ private final class TermQLinkDelegate: TerminalViewDelegate {
 
     init(view: TermQTerminalView) { self.view = view }
 
-    nonisolated func requestOpenLink(source: TerminalView, link: String, params: [String: String]) {
-        MainActor.assumeIsolated {
-            let cwd = view?.cardId.flatMap { TerminalSessionManager.shared.getCurrentDirectory(for: $0) }
-            TermQTerminalLink.open(link: link, cwd: cwd)
-        }
+    func requestOpenLink(source: TerminalView, link: String, params: [String: String]) {
+        let cwd = view?.cardId.flatMap { TerminalSessionManager.shared.getCurrentDirectory(for: $0) }
+        TermQTerminalLink.open(link: link, cwd: cwd)
     }
 
-    nonisolated func sizeChanged(source: TerminalView, newCols: Int, newRows: Int) {
-        MainActor.assumeIsolated { view?.sizeChanged(source: source, newCols: newCols, newRows: newRows) }
+    func bell(source: TerminalView) {
+        view?.handleBell()
     }
-    nonisolated func setTerminalTitle(source: TerminalView, title: String) {
-        MainActor.assumeIsolated { view?.setTerminalTitle(source: source, title: title) }
+
+    /// OSC 52 clipboard writes reach the pasteboard only when the user allowed
+    /// it in Settings → Data & Security. The runtime gate reads through
+    /// `SettingsStore.shared` so it matches what Settings displays. Reads
+    /// (`clipboardRead`) are not forwarded, so SwiftTerm's default denies them.
+    func clipboardCopy(source: TerminalView, content: Data) {
+        guard SettingsStore.shared.allowOscClipboard else { return }
+        view?.clipboardCopy(source: source, content: content)
     }
-    nonisolated func hostCurrentDirectoryUpdate(source: TerminalView, directory: String?) {
-        MainActor.assumeIsolated { view?.hostCurrentDirectoryUpdate(source: source, directory: directory) }
+
+    func sizeChanged(source: TerminalView, newCols: Int, newRows: Int) {
+        view?.sizeChanged(source: source, newCols: newCols, newRows: newRows)
     }
-    nonisolated func send(source: TerminalView, data: ArraySlice<UInt8>) {
-        MainActor.assumeIsolated { view?.send(source: source, data: data) }
+    func setTerminalTitle(source: TerminalView, title: String) {
+        view?.setTerminalTitle(source: source, title: title)
     }
-    nonisolated func scrolled(source: TerminalView, position: Double) {
-        MainActor.assumeIsolated { view?.scrolled(source: source, position: position) }
+    func hostCurrentDirectoryUpdate(source: TerminalView, directory: String?) {
+        view?.hostCurrentDirectoryUpdate(source: source, directory: directory)
     }
-    nonisolated func clipboardCopy(source: TerminalView, content: Data) {
-        MainActor.assumeIsolated { view?.clipboardCopy(source: source, content: content) }
+    func send(source: TerminalView, data: ArraySlice<UInt8>) {
+        view?.send(source: source, data: data)
     }
-    nonisolated func rangeChanged(source: TerminalView, startY: Int, endY: Int) {
-        MainActor.assumeIsolated { view?.rangeChanged(source: source, startY: startY, endY: endY) }
+    func scrolled(source: TerminalView, position: Double) {
+        view?.scrolled(source: source, position: position)
+    }
+    func rangeChanged(source: TerminalView, startY: Int, endY: Int) {
+        view?.rangeChanged(source: source, startY: startY, endY: endY)
     }
 }
 
-/// Container view that adds padding around the terminal and handles alternate scroll mode
+/// Container view that adds padding around the terminal
 class TerminalContainerView: NSView {
     private(set) var terminal: TermQTerminalView
     let padding: CGFloat = 12
-    private var scrollEventMonitor: Any?
 
     init(terminal: TermQTerminalView) {
         self.terminal = terminal
@@ -708,73 +728,13 @@ class TerminalContainerView: NSView {
             ])
         }
 
-        // Add local event monitor for scroll wheel to implement alternate scroll mode
-        scrollEventMonitor = NSEvent.addLocalMonitorForEvents(matching: .scrollWheel) { [weak self] event in
-            guard let self = self else { return event }
-            return self.handleScrollEvent(event)
-        }
+        // Alternate Scroll Mode (wheel → cursor keys on the alternate screen) is
+        // handled by SwiftTerm's scrollWheel: it honours DECSET/DECRST 1007, the
+        // application-cursor variant, and mouse tracking, with line-accurate deltas.
     }
 
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
-    }
-
-    deinit {
-        // Use MainActor.assumeIsolated since deinit is nonisolated in Swift 6
-        // but we're always deallocated on the main thread for NSView subclasses
-        MainActor.assumeIsolated {
-            if let monitor = scrollEventMonitor {
-                NSEvent.removeMonitor(monitor)
-            }
-        }
-    }
-
-    /// Handle scroll events - implement alternate scroll mode
-    /// When in alternate buffer (less, vim, git log), convert scroll to arrow keys
-    private func handleScrollEvent(_ event: NSEvent) -> NSEvent? {
-        // Only handle if the scroll is in our terminal view
-        guard let eventWindow = event.window,
-            eventWindow == self.window,
-            let locationInWindow = event.window?.mouseLocationOutsideOfEventStream,
-            let hitView = eventWindow.contentView?.hitTest(locationInWindow),
-            hitView === terminal || hitView.isDescendant(of: terminal)
-        else {
-            return event  // Not our event, pass through
-        }
-
-        guard event.deltaY != 0 else { return event }
-
-        // Check if terminal is in alternate buffer (fullscreen apps like less, vim)
-        let term = terminal.getTerminal()
-        // Only convert scroll → arrow keys when:
-        //   1. alternate buffer is active (vim, less, etc.)
-        //   2. application cursor mode is set (the app requested arrow key sequences)
-        //   3. mouse mode is off (app has NOT enabled its own mouse tracking)
-        // If the app has enabled mouse tracking (e.g. Claude Code), let SwiftTerm pass the
-        // scroll as a proper mouse event sequence — never inject extra arrow keys.
-        if term.isCurrentBufferAlternate && term.applicationCursor && term.mouseMode == .off {
-            let lines = calcScrollLines(delta: abs(event.deltaY))
-            let sequence = event.deltaY > 0 ? "\u{1b}OA" : "\u{1b}OB"
-            for _ in 0..<lines {
-                terminal.send(txt: sequence)
-            }
-            return nil  // Consume the event
-        }
-
-        // Normal buffer - let SwiftTerm handle it (scroll through history)
-        return event
-    }
-
-    /// Calculate number of lines to scroll based on scroll wheel delta
-    private func calcScrollLines(delta: CGFloat) -> Int {
-        if delta > 9 {
-            return 5
-        } else if delta > 5 {
-            return 3
-        } else if delta > 1 {
-            return 2
-        }
-        return 1
     }
 
     override func viewDidMoveToWindow() {
@@ -830,6 +790,17 @@ struct TerminalHostView: NSViewRepresentable {
     var isSearching: Bool = false
     /// Token that changes when session should be restarted - forces view recreation
     var restartToken: Int = 0
+    /// How this view takes keyboard focus. `.always` refocuses on every
+    /// update (the single-terminal view). `.whenBecomingFocused` takes focus
+    /// only when `isFocusedPane` turns true, so several terminals side by side
+    /// don't fight over the keyboard and a click into another pane sticks.
+    var focusPolicy: FocusPolicy = .always
+    var isFocusedPane: Bool = true
+
+    enum FocusPolicy {
+        case always
+        case whenBecomingFocused
+    }
 
     func makeNSView(context: Context) -> TerminalContainerView {
         // Get or create session from the manager
@@ -850,8 +821,18 @@ struct TerminalHostView: NSViewRepresentable {
         let mouseDown = NSEvent.pressedMouseButtons != 0
         let dragInProgress = TerminalSessionManager.shared.isMouseDragInProgress
         let alreadyFocused = nsView.window?.firstResponder === nsView.terminal
-        if !isSearching && !dragInProgress && !mouseDown && !alreadyFocused {
-            nsView.focusTerminal()
+        switch focusPolicy {
+        case .always:
+            if !isSearching && !dragInProgress && !mouseDown && !alreadyFocused {
+                nsView.focusTerminal()
+            }
+        case .whenBecomingFocused:
+            let becameFocused = isFocusedPane && !context.coordinator.wasFocusedPane
+            context.coordinator.wasFocusedPane = isFocusedPane
+            if becameFocused && !alreadyFocused {
+                // Defer: the pane may be mid-layout when it first becomes focused.
+                DispatchQueue.main.async { nsView.focusTerminal() }
+            }
         }
     }
 
@@ -860,6 +841,8 @@ struct TerminalHostView: NSViewRepresentable {
     }
 
     class Coordinator: NSObject {
+        /// Last `isFocusedPane` seen, for `.whenBecomingFocused`.
+        var wasFocusedPane = false
         // Coordinator is now minimal since session management is handled by TerminalSessionManager
     }
 }

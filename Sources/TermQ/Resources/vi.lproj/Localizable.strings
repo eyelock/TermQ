@@ -81,7 +81,7 @@
 "toolbar.back.help" = "Quay lại bảng (Escape)";
 "toolbar.move.to" = "Di chuyển đến cột";
 "toolbar.new.quick" = "Terminal nhanh";
-"toolbar.new.quick.help" = "Terminal nhanh mới (⌘T)";
+"toolbar.new.quick.help" = "Terminal nhanh (⌘T)";
 "toolbar.edit" = "Sửa";
 "toolbar.edit.help" = "Sửa chi tiết terminal (⌘E)";
 "toolbar.pin" = "Ghim";
@@ -92,16 +92,12 @@
 "toolbar.delete.help" = "Xóa terminal";
 "toolbar.add" = "Thêm";
 "toolbar.add.help" = "Thêm terminal hoặc cột mới";
-"toolbar.open.terminal.app" = "Mở trong Terminal";
 "toolbar.open.terminal.app.help" = "Mở trong Terminal.app";
-"toolbar.new.terminal" = "Terminal mới";
 "toolbar.new.column" = "Cột mới";
 "toolbar.bin.count %lld" = "Thùng rác (%lld)";
 
 // MARK: - Menu Commands
 "menu.help" = "TermQ Help";
-"menu.new.terminal.quick" = "Terminal nhanh mới";
-"menu.new.terminal" = "Terminal mới...";
 "menu.new.terminal.dialog" = "Terminal mới";
 "menu.new.column" = "Cột mới";
 "menu.back" = "Quay lại bảng";
@@ -154,7 +150,6 @@
 
 
 // MARK: - Command Palette
-"command.palette.new.terminal" = "New Terminal";
 "command.palette.new.column" = "New Column";
 "command.palette.toggle.zoom" = "Toggle Zoom Mode";
 "command.palette.find" = "Find in Terminal";
@@ -223,6 +218,9 @@
 "editor.allow.osc.clipboard.help" = "Cho phép terminal này truy cập clipboard hệ thống qua chuỗi thoát OSC 52";
 "editor.confirm.external.modifications" = "Require Confirmation for CLI/MCP LLM Prompt Modifications";
 "editor.confirm.external.modifications.help" = "When disabled, CLI/MCP commands can modify this terminal's LLM prompts without confirmation";
+"editor.auto.resume.session" = "Tiếp tục phiên LLM trước";
+"editor.auto.resume.session.help" = "Khởi chạy lại terminal này sẽ tiếp tục phiên LLM trước thay vì bắt đầu phiên mới";
+"editor.auto.resume.session.unavailable" = "Chỉ khả dụng cho terminal bộ công cụ có LLM CLI hỗ trợ tiếp tục phiên";
 "editor.disabled.globally" = "Đã tắt toàn cục";
 
 // Editor - Security section
@@ -283,7 +281,6 @@
 // MARK: - Settings
 "settings.title" = "Cài đặt";
 "settings.tab.general" = "Chung";
-"settings.tab.tools" = "Công cụ";
 
 // Settings - Terminal section
 "settings.section.terminal" = "Terminal";
@@ -336,7 +333,6 @@
 "settings.cli.uninstall" = "Gỡ cài đặt";
 "settings.cli.installed" = "Đã cài đặt";
 "settings.cli.not.installed" = "Chưa cài đặt";
-"settings.cli.usage" = "Cách dùng:";
 "settings.cli.location" = "Vị trí";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
@@ -625,7 +621,7 @@
 "sidebar.worktree.main.badge" = "main";
 "sidebar.worktrees.refresh" = "Làm mới worktrees";
 "sidebar.worktree.new" = "Worktree mới";
-"sidebar.worktree.new.terminal" = "Terminal mới";
+"sidebar.worktree.new.terminal" = "Terminal nhanh";
 "sidebar.worktree.terminals.badge.help" = "Nhấp để truy cập liên kết nhanh mở terminal";
 "sidebar.worktree.open.in.terminal" = "Mở trong Terminal";
 "sidebar.worktree.reveal.in.finder" = "Hiện trong Finder";
@@ -637,7 +633,6 @@
 "sidebar.worktree.set.harness" = "Đặt harness…";
 "sidebar.worktree.clear.harness" = "Xóa harness";
 "sidebar.worktree.linked.harness %@" = "Harness: %@";
-"sidebar.worktree.launch.harness %@" = "Khởi chạy %@";
 "sidebar.remove.worktree" = "Xóa Worktree";
 "sidebar.remove.worktree.title" = "Xóa Worktree?";
 "sidebar.remove.worktree.confirm" = "Xóa";
@@ -735,18 +730,19 @@
 
 // Harnesses — launch
 "harnesses.launch.title" = "Khởi chạy Harness";
-"harnesses.launch.vendor" = "Nhà cung cấp";
+"launch.quick %@" = "Khởi chạy nhanh %@";
+"launch.sheet %@" = "Khởi chạy %@…";
+"launch.sheet.any" = "Khởi chạy Harness…";
+"launch.sheet.short" = "Khởi chạy…";
+"launch.with.focus" = "Khởi chạy với Tiêu điểm";
 "harnesses.launch.vendor.unavailable" = "(chưa cài đặt)";
 "harnesses.launch.vendor.default" = "Mặc định (%@)";
-"harnesses.launch.focus" = "Tiêu điểm";
-"harnesses.launch.focus.none" = "Không có";
 "harnesses.launch.working.directory" = "Thư mục làm việc";
 "harnesses.launch.browse" = "Duyệt…";
-"harnesses.launch.prompt" = "Prompt";
-"harnesses.launch.prompt.placeholder" = "Prompt tùy chọn truyền cho agent…";
+"harnesses.launch.resume" = "Tiếp tục phiên trước";
+"harnesses.launch.resume.help" = "Tiếp tục phiên trước đó thay vì bắt đầu lại từ đầu. Claude chỉ tiếp tục phiên mà thẻ này đã bắt đầu, nên thẻ mới sẽ bắt đầu lại từ đầu; các nhà cung cấp khác tiếp tục phiên gần nhất trong thư mục làm việc.";
 "harnesses.launch.button" = "Khởi chạy";
 "harnesses.launch.help" = "Khởi chạy harness này trong terminal mới";
-"harnesses.launch.cancel" = "Hủy";
 "harnesses.launch.backend" = "Backend";
 
 "harnesses.linked.worktrees" = "Worktree đã liên kết";
@@ -777,7 +773,7 @@
 
 "common.clear" = "Xóa";
 
-"sidebar.worktree.create.terminal" = "Tạo Terminal…";
+"sidebar.worktree.create.terminal" = "Terminal mới…";
 
 "sidebar.worktree.copy.pathname" = "Sao chép dưới dạng đường dẫn";
 
@@ -848,7 +844,6 @@
 "harnesses.delete.local.message" = "Thao tác này sẽ gỡ cài đặt Harness khỏi YNH và xóa vĩnh viễn các tệp của nó. Không thể hoàn tác hành động này.";
 "harnesses.delete.local.confirm" = "Xóa Harness";
 "harnesses.more.actions.help" = "Thêm hành động";
-"harnesses.copy.run.command" = "Sao chép lệnh chạy";
 "harnesses.ynh.documentation" = "Tài liệu YNH";
 
 "harnesses.add.registry.title" = "Thêm sổ đăng ký YNH";
@@ -860,6 +855,8 @@
 
 // MARK: - Settings — Marketplaces tab
 "settings.tab.marketplaces" = "Chợ ứng dụng";
+"settings.tab.git.and.stacks" = "Git & xếp chồng";
+"settings.tab.integrations" = "Tích hợp";
 "settings.marketplaces.section.list" = "Chợ ứng dụng đã cấu hình";
 "settings.marketplaces.empty" = "Chưa có chợ ứng dụng nào được thêm.";
 "settings.marketplaces.add" = "Thêm chợ ứng dụng…";
@@ -911,6 +908,7 @@
 "marketplace.plugin.no.artifacts" = "Không có artefact nào được liệt kê cho tiện ích này.";
 "marketplace.plugin.no.artifacts.hint" = "Toàn bộ nội dung tiện ích sẽ được bao gồm.";
 "marketplace.plugin.artifacts.unavailable %@" = "Artefact không khả dụng: %@";
+"marketplace.plugin.unsupported %@" = "Loại nội dung không được hỗ trợ: %@. Không thể thêm vào Harness.";
 "marketplace.picker.step.artifacts" = "Artefact";
 "marketplace.picker.step.harness" = "Harness";
 "marketplace.picker.step.apply" = "Áp dụng";
@@ -975,6 +973,19 @@
 "diagnostics.export.title" = "Báo cáo chẩn đoán TermQ";
 "diagnostics.export.footer" = "Được nộp qua công cụ chẩn đoán tích hợp của TermQ.";
 
+// MARK: - Memory Report
+"menu.memory.report" = "Báo cáo bộ nhớ…";
+"memory.report.window.title" = "Báo cáo bộ nhớ";
+"memory.report.collecting" = "Đang thu thập thông tin bộ nhớ…";
+"memory.report.analysing" = "Đang phân tích bộ nhớ…";
+"memory.report.pause.notice" = "TermQ có thể tạm dừng trong vài giây khi bộ nhớ đang được phân tích.";
+"memory.report.ready" = "Báo cáo bộ nhớ đã sẵn sàng";
+"memory.report.summary %@ %@ %lld" = "Đang dùng %1$@ (cao nhất %2$@) với %3$lld phiên terminal trong bộ nhớ.";
+"memory.report.privacy" = "Báo cáo chỉ chứa kích thước, số lượng và tên loại đối tượng: không có đầu ra terminal, tiêu đề, đường dẫn hay lệnh.";
+"memory.report.copy" = "Sao chép vào bảng nhớ tạm";
+"memory.report.copied" = "Đã sao chép";
+"memory.report.save" = "Lưu…";
+
 // MARK: - Harness Duplicate (added sync)
 "harness.duplicate.button" = "Nhân bản";
 "harness.duplicate.installing" = "Đang cài đặt bản sao…";
@@ -994,6 +1005,7 @@
 "harnesses.quarantine.drop" = "Xóa…";
 "harnesses.group.menu.settings" = "Cài đặt…";
 "harnesses.group.registry %@" = "Registry: %@";
+"harnesses.group.wheelhouse %@" = "Wheelhouse: %@";
 "harnesses.install.browsing" = "Đang tải harness có sẵn…";
 "harnesses.install.git.ref" = "Tham chiếu";
 "harnesses.install.git.ref.placeholder" = "Nhánh, thẻ hoặc SHA commit (tuỳ chọn)";
@@ -1009,6 +1021,10 @@
 
 // MARK: - Marketplace (added sync)
 "marketplace.add.ref.placeholder" = "Nhánh, thẻ hoặc SHA commit (tuỳ chọn)";
+"marketplace.add.folder.placeholder" = "Thư mục trong kho lưu trữ (tùy chọn, để trống = cấp cao nhất)";
+"marketplace.add.import.copilot" = "Nhập từ Copilot CLI";
+"marketplace.add.import.copilot.help" = "Thêm các marketplace đã cấu hình trong GitHub Copilot CLI (~/.copilot/settings.json)";
+"marketplace.add.imported.copilot %lld" = "Đã nhập %lld";
 "marketplace.add.section.ref" = "Tham chiếu";
 "marketplace.refresh.all.help" = "Làm mới tất cả marketplace";
 "marketplace.restore.defaults" = "Khôi phục mặc định";
@@ -1184,6 +1200,8 @@
 "harnesses.manifest.edit.description" = "Mô tả";
 "harnesses.manifest.edit.description.hint" = "Hiển thị trong danh sách harness và tiêu đề chi tiết. Để trống để bỏ qua.";
 "harnesses.manifest.edit.save" = "Lưu thay đổi";
+"harnesses.layout.legacy %@" = "Dùng bố cục cũ .ynh-plugin/, mà YNH 0.14+ từ chối. Chạy: ynd migrate %@";
+"harnesses.layout.both" = "Có cả .agents/harness/ và .ynh-plugin/, YNH 0.14+ từ chối điều này. Hãy xóa thư mục .ynh-plugin/.";
 
 // MARK: - Harnesses — unversioned drift (added sync)
 "harnesses.unversioned.drift.include.tooltip %@ %@" = "Upstream commit đã thay đổi: %@ → %@";
@@ -1233,6 +1251,14 @@
 "harnesses.focus.add.confirm" = "Thêm";
 "harnesses.focus.save" = "Lưu";
 "harnesses.focus.cancel" = "Hủy";
+
+// MARK: - Focus copy and paste between harnesses
+"harnesses.focus.copy.button" = "Sao chép tiêu điểm";
+"harnesses.focus.paste.button %@" = "Dán tiêu điểm “%@”";
+
+// MARK: - Profile card — inline details
+"harnesses.profile.details.show" = "Hiện chi tiết";
+"harnesses.profile.details.hide" = "Ẩn chi tiết";
 
 // MARK: - Profile editor — section header buttons
 "harnesses.profile.add.button" = "Thêm hồ sơ";
@@ -1286,7 +1312,7 @@
 "remote.prs.badge.draft" = "bản nháp";
 "remote.prs.badge.review" = "xem xét";
 "remote.prs.checking.out %lld" = "Đang lấy PR #%lld…";
-"remote.prs.checkout.as.worktree" = "Lấy về dưới dạng worktree";
+"remote.prs.checkout.as.worktree" = "Checkout PR này";
 "remote.prs.checkout.toast %@" = "Đã lấy về dưới dạng %@.";
 "remote.prs.clear.default.focus" = "Xóa tiêu điểm mặc định";
 "remote.prs.copy.branch.name" = "Sao chép tên nhánh";
@@ -1322,10 +1348,8 @@
 "remote.prs.prune.reason.ahead" = "commit chưa đẩy";
 "remote.prs.prune.reason.dirty" = "thay đổi chưa commit";
 "remote.prs.prune.remove" = "Xóa";
-"remote.prs.quick.launch.focus" = "Khởi chạy tiêu điểm nhanh";
 "remote.prs.run.cancel" = "Hủy";
 "remote.prs.run.customize" = "Tùy chỉnh";
-"remote.prs.run.focus.item %@" = "Chạy %@";
 "remote.prs.run.focus.label" = "Tiêu điểm";
 "remote.prs.run.focus.none" = "(không có — lời nhắc đột xuất)";
 "remote.prs.run.harness.label" = "Harness";
@@ -1336,11 +1360,8 @@
 "remote.prs.run.profile.label" = "Hồ sơ";
 "remote.prs.run.prompt.label" = "Lời nhắc tiêu điểm";
 "remote.prs.run.refresh.detail" = "Tải lại tiêu điểm và hồ sơ Harness từ đĩa";
-"remote.prs.run.run" = "Chạy";
-"remote.prs.run.sheet.title" = "Chạy với tiêu điểm";
 "remote.prs.run.vendor.default" = "Mặc định Harness";
 "remote.prs.run.vendor.label" = "Nhà cung cấp";
-"remote.prs.run.with.focus" = "Chạy với tiêu điểm…";
 "remote.prs.set.default.focus" = "Đặt tiêu điểm mặc định…";
 "remote.prs.show.in.local" = "Hiển thị cục bộ";
 "remote.prs.show.in.remote" = "Hiển thị trên Remote";
@@ -1351,16 +1372,15 @@
 "settings.github.feed.cap.label" = "PR mỗi kho lưu trữ";
 
 // MARK: - Stacks
-"settings.gitspice.section" = "git-spice";
 "settings.gitspice.title" = "git-spice";
 "settings.gitspice.description" = "Hỗ trợ các nhánh xếp chồng và PR xếp chồng trong thanh bên.";
-"settings.gitspice.version" = "Phiên bản:";
-"settings.gitspice.path" = "Đường dẫn:";
+"settings.stacking.version" = "Phiên bản:";
+"settings.stacking.path" = "Đường dẫn:";
 "settings.gitspice.info" = "Các tính năng nhánh xếp chồng trong thanh bên phụ thuộc vào việc cài đặt git-spice hoạt động tốt. Nó tái sử dụng xác thực của gh CLI.";
 "settings.gitspice.not.installed.description" = "git-spice cho phép nhánh xếp chồng và PR xếp chồng. Nếu không có nó, TermQ chỉ hiển thị các worktree đơn giản.";
 "settings.gitspice.install.hint" = "Cài đặt bằng Homebrew:";
-"settings.gitspice.check.again" = "Kiểm tra lại";
-"settings.gitspice.status.unusable %@" = "Đã phát hiện nhưng không sử dụng được: %@";
+"settings.stacking.check.again" = "Kiểm tra lại";
+"settings.stacking.status.unusable %@" = "Đã phát hiện nhưng không sử dụng được: %@";
 "stacks.enable" = "Bật xếp chồng…";
 "stacks.enable.help" = "Theo dõi các nhánh của kho lưu trữ này như một ngăn xếp bằng git-spice";
 "stacks.enable.failed %@" = "Không thể bật xếp chồng: %@";
@@ -1453,7 +1473,238 @@
 "stacks.new.stack.first.branch.filled.hint" = "Nhánh này được tạo xếp chồng lên trên nhánh tích hợp, không phải trực tiếp trên nhánh cơ sở.";
 "stacks.new.stack.integration.note" = "Tạo một nhánh tích hợp trống từ nhánh cơ sở làm gốc của ngăn xếp — nhánh này không bao giờ mang mã nguồn riêng. Các nhánh ngăn xếp được xây dựng trên nhánh này thay vì trên nhánh cơ sở, và pull request của chúng nối chuỗi vào đó. Khi mọi thứ đã được hợp nhất vào nhánh tích hợp, nó sẽ được gửi pull request tới nhánh cơ sở như một thay đổi hợp nhất duy nhất — thay vì từng nhánh ngăn xếp được hợp nhất riêng lẻ vào nhánh cơ sở.";
 "stacks.new.stack.name.exists %@" = "%@ đã tồn tại — hãy chọn tên khác.";
-"settings.gitspice.new.stack.mode" = "Ngăn Xếp Mới bắt đầu ở chế độ:";
-"settings.gitspice.new.stack.mode.help" = "Chế độ nào bảng Ngăn Xếp Mới chọn sẵn — bảng luôn cung cấp cả hai.";
-"settings.gitspice.hide.stacked.worktrees" = "Ẩn các worktree xếp chồng khỏi mục Worktree";
-"settings.gitspice.hide.stacked.worktrees.help" = "Các worktree có nhánh thuộc về một ngăn xếp đang theo dõi đã được liệt kê trong Ngăn Xếp — hãy ẩn chúng khỏi mục Worktree để tránh liệt kê trùng lặp.";
+"settings.stacking.new.stack.mode" = "Ngăn Xếp Mới bắt đầu ở chế độ:";
+"settings.stacking.new.stack.mode.help" = "Chế độ nào bảng Ngăn Xếp Mới chọn sẵn — bảng luôn cung cấp cả hai.";
+"settings.stacking.hide.stacked.worktrees" = "Ẩn các worktree xếp chồng khỏi mục Worktree";
+"settings.stacking.hide.stacked.worktrees.help" = "Các worktree có nhánh thuộc về một ngăn xếp đang theo dõi đã được liệt kê trong Ngăn Xếp — hãy ẩn chúng khỏi mục Worktree để tránh liệt kê trùng lặp.";
+
+/* Stacked pull requests — provider-neutral settings and actions */
+"settings.stacking.section" = "Pull request xếp chồng";
+"settings.stacking.preferred" = "Backend ưu tiên:";
+"settings.stacking.preferred.help" = "Chỉ dùng cho các kho mà chưa backend nào tiếp quản. Kho đã được một công cụ theo dõi thì luôn thuộc về công cụ đó.";
+"settings.stacking.preferred.automatic" = "Tự động";
+"settings.ghstack.title" = "PR xếp chồng của GitHub";
+"settings.ghstack.description" = "Pull request xếp chồng gốc của GitHub, thông qua gh CLI.";
+"settings.ghstack.info" = "Các chồng được theo dõi riêng trong từng worktree. Dùng xác thực của gh CLI.";
+"settings.ghstack.not.installed.description" = "Tiện ích mở rộng gh stack bật nhánh và PR xếp chồng bằng chính các chồng của GitHub.";
+"settings.ghstack.install.hint" = "Cài tiện ích mở rộng của gh CLI:";
+"settings.ghstack.needs.gh.cli" = "Hãy cài và xác thực gh CLI trước — tiện ích này dựa trên nó.";
+"stacks.untrack.stack" = "Ngừng theo dõi chồng";
+"stacks.untrack.stack.title" = "Ngừng theo dõi chồng?";
+"stacks.untrack.stack.message %ld %@" = "TermQ sẽ ngừng theo dõi %ld nhánh này như một chồng: %@\n\nKhông nhánh nào bị xóa và không mất công việc nào.";
+"stacks.untrack.stack.confirm" = "Ngừng theo dõi";
+"stacks.untrack.stack.done" = "Đã ngừng theo dõi chồng. Mọi nhánh vẫn còn nguyên.";
+"stacks.sync.confirm.title" = "Đồng bộ và force-push?";
+"stacks.sync.confirm.message %ld %@" = "Đồng bộ sẽ force-push %ld nhánh và cập nhật chồng trên GitHub: %@\n\nNhững người khác đang làm việc trên các nhánh này sẽ phải reset.";
+"stacks.sync.confirm.button" = "Đồng bộ và đẩy";
+
+/* Stacked pull requests — forge-level stack operations */
+"stacks.merge.stack" = "Gộp chồng…";
+"stacks.merge.stack.title" = "Gộp chồng?";
+"stacks.merge.stack.message %ld" = "Gộp %ld pull request vào nhánh cơ sở.";
+"stacks.merge.stack.confirm %ld" = "Gộp %ld PR";
+"stacks.merge.stack.method %@" = "Cách gộp: %@ (mặc định của kho này)";
+"stacks.merge.stack.irreversible" = "Không thể hoàn tác việc này từ TermQ.";
+"stacks.merge.stack.done %ld" = "Đã gộp %ld pull request.";
+"stacks.merge.stack.loading" = "Đang kiểm tra đánh giá và trạng thái CI…";
+"stacks.merge.stack.not.submitted" = "Chồng này chưa được gửi lên GitHub.";
+"stacks.merge.blocked.draft" = "Bản nháp";
+"stacks.merge.blocked.closed" = "Đã đóng";
+"stacks.merge.blocked.merged" = "Đã gộp";
+"stacks.merge.blocked.by %@" = "%@ chặn mọi thứ phía trên nó, nên không thể gộp toàn bộ chồng từ đây. Mở trên GitHub để gộp đến điểm đó.";
+"stacks.merge.open.on.github" = "Mở chồng trên GitHub";
+"stacks.review.approved" = "Đã duyệt";
+"stacks.review.changes.requested" = "Yêu cầu chỉnh sửa";
+"stacks.review.required" = "Cần đánh giá";
+"stacks.checks.passing" = "Kiểm tra đạt";
+"stacks.checks.failing" = "Kiểm tra thất bại";
+"stacks.checks.pending" = "Đang kiểm tra";
+"stacks.link.stack" = "Liên kết PR thành chồng…";
+"stacks.link.stack.title" = "Liên kết PR thành chồng";
+"stacks.link.stack.will.create %ld" = "Tạo %ld pull request mới trên GitHub.";
+"stacks.link.stack.existing" = "đã có";
+"stacks.link.stack.new" = "sẽ tạo PR";
+"stacks.link.stack.confirm %ld" = "Liên kết %ld nhánh";
+"stacks.link.stack.done" = "Đã liên kết các nhánh thành chồng.";
+"stacks.checkout.stack %ld" = "Lấy toàn bộ chồng (%ld nhánh)";
+"stacks.checkout.stack.done %ld" = "Đã lấy %ld nhánh trong chồng.";
+
+// MARK: - Wheelhouses sidebar tab
+"wheelhouse.title" = "Wheelhouse";
+"wheelhouse.all" = "Tất cả Wheelhouse";
+"wheelhouse.refresh.help" = "Đọc lại danh sách roster của Wheelhouse";
+"wheelhouse.empty.title" = "Không tìm thấy Wheelhouse";
+"wheelhouse.empty.message" = "Wheelhouse là một kho lưu trữ có skills/roster/assets/roster.json. Hãy thêm một kho trong tab Kho lưu trữ và nó sẽ xuất hiện ở đây.";
+"wheelhouse.seat.count %ld" = "%ld ghế";
+"wheelhouse.load.failed %@" = "Không thể đọc roster của %@";
+"wheelhouse.reveal.in.finder" = "Hiện harness trong Finder";
+"wheelhouse.copy.command" = "Sao chép lệnh khởi chạy";
+"wheelhouse.add" = "Thêm Wheelhouse…";
+"wheelhouse.add.panel.message" = "Chọn một kho Wheelhouse: thư mục có skills/roster/assets/roster.json";
+"wheelhouse.add.path.placeholder" = "Dán đường dẫn thư mục, chẳng hạn ~/Workspace/ynw";
+"wheelhouse.add.choose.folder" = "Chọn thư mục…";
+"wheelhouse.add.button" = "Thêm";
+"wheelhouse.add.no.folder %@" = "Không có thư mục nào tại %@";
+"wheelhouse.add.failed.title" = "Không thể thêm Wheelhouse";
+"wheelhouse.not.a.wheelhouse %@" = "%@ không phải là Wheelhouse: không có skills/roster/assets/roster.json.";
+"wheelhouse.group.desk" = "Desk";
+"wheelhouse.group.crew" = "Crew";
+"wheelhouse.group.standing" = "Standing";
+"wheelhouse.group.workers" = "Workers";
+"wheelhouse.group.other" = "Khác";
+"wheelhouse.group.desk.hint" = "bạn trò chuyện với nó, nó phân phát công việc";
+"wheelhouse.group.crew.hint" = "bạn trò chuyện với những vị trí này";
+"wheelhouse.group.standing.hint" = "tự chạy";
+"wheelhouse.group.workers.hint" = "mỗi vị trí xây một bead";
+"wheelhouse.role.desk" = "Desk";
+"wheelhouse.role.designer" = "Nhà thiết kế";
+"wheelhouse.role.reviewer" = "Người đánh giá";
+"wheelhouse.role.dispatcher" = "Điều phối viên";
+"wheelhouse.role.ci.watcher" = "Theo dõi PR và CI";
+"wheelhouse.role.releaser" = "Releaser";
+"wheelhouse.role.verifier" = "Người xác minh";
+"wheelhouse.role.programme.manager" = "Lộ trình";
+"wheelhouse.role.tutor" = "Người hướng dẫn";
+"wheelhouse.role.builder" = "Builder";
+"wheelhouse.role.builder.any" = "Builder · bất kỳ";
+"wheelhouse.work.unavailable" = "Đồ thị công việc không khả dụng (không tìm thấy bd hoặc bd thất bại)";
+"wheelhouse.unborn.help" = "Chưa từng có người ngồi: ghế này chưa có phiên đầu tiên";
+"wheelhouse.waiting.on %@" = "đang chờ %@";
+"wheelhouse.show.terminal" = "Hiện terminal";
+"wheelhouse.status.idle" = "nhàn rỗi";
+"wheelhouse.working.help" = "Đang làm việc: đã báo cáo trên một bead trong 20 phút qua, dù không có terminal riêng đang chạy";
+"wheelhouse.stop.session" = "Dừng phiên…";
+"wheelhouse.stop.session.started" = "Dừng phiên: %@…";
+"wheelhouse.stop.confirm.title" = "Dừng phiên của %@?";
+"wheelhouse.stop.confirm.message" = "ynh yêu cầu phiên hoàn tất bước hiện tại, rồi kết thúc phiên nếu sau %d giây vẫn chưa xong. Mọi thứ chưa lưu sẽ bị mất. Hãy khởi chạy lại ghế để kết nối lại.";
+"wheelhouse.stop.confirm.button" = "Dừng phiên";
+"wheelhouse.stop.failed" = "Không thể dừng phiên: %@";
+"wheelhouse.connected.help" = "Đã kết nối, nhàn rỗi: ynh có thể liên hệ được và không có gì đang chạy";
+"wheelhouse.background.help" = "Chạy nền: ynh có một phiên đang mở cho nó, nhưng không có terminal ở đây";
+"wheelhouse.background.started.by.help" = "Chạy nền, do %@ khởi chạy";
+"wheelhouse.pin" = "Giữ trên sân khấu";
+"wheelhouse.keep.on.stage" = "Giữ trên sân khấu";
+"wheelhouse.seat.harness.title %@ %@" = "Harness của %1$@, một ghế của %2$@";
+"wheelhouse.seat.harness.running %@" = "%1$@ đang chạy. Thay đổi ở đây áp dụng cho phiên kế tiếp: hãy yêu cầu %1$@ bàn giao, rồi khởi động lại.";
+"wheelhouse.seat.harness.handing.off %@" = "Đã yêu cầu %1$@ bàn giao. Khi nó viết xong ghi chú, hãy khởi động lại: nó thức dậy với ghi chú và harness đã chỉnh sửa.";
+"wheelhouse.step.handoff %@" = "① Yêu cầu %@ Hand Off";
+"wheelhouse.step.restart %@" = "② Khởi động lại %@";
+"wheelhouse.seat.harness.idle %@" = "Thay đổi ở đây áp dụng vào lần %@ khởi động tiếp theo. Khởi chạy sẽ mở nó trên sân khấu.";
+"wheelhouse.restart.seat %@" = "Khởi động lại %@";
+"wheelhouse.restart.seat.help" = "Bắt đầu phiên kế tiếp của ghế với harness đã chỉnh sửa; nó thức dậy với ghi chú bàn giao";
+"wheelhouse.unpin" = "Bỏ ghim";
+"wheelhouse.stage.title" = "Sân khấu";
+"wheelhouse.focus.enter" = "Tập trung";
+"wheelhouse.focus.exit" = "Thoát tập trung";
+"wheelhouse.focus.help" = "Tập trung Wheelhouse: ẩn mọi thứ trừ Wheelhouse này (⌃⌘F)";
+"wheelhouse.bring.on.stage" = "Đưa lên sân khấu";
+"wheelhouse.take.off.stage" = "Đưa xuống khỏi sân khấu";
+"wheelhouse.zoom.terminal" = "Phóng to terminal";
+"wheelhouse.exit.zoom" = "Thoát phóng to";
+"wheelhouse.smart.close.help" = "Đóng: ghế đang chạy sẽ rời sân khấu và tiếp tục chạy; ghế đã dừng sẽ bị đóng";
+"wheelhouse.show.quick.terminals" = "Hiện Terminal nhanh";
+"wheelhouse.hide.quick.terminals" = "Ẩn Terminal nhanh";
+"wheelhouse.install" = "Cài đặt";
+"wheelhouse.needs.first %@ %@" = "%1$@ (cần %2$@ trước)";
+"wheelhouse.action.required" = "Cần thao tác";
+"wheelhouse.action.required.help" = "Nhấp vào ghế để xem cách khắc phục.";
+"wheelhouse.fix.title %@" = "%@ cần được chú ý";
+"wheelhouse.fix.all.clear" = "Hiện không còn gì ngăn ghế này chạy.";
+"wheelhouse.issue.not.installed" = "Chưa cài đặt";
+"wheelhouse.issue.not.installed.detail %@" = "ynh không có harness nào tên %@. Hãy cài đặt từ thư mục của ghế trong Wheelhouse.";
+"wheelhouse.issue.not.committed %@" = "Đại diện chưa được commit: %@";
+"wheelhouse.issue.not.committed.detail" = "ynh đọc các đại diện này từ git, nên ghế này không thể khởi động cho đến khi chúng được commit.";
+"wheelhouse.issue.missing %@" = "Thiếu đại diện: %@";
+"wheelhouse.issue.missing.detail" = "Harness của ghế nêu tên các thư mục đại diện không tồn tại trong Wheelhouse.";
+"wheelhouse.issue.launch.failed" = "Lần khởi chạy gần nhất thất bại";
+"wheelhouse.copy.commit.command" = "Sao chép lệnh commit";
+"wheelhouse.try.again" = "Thử lại";
+"wheelhouse.open.anyway" = "Vẫn mở";
+"wheelhouse.needs.you" = "Cần bạn";
+"wheelhouse.nobody.waiting" = "không ai đang chờ";
+"wheelhouse.more.waiting %ld" = "+%ld nữa";
+"wheelhouse.rang.the.bell" = "đã rung chuông";
+"wheelhouse.just.now" = "vừa xong";
+"wheelhouse.seat.actions" = "Hành động của ghế";
+"wheelhouse.stage.empty.title" = "Sân khấu trống";
+"wheelhouse.stage.empty.message" = "Nhấp vào desk hoặc một ghế crew để đưa nó vào đây. Ghim tối đa ba ghế cạnh nhau; các ghế cần bạn xuất hiện ở trên.";
+"wheelhouse.action.birth" = "Khai sinh (phiên đầu tiên)";
+"wheelhouse.action.handoff" = "Hand Off";
+"wheelhouse.action.close.terminal" = "Đóng terminal";
+"wheelhouse.action.harness.details" = "Chi tiết harness…";
+"wheelhouse.action.ask.focus" = "Yêu cầu tập trung vào";
+"settings.wheelhouse.enable.tab" = "Hiện tab Wheelhouse trên thanh bên";
+"settings.wheelhouse.enable.tab.help" = "Thêm tab Wheelhouse liệt kê các ghế của mọi Wheelhouse trong kho lưu trữ của bạn";
+"settings.wheelhouse.quick.terminal.placement" = "Vị trí Terminal nhanh";
+"settings.wheelhouse.quick.terminal.placement.help" = "Trên sân khấu: mỗi Terminal nhanh chiếm một vị trí riêng trên sân khấu. Chia đôi: các Terminal nhanh của một ghế mở trong bảng bên dưới ghế đó.";
+"settings.wheelhouse.placement.staged" = "Trên sân khấu";
+"settings.wheelhouse.placement.split" = "Chia đôi";
+"settings.wheelhouse.inbox.human.name" = "Tên hộp thư đến cho bất kỳ người nào";
+"settings.wheelhouse.inbox.human.name.help" = "Tên mà Wheelhouse giao bead khi bất kỳ người nào cũng có thể xử lý. Các bead sẵn sàng cho tên này xuất hiện trong hộp thư đến của bạn.";
+"settings.wheelhouse.inbox.own.name" = "Tên hộp thư đến riêng của bạn";
+"settings.wheelhouse.inbox.own.name.help" = "Tên mà Wheelhouse giao bead khi chúng dành riêng cho bạn. Để trống nếu bạn không có.";
+"wheelhouse.quick.terminal.title %ld" = "Terminal %ld";
+"wheelhouse.quick.terminal.help %ld %@" = "Terminal nhanh %ld cho %@: nhấp để đưa lên sân khấu";
+"wheelhouse.inbox.title" = "Hộp thư đến";
+"wheelhouse.inbox.help %@" = "Các bead đang chờ bạn: sẵn sàng và được giao cho %@";
+"wheelhouse.inbox.empty" = "Không có gì đang chờ bạn";
+"wheelhouse.inbox.unavailable" = "Không thể đọc hộp thư đến bằng bd";
+"wheelhouse.inbox.for %@" = "cho %@";
+"wheelhouse.inbox.from %@" = "từ %@";
+"wheelhouse.inbox.unblocks %ld" = "mở khóa %ld";
+"wheelhouse.inbox.open.link" = "Mở liên kết";
+"wheelhouse.inbox.copy.id" = "Sao chép ID bead";
+"wheelhouse.inbox.send.to" = "Gửi tới";
+"wheelhouse.inbox.send.prompt %@ %@" = "Hãy xem bead %@ từ hộp thư đến của tôi: %@";
+"wheelhouse.inbox.show.details" = "Hiện chi tiết";
+"wheelhouse.inbox.hide.details" = "Ẩn chi tiết";
+"wheelhouse.inbox.comment" = "Bình luận…";
+"wheelhouse.inbox.close" = "Đóng…";
+"wheelhouse.inbox.comment.button" = "Thêm bình luận";
+"wheelhouse.inbox.close.button" = "Đóng bead";
+"wheelhouse.inbox.comment.placeholder" = "Bình luận của bạn, chẳng hạn câu trả lời cho một quyết định";
+"wheelhouse.inbox.close.placeholder" = "Lý do đóng (không bắt buộc)";
+"wheelhouse.inbox.respond.failed" = "bd không thể cập nhật bead";
+"wheelhouse.inbox.refresh.help" = "Đọc lại hộp thư đến";
+"wheelhouse.inbox.filter.all" = "Tất cả";
+"wheelhouse.inbox.filter.help %@" = "Chỉ hiện bead loại %@";
+"wheelhouse.inbox.sent.to %@" = "đã gửi cho %@";
+
+// MARK: - Actions (reviews waiting on the human)
+"actions.mode" = "ChÃº Ã½";
+"actions.termq.only" = "Chỉ kho của TermQ";
+"actions.empty" = "Không có PR nào đang chờ bạn xem xét.";
+"actions.load.failed %@" = "Không thể tải các yêu cầu xem xét của bạn: %@";
+"actions.draft" = "Bản nháp";
+"actions.copy.link" = "Sao chép liên kết";
+"actions.truncated %ld" = "Đang hiển thị %ld mục đầu tiên; một số mục có thể bị thiếu.";
+"actions.wait.today" = "Hôm nay";
+"actions.wait.this.week" = "Tuần này";
+"actions.wait.this.month" = "Tháng này";
+"actions.wait.older" = "Cũ hơn";
+
+// MARK: - Review checkouts — prune reasons
+"remote.prs.prune.reason.pr.open" = "PR vẫn đang mở";
+"remote.prs.prune.reason.pr.closed" = "PR đã đóng";
+"remote.prs.prune.reason.in.use" = "đang mở trong terminal";
+"remote.prs.prune.reason.orphan" = "thư mục còn sót lại";
+"remote.prs.prune.failed %@" = "Không thể xóa: %@";
+
+// MARK: - Review checkouts — menu
+"remote.prs.remove.review.checkout" = "Xóa bản checkout để review";
+"remote.prs.remove.review.checkout.title" = "Xóa bản checkout review này?";
+"remote.prs.remove.review.checkout.dirty" = "Có thay đổi hoặc commit không nằm trong pull request. Xóa sẽ mất chúng.";
+
+// MARK: - Review checkouts — checkout notes
+"remote.prs.carry.failed %@ %@" = "Đã checkout, nhưng không áp dụng được thay đổi từ bản checkout review nên chúng vẫn nằm trong %@. %@";
+"remote.prs.review.kept.changed %@" = "Đã checkout. %@ đã thay đổi trong lúc sao chép nên được giữ lại.";
+"remote.prs.review.kept.commits %@" = "Đã checkout. %@ có commit không nằm trong pull request nên được giữ lại.";
+"remote.prs.review.kept.in.use %@" = "%@ đang mở trong terminal nên được giữ lại.";
+
+// MARK: - Attention — menus
+"actions.loading.pr" = "Đang tải pull request…";
+"actions.checkout.adding.repository" = "Checkout PR này…";
+"actions.clone.here" = "Clone vào đây";
+"actions.choose.clone.folder %@" = "Chọn thư mục để clone %@. Kho này sẽ được thêm vào TermQ.";
+"actions.pr.not.found %lld" = "Pull request #%lld không mở trong kho đó.";
+"actions.folder.not.repository %@ %@" = "%@ không phải bản clone của %@ nên chưa được thêm. Hãy chọn thư mục khác.";
