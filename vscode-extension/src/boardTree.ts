@@ -4,6 +4,11 @@ import { loadBoard, type LoadResult } from './boardLoader';
 import type { BoardMutations } from './boardMutations';
 import { generalCards } from './cardRules';
 import { isHarnessRunning, type Session } from './presence';
+import { CARD_SCHEME } from './decorations';
+import { isOpenHere } from './folders';
+import type { HarnessChoices } from './launch';
+import { harnessArgument, isYnhRun } from './resume';
+import * as ynh from './ynh';
 import { wheelhouseEnabled } from './termqConfig';
 
 /**
@@ -28,9 +33,17 @@ export class ColumnNode extends vscode.TreeItem {
 }
 
 export class CardNode extends vscode.TreeItem {
-  constructor(readonly card: Card, clickCommand: string | undefined, running: boolean) {
-    super(card.title, vscode.TreeItemCollapsibleState.None);
+  constructor(readonly card: Card, clickCommand: string | undefined, running: boolean, openHere: boolean) {
+    super(
+      card.title,
+      harnessOf(card) ? vscode.TreeItemCollapsibleState.Collapsed : vscode.TreeItemCollapsibleState.None
+    );
     this.id = `card:${card.id}`;
+    this.resourceUri = vscode.Uri.from({
+      scheme: CARD_SCHEME,
+      path: `/${card.id}`,
+      query: openHere ? 'open' : '',
+    });
     this.contextValue = 'termqCard';
     this.iconPath = new vscode.ThemeIcon(
       card.isFavourite ? 'star-full' : 'terminal',
@@ -41,6 +54,29 @@ export class CardNode extends vscode.TreeItem {
     if (clickCommand) {
       this.command = { command: clickCommand, title: 'Open', arguments: [this] };
     }
+  }
+}
+
+function harnessOf(card: Card): string | undefined {
+  const command = card.initCommand ?? '';
+  return isYnhRun(command) ? harnessArgument(command) : undefined;
+}
+
+/** A focus or profile of a card's harness: click to launch with it. */
+export class OptionNode extends vscode.TreeItem {
+  constructor(
+    readonly card: Card,
+    readonly choice: { focus?: string; profile?: string },
+    detail: string | undefined
+  ) {
+    super(choice.focus ?? choice.profile ?? '', vscode.TreeItemCollapsibleState.None);
+    const kind = choice.focus ? 'focus' : 'profile';
+    this.id = `option:${card.id}:${kind}:${this.label}`;
+    this.contextValue = 'termqOption';
+    this.iconPath = new vscode.ThemeIcon(choice.focus ? 'target' : 'settings');
+    this.description = kind;
+    this.tooltip = detail;
+    this.command = { command: 'termq.launchOption', title: 'Launch', arguments: [this] };
   }
 }
 
@@ -67,7 +103,7 @@ function buildTooltip(card: Card, running: boolean): vscode.MarkdownString {
   return md;
 }
 
-type Node = ColumnNode | CardNode;
+type Node = ColumnNode | CardNode | OptionNode;
 
 export class BoardTreeProvider implements vscode.TreeDataProvider<Node> {
   private readonly onDidChangeTreeDataEmitter = new vscode.EventEmitter<void>();
@@ -76,6 +112,7 @@ export class BoardTreeProvider implements vscode.TreeDataProvider<Node> {
   private result: LoadResult = { status: 'missing', path: '' };
 
   private hideWheelhouse = false;
+  private readonly choices = new Map<string, Promise<HarnessChoices>>();
   private sessions: Session[] = [];
 
   constructor(
@@ -94,6 +131,7 @@ export class BoardTreeProvider implements vscode.TreeDataProvider<Node> {
   }
 
   refresh(): void {
+    this.choices.clear();
     this.reload();
     this.onDidChangeTreeDataEmitter.fire();
   }
@@ -158,16 +196,46 @@ export class BoardTreeProvider implements vscode.TreeDataProvider<Node> {
     return element;
   }
 
-  getChildren(element?: Node): Node[] {
+  getChildren(element?: Node): Node[] | Promise<Node[]> {
     if (element instanceof CardNode) {
+      return this.optionsFor(element.card);
+    }
+    if (element instanceof OptionNode) {
       return [];
     }
     if (element instanceof ColumnNode) {
       return element.cards.map(
-        (card) => new CardNode(card, this.clickCommand, isHarnessRunning(card, this.sessions))
+        (card) =>
+          new CardNode(card, this.clickCommand, this.isRunning(card), this.isOpenHere(card))
       );
     }
     return this.visibleColumns().map((column) => new ColumnNode(column, this.cardsIn(column)));
+  }
+
+  isRunning(card: Card): boolean {
+    return isHarnessRunning(card, this.sessions);
+  }
+
+  isOpenHere(card: Card): boolean {
+    const open = (vscode.workspace.workspaceFolders ?? []).map((folder) => folder.uri.fsPath);
+    return isOpenHere(card.workingDirectory, open);
+  }
+
+  private async optionsFor(card: Card): Promise<OptionNode[]> {
+    const harness = harnessOf(card);
+    if (!harness) {
+      return [];
+    }
+    let choices = this.choices.get(harness);
+    if (!choices) {
+      choices = ynh.harnessChoices(harness);
+      this.choices.set(harness, choices);
+    }
+    const { focuses, profiles } = await choices;
+    return [
+      ...focuses.map((f) => new OptionNode(card, { focus: f.name }, f.detail)),
+      ...profiles.map((p) => new OptionNode(card, { profile: p.name }, undefined)),
+    ];
   }
 
   private visibleColumns(): Column[] {
@@ -177,7 +245,7 @@ export class BoardTreeProvider implements vscode.TreeDataProvider<Node> {
     return [...(this.result.board.columns ?? [])].sort(byOrderIndex);
   }
 
-  private cardsIn(column: Column): Card[] {
+  cardsIn(column: Column): Card[] {
     if (this.result.status !== 'ok') {
       return [];
     }
@@ -235,6 +303,8 @@ export class BoardDragAndDrop implements vscode.TreeDragAndDropController<Node> 
   }
 
   private columnOfCardNode(target: Node | undefined): Column | undefined {
-    return target instanceof CardNode ? this.provider.columnFor(target.card) : undefined;
+    return target instanceof CardNode || target instanceof OptionNode
+      ? this.provider.columnFor(target.card)
+      : undefined;
   }
 }

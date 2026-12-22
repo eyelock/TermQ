@@ -1,11 +1,15 @@
 import * as fs from 'fs';
 import * as vscode from 'vscode';
 import { BOARD_FILENAME, resolveDataDirectory } from './boardLoader';
-import { BoardDragAndDrop, BoardTreeProvider, CardNode } from './boardTree';
+import { BoardDragAndDrop, BoardTreeProvider, CardNode, OptionNode } from './boardTree';
+import { BoardView } from './boardView';
 import { BoardMutations } from './boardMutations';
-import { copyPath, launchHarness, newTerminalHere, openTerminal, openWorktree, revealInFinder, showInTermQ, useBoard } from './cardActions';
+import { copyPath, launchHarness, launchWith, newTerminalHere, openTerminal, openWorktree, revealInFinder, showInTermQ, useBoard } from './cardActions';
 import { pickCard, RecentCards } from './cardPicker';
 import { newCard } from './newCard';
+import { registerHeadContent, showChanges } from './changes';
+import { registerCardDecorations } from './decorations';
+import { openHarnessFiles } from './harnessFiles';
 import { isPending, PendingStatusBar, pendingOrder } from './pendingStatus';
 import { CardTerminalProfileProvider } from './terminalProfile';
 import { TermQMcpProvider } from './mcpProvider';
@@ -13,6 +17,7 @@ import { TerminalRegistry } from './terminalRegistry';
 import { consumePendingReveal } from './explorerReveal';
 import { RepoCommands } from './repoCommands';
 import * as ynh from './ynh';
+import type { Card } from './types';
 
 const REFRESH_DEBOUNCE_MS = 150;
 /** How often the running markers are rechecked while the board is visible. */
@@ -134,11 +139,15 @@ export function activate(context: vscode.ExtensionContext): void {
   });
   const applyStatus = () => {
     treeView.message = provider.statusMessage;
+    const waiting = provider.liveCards().filter(isPending).length;
+    treeView.badge =
+      waiting > 0 ? { value: waiting, tooltip: `${waiting} card(s) waiting on you` } : undefined;
   };
   applyStatus();
 
+  let boardView: BoardView | undefined;
   const refreshPresence = async () => {
-    if (treeView.visible) {
+    if (treeView.visible || boardView?.visible) {
       provider.recheckSettings();
       provider.setSessions((await ynh.sessions()) ?? []);
     }
@@ -184,9 +193,39 @@ export function activate(context: vscode.ExtensionContext): void {
     }
   };
 
+  const withCard = (id: string, run: (card: Card) => void) => {
+    const card = provider.liveCards().find((candidate) => candidate.id === id);
+    if (card) {
+      run(card);
+    }
+  };
+  boardView = new BoardView(provider, mutations, {
+    open: (id) => withCard(id, (card) => void openTerminal(card, settings().profile, terminals)),
+    launch: (id) => withCard(id, (card) => void launchHarness(card, settings().profile, terminals)),
+    show: (id) => withCard(id, (card) => void showInTermQ(card, settings().profile)),
+  });
+
   context.subscriptions.push(
     treeView,
     watcher,
+    boardView,
+    vscode.commands.registerCommand('termq.openBoard', () => {
+      boardView?.reveal();
+      void refreshPresence();
+    }),
+    vscode.commands.registerCommand('termq.launchOption', (node?: OptionNode) => {
+      if (node instanceof OptionNode) {
+        void launchWith(node.card, settings().profile, terminals, node.choice);
+      }
+    }),
+    registerCardDecorations(),
+    registerHeadContent(),
+    vscode.workspace.onDidChangeWorkspaceFolders(() => provider.refresh()),
+    vscode.commands.registerCommand('termq.showChanges', onCard((n) => void showChanges(n.card))),
+    vscode.commands.registerCommand(
+      'termq.openHarnessFiles',
+      onCard((n) => void openHarnessFiles(n.card, context.globalState))
+    ),
     vscode.commands.registerCommand('termq.refresh', () => {
       watcher.rearm(settings().dataDirectory);
       refresh();

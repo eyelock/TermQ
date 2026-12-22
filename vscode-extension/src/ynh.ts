@@ -90,6 +90,18 @@ export async function vendors(): Promise<Array<{ name: string; resume: boolean }
   }
 }
 
+/** Where a harness lives, and whether that is the copy to edit. */
+export async function harnessSource(harness: string): Promise<{ path: string; local: boolean } | undefined> {
+  try {
+    const found = JSON.parse((await run(['info', harness, '--format', 'json'])) ?? '').harness;
+    return typeof found?.path === 'string'
+      ? { path: found.path, local: found.installed_from?.source_type === 'local' }
+      : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /** `supports_resume` for a vendor; absent means false, as in the app. */
 export async function supportsResume(vendor: string): Promise<boolean> {
   const output = await run(['vendors', '--format', 'json']);
