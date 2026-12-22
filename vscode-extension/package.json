@@ -330,17 +330,6 @@
         "description": "What TermQ is, and using it from VS Code.",
         "steps": [
           {
-            "id": "termq.meet",
-            "title": "Meet TermQ",
-            "description": "Cards, columns and the board.\n[Open Board](command:termq.openBoard)",
-            "media": {
-              "markdown": "walkthrough/meet.md"
-            },
-            "completionEvents": [
-              "onCommand:termq.openBoard"
-            ]
-          },
-          {
             "id": "termq.setup",
             "title": "Get TermQ",
             "description": "Install the app this works with.\n[Download TermQ](https://github.com/eyelock/TermQ/releases)",
@@ -349,6 +338,17 @@
             },
             "completionEvents": [
               "onContext:termq.hasBoard"
+            ]
+          },
+          {
+            "id": "termq.meet",
+            "title": "Meet TermQ",
+            "description": "Cards, columns and the board.\n[Open Board](command:termq.openBoard)",
+            "media": {
+              "markdown": "walkthrough/meet.md"
+            },
+            "completionEvents": [
+              "onCommand:termq.openBoard"
             ]
           },
           {
