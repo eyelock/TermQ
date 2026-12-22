@@ -65,11 +65,11 @@ Run a team of AI agents as named seats: a few side by side, the ones that need y
 ```bash
 git clone https://github.com/eyelock/termq.git
 cd termq
-make sign
+make release-app
 open TermQ.app
 ```
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for detailed build instructions.
+Building needs Xcode 26 or later. See [CONTRIBUTING.md](./CONTRIBUTING.md) for detailed build instructions.
 
 ## Requirements
 

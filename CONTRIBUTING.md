@@ -33,13 +33,10 @@ open TermQDebug.app
 
 | Requirement | For | Notes |
 |-------------|-----|-------|
-| macOS 14.0+ | Building & running | Required |
-| Xcode Command Line Tools | Building | `xcode-select --install` |
-| Full Xcode.app | Unit tests & linting | Download from App Store |
-| SwiftLint | Linting | `brew install swiftlint` (requires Xcode) |
+| macOS 14.0+ | Running | TermQ's minimum |
+| Xcode 26 or later | Building, tests & linting | The full app, not just Command Line Tools. CI uses 26.6; 26.0.1 and 26.3 fail to link SwiftTerm |
+| SwiftLint | Linting | `brew install swiftlint` |
 | swift-format | Formatting | `brew install swift-format` |
-
-> **Important**: Unit tests and SwiftLint require the full Xcode.app installation, not just Command Line Tools. If you only have Command Line Tools, you can still build and run the app - tests will run in CI.
 
 ## Development Workflow
 
@@ -59,42 +56,19 @@ open TermQDebug.app
 
 ```
 termq/
-├── Package.swift              # Swift Package Manager manifest
-├── Makefile                   # Build, test, lint, release commands
-├── TermQ.app/                 # macOS app bundle
-│   └── Contents/
-│       ├── Info.plist         # App metadata & URL scheme
-│       └── MacOS/             # Binary location
-├── TermQ.entitlements         # Code signing entitlements
+├── Package.swift          # Swift Package Manager manifest
+├── Makefile               # Build, test, lint, release commands
+├── TermQ.entitlements     # Code signing entitlements
 ├── Sources/
-│   ├── TermQCore/             # Core library (testable models)
-│   │   ├── Board.swift
-│   │   ├── Column.swift
-│   │   ├── Tag.swift
-│   │   └── TerminalCard.swift
-│   ├── TermQ/                 # Main app
-│   │   ├── TermQApp.swift     # App entry point & URL handling
-│   │   ├── ViewModels/
-│   │   │   ├── BoardViewModel.swift
-│   │   │   └── TerminalSessionManager.swift
-│   │   └── Views/
-│   │       ├── ContentView.swift
-│   │       ├── KanbanBoardView.swift
-│   │       ├── ColumnView.swift
-│   │       ├── TerminalCardView.swift
-│   │       ├── ExpandedTerminalView.swift
-│   │       ├── TerminalHostView.swift
-│   │       ├── CardEditorView.swift
-│   │       └── ColumnEditorView.swift
-│   └── termq-cli/             # CLI tool
-│       └── main.swift
-├── Tests/
-│   └── TermQTests/            # Unit tests
-└── .github/
-    └── workflows/
-        ├── ci.yml             # CI workflow
-        ├── release.yml        # Release workflow
-        └── protect-main.yml   # Enforces develop/hotfix/* → main only
+│   ├── TermQ/             # The app: SwiftUI views, view models, services
+│   ├── TermQCore/         # Observable models for the app
+│   ├── TermQShared/       # Sendable types and logic shared by all targets
+│   ├── MCPServerLib/      # MCP server implementation
+│   ├── MCPServer-CLI/     # termqmcp entry point
+│   └── termq-cli/         # termqcli
+├── Tests/                 # One test target per module, plus integration tests
+├── Docs/Help/             # User documentation, also shown in the app
+└── .github/workflows/     # CI, release and appcast workflows
 ```
 
 ## Building
@@ -226,14 +200,11 @@ tail -f /tmp/termq-debug.log | grep '\[focus\]'
 
 ### Xcode Debugging
 
-Generate an Xcode project for full debugging support:
+Open `Package.swift` in Xcode to use its debugger, breakpoints and Instruments:
 
 ```bash
-swift package generate-xcodeproj
-open TermQ.xcodeproj
+open Package.swift
 ```
-
-Then use Xcode's debugger, breakpoints, and Instruments.
 
 ### Key Files for Debugging
 
@@ -315,7 +286,7 @@ there is no VERSION file.
 ### Branch Model for Releases
 
 - **Beta releases** are tagged from `develop`
-- **Stable releases** are tagged from `main`, after promoting `develop → main` via PR
+- **Stable releases** are tagged from `main`, after promoting a `release/` branch via PR
 
 ### Beta Release
 
@@ -333,8 +304,11 @@ The appcast-beta.xml feed is updated automatically.
 
 ### Stable Release
 
-1. Open a PR: `develop → main`
-2. Wait for CI to pass and merge
+Don't open `develop → main` directly: `main` collects appcast commits after every release,
+so promote through a release branch that can absorb any conflicts.
+
+1. Branch `release/vX.Y.Z` from `develop`, and give the version its own section in `CHANGELOG.md`
+2. Open a PR from that branch to `main`, and merge it with a merge commit once CI passes
 3. Tag the merge commit:
 
 ```bash
@@ -343,7 +317,10 @@ git pull
 make release   # or: make release-patch / release-minor / release-major
 ```
 
-The release workflow verifies CI passed on that commit before building.
+4. When the appcast PR has merged into `main`, merge `main` back into `develop` through a PR
+
+The release workflow verifies CI passed on the tagged commit before building, and takes the
+release notes from that version's section of `CHANGELOG.md`.
 
 ### Pre-Release Checklist
 
@@ -365,7 +342,7 @@ git tag -a v0.8.0-beta.1 -m "Release v0.8.0-beta.1"
 git push origin v0.8.0-beta.1
 ```
 
-For a stable from `main` (after merging the develop → main PR):
+For a stable from `main` (after merging the release PR):
 
 ```bash
 git checkout main && git pull
@@ -480,21 +457,20 @@ Run `make help` for all available targets:
 | `build` | Build signed debug app bundle (TermQDebug.app) |
 | `compile` | Compile Swift binaries only (no app bundle) |
 | `build-release` | Build release binaries |
-| `release-app` | Build signed release app bundle (TermQ.app) |
 | `clean` | Clean build artifacts |
 | `test` | Run tests (requires Xcode) |
 | `lint` | Run SwiftLint |
 | `lint-fix` | Run SwiftLint with auto-fix |
 | `debug` | Build and launch debug app |
 | `run` | Build and launch release app |
+| `release-app` | Build signed release app bundle (TermQ.app) |
+| `install` | Install TermQ.app to /Applications |
+| `install-cli` | Install `termqcli` |
+| `uninstall` | Remove TermQ.app from /Applications |
+| `uninstall-cli` | Remove `termqcli` |
 | `format` | Format code with swift-format |
 | `format-check` | Check formatting (CI mode) |
 | `check` | Run all checks |
-| `app` | Build debug app bundle |
-| `sign` | Build and sign debug app |
-| `release-app` | Build and sign release app |
-| `install` | Install CLI to /usr/local/bin |
-| `uninstall` | Remove CLI |
 | `dmg` | Create distributable DMG |
 | `zip` | Create distributable zip |
 | `version` | Show current version |
@@ -584,7 +560,8 @@ TermQ uses [Sparkle 2.x](https://sparkle-project.org) for automatic updates.
 
 | File | Purpose |
 |------|---------|
-| `Sources/TermQ/TermQApp.swift` | `SparkleUpdaterDelegate` and `UpdaterViewModel` |
+| `Sources/TermQ/TermQApp.swift` | `UpdaterViewModel` |
+| `Sources/TermQ/URLHandler.swift` | `SparkleUpdaterDelegate` |
 | `Sources/TermQ/Views/SettingsView.swift` | Update settings UI |
 | `Info.plist.template` | Sparkle configuration keys |
 | `scripts/generate-appcast.sh` | Generates appcast from GitHub Releases |
@@ -721,7 +698,7 @@ Understanding how TermQ operations affect terminal sessions is critical for deve
 
 ### Implementation Notes
 
-See `Sources/TermQ/ViewModels/TerminalSessionManager.swift:482-507` for the core session removal logic:
+See `Sources/TermQ/ViewModels/TerminalSessionManager.swift` for the core session removal logic:
 
 ```swift
 func removeSession(for cardId: UUID, killTmuxSession: Bool = false) {
