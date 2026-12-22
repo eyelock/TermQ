@@ -14,6 +14,9 @@ export interface Session {
   status: string;
   cwd: string;
   source?: string;
+  wrapper_pid?: number;
+  /** Not reported yet: eyelock/ynh#1281. */
+  session_name?: string;
 }
 
 /** `local--x`, `local/x`, `github.com/org/repo/x` and `x` are all `x`. */
@@ -47,6 +50,16 @@ function realPath(value: string): string {
   }
 }
 
+/** A session a person could be typing into, as opposed to a delegate or endpoint. */
+export function isInteractive(session: Session): boolean {
+  return (
+    session.mode === 'interactive' &&
+    (session.status === 'live' || session.status === 'orphaned') &&
+    session.source !== 'endpoint' &&
+    !session.address.startsWith('a2a:')
+  );
+}
+
 /**
  * Whether an interactive session of the card's harness is running in its folder.
  * ynh does not report which card started a session, so two cards on one folder
@@ -63,10 +76,7 @@ export function isHarnessRunning(card: Card, sessions: Session[]): boolean {
   const wanted = realPath(folder);
   return sessions.some(
     (session) =>
-      session.mode === 'interactive' &&
-      (session.status === 'live' || session.status === 'orphaned') &&
-      session.source !== 'endpoint' &&
-      !session.address.startsWith('a2a:') &&
+      isInteractive(session) &&
       (named === undefined || harnessName(session.harness ?? '') === harnessName(named)) &&
       realPath(session.cwd) === wanted
   );
