@@ -24,6 +24,7 @@
   - [16. MCP Integration](tutorials/mcp.md)
   - [17. MCP Resource Subscriptions](tutorials/mcp-subscriptions.md)
   - [18. Queued Actions](tutorials/queued-actions.md)
+  - [19. TermQ in VS Code](tutorials/vscode.md)
 
 - **Reference**
   - [Keyboard Shortcuts](reference/keyboard-shortcuts.md)

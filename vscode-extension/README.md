@@ -1,24 +1,16 @@
 # TermQ for VS Code
 
-A read-only view of your TermQ board inside VS Code.
+Your [TermQ](https://github.com/eyelock/TermQ) board inside VS Code. TermQ is a
+macOS app that keeps terminal sessions as cards on a Kanban board.
 
-It renders your board and turns each card into a jump-off point for the worktree
-it represents. It does not mutate the board — every action is read-only or opens
-something elsewhere.
+New here? Run **TermQ: Get Started** for a short walkthrough.
 
 ## How it works
 
-TermQ's state is already out-of-process. The macOS app persists everything to
-`board.json` in Application Support and watches that file for external changes;
-the MCP server and `termq-cli` are separate processes that read and write the
-same file. This extension is simply another reader.
-
-That is why the board view needed **no changes to the Swift code at all**.
-
-The one exception is Focus. `URLHandler` hard-coded the `termq` scheme, so the
-debug build — which registers `termqd` — dropped every incoming URL. That was
-already breaking `termq-cli` and the MCP server against a debug build, not just
-this extension, and is fixed in `Sources/TermQ/URLHandler.swift`.
+The app saves its board to `board.json` in Application Support. The extension
+reads that file and never writes it: changes go through TermQ's MCP server and
+URL scheme. Terminals opened here are VS Code terminals set up
+from the card.
 
 ## What you can do with a card
 

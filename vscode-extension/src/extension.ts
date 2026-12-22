@@ -139,6 +139,8 @@ export function activate(context: vscode.ExtensionContext): void {
   });
   const applyStatus = () => {
     treeView.message = provider.statusMessage;
+    void vscode.commands.executeCommand('setContext', 'termq.noBoard', provider.boardMissing);
+    void vscode.commands.executeCommand('setContext', 'termq.hasBoard', !provider.boardMissing);
     const waiting = provider.liveCards().filter(isPending).length;
     treeView.badge =
       waiting > 0 ? { value: waiting, tooltip: `${waiting} card(s) waiting on you` } : undefined;
@@ -146,8 +148,16 @@ export function activate(context: vscode.ExtensionContext): void {
   applyStatus();
 
   let boardView: BoardView | undefined;
+  const watcher = new BoardWatcher(() => refresh());
+  watcher.watch(initial.dataDirectory);
   const refreshPresence = async () => {
     if (treeView.visible || boardView?.visible) {
+      // TermQ may have been installed since: its folder could not be watched.
+      if (provider.boardMissing) {
+        watcher.rearm(settings().dataDirectory);
+        provider.refresh();
+        applyStatus();
+      }
       provider.recheckSettings();
       provider.setSessions((await ynh.sessions()) ?? []);
     }
@@ -168,8 +178,6 @@ export function activate(context: vscode.ExtensionContext): void {
 
   statusBar.refresh(initial.showStatusBar);
 
-  const watcher = new BoardWatcher(refresh);
-  watcher.watch(initial.dataDirectory);
 
   /**
    * Tree items arrive as the command argument. Commands run from the palette
@@ -234,6 +242,9 @@ export function activate(context: vscode.ExtensionContext): void {
     watcher,
     vscode.window.registerUriHandler({ handleUri: (uri) => void showCard(uri) }),
     boardView,
+    vscode.commands.registerCommand('termq.getStarted', () =>
+      vscode.commands.executeCommand('workbench.action.openWalkthrough', `${context.extension.id}#termq.start`)
+    ),
     vscode.commands.registerCommand('termq.openBoard', () => {
       boardView?.reveal();
       void refreshPresence();

@@ -32,6 +32,7 @@ Start with [Why TermQ](why.md) to understand the mental model, then work through
 13. [Persistent AI Context](tutorials/ai-context.md)
 14. [MCP Integration](tutorials/mcp.md)
 15. [Queued Actions](tutorials/queued-actions.md)
+16. [TermQ in VS Code](tutorials/vscode.md)
 
 ## Reference
 

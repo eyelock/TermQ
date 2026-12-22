@@ -48,7 +48,9 @@ export class BoardView implements vscode.Disposable {
 
   private send(): void {
     void this.panel?.webview.postMessage({
-      message: this.provider.statusMessage,
+      message: this.provider.boardMissing
+        ? 'No TermQ board found. Install TermQ and open it once. A debug build needs termq.profile set to "debug".'
+        : this.provider.statusMessage,
       columns: this.provider.columns().map((column) => ({
         id: column.id,
         name: column.name,
