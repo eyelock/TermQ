@@ -1566,6 +1566,15 @@
 "wheelhouse.show.terminal" = "Vis terminal";
 "wheelhouse.status.idle" = "inaktiv";
 "wheelhouse.working.help" = "Arbejder: har tjekket ind på en bead inden for de seneste 20 minutter, selvom den ikke har en egen terminal kørende";
+"wheelhouse.stop.session" = "Stop session…";
+"wheelhouse.stop.session.started" = "Stop session: %@…";
+"wheelhouse.stop.confirm.title" = "Stop %@s session?";
+"wheelhouse.stop.confirm.message" = "ynh beder den om at gøre sit trin færdigt og afslutter den, hvis den ikke er færdig efter %d sekunder. Alt, der ikke er gemt, går tabt. Start pladsen igen for at oprette forbindelse på ny.";
+"wheelhouse.stop.confirm.button" = "Stop session";
+"wheelhouse.stop.failed" = "Sessionen kunne ikke stoppes: %@";
+"wheelhouse.connected.help" = "Forbundet, inaktiv: ynh kan nå den, og der kører ingenting";
+"wheelhouse.background.help" = "I baggrunden: ynh har en session åben for den, uden terminal her";
+"wheelhouse.background.started.by.help" = "I baggrunden, startet af %@";
 "wheelhouse.pin" = "Behold på scenen";
 "wheelhouse.keep.on.stage" = "Behold på scenen";
 "wheelhouse.seat.harness.title %@ %@" = "%1$@s harness, en plads hos %2$@";

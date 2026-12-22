@@ -1568,6 +1568,15 @@
 "wheelhouse.show.terminal" = "显示终端";
 "wheelhouse.status.idle" = "空闲";
 "wheelhouse.working.help" = "工作中：过去 20 分钟内在某个 bead 上签到过，但没有运行自己的终端";
+"wheelhouse.stop.session" = "停止会话…";
+"wheelhouse.stop.session.started" = "停止会话: %@…";
+"wheelhouse.stop.confirm.title" = "停止 %@ 的会话？";
+"wheelhouse.stop.confirm.message" = "ynh 会让它完成当前步骤，若 %d 秒后仍未完成，则将其结束。其中未保存的内容将丢失。再次启动该席位即可重新连接。";
+"wheelhouse.stop.confirm.button" = "停止会话";
+"wheelhouse.stop.failed" = "无法停止会话：%@";
+"wheelhouse.connected.help" = "已连接，空闲：ynh 可以联系到它，且没有任何内容在运行";
+"wheelhouse.background.help" = "后台运行：ynh 为它打开了会话，但此处没有终端";
+"wheelhouse.background.started.by.help" = "后台运行，由 %@ 启动";
 "wheelhouse.pin" = "保留在舞台";
 "wheelhouse.keep.on.stage" = "保留在舞台";
 "wheelhouse.seat.harness.title %@ %@" = "%1$@ 的 Harness，属于 %2$@ 的席位";

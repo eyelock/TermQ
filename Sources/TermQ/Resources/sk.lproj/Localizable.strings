@@ -1566,6 +1566,15 @@
 "wheelhouse.show.terminal" = "Zobraziť terminál";
 "wheelhouse.status.idle" = "nečinný";
 "wheelhouse.working.help" = "Pracuje: za posledných 20 minút sa prihlásil pri beade, hoci nemá spustený vlastný terminál";
+"wheelhouse.stop.session" = "Zastaviť reláciu…";
+"wheelhouse.stop.session.started" = "Zastaviť reláciu: %@…";
+"wheelhouse.stop.confirm.title" = "Zastaviť reláciu používateľa %@?";
+"wheelhouse.stop.confirm.message" = "ynh jej povie, aby dokončila svoj krok, a ak do %d s neskončí, ukončí ju. Všetko neuložené sa stratí. Ak sa chcete znova pripojiť, spustite miesto znova.";
+"wheelhouse.stop.confirm.button" = "Zastaviť reláciu";
+"wheelhouse.stop.failed" = "Reláciu sa nepodarilo zastaviť: %@";
+"wheelhouse.connected.help" = "Pripojené, nečinné: ynh sa k nemu dostane a nič nebeží";
+"wheelhouse.background.help" = "Na pozadí: ynh pre neho má otvorenú reláciu, ale tu nie je žiadny terminál";
+"wheelhouse.background.started.by.help" = "Na pozadí, spustil(a) %@";
 "wheelhouse.pin" = "Ponechať na pódiu";
 "wheelhouse.keep.on.stage" = "Ponechať na pódiu";
 "wheelhouse.seat.harness.title %@ %@" = "Harness %1$@, miesto v %2$@";

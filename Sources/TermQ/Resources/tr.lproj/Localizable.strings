@@ -1573,6 +1573,15 @@
 "wheelhouse.show.terminal" = "Terminali Göster";
 "wheelhouse.status.idle" = "boşta";
 "wheelhouse.working.help" = "Çalışıyor: son 20 dakika içinde bir bead’e giriş yaptı, ancak kendi terminali çalışmıyor";
+"wheelhouse.stop.session" = "Oturumu Durdur…";
+"wheelhouse.stop.session.started" = "Oturumu Durdur: %@…";
+"wheelhouse.stop.confirm.title" = "%@ oturumu durdurulsun mu?";
+"wheelhouse.stop.confirm.message" = "ynh ondan adımını bitirmesini ister, %d saniye sonra hâlâ bitmediyse sonlandırır. Kaydedilmemiş her şey kaybolur. Yeniden bağlanmak için koltuğu tekrar başlatın.";
+"wheelhouse.stop.confirm.button" = "Oturumu Durdur";
+"wheelhouse.stop.failed" = "Oturum durdurulamadı: %@";
+"wheelhouse.connected.help" = "Bağlı, boşta: ynh ona ulaşabiliyor ve hiçbir şey çalışmıyor";
+"wheelhouse.background.help" = "Arka planda: ynh onun için bir oturum açtı, burada terminal yok";
+"wheelhouse.background.started.by.help" = "Arka planda, başlatan: %@";
 "wheelhouse.pin" = "Sahnede Tut";
 "wheelhouse.keep.on.stage" = "Sahnede Tut";
 "wheelhouse.seat.harness.title %@ %@" = "%1$@ harness’i, %2$@ koltuğu";

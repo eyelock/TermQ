@@ -1566,6 +1566,15 @@
 "wheelhouse.show.terminal" = "Εμφάνιση τερματικού";
 "wheelhouse.status.idle" = "αδρανές";
 "wheelhouse.working.help" = "Εργάζεται: έκανε check-in σε ένα bead τα τελευταία 20 λεπτά, αν και δεν εκτελείται δικό του τερματικό";
+"wheelhouse.stop.session" = "Διακοπή συνεδρίας…";
+"wheelhouse.stop.session.started" = "Διακοπή συνεδρίας: %@…";
+"wheelhouse.stop.confirm.title" = "Διακοπή της συνεδρίας του %@;";
+"wheelhouse.stop.confirm.message" = "Το ynh του ζητά να ολοκληρώσει το βήμα του και, αν δεν έχει τελειώσει μετά από %d δευτερόλεπτα, το τερματίζει. Ό,τι δεν έχει αποθηκευτεί χάνεται. Εκκινήστε ξανά τη θέση για να επανασυνδεθείτε.";
+"wheelhouse.stop.confirm.button" = "Διακοπή συνεδρίας";
+"wheelhouse.stop.failed" = "Δεν ήταν δυνατή η διακοπή της συνεδρίας: %@";
+"wheelhouse.connected.help" = "Συνδεδεμένο, αδρανές: το ynh μπορεί να το προσεγγίσει και δεν εκτελείται τίποτα";
+"wheelhouse.background.help" = "Στο παρασκήνιο: το ynh έχει ανοιχτή συνεδρία γι’ αυτό, χωρίς τερματικό εδώ";
+"wheelhouse.background.started.by.help" = "Στο παρασκήνιο, ξεκίνησε από %@";
 "wheelhouse.pin" = "Διατήρηση στη σκηνή";
 "wheelhouse.keep.on.stage" = "Διατήρηση στη σκηνή";
 "wheelhouse.seat.harness.title %@ %@" = "Το harness του %1$@, μια θέση του %2$@";

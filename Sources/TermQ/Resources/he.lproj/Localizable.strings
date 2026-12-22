@@ -1572,6 +1572,15 @@
 "wheelhouse.show.terminal" = "הצג טרמינל";
 "wheelhouse.status.idle" = "לא פעיל";
 "wheelhouse.working.help" = "עובד: נרשם בנוכחות על bead ב-20 הדקות האחרונות, אף שאין לו טרמינל משלו שרץ";
+"wheelhouse.stop.session" = "עצירת הפעלה…";
+"wheelhouse.stop.session.started" = "עצירת הפעלה: %@…";
+"wheelhouse.stop.confirm.title" = "לעצור את ההפעלה של %@?";
+"wheelhouse.stop.confirm.message" = "ynh מבקש ממנה לסיים את השלב שלה, ואז מסיים אותה אם היא לא סיימה לאחר %d שניות. כל מה שלא נשמר יאבד. הפעילו את המושב שוב כדי להתחבר מחדש.";
+"wheelhouse.stop.confirm.button" = "עצירת הפעלה";
+"wheelhouse.stop.failed" = "לא ניתן היה לעצור את ההפעלה: %@";
+"wheelhouse.connected.help" = "מחובר, במצב סרק: ynh יכול להגיע אליו ושום דבר לא רץ";
+"wheelhouse.background.help" = "ברקע: ל-ynh יש הפעלה פתוחה עבורו, ללא מסוף כאן";
+"wheelhouse.background.started.by.help" = "ברקע, הופעל על ידי %@";
 "wheelhouse.pin" = "השאר על הבמה";
 "wheelhouse.keep.on.stage" = "השאר על הבמה";
 "wheelhouse.seat.harness.title %@ %@" = "ה-Harness של %1$@, מושב של %2$@";

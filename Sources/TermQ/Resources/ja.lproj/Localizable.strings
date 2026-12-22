@@ -1566,6 +1566,15 @@
 "wheelhouse.show.terminal" = "ターミナルを表示";
 "wheelhouse.status.idle" = "アイドル";
 "wheelhouse.working.help" = "作業中: 過去 20 分以内に bead にチェックインしていますが、専用のターミナルは実行されていません";
+"wheelhouse.stop.session" = "セッションを停止…";
+"wheelhouse.stop.session.started" = "セッションを停止: %@…";
+"wheelhouse.stop.confirm.title" = "%@ のセッションを停止しますか？";
+"wheelhouse.stop.confirm.message" = "ynh が現在のステップを完了するよう指示し、%d 秒経っても完了しない場合は終了させます。保存されていない内容は失われます。再接続するには、席をもう一度起動してください。";
+"wheelhouse.stop.confirm.button" = "セッションを停止";
+"wheelhouse.stop.failed" = "セッションを停止できませんでした: %@";
+"wheelhouse.connected.help" = "接続済み、アイドル: ynh から到達でき、何も実行されていません";
+"wheelhouse.background.help" = "バックグラウンド: ynh がセッションを開いていますが、ここにはターミナルがありません";
+"wheelhouse.background.started.by.help" = "バックグラウンド、%@ が開始";
 "wheelhouse.pin" = "ステージに固定";
 "wheelhouse.keep.on.stage" = "ステージに固定";
 "wheelhouse.seat.harness.title %@ %@" = "%1$@ のハーネス (%2$@ の席)";

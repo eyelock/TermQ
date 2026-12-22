@@ -1566,6 +1566,15 @@
 "wheelhouse.show.terminal" = "إظهار الطرفية";
 "wheelhouse.status.idle" = "خامل";
 "wheelhouse.working.help" = "يعمل: سجّل حضوره على bead خلال آخر 20 دقيقة، رغم عدم وجود طرفية خاصة به قيد التشغيل";
+"wheelhouse.stop.session" = "إيقاف الجلسة…";
+"wheelhouse.stop.session.started" = "إيقاف الجلسة: %@…";
+"wheelhouse.stop.confirm.title" = "هل تريد إيقاف جلسة %@؟";
+"wheelhouse.stop.confirm.message" = "يطلب ynh منها إنهاء خطوتها، ثم يُنهيها إن لم تنتهِ بعد %d ثانية. سيُفقد كل ما لم يُحفظ فيها. شغّل المقعد مرة أخرى لإعادة الاتصال.";
+"wheelhouse.stop.confirm.button" = "إيقاف الجلسة";
+"wheelhouse.stop.failed" = "تعذّر إيقاف الجلسة: %@";
+"wheelhouse.connected.help" = "متصل، خامل: يمكن لـ ynh الوصول إليه ولا شيء قيد التشغيل";
+"wheelhouse.background.help" = "في الخلفية: لدى ynh جلسة مفتوحة له، دون طرفية هنا";
+"wheelhouse.background.started.by.help" = "في الخلفية، بدأه %@";
 "wheelhouse.pin" = "إبقاء على المسرح";
 "wheelhouse.keep.on.stage" = "إبقاء على المسرح";
 "wheelhouse.seat.harness.title %@ %@" = "Harness الخاص بـ %1$@، مقعد في %2$@";

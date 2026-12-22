@@ -1571,6 +1571,15 @@
 "wheelhouse.show.terminal" = "Vis terminal";
 "wheelhouse.status.idle" = "inaktiv";
 "wheelhouse.working.help" = "Jobber: har sjekket inn på en bead de siste 20 minuttene, selv om den ikke har noen egen terminal i gang";
+"wheelhouse.stop.session" = "Stopp økten…";
+"wheelhouse.stop.session.started" = "Stopp økten: %@…";
+"wheelhouse.stop.confirm.title" = "Stoppe økten til %@?";
+"wheelhouse.stop.confirm.message" = "ynh ber den fullføre trinnet sitt, og avslutter den hvis den ikke er ferdig etter %d sekunder. Alt som ikke er lagret, går tapt. Start plassen på nytt for å koble til igjen.";
+"wheelhouse.stop.confirm.button" = "Stopp økten";
+"wheelhouse.stop.failed" = "Kunne ikke stoppe økten: %@";
+"wheelhouse.connected.help" = "Tilkoblet, inaktiv: ynh kan nå den og ingenting kjører";
+"wheelhouse.background.help" = "I bakgrunnen: ynh har en økt åpen for den, uten terminal her";
+"wheelhouse.background.started.by.help" = "I bakgrunnen, startet av %@";
 "wheelhouse.pin" = "Behold på scenen";
 "wheelhouse.keep.on.stage" = "Behold på scenen";
 "wheelhouse.seat.harness.title %@ %@" = "%1$@s harness, en plass hos %2$@";

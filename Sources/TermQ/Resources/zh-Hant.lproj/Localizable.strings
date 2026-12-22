@@ -1566,6 +1566,15 @@
 "wheelhouse.show.terminal" = "顯示終端機";
 "wheelhouse.status.idle" = "閒置";
 "wheelhouse.working.help" = "工作中：過去 20 分鐘內曾在某個 bead 上簽到，但沒有執行自己的終端機";
+"wheelhouse.stop.session" = "停止工作階段…";
+"wheelhouse.stop.session.started" = "停止工作階段: %@…";
+"wheelhouse.stop.confirm.title" = "停止 %@ 的工作階段？";
+"wheelhouse.stop.confirm.message" = "ynh 會請它完成目前的步驟，若 %d 秒後仍未完成，便會將其結束。其中未儲存的內容將會遺失。再次啟動該席位即可重新連線。";
+"wheelhouse.stop.confirm.button" = "停止工作階段";
+"wheelhouse.stop.failed" = "無法停止工作階段：%@";
+"wheelhouse.connected.help" = "已連線，閒置：ynh 可以聯繫到它，且沒有任何項目正在執行";
+"wheelhouse.background.help" = "背景執行：ynh 已為它開啟工作階段，但此處沒有終端機";
+"wheelhouse.background.started.by.help" = "背景執行，由 %@ 啟動";
 "wheelhouse.pin" = "保留在舞台";
 "wheelhouse.keep.on.stage" = "保留在舞台";
 "wheelhouse.seat.harness.title %@ %@" = "%1$@ 的 Harness，屬於 %2$@ 的席位";
