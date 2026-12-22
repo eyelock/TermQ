@@ -69,10 +69,28 @@ extension Factory {
     }
 }
 
-/// The command that runs a lane, for a shell that has the model's key. TermQ
-/// never holds that key, so it doesn't start runs itself.
+/// The command that runs a lane once, in a shell that has the variables the
+/// lane needs.
 enum FactoryCommand {
-    static func sweep(lane: String) -> String {
-        "ynf -v sweep --until-settled --lane '\(lane.replacingOccurrences(of: "'", with: "'\\''"))'"
+    /// Nil for a lane name that can't safely be typed into a shell: quotes don't
+    /// hold back a control character, and the name comes from a repository.
+    static func sweep(lane: String, ynf: String = "ynf") -> String? {
+        let plain = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-")
+        guard !lane.isEmpty, !lane.hasPrefix("-"), lane.unicodeScalars.allSatisfy(plain.contains),
+            !ynf.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
+        else { return nil }
+        return "\(ynf == "ynf" ? ynf : quoted(ynf)) -v sweep --lane \(quoted(lane))"
+    }
+
+    private static func quoted(_ text: String) -> String {
+        "'\(text.replacingOccurrences(of: "'", with: "'\\''"))'"
+    }
+}
+
+extension FactoryLane {
+    /// The variables it needs that aren't among `set`. A shell profile may
+    /// still provide them.
+    func missingVariables(from set: Set<String>) -> [String] {
+        Set(env + vendorEnv).subtracting(set).sorted()
     }
 }

@@ -212,6 +212,8 @@ struct FactoryLane: Equatable, Sendable, Identifiable {
     var profile: String?
     /// Names of the environment variables handed to the agent, never values.
     var env: [String] = []
+    /// The names the lane hands over only to the vendor it runs.
+    var vendorEnv: [String] = []
     var allowedHosts: [String] = []
     var attempts: Int
     var maxOpenProposals: Int?

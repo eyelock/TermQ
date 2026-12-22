@@ -8,6 +8,8 @@ struct FactoryDetailView: View {
     /// The lane picked in the list, brought into view.
     let lane: String?
     let onDismiss: () -> Void
+    /// Opens a terminal in the factory's folder running a lane.
+    let onRun: (_ lane: String, _ command: String) -> Void
     @ObservedObject var store: FactoryStore = .shared
 
     var body: some View {
@@ -47,6 +49,8 @@ struct FactoryDetailView: View {
                         saving: store.saving,
                         runs: factory.runs(of: lane, in: store.runs),
                         store: store,
+                        onRun: factory.repos.isEmpty || factory.lanesFingerprint == nil
+                            ? nil : { command in onRun(lane.name, command) },
                         setEnabled: { enabled in
                             Task { await store.setEnabled(enabled, lane: lane.name, in: factory) }
                         }
@@ -129,6 +133,7 @@ private struct FactoryLaneView: View {
     let saving: FactoryStore.Saving?
     let runs: [FactoryRun]
     let store: FactoryStore
+    let onRun: ((String) -> Void)?
     let setEnabled: (Bool) -> Void
 
     var body: some View {
@@ -196,7 +201,7 @@ private struct FactoryLaneView: View {
                     Divider()
                     Label(Strings.Factories.runs, systemImage: "play.circle")
                         .font(.subheadline).fontWeight(.semibold)
-                    FactoryRunsView(lane: lane.name, runs: runs, store: store)
+                    FactoryRunsView(lane: lane, runs: runs, store: store, onRun: onRun)
                 }
             }
         }
