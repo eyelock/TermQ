@@ -1741,6 +1741,9 @@
 "factories.run.retry" = "Réessayer";
 "factories.run.retry.help" = "Remet le ticket à l’état prêt pour le prochain passage";
 "factories.run.log" = "Afficher le journal";
+"factories.run.now" = "Exécuter";
+"factories.run.source" = "Exécute ce que ynf est réglé pour lire, qui peut différer de ces fichiers";
+"factories.run.variables.missing %@" = "Non défini dans Réglages → Environnement : %@";
 "factories.run.retry.failed" = "ynf n’a pas relancé le ticket";
 "factories.edit.failed" = "ynf n’a pas enregistré la modification";
 "factories.edit.no.ynf" = "ynf est introuvable ou ne peut plus modifier les fichiers.";

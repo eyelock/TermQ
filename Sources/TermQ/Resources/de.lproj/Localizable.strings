@@ -1735,6 +1735,9 @@
 "factories.run.retry" = "Wiederholen";
 "factories.run.retry.help" = "Setzt das Ticket für den nächsten Durchlauf wieder auf bereit";
 "factories.run.log" = "Protokoll anzeigen";
+"factories.run.now" = "Ausführen";
+"factories.run.source" = "Führt aus, was ynf zu lesen eingestellt ist; das kann von diesen Dateien abweichen";
+"factories.run.variables.missing %@" = "Nicht gesetzt unter Einstellungen → Umgebung: %@";
 "factories.run.retry.failed" = "ynf hat das Ticket nicht erneut versucht";
 "factories.edit.failed" = "ynf hat die Änderung nicht gespeichert";
 "factories.edit.no.ynf" = "ynf wurde nicht gefunden oder kann keine Dateien mehr bearbeiten.";

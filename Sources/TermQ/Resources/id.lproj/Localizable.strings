@@ -1735,6 +1735,9 @@
 "factories.run.retry" = "Coba lagi";
 "factories.run.retry.help" = "Mengembalikan tiket ke siap untuk sapuan berikutnya";
 "factories.run.log" = "Tampilkan log";
+"factories.run.now" = "Jalankan";
+"factories.run.source" = "Menjalankan apa yang disetel untuk dibaca ynf, yang bisa berbeda dari berkas ini";
+"factories.run.variables.missing %@" = "Belum diatur di Pengaturan → Lingkungan: %@";
 "factories.run.retry.failed" = "ynf tidak mencoba ulang tiket";
 "factories.edit.failed" = "ynf tidak menyimpan perubahan";
 "factories.edit.no.ynf" = "ynf tidak ditemukan, atau tidak dapat lagi menyunting berkas.";

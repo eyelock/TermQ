@@ -110,7 +110,8 @@ struct ContentView: View {
                 } else if let factory = shownFactory {
                     FactoryDetailView(
                         factory: factory, lane: factoryStore.selection?.lane,
-                        onDismiss: { factoryStore.selection = nil })
+                        onDismiss: { factoryStore.selection = nil },
+                        onRun: { lane, command in runFactoryLane(factory, lane: lane, command: command) })
                 } else if showsWheelhouseStage {
                     WheelhouseStageView(onSeatAction: seatAction)
                 } else if let selectedCard = selectedNonSeatCard {

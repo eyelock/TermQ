@@ -1742,6 +1742,9 @@
 "factories.run.retry" = "Yeniden dene";
 "factories.run.retry.help" = "İş kaydını bir sonraki tarama için hazır durumuna döndürür";
 "factories.run.log" = "Günlüğü göster";
+"factories.run.now" = "Çalıştır";
+"factories.run.source" = "ynf'nin okumaya ayarlandığı şeyi çalıştırır; bu dosyalardan farklı olabilir";
+"factories.run.variables.missing %@" = "Ayarlar → Ortam bölümünde tanımlı değil: %@";
 "factories.run.retry.failed" = "ynf iş kaydını yeniden denemedi";
 "factories.edit.failed" = "ynf değişikliği kaydetmedi";
 "factories.edit.no.ynf" = "ynf bulunamıyor veya artık dosyaları düzenleyemiyor.";

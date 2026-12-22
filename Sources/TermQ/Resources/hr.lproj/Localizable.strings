@@ -1741,6 +1741,9 @@
 "factories.run.retry" = "Pokušaj ponovno";
 "factories.run.retry.help" = "Vraća zadatak u stanje spremno za sljedeći prolaz";
 "factories.run.log" = "Prikaži zapisnik";
+"factories.run.now" = "Pokreni";
+"factories.run.source" = "Pokreće ono što je ynf postavljen čitati, što se može razlikovati od ovih datoteka";
+"factories.run.variables.missing %@" = "Nije postavljeno u Postavke → Okruženje: %@";
 "factories.run.retry.failed" = "ynf nije ponovio zadatak";
 "factories.edit.failed" = "ynf nije spremio promjenu";
 "factories.edit.no.ynf" = "ynf nije pronađen ili više ne može uređivati datoteke.";

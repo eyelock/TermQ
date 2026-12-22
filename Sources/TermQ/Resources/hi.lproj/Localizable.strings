@@ -1741,6 +1741,9 @@
 "factories.run.retry" = "फिर कोशिश करें";
 "factories.run.retry.help" = "अगले स्वीप के लिए टिकट को तैयार स्थिति में लौटाता है";
 "factories.run.log" = "लॉग दिखाएँ";
+"factories.run.now" = "चलाएँ";
+"factories.run.source" = "वही चलता है जिसे पढ़ने के लिए ynf सेट है, जो इन फ़ाइलों से अलग हो सकता है";
+"factories.run.variables.missing %@" = "सेटिंग्स → एनवायरनमेंट में सेट नहीं: %@";
 "factories.run.retry.failed" = "ynf ने टिकट को दोबारा नहीं आज़माया";
 "factories.edit.failed" = "ynf ने बदलाव सहेजा नहीं";
 "factories.edit.no.ynf" = "ynf नहीं मिला, या वह अब फ़ाइलें संपादित नहीं कर सकता।";

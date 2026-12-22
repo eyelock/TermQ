@@ -1730,6 +1730,9 @@
 "factories.run.retry" = "Retry";
 "factories.run.retry.help" = "Puts the ticket back to ready, for the next sweep";
 "factories.run.log" = "Show log";
+"factories.run.now" = "Run";
+"factories.run.source" = "Runs what your ynf is set to read, which may differ from these files";
+"factories.run.variables.missing %@" = "Not set in Settings → Environment: %@";
 "factories.run.retry.failed" = "ynf didn't retry the ticket";
 "factories.edit.failed" = "ynf didn't save the change";
 "factories.edit.no.ynf" = "ynf can't be found, or can no longer edit files.";

@@ -199,6 +199,7 @@ extension FactoryLane {
         focus = ynh?.focus
         profile = ynh?.profile
         env = run?.env ?? []
+        vendorEnv = ynh?.vendors?[vendor ?? Factory.ynfDefaultVendor]?.env ?? []
         allowedHosts = (run?.egress ?? defaults?.egress)?.allow ?? []
         attempts = lane.attempts ?? defaults?.attempts ?? 3
         maxOpenProposals = stop?.maxOpenProposals

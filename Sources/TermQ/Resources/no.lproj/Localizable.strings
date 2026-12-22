@@ -1740,6 +1740,9 @@
 "factories.run.retry" = "Prøv igjen";
 "factories.run.retry.help" = "Setter saken tilbake til klar for neste gjennomgang";
 "factories.run.log" = "Vis logg";
+"factories.run.now" = "Kjør";
+"factories.run.source" = "Kjører det ynf er satt til å lese, som kan avvike fra disse filene";
+"factories.run.variables.missing %@" = "Ikke angitt i Innstillinger → Miljø: %@";
 "factories.run.retry.failed" = "ynf prøvde ikke saken på nytt";
 "factories.edit.failed" = "ynf lagret ikke endringen";
 "factories.edit.no.ynf" = "Finner ikke ynf, eller ynf kan ikke lenger redigere filer.";

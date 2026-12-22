@@ -1735,6 +1735,9 @@
 "factories.run.retry" = "重試";
 "factories.run.retry.help" = "將工單恢復為就緒狀態,等待下一次掃描";
 "factories.run.log" = "顯示記錄";
+"factories.run.now" = "執行";
+"factories.run.source" = "執行 ynf 設定要讀取的內容,可能與這些檔案不同";
+"factories.run.variables.missing %@" = "未在「設定 → 環境」中設定:%@";
 "factories.run.retry.failed" = "ynf 未重試該工單";
 "factories.edit.failed" = "ynf 未儲存變更";
 "factories.edit.no.ynf" = "找不到 ynf,或它已無法編輯檔案。";

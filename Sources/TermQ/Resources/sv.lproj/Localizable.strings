@@ -1742,6 +1742,9 @@
 "factories.run.retry" = "Försök igen";
 "factories.run.retry.help" = "Sätter tillbaka ärendet som redo för nästa genomgång";
 "factories.run.log" = "Visa logg";
+"factories.run.now" = "Kör";
+"factories.run.source" = "Kör det som ynf är inställt att läsa, vilket kan skilja sig från dessa filer";
+"factories.run.variables.missing %@" = "Inte angivet i Inställningar → Miljö: %@";
 "factories.run.retry.failed" = "ynf försökte inte ärendet igen";
 "factories.edit.failed" = "ynf sparade inte ändringen";
 "factories.edit.no.ynf" = "ynf hittas inte eller kan inte längre redigera filer.";

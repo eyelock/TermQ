@@ -1740,6 +1740,9 @@
 "factories.run.retry" = "Tentar novamente";
 "factories.run.retry.help" = "Devolve o ticket a pronto para a próxima passagem";
 "factories.run.log" = "Mostrar registo";
+"factories.run.now" = "Executar";
+"factories.run.source" = "Executa o que o ynf está configurado para ler, que pode diferir destes ficheiros";
+"factories.run.variables.missing %@" = "Não definido em Definições → Ambiente: %@";
 "factories.run.retry.failed" = "O ynf não tentou o ticket de novo";
 "factories.edit.failed" = "O ynf não guardou a alteração";
 "factories.edit.no.ynf" = "O ynf não foi encontrado ou já não consegue editar ficheiros.";

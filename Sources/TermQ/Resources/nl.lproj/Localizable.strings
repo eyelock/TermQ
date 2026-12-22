@@ -1740,6 +1740,9 @@
 "factories.run.retry" = "Opnieuw proberen";
 "factories.run.retry.help" = "Zet het ticket terug op klaar voor de volgende ronde";
 "factories.run.log" = "Logboek tonen";
+"factories.run.now" = "Uitvoeren";
+"factories.run.source" = "Voert uit wat ynf moet lezen; dat kan van deze bestanden afwijken";
+"factories.run.variables.missing %@" = "Niet ingesteld in Instellingen → Omgeving: %@";
 "factories.run.retry.failed" = "ynf heeft het ticket niet opnieuw geprobeerd";
 "factories.edit.failed" = "ynf heeft de wijziging niet opgeslagen";
 "factories.edit.no.ynf" = "ynf is niet gevonden of kan geen bestanden meer bewerken.";

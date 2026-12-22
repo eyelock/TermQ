@@ -1735,6 +1735,9 @@
 "factories.run.retry" = "Torna-ho a provar";
 "factories.run.retry.help" = "Torna el tiquet a preparat per a la propera passada";
 "factories.run.log" = "Mostra el registre";
+"factories.run.now" = "Executa";
+"factories.run.source" = "Executa el que ynf està configurat per llegir, que pot diferir d'aquests fitxers";
+"factories.run.variables.missing %@" = "No definit a Configuració → Entorn: %@";
 "factories.run.retry.failed" = "ynf no ha reintentat el tiquet";
 "factories.edit.failed" = "ynf no ha desat el canvi";
 "factories.edit.no.ynf" = "No es troba ynf, o ja no pot editar fitxers.";

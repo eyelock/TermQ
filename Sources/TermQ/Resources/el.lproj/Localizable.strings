@@ -1735,6 +1735,9 @@
 "factories.run.retry" = "Νέα προσπάθεια";
 "factories.run.retry.help" = "Επαναφέρει το ticket σε έτοιμο για το επόμενο πέρασμα";
 "factories.run.log" = "Εμφάνιση καταγραφής";
+"factories.run.now" = "Εκτέλεση";
+"factories.run.source" = "Εκτελεί ό,τι έχει ρυθμιστεί να διαβάζει το ynf, που μπορεί να διαφέρει από αυτά τα αρχεία";
+"factories.run.variables.missing %@" = "Δεν έχει οριστεί στις Ρυθμίσεις → Περιβάλλον: %@";
 "factories.run.retry.failed" = "Το ynf δεν επανέλαβε το ticket";
 "factories.edit.failed" = "Το ynf δεν αποθήκευσε την αλλαγή";
 "factories.edit.no.ynf" = "Το ynf δεν βρέθηκε ή δεν μπορεί πλέον να επεξεργαστεί αρχεία.";

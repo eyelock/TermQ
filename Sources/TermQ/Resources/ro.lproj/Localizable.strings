@@ -1735,6 +1735,9 @@
 "factories.run.retry" = "Reîncearcă";
 "factories.run.retry.help" = "Readuce tichetul la gata pentru următoarea trecere";
 "factories.run.log" = "Arată jurnalul";
+"factories.run.now" = "Rulează";
+"factories.run.source" = "Rulează ce este setat ynf să citească, care poate diferi de aceste fișiere";
+"factories.run.variables.missing %@" = "Nesetat în Configurări → Mediu: %@";
 "factories.run.retry.failed" = "ynf nu a reîncercat tichetul";
 "factories.edit.failed" = "ynf nu a salvat modificarea";
 "factories.edit.no.ynf" = "ynf nu poate fi găsit sau nu mai poate edita fișiere.";

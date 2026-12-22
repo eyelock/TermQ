@@ -9,6 +9,12 @@ extension ContentView {
         guard factoryTabEnabled, sidebarState.selectedTab == .factories else { return nil }
         return factoryStore.selected
     }
+
+    /// Runs a lane where it can be watched and stopped. The terminal has the
+    /// variables from Settings, the model's key among them.
+    func runFactoryLane(_ factory: Factory, lane: String, command: String) {
+        viewModel.newTerminal(at: factory.path, title: "ynf · \(lane)", oneOff: command)
+    }
 }
 
 /// Keeps a factory's details, a harness's and the terminals from being open at

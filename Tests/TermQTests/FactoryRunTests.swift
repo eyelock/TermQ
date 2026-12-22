@@ -1,4 +1,5 @@
 import Foundation
+import TermQCore
 import XCTest
 
 @testable import TermQ
@@ -98,7 +99,29 @@ final class FactoryRunTests: XCTestCase {
         XCTAssertEqual(refused.runsFailure, "no token")
     }
 
-    func test_theRunCommand_quotesTheLane() {
-        XCTAssertEqual(FactoryCommand.sweep(lane: "a'b"), #"ynf -v sweep --until-settled --lane 'a'\''b'"#)
+    func test_aLaneNeedsItsOwnAndItsVendorsVariables() {
+        var lane = FactoryLane(name: "docs", lane: LaneSettings(), defaults: nil)
+        lane.env = ["B_TOKEN", "A_KEY"]
+        lane.vendorEnv = ["V_KEY"]
+        XCTAssertEqual(lane.missingVariables(from: ["B_TOKEN"]), ["A_KEY", "V_KEY"])
+        XCTAssertEqual(
+            FactoryCommand.sweep(lane: "docs", ynf: "/a b/ynf"), "'/a b/ynf' -v sweep --lane 'docs'")
+    }
+
+    /// The name comes from a repository and is typed into a shell holding secrets.
+    func test_theRunCommand_isOnlyMadeForAPlainLaneName() {
+        XCTAssertEqual(FactoryCommand.sweep(lane: "lint-paydown.v2"), "ynf -v sweep --lane 'lint-paydown.v2'")
+        for name in ["", "-v", "a b", "a'b", "a;b", "a\u{3}rm x\n", "a\nb"] {
+            XCTAssertNil(FactoryCommand.sweep(lane: name), name.debugDescription)
+        }
+    }
+
+    /// Neither saved with the card nor kept once it has run.
+    @MainActor
+    func test_aOneOffCommand_isNotSaved() throws {
+        let card = TerminalCard(columnId: UUID(), initCommand: "x")
+        card.runsInitCommandOnce = true
+        let saved = try JSONDecoder().decode(TerminalCard.self, from: JSONEncoder().encode(card))
+        XCTAssertFalse(saved.runsInitCommandOnce)
     }
 }

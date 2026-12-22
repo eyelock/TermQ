@@ -1735,6 +1735,9 @@
 "factories.run.retry" = "Skúsiť znova";
 "factories.run.retry.help" = "Vráti tiket medzi pripravené pre ďalší prechod";
 "factories.run.log" = "Zobraziť protokol";
+"factories.run.now" = "Spustiť";
+"factories.run.source" = "Spustí to, čo má ynf nastavené čítať; môže sa líšiť od týchto súborov";
+"factories.run.variables.missing %@" = "Nenastavené v Nastavenia → Prostredie: %@";
 "factories.run.retry.failed" = "ynf tiket nezopakoval";
 "factories.edit.failed" = "ynf zmenu neuložil";
 "factories.edit.no.ynf" = "ynf sa nenašiel alebo už nevie upravovať súbory.";

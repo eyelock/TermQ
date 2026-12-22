@@ -1741,6 +1741,9 @@
 "factories.run.retry" = "Yritä uudelleen";
 "factories.run.retry.help" = "Palauttaa tiketin valmiiksi seuraavaa läpikäyntiä varten";
 "factories.run.log" = "Näytä loki";
+"factories.run.now" = "Suorita";
+"factories.run.source" = "Suorittaa sen, mitä ynf on asetettu lukemaan; se voi poiketa näistä tiedostoista";
+"factories.run.variables.missing %@" = "Ei asetettu kohdassa Asetukset → Ympäristö: %@";
 "factories.run.retry.failed" = "ynf ei yrittänyt tikettiä uudelleen";
 "factories.edit.failed" = "ynf ei tallentanut muutosta";
 "factories.edit.no.ynf" = "ynf:ää ei löydy, tai se ei enää voi muokata tiedostoja.";

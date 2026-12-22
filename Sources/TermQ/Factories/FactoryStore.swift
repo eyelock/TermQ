@@ -170,6 +170,15 @@ final class FactoryStore: ObservableObject {
         while await !refresh(repositories: repositories) {}
     }
 
+    /// The command that runs a lane in a terminal, when ynf is there to run it.
+    func runCommand(lane: String) async -> String? {
+        guard let ynf = await ynf() else {
+            runsFailure = Strings.Factories.editNoYnf
+            return nil
+        }
+        return FactoryCommand.sweep(lane: lane, ynf: ynf.path)
+    }
+
     func log(of run: FactoryRun) async -> String {
         guard let ynf = await ynf() else { return Strings.Factories.editNoYnf }
         return await FactoryYnfReader.log(of: run, with: ynf)

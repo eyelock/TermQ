@@ -1740,6 +1740,9 @@
 "factories.run.retry" = "Ponów";
 "factories.run.retry.help" = "Przywraca zgłoszenie do stanu gotowego na następny przebieg";
 "factories.run.log" = "Pokaż dziennik";
+"factories.run.now" = "Uruchom";
+"factories.run.source" = "Uruchamia to, co ynf ma czytać; może się to różnić od tych plików";
+"factories.run.variables.missing %@" = "Nieustawione w Ustawienia → Środowisko: %@";
 "factories.run.retry.failed" = "ynf nie ponowił zgłoszenia";
 "factories.edit.failed" = "ynf nie zapisał zmiany";
 "factories.edit.no.ynf" = "Nie można znaleźć ynf albo nie może już edytować plików.";

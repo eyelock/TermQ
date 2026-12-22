@@ -1742,6 +1742,9 @@
 "factories.run.retry" = "Poskusi znova";
 "factories.run.retry.help" = "Vrne zahtevek v stanje pripravljeno za naslednji prehod";
 "factories.run.log" = "Pokaži dnevnik";
+"factories.run.now" = "Zaženi";
+"factories.run.source" = "Zažene, kar je ynf nastavljen brati, kar se lahko razlikuje od teh datotek";
+"factories.run.variables.missing %@" = "Ni nastavljeno v Nastavitve → Okolje: %@";
 "factories.run.retry.failed" = "ynf zahtevka ni ponovil";
 "factories.edit.failed" = "ynf spremembe ni shranil";
 "factories.edit.no.ynf" = "ynf ni najden ali ne more več urejati datotek.";

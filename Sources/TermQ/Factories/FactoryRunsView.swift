@@ -3,9 +3,14 @@ import SwiftUI
 
 /// A lane's tickets: where each stands and what can be done about it.
 struct FactoryRunsView: View {
-    let lane: String
+    let lane: FactoryLane
     let runs: [FactoryRun]
     @ObservedObject var store: FactoryStore
+    /// Opens a terminal running the command; nil when the factory names no
+    /// repository ynf could be working on for it.
+    let onRun: ((String) -> Void)?
+    @ObservedObject private var variables = GlobalEnvironmentManager.shared
+    @State private var isStarting = false
 
     @State private var log: Log?
 
@@ -26,13 +31,40 @@ struct FactoryRunsView: View {
                 .foregroundColor(.orange)
             }
             ForEach(runs) { run in row(run) }
-            Button {
-                NSPasteboard.general.clearContents()
-                NSPasteboard.general.setString(FactoryCommand.sweep(lane: lane), forType: .string)
-            } label: {
-                Label(Strings.Factories.copyRunCommand, systemImage: "doc.on.doc")
+            HStack(spacing: 10) {
+                if let onRun, let command = FactoryCommand.sweep(lane: lane.name) {
+                    Button {
+                        guard !isStarting else { return }
+                        isStarting = true
+                        Task {
+                            if let found = await store.runCommand(lane: lane.name) { onRun(found) }
+                            isStarting = false
+                        }
+                    } label: {
+                        Label(Strings.Factories.runNow, systemImage: "play.fill")
+                    }
+                    .disabled(isStarting || !lane.enabled || runs.contains { $0.state == "running" })
+                    .help(command)
+                }
+                if let command = FactoryCommand.sweep(lane: lane.name) {
+                    Button {
+                        NSPasteboard.general.clearContents()
+                        NSPasteboard.general.setString(command, forType: .string)
+                    } label: {
+                        Label(Strings.Factories.copyRunCommand, systemImage: "doc.on.doc")
+                    }
+                    .help(command)
+                }
             }
-            .help(FactoryCommand.sweep(lane: lane))
+            if onRun != nil {
+                Text(Strings.Factories.runSource).font(.caption).foregroundColor(.secondary)
+                let missing = lane.missingVariables(from: Set(variables.variables.map(\.key)))
+                if !missing.isEmpty {
+                    Text(Strings.Factories.missingVariables(missing.joined(separator: ", ")))
+                        .font(.caption)
+                        .foregroundColor(.orange)
+                }
+            }
         }
         .sheet(item: $log) { log in sheet(log) }
     }

@@ -1742,6 +1742,9 @@
 "factories.run.retry" = "ลองอีกครั้ง";
 "factories.run.retry.help" = "ตั้งตั๋วกลับเป็นพร้อมสำหรับรอบถัดไป";
 "factories.run.log" = "แสดงบันทึก";
+"factories.run.now" = "รัน";
+"factories.run.source" = "รันสิ่งที่ ynf ถูกตั้งให้อ่าน ซึ่งอาจต่างจากไฟล์เหล่านี้";
+"factories.run.variables.missing %@" = "ยังไม่ได้ตั้งค่าในการตั้งค่า → สภาพแวดล้อม: %@";
 "factories.run.retry.failed" = "ynf ไม่ได้ลองตั๋วอีกครั้ง";
 "factories.edit.failed" = "ynf ไม่ได้บันทึกการเปลี่ยนแปลง";
 "factories.edit.no.ynf" = "ไม่พบ ynf หรือ ynf แก้ไขไฟล์ไม่ได้อีกต่อไป";

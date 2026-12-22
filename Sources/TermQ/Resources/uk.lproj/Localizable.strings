@@ -1742,6 +1742,9 @@
 "factories.run.retry" = "Повторити";
 "factories.run.retry.help" = "Повертає задачу в стан готовності для наступного проходу";
 "factories.run.log" = "Показати журнал";
+"factories.run.now" = "Запустити";
+"factories.run.source" = "Запускає те, що ynf налаштовано читати; це може відрізнятися від цих файлів";
+"factories.run.variables.missing %@" = "Не задано в Параметри → Середовище: %@";
 "factories.run.retry.failed" = "ynf не повторив задачу";
 "factories.edit.failed" = "ynf не зберіг зміну";
 "factories.edit.no.ynf" = "ynf не знайдено або він більше не може редагувати файли.";

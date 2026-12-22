@@ -1735,6 +1735,9 @@
 "factories.run.retry" = "Reintentar";
 "factories.run.retry.help" = "Devuelve el tique a listo para la siguiente pasada";
 "factories.run.log" = "Mostrar registro";
+"factories.run.now" = "Ejecutar";
+"factories.run.source" = "Ejecuta lo que ynf está configurado para leer, que puede diferir de estos archivos";
+"factories.run.variables.missing %@" = "Sin definir en Ajustes → Entorno: %@";
 "factories.run.retry.failed" = "ynf no reintentó el tique";
 "factories.edit.failed" = "ynf no guardó el cambio";
 "factories.edit.no.ynf" = "No se encuentra ynf o ya no puede editar archivos.";

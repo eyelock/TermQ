@@ -1743,6 +1743,9 @@
 "factories.run.retry" = "Thử lại";
 "factories.run.retry.help" = "Đưa phiếu về trạng thái sẵn sàng cho lượt quét tiếp theo";
 "factories.run.log" = "Hiện nhật ký";
+"factories.run.now" = "Chạy";
+"factories.run.source" = "Chạy những gì ynf được thiết lập để đọc, có thể khác các tệp này";
+"factories.run.variables.missing %@" = "Chưa đặt trong Cài đặt → Môi trường: %@";
 "factories.run.retry.failed" = "ynf đã không thử lại phiếu";
 "factories.edit.failed" = "ynf không lưu thay đổi";
 "factories.edit.no.ynf" = "Không tìm thấy ynf, hoặc ynf không còn sửa được tệp.";

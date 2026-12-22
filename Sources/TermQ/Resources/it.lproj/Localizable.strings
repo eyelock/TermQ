@@ -1735,6 +1735,9 @@
 "factories.run.retry" = "Riprova";
 "factories.run.retry.help" = "Riporta il ticket a pronto per il prossimo passaggio";
 "factories.run.log" = "Mostra registro";
+"factories.run.now" = "Esegui";
+"factories.run.source" = "Esegue ciò che ynf è impostato per leggere, che può differire da questi file";
+"factories.run.variables.missing %@" = "Non impostato in Impostazioni → Ambiente: %@";
 "factories.run.retry.failed" = "ynf non ha ritentato il ticket";
 "factories.edit.failed" = "ynf non ha salvato la modifica";
 "factories.edit.no.ynf" = "ynf non si trova o non può più modificare i file.";

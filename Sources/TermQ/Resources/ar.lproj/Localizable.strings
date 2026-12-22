@@ -1735,6 +1735,9 @@
 "factories.run.retry" = "إعادة المحاولة";
 "factories.run.retry.help" = "يعيد التذكرة إلى حالة الجاهزية للمسح التالي";
 "factories.run.log" = "عرض السجل";
+"factories.run.now" = "تشغيل";
+"factories.run.source" = "يشغّل ما ضُبط ynf على قراءته، وقد يختلف عن هذه الملفات";
+"factories.run.variables.missing %@" = "غير مضبوط في الإعدادات ← البيئة: %@";
 "factories.run.retry.failed" = "لم يُعد ynf محاولة التذكرة";
 "factories.edit.failed" = "لم يحفظ ynf التغيير";
 "factories.edit.no.ynf" = "لا يمكن العثور على ynf، أو لم يعد قادرًا على تعديل الملفات.";
