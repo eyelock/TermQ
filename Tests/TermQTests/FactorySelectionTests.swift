@@ -46,7 +46,7 @@ final class FactorySelectionTests: XCTestCase {
     private var board: BoardViewModel!
     private var card: TerminalCard!
     private let shown = Shown()
-    private let store = FactoryStore()
+    private let store = FactoryStore(ynf: { nil })
 
     override func setUp() async throws {
         folder = FileManager.default.temporaryDirectory.appendingPathComponent("FactorySelection-\(UUID().uuidString)")

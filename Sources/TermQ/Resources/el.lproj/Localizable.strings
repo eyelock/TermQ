@@ -1710,7 +1710,6 @@
 "factories.lane.off" = "Ανενεργή";
 "factories.lane.tickets" = "Δελτία";
 "factories.lane.every %@" = "Έλεγχος κάθε %@";
-"factories.lane.vendor.unset" = "Δεν ορίζεται σε αυτή τη λωρίδα";
 "factories.lane.model" = "Μοντέλο";
 "factories.lane.runs.in" = "Εκτελείται σε";
 "factories.lane.environment" = "Μεταβλητές περιβάλλοντος";
@@ -1726,12 +1725,16 @@
 "factories.lane.outcomes" = "Όταν τελειώνει μια εκτέλεση";
 "factories.lane.labels" = "Ετικέτες δελτίου";
 "factories.unreadable %@" = "Το TermQ δεν μπορεί να διαβάσει το %@";
+"factories.lane.vendor.default %@" = "%@ (προεπιλογή του ynf)";
+"factories.lane.effort" = "Προσπάθεια";
+"factories.lane.vendors.allowed" = "Πάροχοι που μπορεί να χρησιμοποιήσει ένα ticket";
+"factories.lane.override" = "Ίσως μόνο παρακάμπτει μια λωρίδα του αποθετηρίου ρυθμίσεων";
+"factories.invalid %@" = "Το ynf βρίσκει προβλήματα στο %@";
 "factories.lane.group.picks.up" = "Παραλαμβάνει";
 "factories.lane.group.does.the.work" = "Εκτελεί την εργασία";
 "factories.lane.group.limits" = "Όρια";
 "factories.lane.group.happens.next" = "Τι γίνεται μετά";
 "factories.lane.existing.pull.requests" = "Υπάρχοντα pull requests";
-"factories.lane.vendor.from.harness %@" = "%@, από το harness της";
 "factories.issue.key.without.vendor %@" = "Η %@ περνά ένα κλειδί χωρίς να ορίζει πάροχο";
 "factories.issue.same.search %@" = "Αυτές οι λωρίδες έχουν την ίδια αναζήτηση: %@";
 "settings.factories.enable.tab" = "Εμφάνιση καρτέλας Εργοστάσια στην πλαϊνή στήλη";

@@ -1717,7 +1717,6 @@
 "factories.lane.off" = "Av";
 "factories.lane.tickets" = "Ärenden";
 "factories.lane.every %@" = "Kontrolleras var %@";
-"factories.lane.vendor.unset" = "Inte angivet i den här banan";
 "factories.lane.model" = "Modell";
 "factories.lane.runs.in" = "Körs i";
 "factories.lane.environment" = "Miljövariabler";
@@ -1733,12 +1732,16 @@
 "factories.lane.outcomes" = "När en körning avslutas";
 "factories.lane.labels" = "Ärendeetiketter";
 "factories.unreadable %@" = "TermQ kan inte läsa %@";
+"factories.lane.vendor.default %@" = "%@ (ynf:s standard)";
+"factories.lane.effort" = "Ansträngning";
+"factories.lane.vendors.allowed" = "Leverantörer som ett ärende får använda";
+"factories.lane.override" = "Åsidosätter kanske bara en bana i konfigurationsförrådet";
+"factories.invalid %@" = "ynf hittar problem i %@";
 "factories.lane.group.picks.up" = "Plockar upp";
 "factories.lane.group.does.the.work" = "Gör arbetet";
 "factories.lane.group.limits" = "Gränser";
 "factories.lane.group.happens.next" = "Vad som händer sedan";
 "factories.lane.existing.pull.requests" = "Befintliga pull requests";
-"factories.lane.vendor.from.harness %@" = "%@, från dess harness";
 "factories.issue.key.without.vendor %@" = "%@ skickar en nyckel utan att ange leverantör";
 "factories.issue.same.search %@" = "De här banorna har samma sökning: %@";
 "settings.factories.enable.tab" = "Visa fliken Fabriker i sidofältet";

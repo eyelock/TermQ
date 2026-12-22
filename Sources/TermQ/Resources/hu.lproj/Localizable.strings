@@ -1716,7 +1716,6 @@
 "factories.lane.off" = "Ki";
 "factories.lane.tickets" = "Jegyek";
 "factories.lane.every %@" = "Ellenőrzés gyakorisága: %@";
-"factories.lane.vendor.unset" = "Nincs megadva ebben a sávban";
 "factories.lane.model" = "Modell";
 "factories.lane.runs.in" = "Futtatás helye";
 "factories.lane.environment" = "Környezeti változók";
@@ -1732,12 +1731,16 @@
 "factories.lane.outcomes" = "Amikor egy futás véget ér";
 "factories.lane.labels" = "Jegycímkék";
 "factories.unreadable %@" = "A TermQ nem tudja olvasni: %@";
+"factories.lane.vendor.default %@" = "%@ (a ynf alapértelmezése)";
+"factories.lane.effort" = "Ráfordítás";
+"factories.lane.vendors.allowed" = "Egy jegyhez engedélyezett szolgáltatók";
+"factories.lane.override" = "Lehet, hogy csak felülír egy sávot a konfigurációs tárolóból";
+"factories.invalid %@" = "A ynf hibákat talál itt: %@";
 "factories.lane.group.picks.up" = "Mit vesz fel";
 "factories.lane.group.does.the.work" = "Ki végzi a munkát";
 "factories.lane.group.limits" = "Korlátok";
 "factories.lane.group.happens.next" = "Mi történik ezután";
 "factories.lane.existing.pull.requests" = "Meglévő pull requestek";
-"factories.lane.vendor.from.harness %@" = "%@, a harnessből";
 "factories.issue.key.without.vendor %@" = "%@ kulcsot ad át szállító megnevezése nélkül";
 "factories.issue.same.search %@" = "Ezeknek a sávoknak azonos a keresése: %@";
 "settings.factories.enable.tab" = "Gyárak oldalsáv-lapjának megjelenítése";

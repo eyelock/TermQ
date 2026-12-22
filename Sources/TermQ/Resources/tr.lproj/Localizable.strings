@@ -1717,7 +1717,6 @@
 "factories.lane.off" = "Kapalı";
 "factories.lane.tickets" = "Biletler";
 "factories.lane.every %@" = "Her %@ denetlenir";
-"factories.lane.vendor.unset" = "Bu hatta ayarlanmamış";
 "factories.lane.model" = "Model";
 "factories.lane.runs.in" = "Çalıştığı yer";
 "factories.lane.environment" = "Ortam değişkenleri";
@@ -1733,12 +1732,16 @@
 "factories.lane.outcomes" = "Bir çalıştırma bittiğinde";
 "factories.lane.labels" = "Bilet etiketleri";
 "factories.unreadable %@" = "TermQ %@ dosyasını okuyamıyor";
+"factories.lane.vendor.default %@" = "%@ (ynf varsayılanı)";
+"factories.lane.effort" = "Çaba";
+"factories.lane.vendors.allowed" = "Bir iş kaydının kullanabileceği sağlayıcılar";
+"factories.lane.override" = "Yalnızca yapılandırma deposundaki bir şeridi geçersiz kılıyor olabilir";
+"factories.invalid %@" = "ynf %@ içinde sorun buluyor";
 "factories.lane.group.picks.up" = "Ne alır";
 "factories.lane.group.does.the.work" = "İşi kim yapar";
 "factories.lane.group.limits" = "Sınırlar";
 "factories.lane.group.happens.next" = "Sonra ne olur";
 "factories.lane.existing.pull.requests" = "Mevcut pull request'ler";
-"factories.lane.vendor.from.harness %@" = "%@, harness'ından";
 "factories.issue.key.without.vendor %@" = "%@ satıcı belirtmeden anahtar iletiyor";
 "factories.issue.same.search %@" = "Bu hatların araması aynı: %@";
 "settings.factories.enable.tab" = "Fabrikalar kenar çubuğu sekmesini göster";

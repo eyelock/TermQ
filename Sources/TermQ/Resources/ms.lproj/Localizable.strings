@@ -1715,7 +1715,6 @@
 "factories.lane.off" = "Mati";
 "factories.lane.tickets" = "Tiket";
 "factories.lane.every %@" = "Disemak setiap %@";
-"factories.lane.vendor.unset" = "Tidak ditetapkan dalam lorong ini";
 "factories.lane.model" = "Model";
 "factories.lane.runs.in" = "Berjalan dalam";
 "factories.lane.environment" = "Pemboleh ubah persekitaran";
@@ -1731,12 +1730,16 @@
 "factories.lane.outcomes" = "Apabila larian tamat";
 "factories.lane.labels" = "Label tiket";
 "factories.unreadable %@" = "TermQ tidak dapat membaca %@";
+"factories.lane.vendor.default %@" = "%@ (lalai ynf)";
+"factories.lane.effort" = "Usaha";
+"factories.lane.vendors.allowed" = "Vendor yang boleh digunakan tiket";
+"factories.lane.override" = "Mungkin hanya mengatasi lorong dalam repositori konfigurasi";
+"factories.invalid %@" = "ynf menemui masalah dalam %@";
 "factories.lane.group.picks.up" = "Mengambil";
 "factories.lane.group.does.the.work" = "Membuat kerja";
 "factories.lane.group.limits" = "Had";
 "factories.lane.group.happens.next" = "Apa berlaku seterusnya";
 "factories.lane.existing.pull.requests" = "Pull request sedia ada";
-"factories.lane.vendor.from.harness %@" = "%@, daripada harness-nya";
 "factories.issue.key.without.vendor %@" = "%@ menghantar kunci tanpa menamakan vendor";
 "factories.issue.same.search %@" = "Lorong ini mempunyai carian yang sama: %@";
 "settings.factories.enable.tab" = "Tunjuk tab Kilang dalam bar sisi";

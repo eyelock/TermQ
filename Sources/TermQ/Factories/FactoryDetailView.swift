@@ -26,7 +26,9 @@ struct FactoryDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 header
-                if let description = factory.harness?.description { Text(description).foregroundColor(.secondary) }
+                if let description = factory.summary ?? factory.harness?.description {
+                    Text(description).foregroundColor(.secondary)
+                }
                 ForEach(factory.problems) { problem in problemView(problem) }
                 ForEach(warnings, id: \.self) { issue in
                     Label(FactoryText.issue(issue), systemImage: "exclamationmark.triangle.fill")
@@ -51,7 +53,12 @@ struct FactoryDetailView: View {
 
     /// The issues not already shown in full as a problem.
     private var warnings: [FactoryIssue] {
-        factory.issues.filter { if case .unreadable = $0 { false } else { true } }
+        factory.issues.filter {
+            switch $0 {
+            case .unreadable, .invalid: false
+            case .keyWithoutVendor, .sameSearch: true
+            }
+        }
     }
 
     private var header: some View {
@@ -59,7 +66,7 @@ struct FactoryDetailView: View {
             Image(systemName: SidebarTab.factories.icon)
                 .font(.title2)
                 .foregroundColor(.secondary)
-            Text(factory.name).font(.title).fontWeight(.bold)
+            Text(factory.displayName).font(.title).fontWeight(.bold)
             Spacer()
             Button {
                 NSWorkspace.shared.selectFile(nil, inFileViewerRootedAtPath: factory.configPath)
@@ -88,9 +95,13 @@ struct FactoryDetailView: View {
 
     private func problemView(_ problem: FactoryProblem) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Label(Strings.Factories.unreadable(problem.file), systemImage: "exclamationmark.triangle.fill")
-                .fontWeight(.medium)
-                .foregroundColor(.orange)
+            Label(
+                FactoryText.issue(
+                    problem.isInvalid ? .invalid(file: problem.file) : .unreadable(file: problem.file)),
+                systemImage: "exclamationmark.triangle.fill"
+            )
+            .fontWeight(.medium)
+            .foregroundColor(.orange)
             Text(verbatim: problem.reason)
                 .font(.system(.caption, design: .monospaced))
                 .textSelection(.enabled)
@@ -116,6 +127,9 @@ private struct FactoryLaneView: View {
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
+            if lane.isOverride {
+                Text(Strings.Factories.override).font(.caption).foregroundColor(.secondary)
+            }
             group(Strings.Factories.picksUp, lane.adopts ? "arrow.triangle.pull" : "ticket") {
                 FactoryField(
                     lane.adopts ? Strings.Factories.existingPullRequests : Strings.Factories.tickets,
@@ -127,6 +141,8 @@ private struct FactoryLaneView: View {
                     FactoryField(Strings.RemotePRs.runVendorLabel, [vendorText])
                 }
                 FactoryField(Strings.Factories.model, [lane.model])
+                FactoryField(Strings.Factories.effort, [lane.effort])
+                FactoryField(Strings.Factories.allowedVendors, lane.allowedVendors)
                 FactoryField(Strings.RemotePRs.runFocusLabel, [lane.focus])
                 FactoryField(Strings.RemotePRs.runProfileLabel, [lane.profile])
                 FactoryField(
@@ -162,10 +178,10 @@ private struct FactoryLaneView: View {
                 .stroke(isSelected ? Color.accentColor : Color.secondary.opacity(0.2)))
     }
 
-    /// What the lane says, else what its harness would use, else that neither does.
-    private var vendorText: String {
-        if let vendor = lane.vendor { return vendor }
-        return factory.vendor(of: lane).map(Strings.Factories.vendorFromHarness) ?? Strings.Factories.vendorUnset
+    /// What the lane says, else what ynf starts without one.
+    /// An override leaves it to the lane it overrides.
+    private var vendorText: String? {
+        lane.vendor ?? (lane.isOverride ? nil : Strings.Factories.vendorDefault(Factory.ynfDefaultVendor))
     }
 
     private func group<Fields: View>(

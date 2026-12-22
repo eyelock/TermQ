@@ -1716,7 +1716,6 @@
 "factories.lane.off" = "Désactivée";
 "factories.lane.tickets" = "Tickets";
 "factories.lane.every %@" = "Vérifié toutes les %@";
-"factories.lane.vendor.unset" = "Non défini dans cette ligne";
 "factories.lane.model" = "Modèle";
 "factories.lane.runs.in" = "S’exécute dans";
 "factories.lane.environment" = "Variables d’environnement";
@@ -1732,12 +1731,16 @@
 "factories.lane.outcomes" = "À la fin d’une exécution";
 "factories.lane.labels" = "Étiquettes du ticket";
 "factories.unreadable %@" = "TermQ ne peut pas lire %@";
+"factories.lane.vendor.default %@" = "%@ (par défaut dans ynf)";
+"factories.lane.effort" = "Effort";
+"factories.lane.vendors.allowed" = "Fournisseurs autorisés pour un ticket";
+"factories.lane.override" = "Remplace peut-être seulement une ligne du dépôt de configuration";
+"factories.invalid %@" = "ynf trouve des problèmes dans %@";
 "factories.lane.group.picks.up" = "Prend en charge";
 "factories.lane.group.does.the.work" = "Fait le travail";
 "factories.lane.group.limits" = "Limites";
 "factories.lane.group.happens.next" = "Et ensuite";
 "factories.lane.existing.pull.requests" = "Pull requests existantes";
-"factories.lane.vendor.from.harness %@" = "%@, d’après son harness";
 "factories.issue.key.without.vendor %@" = "%@ transmet une clé sans indiquer de fournisseur";
 "factories.issue.same.search %@" = "Ces lignes ont la même recherche : %@";
 "settings.factories.enable.tab" = "Afficher l’onglet Usines dans la barre latérale";

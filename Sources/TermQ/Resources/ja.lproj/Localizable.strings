@@ -1710,7 +1710,6 @@
 "factories.lane.off" = "オフ";
 "factories.lane.tickets" = "チケット";
 "factories.lane.every %@" = "%@ごとに確認";
-"factories.lane.vendor.unset" = "このレーンでは未設定";
 "factories.lane.model" = "モデル";
 "factories.lane.runs.in" = "実行環境";
 "factories.lane.environment" = "環境変数";
@@ -1726,12 +1725,16 @@
 "factories.lane.outcomes" = "実行が終わったとき";
 "factories.lane.labels" = "チケットのラベル";
 "factories.unreadable %@" = "TermQ は %@ を読み込めません";
+"factories.lane.vendor.default %@" = "%@(ynf の既定)";
+"factories.lane.effort" = "労力";
+"factories.lane.vendors.allowed" = "チケットで使えるベンダー";
+"factories.lane.override" = "設定リポジトリのレーンを上書きするだけの可能性があります";
+"factories.invalid %@" = "ynf が %@ に問題を見つけました";
 "factories.lane.group.picks.up" = "受け取るもの";
 "factories.lane.group.does.the.work" = "作業の担当";
 "factories.lane.group.limits" = "制限";
 "factories.lane.group.happens.next" = "次に起こること";
 "factories.lane.existing.pull.requests" = "既存のプルリクエスト";
-"factories.lane.vendor.from.harness %@" = "%@(ハーネスの設定)";
 "factories.issue.key.without.vendor %@" = "%@ はベンダーを指定せずにキーを渡しています";
 "factories.issue.same.search %@" = "次のレーンは検索条件が同じです: %@";
 "settings.factories.enable.tab" = "ファクトリーサイドバータブを表示";

@@ -1715,7 +1715,6 @@
 "factories.lane.off" = "Av";
 "factories.lane.tickets" = "Saker";
 "factories.lane.every %@" = "Sjekkes hver %@";
-"factories.lane.vendor.unset" = "Ikke angitt i denne banen";
 "factories.lane.model" = "Modell";
 "factories.lane.runs.in" = "Kjører i";
 "factories.lane.environment" = "Miljøvariabler";
@@ -1731,12 +1730,16 @@
 "factories.lane.outcomes" = "Når en kjøring avsluttes";
 "factories.lane.labels" = "Saksetiketter";
 "factories.unreadable %@" = "TermQ kan ikke lese %@";
+"factories.lane.vendor.default %@" = "%@ (ynfs standard)";
+"factories.lane.effort" = "Innsats";
+"factories.lane.vendors.allowed" = "Leverandører en sak kan bruke";
+"factories.lane.override" = "Overstyrer kanskje bare en bane i konfigurasjonsrepositoriet";
+"factories.invalid %@" = "ynf finner problemer i %@";
 "factories.lane.group.picks.up" = "Plukker opp";
 "factories.lane.group.does.the.work" = "Gjør arbeidet";
 "factories.lane.group.limits" = "Grenser";
 "factories.lane.group.happens.next" = "Hva skjer videre";
 "factories.lane.existing.pull.requests" = "Eksisterende pull requests";
-"factories.lane.vendor.from.harness %@" = "%@, fra harnessen";
 "factories.issue.key.without.vendor %@" = "%@ sender en nøkkel uten å oppgi leverandør";
 "factories.issue.same.search %@" = "Disse banene har samme søk: %@";
 "settings.factories.enable.tab" = "Vis Fabrikker-fanen i sidefeltet";

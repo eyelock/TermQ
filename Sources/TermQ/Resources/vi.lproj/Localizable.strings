@@ -1718,7 +1718,6 @@
 "factories.lane.off" = "Tắt";
 "factories.lane.tickets" = "Phiếu";
 "factories.lane.every %@" = "Kiểm tra mỗi %@";
-"factories.lane.vendor.unset" = "Chưa đặt trong làn này";
 "factories.lane.model" = "Mô hình";
 "factories.lane.runs.in" = "Chạy trong";
 "factories.lane.environment" = "Biến môi trường";
@@ -1734,12 +1733,16 @@
 "factories.lane.outcomes" = "Khi một lượt chạy kết thúc";
 "factories.lane.labels" = "Nhãn phiếu";
 "factories.unreadable %@" = "TermQ không thể đọc %@";
+"factories.lane.vendor.default %@" = "%@ (mặc định của ynf)";
+"factories.lane.effort" = "Mức nỗ lực";
+"factories.lane.vendors.allowed" = "Nhà cung cấp mà phiếu được dùng";
+"factories.lane.override" = "Có thể chỉ ghi đè một làn trong kho cấu hình";
+"factories.invalid %@" = "ynf phát hiện vấn đề trong %@";
 "factories.lane.group.picks.up" = "Tiếp nhận";
 "factories.lane.group.does.the.work" = "Thực hiện công việc";
 "factories.lane.group.limits" = "Giới hạn";
 "factories.lane.group.happens.next" = "Điều gì xảy ra tiếp theo";
 "factories.lane.existing.pull.requests" = "Pull request hiện có";
-"factories.lane.vendor.from.harness %@" = "%@, từ harness của nó";
 "factories.issue.key.without.vendor %@" = "%@ chuyển khóa mà không nêu nhà cung cấp";
 "factories.issue.same.search %@" = "Các làn này có cùng tìm kiếm: %@";
 "settings.factories.enable.tab" = "Hiện tab Nhà máy trên thanh bên";

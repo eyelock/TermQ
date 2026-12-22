@@ -1710,7 +1710,6 @@
 "factories.lane.off" = "Inactivo";
 "factories.lane.tickets" = "Tickets";
 "factories.lane.every %@" = "Se revisa cada %@";
-"factories.lane.vendor.unset" = "Sin definir en este carril";
 "factories.lane.model" = "Modelo";
 "factories.lane.runs.in" = "Se ejecuta en";
 "factories.lane.environment" = "Variables de entorno";
@@ -1726,12 +1725,16 @@
 "factories.lane.outcomes" = "Cuando termina una ejecución";
 "factories.lane.labels" = "Etiquetas del ticket";
 "factories.unreadable %@" = "TermQ no puede leer %@";
+"factories.lane.vendor.default %@" = "%@ (predeterminado de ynf)";
+"factories.lane.effort" = "Esfuerzo";
+"factories.lane.vendors.allowed" = "Proveedores que puede usar un ticket";
+"factories.lane.override" = "Puede que solo sobrescriba un carril del repositorio de configuración";
+"factories.invalid %@" = "ynf encuentra problemas en %@";
 "factories.lane.group.picks.up" = "Recoge";
 "factories.lane.group.does.the.work" = "Hace el trabajo";
 "factories.lane.group.limits" = "Límites";
 "factories.lane.group.happens.next" = "Qué pasa después";
 "factories.lane.existing.pull.requests" = "Pull requests existentes";
-"factories.lane.vendor.from.harness %@" = "%@, de su harness";
 "factories.issue.key.without.vendor %@" = "%@ pasa una clave sin indicar un proveedor";
 "factories.issue.same.search %@" = "Estos carriles tienen la misma búsqueda: %@";
 "settings.factories.enable.tab" = "Mostrar pestaña Fábricas en la barra lateral";

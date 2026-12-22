@@ -71,7 +71,10 @@ enum FactoryLoader {
                 FactoryProblem(file: HarnessManifestLayout.manifestFile, reason: reason(for: error)))
         }
         do {
-            factory.repos = try read(FactoryFile.self, from: config.appendingPathComponent(factoryFile))?.repos ?? []
+            let file = try read(FactoryFile.self, from: config.appendingPathComponent(factoryFile))
+            factory.title = file?.title?.nonEmpty
+            factory.summary = file?.description?.nonEmpty
+            factory.repos = file?.repos ?? []
         } catch {
             factory.problems.append(FactoryProblem(file: factoryFile, reason: reason(for: error)))
         }
@@ -117,4 +120,9 @@ enum FactoryLoader {
         let place = context.codingPath.map { $0.intValue.map { "[\($0)]" } ?? $0.stringValue }.joined(separator: ".")
         return place.isEmpty ? context.debugDescription : "\(place): \(context.debugDescription)"
     }
+}
+
+extension String {
+    /// Nil for a value that says nothing.
+    var nonEmpty: String? { isEmpty ? nil : self }
 }

@@ -1716,7 +1716,6 @@
 "factories.lane.off" = "כבוי";
 "factories.lane.tickets" = "כרטיסים";
 "factories.lane.every %@" = "נבדק כל %@";
-"factories.lane.vendor.unset" = "לא מוגדר במסלול הזה";
 "factories.lane.model" = "מודל";
 "factories.lane.runs.in" = "רץ ב־";
 "factories.lane.environment" = "משתני סביבה";
@@ -1732,12 +1731,16 @@
 "factories.lane.outcomes" = "כשריצה מסתיימת";
 "factories.lane.labels" = "תוויות הכרטיס";
 "factories.unreadable %@" = "TermQ לא יכול לקרוא את %@";
+"factories.lane.vendor.default %@" = "%@ (ברירת המחדל של ynf)";
+"factories.lane.effort" = "מאמץ";
+"factories.lane.vendors.allowed" = "ספקים שכרטיס רשאי להשתמש בהם";
+"factories.lane.override" = "ייתכן שרק דורס מסלול במאגר התצורה";
+"factories.invalid %@" = "ynf מוצא בעיות ב־%@";
 "factories.lane.group.picks.up" = "אוסף";
 "factories.lane.group.does.the.work" = "מבצע את העבודה";
 "factories.lane.group.limits" = "מגבלות";
 "factories.lane.group.happens.next" = "מה קורה אחר כך";
 "factories.lane.existing.pull.requests" = "בקשות משיכה קיימות";
-"factories.lane.vendor.from.harness %@" = "%@, מה־harness שלו";
 "factories.issue.key.without.vendor %@" = "%@ מעביר מפתח בלי לציין ספק";
 "factories.issue.same.search %@" = "למסלולים האלה יש אותו חיפוש: %@";
 "settings.factories.enable.tab" = "הצג את לשונית מפעלים בסרגל הצד";

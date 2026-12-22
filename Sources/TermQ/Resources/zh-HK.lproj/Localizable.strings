@@ -1710,7 +1710,6 @@
 "factories.lane.off" = "關";
 "factories.lane.tickets" = "工單";
 "factories.lane.every %@" = "每 %@ 檢查一次";
-"factories.lane.vendor.unset" = "此通道未設定";
 "factories.lane.model" = "模型";
 "factories.lane.runs.in" = "執行環境";
 "factories.lane.environment" = "環境變數";
@@ -1726,12 +1725,16 @@
 "factories.lane.outcomes" = "執行結束時";
 "factories.lane.labels" = "工單標籤";
 "factories.unreadable %@" = "TermQ 無法讀取 %@";
+"factories.lane.vendor.default %@" = "%@(ynf 預設值)";
+"factories.lane.effort" = "投入程度";
+"factories.lane.vendors.allowed" = "工單可使用的供應商";
+"factories.lane.override" = "可能僅覆寫設定儲存庫中的一個通道";
+"factories.invalid %@" = "ynf 在 %@ 中發現問題";
 "factories.lane.group.picks.up" = "接收內容";
 "factories.lane.group.does.the.work" = "執行工作";
 "factories.lane.group.limits" = "限制";
 "factories.lane.group.happens.next" = "後續動作";
 "factories.lane.existing.pull.requests" = "現有的拉取請求";
-"factories.lane.vendor.from.harness %@" = "%@(來自其 Harness)";
 "factories.issue.key.without.vendor %@" = "%@ 傳遞了金鑰但未指定供應商";
 "factories.issue.same.search %@" = "這些通道的搜尋條件相同:%@";
 "settings.factories.enable.tab" = "顯示工廠側邊欄分頁";

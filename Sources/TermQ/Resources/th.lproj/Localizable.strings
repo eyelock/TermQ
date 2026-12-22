@@ -1717,7 +1717,6 @@
 "factories.lane.off" = "ปิด";
 "factories.lane.tickets" = "ทิกเก็ต";
 "factories.lane.every %@" = "ตรวจสอบทุก %@";
-"factories.lane.vendor.unset" = "ไม่ได้ตั้งค่าในเลนนี้";
 "factories.lane.model" = "โมเดล";
 "factories.lane.runs.in" = "ทำงานใน";
 "factories.lane.environment" = "ตัวแปรสภาพแวดล้อม";
@@ -1733,12 +1732,16 @@
 "factories.lane.outcomes" = "เมื่อการทำงานสิ้นสุด";
 "factories.lane.labels" = "ป้ายกำกับทิกเก็ต";
 "factories.unreadable %@" = "TermQ อ่าน %@ ไม่ได้";
+"factories.lane.vendor.default %@" = "%@ (ค่าเริ่มต้นของ ynf)";
+"factories.lane.effort" = "ระดับความพยายาม";
+"factories.lane.vendors.allowed" = "ผู้ให้บริการที่ตั๋วใช้ได้";
+"factories.lane.override" = "อาจเพียงแทนที่ค่าของเลนในที่เก็บการกำหนดค่า";
+"factories.invalid %@" = "ynf พบปัญหาใน %@";
 "factories.lane.group.picks.up" = "รับงานจาก";
 "factories.lane.group.does.the.work" = "ผู้ทำงาน";
 "factories.lane.group.limits" = "ขีดจำกัด";
 "factories.lane.group.happens.next" = "สิ่งที่เกิดขึ้นต่อไป";
 "factories.lane.existing.pull.requests" = "Pull request ที่มีอยู่";
-"factories.lane.vendor.from.harness %@" = "%@ จาก harness";
 "factories.issue.key.without.vendor %@" = "%@ ส่งคีย์โดยไม่ระบุผู้จำหน่าย";
 "factories.issue.same.search %@" = "เลนเหล่านี้มีการค้นหาเดียวกัน: %@";
 "settings.factories.enable.tab" = "แสดงแท็บโรงงานในแถบด้านข้าง";

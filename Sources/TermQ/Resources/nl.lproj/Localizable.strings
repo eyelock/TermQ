@@ -1715,7 +1715,6 @@
 "factories.lane.off" = "Uit";
 "factories.lane.tickets" = "Tickets";
 "factories.lane.every %@" = "Elke %@ gecontroleerd";
-"factories.lane.vendor.unset" = "Niet ingesteld in deze baan";
 "factories.lane.model" = "Model";
 "factories.lane.runs.in" = "Draait in";
 "factories.lane.environment" = "Omgevingsvariabelen";
@@ -1731,12 +1730,16 @@
 "factories.lane.outcomes" = "Wanneer een run eindigt";
 "factories.lane.labels" = "Ticketlabels";
 "factories.unreadable %@" = "TermQ kan %@ niet lezen";
+"factories.lane.vendor.default %@" = "%@ (standaard van ynf)";
+"factories.lane.effort" = "Inspanning";
+"factories.lane.vendors.allowed" = "Leveranciers die een ticket mag gebruiken";
+"factories.lane.override" = "Overschrijft mogelijk alleen een baan in de configuratierepository";
+"factories.invalid %@" = "ynf vindt problemen in %@";
 "factories.lane.group.picks.up" = "Pakt op";
 "factories.lane.group.does.the.work" = "Doet het werk";
 "factories.lane.group.limits" = "Limieten";
 "factories.lane.group.happens.next" = "Wat er daarna gebeurt";
 "factories.lane.existing.pull.requests" = "Bestaande pull requests";
-"factories.lane.vendor.from.harness %@" = "%@, uit de harness";
 "factories.issue.key.without.vendor %@" = "%@ geeft een sleutel door zonder een leverancier te noemen";
 "factories.issue.same.search %@" = "Deze banen hebben dezelfde zoekopdracht: %@";
 "settings.factories.enable.tab" = "Fabrieken-tabblad in de navigatiekolom tonen";

@@ -1709,7 +1709,6 @@
 "factories.lane.off" = "Off";
 "factories.lane.tickets" = "Tickets";
 "factories.lane.every %@" = "Checked every %@";
-"factories.lane.vendor.unset" = "Not set in this lane";
 "factories.lane.model" = "Model";
 "factories.lane.runs.in" = "Runs in";
 "factories.lane.environment" = "Environment variables";
@@ -1725,12 +1724,16 @@
 "factories.lane.outcomes" = "When a run ends";
 "factories.lane.labels" = "Ticket labels";
 "factories.unreadable %@" = "TermQ can't read %@";
+"factories.lane.vendor.default %@" = "%@ (ynf's default)";
+"factories.lane.effort" = "Effort";
+"factories.lane.vendors.allowed" = "Vendors a ticket may use";
+"factories.lane.override" = "May only override a lane in the configuration repository";
+"factories.invalid %@" = "ynf finds problems in %@";
 "factories.lane.group.picks.up" = "Picks up";
 "factories.lane.group.does.the.work" = "Does the work";
 "factories.lane.group.limits" = "Limits";
 "factories.lane.group.happens.next" = "What happens next";
 "factories.lane.existing.pull.requests" = "Existing pull requests";
-"factories.lane.vendor.from.harness %@" = "%@, from its harness";
 "factories.issue.key.without.vendor %@" = "%@ passes a key without naming a vendor";
 "factories.issue.same.search %@" = "These lanes have the same search: %@";
 "settings.factories.enable.tab" = "Show Factories sidebar tab";

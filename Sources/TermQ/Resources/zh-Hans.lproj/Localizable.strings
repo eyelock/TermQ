@@ -1712,7 +1712,6 @@
 "factories.lane.off" = "关";
 "factories.lane.tickets" = "工单";
 "factories.lane.every %@" = "每 %@ 检查一次";
-"factories.lane.vendor.unset" = "此通道未设置";
 "factories.lane.model" = "模型";
 "factories.lane.runs.in" = "运行环境";
 "factories.lane.environment" = "环境变量";
@@ -1728,12 +1727,16 @@
 "factories.lane.outcomes" = "运行结束时";
 "factories.lane.labels" = "工单标签";
 "factories.unreadable %@" = "TermQ 无法读取 %@";
+"factories.lane.vendor.default %@" = "%@(ynf 默认值)";
+"factories.lane.effort" = "投入程度";
+"factories.lane.vendors.allowed" = "工单可使用的供应商";
+"factories.lane.override" = "可能仅覆盖配置仓库中的一个通道";
+"factories.invalid %@" = "ynf 在 %@ 中发现问题";
 "factories.lane.group.picks.up" = "接收内容";
 "factories.lane.group.does.the.work" = "执行工作";
 "factories.lane.group.limits" = "限制";
 "factories.lane.group.happens.next" = "后续操作";
 "factories.lane.existing.pull.requests" = "现有拉取请求";
-"factories.lane.vendor.from.harness %@" = "%@(来自其 Harness)";
 "factories.issue.key.without.vendor %@" = "%@ 传递了密钥但未指定供应商";
 "factories.issue.same.search %@" = "这些通道的搜索条件相同:%@";
 "settings.factories.enable.tab" = "显示工厂侧边栏标签页";

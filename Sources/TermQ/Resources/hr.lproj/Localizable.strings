@@ -1716,7 +1716,6 @@
 "factories.lane.off" = "Isključeno";
 "factories.lane.tickets" = "Tiketi";
 "factories.lane.every %@" = "Provjerava se svakih %@";
-"factories.lane.vendor.unset" = "Nije postavljeno u ovoj traci";
 "factories.lane.model" = "Model";
 "factories.lane.runs.in" = "Izvodi se u";
 "factories.lane.environment" = "Varijable okruženja";
@@ -1732,12 +1731,16 @@
 "factories.lane.outcomes" = "Kad izvođenje završi";
 "factories.lane.labels" = "Oznake tiketa";
 "factories.unreadable %@" = "TermQ ne može pročitati %@";
+"factories.lane.vendor.default %@" = "%@ (zadano u ynf)";
+"factories.lane.effort" = "Trud";
+"factories.lane.vendors.allowed" = "Dobavljači koje zadatak smije koristiti";
+"factories.lane.override" = "Možda samo nadjačava traku iz konfiguracijskog repozitorija";
+"factories.invalid %@" = "ynf nalazi probleme u %@";
 "factories.lane.group.picks.up" = "Preuzima";
 "factories.lane.group.does.the.work" = "Obavlja posao";
 "factories.lane.group.limits" = "Ograničenja";
 "factories.lane.group.happens.next" = "Što slijedi";
 "factories.lane.existing.pull.requests" = "Postojeći pull requestovi";
-"factories.lane.vendor.from.harness %@" = "%@, iz njezina harnessa";
 "factories.issue.key.without.vendor %@" = "%@ prosljeđuje ključ bez navođenja dobavljača";
 "factories.issue.same.search %@" = "Ove trake imaju isto pretraživanje: %@";
 "settings.factories.enable.tab" = "Prikaži karticu Tvornice u bočnoj traci";

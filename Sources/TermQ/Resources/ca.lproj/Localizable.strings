@@ -1710,7 +1710,6 @@
 "factories.lane.off" = "Inactiu";
 "factories.lane.tickets" = "Tiquets";
 "factories.lane.every %@" = "Es comprova cada %@";
-"factories.lane.vendor.unset" = "No definit en aquest carril";
 "factories.lane.model" = "Model";
 "factories.lane.runs.in" = "S'executa a";
 "factories.lane.environment" = "Variables d'entorn";
@@ -1726,12 +1725,16 @@
 "factories.lane.outcomes" = "Quan acaba una execució";
 "factories.lane.labels" = "Etiquetes del tiquet";
 "factories.unreadable %@" = "TermQ no pot llegir %@";
+"factories.lane.vendor.default %@" = "%@ (per defecte de ynf)";
+"factories.lane.effort" = "Esforç";
+"factories.lane.vendors.allowed" = "Proveïdors que pot fer servir un tiquet";
+"factories.lane.override" = "Potser només sobreescriu un carril del repositori de configuració";
+"factories.invalid %@" = "ynf troba problemes a %@";
 "factories.lane.group.picks.up" = "Recull";
 "factories.lane.group.does.the.work" = "Fa la feina";
 "factories.lane.group.limits" = "Límits";
 "factories.lane.group.happens.next" = "Què passa després";
 "factories.lane.existing.pull.requests" = "Pull requests existents";
-"factories.lane.vendor.from.harness %@" = "%@, del seu harness";
 "factories.issue.key.without.vendor %@" = "%@ passa una clau sense indicar cap proveïdor";
 "factories.issue.same.search %@" = "Aquests carrils tenen la mateixa cerca: %@";
 "settings.factories.enable.tab" = "Mostra la pestanya Fàbriques a la barra lateral";

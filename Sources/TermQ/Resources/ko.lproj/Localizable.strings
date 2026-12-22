@@ -1717,7 +1717,6 @@
 "factories.lane.off" = "끔";
 "factories.lane.tickets" = "티켓";
 "factories.lane.every %@" = "%@마다 확인";
-"factories.lane.vendor.unset" = "이 레인에 설정되지 않음";
 "factories.lane.model" = "모델";
 "factories.lane.runs.in" = "실행 위치";
 "factories.lane.environment" = "환경 변수";
@@ -1733,12 +1732,16 @@
 "factories.lane.outcomes" = "실행이 끝나면";
 "factories.lane.labels" = "티켓 레이블";
 "factories.unreadable %@" = "TermQ가 %@을(를) 읽을 수 없습니다";
+"factories.lane.vendor.default %@" = "%@(ynf 기본값)";
+"factories.lane.effort" = "작업 강도";
+"factories.lane.vendors.allowed" = "티켓에서 사용할 수 있는 공급업체";
+"factories.lane.override" = "구성 저장소의 레인을 덮어쓰기만 하는 것일 수 있습니다";
+"factories.invalid %@" = "ynf가 %@에서 문제를 발견했습니다";
 "factories.lane.group.picks.up" = "가져오는 작업";
 "factories.lane.group.does.the.work" = "작업 수행";
 "factories.lane.group.limits" = "제한";
 "factories.lane.group.happens.next" = "다음 단계";
 "factories.lane.existing.pull.requests" = "기존 풀 리퀘스트";
-"factories.lane.vendor.from.harness %@" = "%@(하네스 설정)";
 "factories.issue.key.without.vendor %@" = "%@ 레인이 공급업체를 지정하지 않고 키를 전달합니다";
 "factories.issue.same.search %@" = "다음 레인의 검색이 같습니다: %@";
 "settings.factories.enable.tab" = "팩토리 사이드바 탭 보기";

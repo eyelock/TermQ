@@ -1715,7 +1715,6 @@
 "factories.lane.off" = "Wył.";
 "factories.lane.tickets" = "Zgłoszenia";
 "factories.lane.every %@" = "Sprawdzane co %@";
-"factories.lane.vendor.unset" = "Nie ustawiono w tej linii";
 "factories.lane.model" = "Model";
 "factories.lane.runs.in" = "Działa w";
 "factories.lane.environment" = "Zmienne środowiskowe";
@@ -1731,12 +1730,16 @@
 "factories.lane.outcomes" = "Gdy przebieg się kończy";
 "factories.lane.labels" = "Etykiety zgłoszenia";
 "factories.unreadable %@" = "TermQ nie może odczytać %@";
+"factories.lane.vendor.default %@" = "%@ (domyślny w ynf)";
+"factories.lane.effort" = "Wysiłek";
+"factories.lane.vendors.allowed" = "Dostawcy dozwoleni dla zgłoszenia";
+"factories.lane.override" = "Być może tylko nadpisuje linię z repozytorium konfiguracji";
+"factories.invalid %@" = "ynf znajduje problemy w %@";
 "factories.lane.group.picks.up" = "Pobiera";
 "factories.lane.group.does.the.work" = "Wykonuje pracę";
 "factories.lane.group.limits" = "Limity";
 "factories.lane.group.happens.next" = "Co dzieje się dalej";
 "factories.lane.existing.pull.requests" = "Istniejące pull requesty";
-"factories.lane.vendor.from.harness %@" = "%@, z jej harnessu";
 "factories.issue.key.without.vendor %@" = "%@ przekazuje klucz bez podania dostawcy";
 "factories.issue.same.search %@" = "Te linie mają to samo wyszukiwanie: %@";
 "settings.factories.enable.tab" = "Pokaż kartę Fabryki na pasku bocznym";

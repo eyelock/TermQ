@@ -1710,7 +1710,6 @@
 "factories.lane.off" = "Fra";
 "factories.lane.tickets" = "Sager";
 "factories.lane.every %@" = "Tjekkes hver %@";
-"factories.lane.vendor.unset" = "Ikke angivet i denne bane";
 "factories.lane.model" = "Model";
 "factories.lane.runs.in" = "Kører i";
 "factories.lane.environment" = "Miljøvariabler";
@@ -1726,12 +1725,16 @@
 "factories.lane.outcomes" = "Når en kørsel slutter";
 "factories.lane.labels" = "Sagsetiketter";
 "factories.unreadable %@" = "TermQ kan ikke læse %@";
+"factories.lane.vendor.default %@" = "%@ (ynf's standard)";
+"factories.lane.effort" = "Indsats";
+"factories.lane.vendors.allowed" = "Leverandører, en sag må bruge";
+"factories.lane.override" = "Tilsidesætter måske kun en bane i konfigurationsrepositoriet";
+"factories.invalid %@" = "ynf finder problemer i %@";
 "factories.lane.group.picks.up" = "Tager imod";
 "factories.lane.group.does.the.work" = "Udfører arbejdet";
 "factories.lane.group.limits" = "Grænser";
 "factories.lane.group.happens.next" = "Hvad sker der derefter";
 "factories.lane.existing.pull.requests" = "Eksisterende pull requests";
-"factories.lane.vendor.from.harness %@" = "%@, fra dens harness";
 "factories.issue.key.without.vendor %@" = "%@ videregiver en nøgle uden at angive en leverandør";
 "factories.issue.same.search %@" = "Disse baner har samme søgning: %@";
 "settings.factories.enable.tab" = "Vis fanen Fabrikker i sidepanelet";

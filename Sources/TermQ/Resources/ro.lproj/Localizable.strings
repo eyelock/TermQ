@@ -1710,7 +1710,6 @@
 "factories.lane.off" = "Oprită";
 "factories.lane.tickets" = "Tichete";
 "factories.lane.every %@" = "Verificat la fiecare %@";
-"factories.lane.vendor.unset" = "Nesetat în această bandă";
 "factories.lane.model" = "Model";
 "factories.lane.runs.in" = "Rulează în";
 "factories.lane.environment" = "Variabile de mediu";
@@ -1726,12 +1725,16 @@
 "factories.lane.outcomes" = "Când se termină o rulare";
 "factories.lane.labels" = "Etichetele tichetului";
 "factories.unreadable %@" = "TermQ nu poate citi %@";
+"factories.lane.vendor.default %@" = "%@ (implicit în ynf)";
+"factories.lane.effort" = "Efort";
+"factories.lane.vendors.allowed" = "Furnizori permiși pentru un tichet";
+"factories.lane.override" = "Poate doar suprascrie o bandă din depozitul de configurare";
+"factories.invalid %@" = "ynf găsește probleme în %@";
 "factories.lane.group.picks.up" = "Preia";
 "factories.lane.group.does.the.work" = "Face munca";
 "factories.lane.group.limits" = "Limite";
 "factories.lane.group.happens.next" = "Ce urmează";
 "factories.lane.existing.pull.requests" = "Pull request-uri existente";
-"factories.lane.vendor.from.harness %@" = "%@, din harness-ul ei";
 "factories.issue.key.without.vendor %@" = "%@ transmite o cheie fără a numi un furnizor";
 "factories.issue.same.search %@" = "Aceste benzi au aceeași căutare: %@";
 "settings.factories.enable.tab" = "Afișează fila Fabrici în bara laterală";

@@ -1717,7 +1717,6 @@
 "factories.lane.off" = "Izklopljeno";
 "factories.lane.tickets" = "Zahtevki";
 "factories.lane.every %@" = "Preverjanje na %@";
-"factories.lane.vendor.unset" = "Ni nastavljeno v tej liniji";
 "factories.lane.model" = "Model";
 "factories.lane.runs.in" = "Teče v";
 "factories.lane.environment" = "Spremenljivke okolja";
@@ -1733,12 +1732,16 @@
 "factories.lane.outcomes" = "Ko se zagon konča";
 "factories.lane.labels" = "Oznake zahtevka";
 "factories.unreadable %@" = "TermQ ne more prebrati %@";
+"factories.lane.vendor.default %@" = "%@ (privzeto v ynf)";
+"factories.lane.effort" = "Trud";
+"factories.lane.vendors.allowed" = "Ponudniki, dovoljeni za zahtevek";
+"factories.lane.override" = "Morda samo preglasi stezo iz konfiguracijskega repozitorija";
+"factories.invalid %@" = "ynf najde težave v %@";
 "factories.lane.group.picks.up" = "Prevzame";
 "factories.lane.group.does.the.work" = "Opravi delo";
 "factories.lane.group.limits" = "Omejitve";
 "factories.lane.group.happens.next" = "Kaj sledi";
 "factories.lane.existing.pull.requests" = "Obstoječi pull requesti";
-"factories.lane.vendor.from.harness %@" = "%@, iz njenega harnessa";
 "factories.issue.key.without.vendor %@" = "%@ posreduje ključ brez navedbe ponudnika";
 "factories.issue.same.search %@" = "Te linije imajo enako iskanje: %@";
 "settings.factories.enable.tab" = "Pokaži zavihek Tovarne v stranski vrstici";

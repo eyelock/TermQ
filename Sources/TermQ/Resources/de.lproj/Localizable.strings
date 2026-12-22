@@ -1710,7 +1710,6 @@
 "factories.lane.off" = "Aus";
 "factories.lane.tickets" = "Tickets";
 "factories.lane.every %@" = "Alle %@ geprüft";
-"factories.lane.vendor.unset" = "In dieser Lane nicht festgelegt";
 "factories.lane.model" = "Modell";
 "factories.lane.runs.in" = "Läuft in";
 "factories.lane.environment" = "Umgebungsvariablen";
@@ -1726,12 +1725,16 @@
 "factories.lane.outcomes" = "Wenn ein Lauf endet";
 "factories.lane.labels" = "Ticket-Labels";
 "factories.unreadable %@" = "TermQ kann %@ nicht lesen";
+"factories.lane.vendor.default %@" = "%@ (Standard von ynf)";
+"factories.lane.effort" = "Aufwand";
+"factories.lane.vendors.allowed" = "Für ein Ticket erlaubte Anbieter";
+"factories.lane.override" = "Überschreibt möglicherweise nur eine Lane im Konfigurations-Repository";
+"factories.invalid %@" = "ynf findet Probleme in %@";
 "factories.lane.group.picks.up" = "Nimmt an";
 "factories.lane.group.does.the.work" = "Erledigt die Arbeit";
 "factories.lane.group.limits" = "Limits";
 "factories.lane.group.happens.next" = "Wie es weitergeht";
 "factories.lane.existing.pull.requests" = "Bestehende Pull Requests";
-"factories.lane.vendor.from.harness %@" = "%@, aus dem Harness";
 "factories.issue.key.without.vendor %@" = "%@ übergibt einen Schlüssel, ohne einen Anbieter zu nennen";
 "factories.issue.same.search %@" = "Diese Lanes haben dieselbe Suche: %@";
 "settings.factories.enable.tab" = "Fabriken-Seitenleisten-Tab anzeigen";

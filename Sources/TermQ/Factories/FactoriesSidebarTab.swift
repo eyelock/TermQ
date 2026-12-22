@@ -117,7 +117,7 @@ struct FactoryRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
             HStack(alignment: .firstTextBaseline) {
-                Text(factory.name)
+                Text(factory.displayName)
                     .font(.system(.body, weight: .medium))
                     .lineLimit(1)
                 if !factory.issues.isEmpty {
@@ -130,7 +130,7 @@ struct FactoryRow: View {
                 Spacer()
                 if !factory.lanes.isEmpty { lanesToggle }
             }
-            if let description = factory.harness?.description, !description.isEmpty {
+            if let description = factory.summary ?? factory.harness?.description, !description.isEmpty {
                 Text(description)
                     .font(.caption)
                     .foregroundColor(.secondary)
@@ -235,6 +235,7 @@ enum FactoryText {
     static func issue(_ issue: FactoryIssue) -> String {
         switch issue {
         case .unreadable(let file): return Strings.Factories.unreadable(file)
+        case .invalid(let file): return Strings.Factories.invalid(file)
         case .keyWithoutVendor(let lane): return Strings.Factories.keyWithoutVendor(lane)
         case .sameSearch(let lanes): return Strings.Factories.sameSearch(lanes.joined(separator: ", "))
         }

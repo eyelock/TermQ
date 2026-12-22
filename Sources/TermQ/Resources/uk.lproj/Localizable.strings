@@ -1717,7 +1717,6 @@
 "factories.lane.off" = "Вимк.";
 "factories.lane.tickets" = "Тікети";
 "factories.lane.every %@" = "Перевірка кожні %@";
-"factories.lane.vendor.unset" = "Не задано в цій лінії";
 "factories.lane.model" = "Модель";
 "factories.lane.runs.in" = "Виконується в";
 "factories.lane.environment" = "Змінні середовища";
@@ -1733,12 +1732,16 @@
 "factories.lane.outcomes" = "Коли запуск завершується";
 "factories.lane.labels" = "Мітки тікета";
 "factories.unreadable %@" = "TermQ не може прочитати %@";
+"factories.lane.vendor.default %@" = "%@ (типово в ynf)";
+"factories.lane.effort" = "Зусилля";
+"factories.lane.vendors.allowed" = "Постачальники, дозволені для задачі";
+"factories.lane.override" = "Можливо, лише перевизначає лінію з репозиторію конфігурації";
+"factories.invalid %@" = "ynf знаходить проблеми в %@";
 "factories.lane.group.picks.up" = "Що бере";
 "factories.lane.group.does.the.work" = "Хто виконує";
 "factories.lane.group.limits" = "Обмеження";
 "factories.lane.group.happens.next" = "Що далі";
 "factories.lane.existing.pull.requests" = "Наявні пул-реквести";
-"factories.lane.vendor.from.harness %@" = "%@, з її harness";
 "factories.issue.key.without.vendor %@" = "%@ передає ключ без зазначення постачальника";
 "factories.issue.same.search %@" = "Ці лінії мають однаковий пошук: %@";
 "settings.factories.enable.tab" = "Показати вкладку «Фабрики» на бічній панелі";

@@ -1716,7 +1716,6 @@
 "factories.lane.off" = "Pois";
 "factories.lane.tickets" = "Tiketit";
 "factories.lane.every %@" = "Tarkistetaan %@ välein";
-"factories.lane.vendor.unset" = "Ei asetettu tällä linjalla";
 "factories.lane.model" = "Malli";
 "factories.lane.runs.in" = "Suoritusympäristö";
 "factories.lane.environment" = "Ympäristömuuttujat";
@@ -1732,12 +1731,16 @@
 "factories.lane.outcomes" = "Kun ajo päättyy";
 "factories.lane.labels" = "Tiketin tunnisteet";
 "factories.unreadable %@" = "TermQ ei voi lukea tiedostoa %@";
+"factories.lane.vendor.default %@" = "%@ (ynf:n oletus)";
+"factories.lane.effort" = "Panostus";
+"factories.lane.vendors.allowed" = "Tiketille sallitut toimittajat";
+"factories.lane.override" = "Saattaa vain ohittaa asetusrepositorion linjan";
+"factories.invalid %@" = "ynf löytää ongelmia kohteessa %@";
 "factories.lane.group.picks.up" = "Poimii";
 "factories.lane.group.does.the.work" = "Tekee työn";
 "factories.lane.group.limits" = "Rajat";
 "factories.lane.group.happens.next" = "Mitä tapahtuu seuraavaksi";
 "factories.lane.existing.pull.requests" = "Olemassa olevat pull requestit";
-"factories.lane.vendor.from.harness %@" = "%@, sen harnessista";
 "factories.issue.key.without.vendor %@" = "%@ välittää avaimen nimeämättä toimittajaa";
 "factories.issue.same.search %@" = "Näillä linjoilla on sama haku: %@";
 "settings.factories.enable.tab" = "Näytä Tehtaat-välilehti sivupalkissa";

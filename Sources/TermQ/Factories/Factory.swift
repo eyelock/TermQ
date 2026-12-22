@@ -5,6 +5,9 @@ import Foundation
 struct Factory: Equatable, Sendable, Identifiable {
     /// The factory's folder name, or the repository's when it is at the root.
     var name: String
+    /// What `factory.yaml` calls it and says it is for.
+    var title: String?
+    var summary: String?
     /// The folder holding the factory (not its config folder).
     let path: String
     /// `path` relative to the repository; `"."` at the root.
@@ -27,9 +30,16 @@ struct Factory: Equatable, Sendable, Identifiable {
 
     var id: String { configPath }
 
+    var displayName: String { title ?? name }
+
+    /// The vendor ynf starts for an agent lane that names none, whatever the
+    /// harness says.
+    static let ynfDefaultVendor = "claude"
+
     /// Whether it is the same factory with the same contents, wherever it is.
     func saysTheSame(as other: Factory) -> Bool {
-        relativePath == other.relativePath && repos == other.repos && harness == other.harness
+        relativePath == other.relativePath && title == other.title && summary == other.summary
+            && repos == other.repos && harness == other.harness
             && lanes == other.lanes && problems == other.problems
     }
 
@@ -55,6 +65,8 @@ struct FactoryHarness: Equatable, Sendable, Decodable {
 /// Something in a factory's files worth a look before it runs.
 enum FactoryIssue: Equatable, Sendable, Hashable {
     case unreadable(file: String)
+    /// ynf reads the file and finds it wrong.
+    case invalid(file: String)
     /// The lane hands the agent a key without saying which vendor it is for.
     case keyWithoutVendor(lane: String)
     /// Lanes that are on and have the same search, so go for the same work.
@@ -63,7 +75,9 @@ enum FactoryIssue: Equatable, Sendable, Hashable {
 
 extension Factory {
     var issues: [FactoryIssue] {
-        let unreadable = problems.map { FactoryIssue.unreadable(file: $0.file) }
+        let unreadable = problems.map {
+            $0.isInvalid ? FactoryIssue.invalid(file: $0.file) : .unreadable(file: $0.file)
+        }
         let keys = lanes.filter(\.passesKeyWithoutVendor).map { FactoryIssue.keyWithoutVendor(lane: $0.name) }
         var searches: [String: [String]] = [:]
         for lane in lanes where lane.enabled {
@@ -77,10 +91,9 @@ extension Factory {
         return unreadable + keys + shared
     }
 
-    /// The vendor a lane runs, from the lane or else the harness beside it.
+    /// The vendor an agent lane runs.
     func vendor(of lane: FactoryLane) -> String? {
-        guard lane.usesYnh else { return nil }
-        return lane.vendor ?? (usesOwnHarness(lane) ? harness?.defaultVendor : nil)
+        lane.usesYnh ? lane.vendor ?? (lane.isOverride ? nil : Self.ynfDefaultVendor) : nil
     }
 
     /// The harness a lane runs, by name where it is the one beside the factory.
@@ -104,6 +117,7 @@ extension Factory {
 struct FactoryProblem: Equatable, Sendable, Identifiable {
     let file: String
     let reason: String
+    var isInvalid = false
 
     var id: String { file }
 }
@@ -187,6 +201,11 @@ struct FactoryLane: Equatable, Sendable, Identifiable {
     /// The vendor the lane names; nil when it leaves the choice to ynf.
     var vendor: String?
     var model: String?
+    var effort: String?
+    /// The vendors a ticket may be started with, when the lane lists any.
+    var allowedVendors: [String] = []
+    /// Only overrides a lane in the configuration repository, as far as ynf can tell.
+    var isOverride = false
     var focus: String?
     var profile: String?
     /// Names of the environment variables handed to the agent, never values.
@@ -205,6 +224,6 @@ struct FactoryLane: Equatable, Sendable, Identifiable {
     var id: String { name }
 
     var passesKeyWithoutVendor: Bool {
-        usesYnh && vendor == nil && env.contains { $0.hasSuffix("_API_KEY") }
+        usesYnh && !isOverride && vendor == nil && env.contains { $0.hasSuffix("_API_KEY") }
     }
 }

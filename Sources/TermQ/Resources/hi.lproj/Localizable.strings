@@ -1716,7 +1716,6 @@
 "factories.lane.off" = "बंद";
 "factories.lane.tickets" = "टिकट";
 "factories.lane.every %@" = "हर %@ में जाँच";
-"factories.lane.vendor.unset" = "इस लेन में सेट नहीं";
 "factories.lane.model" = "मॉडल";
 "factories.lane.runs.in" = "इसमें चलती है";
 "factories.lane.environment" = "एनवायरनमेंट वेरिएबल";
@@ -1732,12 +1731,16 @@
 "factories.lane.outcomes" = "रन समाप्त होने पर";
 "factories.lane.labels" = "टिकट लेबल";
 "factories.unreadable %@" = "TermQ %@ नहीं पढ़ सकता";
+"factories.lane.vendor.default %@" = "%@ (ynf का डिफ़ॉल्ट)";
+"factories.lane.effort" = "प्रयास";
+"factories.lane.vendors.allowed" = "टिकट के लिए अनुमत विक्रेता";
+"factories.lane.override" = "संभवतः केवल कॉन्फ़िगरेशन रिपॉज़िटरी की एक लेन को ओवरराइड करती है";
+"factories.invalid %@" = "ynf को %@ में समस्याएँ मिलीं";
 "factories.lane.group.picks.up" = "क्या उठाती है";
 "factories.lane.group.does.the.work" = "काम कौन करता है";
 "factories.lane.group.limits" = "सीमाएँ";
 "factories.lane.group.happens.next" = "आगे क्या होता है";
 "factories.lane.existing.pull.requests" = "मौजूदा पुल रिक्वेस्ट";
-"factories.lane.vendor.from.harness %@" = "%@, इसके हार्नेस से";
 "factories.issue.key.without.vendor %@" = "%@ विक्रेता बताए बिना कुंजी भेजती है";
 "factories.issue.same.search %@" = "इन लेन की खोज एक जैसी है: %@";
 "settings.factories.enable.tab" = "फ़ैक्टरियाँ साइडबार टैब दिखाएँ";

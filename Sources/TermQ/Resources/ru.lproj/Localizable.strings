@@ -1710,7 +1710,6 @@
 "factories.lane.off" = "Выкл.";
 "factories.lane.tickets" = "Тикеты";
 "factories.lane.every %@" = "Проверка каждые %@";
-"factories.lane.vendor.unset" = "Не задано в этой линии";
 "factories.lane.model" = "Модель";
 "factories.lane.runs.in" = "Выполняется в";
 "factories.lane.environment" = "Переменные среды";
@@ -1726,12 +1725,16 @@
 "factories.lane.outcomes" = "Когда запуск завершается";
 "factories.lane.labels" = "Метки тикета";
 "factories.unreadable %@" = "TermQ не может прочитать %@";
+"factories.lane.vendor.default %@" = "%@ (по умолчанию в ynf)";
+"factories.lane.effort" = "Усилие";
+"factories.lane.vendors.allowed" = "Поставщики, разрешённые для задачи";
+"factories.lane.override" = "Возможно, только переопределяет линию из репозитория конфигурации";
+"factories.invalid %@" = "ynf находит проблемы в %@";
 "factories.lane.group.picks.up" = "Что берёт";
 "factories.lane.group.does.the.work" = "Кто выполняет";
 "factories.lane.group.limits" = "Ограничения";
 "factories.lane.group.happens.next" = "Что дальше";
 "factories.lane.existing.pull.requests" = "Существующие пул-реквесты";
-"factories.lane.vendor.from.harness %@" = "%@, из её harness";
 "factories.issue.key.without.vendor %@" = "%@ передаёт ключ без указания поставщика";
 "factories.issue.same.search %@" = "У этих линий одинаковый поиск: %@";
 "settings.factories.enable.tab" = "Показать вкладку «Фабрики» в боковой панели";
