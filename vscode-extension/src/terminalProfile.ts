@@ -73,7 +73,7 @@ export class CardTerminalProfileProvider implements vscode.TerminalProfileProvid
     if (existing) {
       existing.show();
       void vscode.window.showInformationMessage(
-        `"${card.title}" is already open. Use TermQ: Open Additional Terminal for a second one.`
+        `"${card.title}" is already open. Use TermQ: Launch… for a second session.`
       );
       return undefined;
     }

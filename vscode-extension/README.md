@@ -24,8 +24,8 @@ this extension, and is fixed in `Sources/TermQ/URLHandler.swift`.
 
 | Action | Icon | Notes |
 |---|---|---|
-| Open Terminal (TermQ Config) | — | A VS Code terminal set up the way TermQ sets up that card |
-| Open in TermQ | terminal | Brings the app forward and selects the card |
+| Open | — | A VS Code terminal set up the way TermQ sets up that card |
+| Show in TermQ | terminal | Brings the app forward and selects the card |
 | Add Worktree Folder to Workspace | folder | Adds the worktree to *this* window, not a new one |
 | Reveal in Finder / Copy Path | — | The usual |
 
@@ -61,17 +61,26 @@ It also sets the variables the app gives a card's terminal: `TERMQ_TERMINAL_ID`,
 **Resume.** A card set to resume gets `--resume` and loses its first prompt, as
 in the app, when `ynh vendors` says the vendor supports it.
 
+**Other ways in.** **Launch…** offers what TermQ's Launch Harness sheet does:
+harness, vendor, focus, profile, prompt, resume and staying interactive,
+starting from the card's own settings. Nothing is saved to the card, and a run
+with a different harness, vendor, focus or profile leaves the card's resumable
+session alone. **New Terminal Here** opens a shell in the card's folder.
+
+**New cards.** **+** on the board asks for a folder and a name, then creates the
+card in TermQ and brings it forward, where you set up the rest.
+
 **Already running.** Before starting a harness, the extension asks
 `ynh ps --format json`. It matches a session to a card by the card's
 `--session-name`, and otherwise (or when two cards share a name, as duplicated
 cards do) by harness and folder. If the session is in a
 terminal of this window, that terminal is shown. If TermQ holds it, you are
-offered **Open in TermQ** or **Start Another Anyway**. Anywhere else, the warning
+offered **Show in TermQ** or **Start Another Anyway**. Anywhere else, the warning
 says where it is, if it can tell, and offers only **Start Another Anyway**. A
-TermQ tmux session runs under the tmux server, so it is treated as elsewhere. **Open in TermQ** from
+TermQ tmux session runs under the tmux server, so it is treated as elsewhere. **Show in TermQ** from
 the menu warns first in the same cases, because selecting a card in TermQ starts
-it when TermQ has no session for it. The tree marks a card `● running` by harness
-and folder only. A
+it when TermQ has no session for it. The tree colours a card's icon green when its
+harness is running, matched by harness and folder only. A
 second session you ask for starts fresh: it does not resume the running one or
 replay the first prompt. It cannot see agents started without `ynh`. Without ynh
 0.18.0 or later it launches without asking.

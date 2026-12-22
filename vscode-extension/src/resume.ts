@@ -83,7 +83,10 @@ export function removePrompt(command: string): string {
 }
 
 /** `ynh run` flags whose value is a separate token. */
-const VALUE_FLAGS = new Set(['-v', '--vendor', '--profile', '--focus', '--instructions', '--session-name']);
+export const VALUE_FLAGS = new Set([
+  '-v', '--vendor', '--profile', '--focus', '--instructions', '--session-name',
+  '--harness-file', '--on-live', '--auto-approve', '--label', '--telemetry-relay-endpoint',
+]);
 
 /** The harness a `ynh run` command names, if it names one. */
 export function harnessArgument(command: string): string | undefined {

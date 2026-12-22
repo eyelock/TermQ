@@ -32,18 +32,24 @@ export class CardNode extends vscode.TreeItem {
     super(card.title, vscode.TreeItemCollapsibleState.None);
     this.id = `card:${card.id}`;
     this.contextValue = 'termqCard';
-    this.iconPath = new vscode.ThemeIcon(card.isFavourite ? 'star-full' : 'terminal');
-    this.description = [running ? '● running' : '', card.badge].filter(Boolean).join('  ') || undefined;
-    this.tooltip = buildTooltip(card);
+    this.iconPath = new vscode.ThemeIcon(
+      card.isFavourite ? 'star-full' : 'terminal',
+      running ? new vscode.ThemeColor('charts.green') : undefined
+    );
+    this.description = card.badge || undefined;
+    this.tooltip = buildTooltip(card, running);
     if (clickCommand) {
       this.command = { command: clickCommand, title: 'Open', arguments: [this] };
     }
   }
 }
 
-function buildTooltip(card: Card): vscode.MarkdownString {
+function buildTooltip(card: Card, running: boolean): vscode.MarkdownString {
   const md = new vscode.MarkdownString();
   md.appendMarkdown(`**${card.title}**\n\n`);
+  if (running) {
+    md.appendMarkdown('● Harness running\n\n');
+  }
   if (card.description) {
     md.appendMarkdown(`${card.description}\n\n`);
   }
