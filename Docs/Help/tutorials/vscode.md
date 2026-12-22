@@ -11,7 +11,7 @@ Harness features also need [ynh](https://github.com/eyelock/ynh).
 The extension is not published yet. Build it from the repository:
 
 ```bash
-make -C vscode-extension vsix.install
+make -C vscode-extension install
 ```
 
 A TermQ icon appears in the activity bar. **TermQ: Get Started** in the command
