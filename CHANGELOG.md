@@ -5,7 +5,7 @@ All notable changes to TermQ will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0] - 2026-12-22
 
 ### Highlights
 
@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Local harnesses install correctly, the `.agents/harness` layout is read, and include links open.
 - Review checkouts are pruned reliably.
 - Terminal programs can no longer override your theme's colours.
+- External commands no longer lose their output now and then, which could wrongly show "YNH upgrade required" and hide your harnesses.
 
 ## [0.12.0] - 2026-07-21
 
