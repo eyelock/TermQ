@@ -1701,6 +1701,18 @@
 "actions.choose.clone.folder %@" = "Pilih folder tempat %@ akan dikloning. Repositori ini akan ditambahkan ke TermQ.";
 "actions.pr.not.found %lld" = "Pull request #%lld tidak terbuka di repositori itu.";
 "actions.folder.not.repository %@ %@" = "%@ bukan klon dari %@, jadi tidak ditambahkan. Pilih folder lain.";
+"vscode.section" = "Ekstensi VS Code";
+"vscode.explanation" = "Papan Anda di dalam VS Code: buka terminal atau harness sebuah kartu, dan lihat perubahannya, tanpa meninggalkan editor.";
+"vscode.not.installed" = "Belum terinstal";
+"vscode.installed %@" = "Versi %@ terinstal";
+"vscode.update.available %@" = "Versi %@ terinstal, pembaruan tersedia";
+"vscode.install" = "Pasang";
+"vscode.update" = "Perbarui";
+"vscode.walkthrough" = "Tampilkan Panduan";
+"vscode.not.now" = "Jangan Sekarang";
+"vscode.offer.title" = "Perbarui ekstensi VS Code?";
+"vscode.offer.message" = "Versi TermQ ini memiliki ekstensi yang lebih baru daripada yang ada di VS Code. Setelah itu, muat ulang jendela VS Code yang terbuka.";
+"vscode.failed" = "VS Code tidak dapat memasang ekstensi.";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "Terminal";

@@ -10,4 +10,8 @@ final class VSCodeLinkTests: XCTestCase {
 
         XCTAssertEqual(url.absoluteString, "vscode://eyelock.termq-vscode/card?id=\(id.uuidString)")
     }
+
+    func test_walkthroughURL_namesTheExtension() {
+        XCTAssertEqual(VSCodeLink.walkthroughURL?.absoluteString, "vscode://eyelock.termq-vscode/walkthrough")
+    }
 }

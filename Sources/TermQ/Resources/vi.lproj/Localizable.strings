@@ -1709,6 +1709,18 @@
 "actions.choose.clone.folder %@" = "Chọn thư mục để clone %@. Kho này sẽ được thêm vào TermQ.";
 "actions.pr.not.found %lld" = "Pull request #%lld không mở trong kho đó.";
 "actions.folder.not.repository %@ %@" = "%@ không phải bản clone của %@ nên chưa được thêm. Hãy chọn thư mục khác.";
+"vscode.section" = "Tiện ích mở rộng VS Code";
+"vscode.explanation" = "Bảng của bạn ngay trong VS Code: mở terminal hoặc harness của thẻ và xem các thay đổi của thẻ mà không cần rời trình soạn thảo.";
+"vscode.not.installed" = "Chưa cài đặt";
+"vscode.installed %@" = "Đã cài đặt phiên bản %@";
+"vscode.update.available %@" = "Đã cài đặt phiên bản %@, có bản cập nhật";
+"vscode.install" = "Cài đặt";
+"vscode.update" = "Cập nhật";
+"vscode.walkthrough" = "Hiển thị hướng dẫn";
+"vscode.not.now" = "Để sau";
+"vscode.offer.title" = "Cập nhật tiện ích mở rộng VS Code?";
+"vscode.offer.message" = "Phiên bản TermQ này có tiện ích mở rộng mới hơn bản trong VS Code. Sau đó, hãy tải lại các cửa sổ VS Code đang mở.";
+"vscode.failed" = "VS Code không thể cài đặt tiện ích mở rộng.";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "Terminal";

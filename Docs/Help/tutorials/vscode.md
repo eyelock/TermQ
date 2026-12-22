@@ -1,21 +1,36 @@
 # Tutorial 19: TermQ in VS Code
 
-The TermQ extension shows your board inside VS Code, so you can open a card's
-terminal or harness without leaving the editor.
+TermQ comes with an extension that puts your board inside VS Code.
 
-**Requires:** TermQ installed and opened at least once, VS Code 1.101 or later.
-Harness features also need [ynh](https://github.com/eyelock/ynh).
+## Should you install it?
+
+**Yes, if you spend your day in VS Code.** Without leaving the editor you can:
+
+- see your board, which cards are running, and which are waiting on you
+- open a card's terminal or harness in the card's folder
+- see what has changed there, as diffs
+- add the folder to your window, or edit the harness
+
+**Probably not, if you work mainly in TermQ.** The app does more than the
+extension does.
+
+**Requires:** VS Code 1.101 or later. Harness features also need
+[ynh](https://github.com/eyelock/ynh).
 
 ## 1 — Install the extension
 
-The extension is not published yet. Build it from the repository:
+Open TermQ's **Settings → Integrations** and click **Install** under **VS Code
+Extension**. TermQ installs the copy it ships with and opens a short walkthrough
+in VS Code. The section only appears when VS Code (not the Insiders build) is installed.
 
-```bash
-make -C vscode-extension install
-```
+To see the walkthrough again, click **Show Walkthrough** there, or run
+**TermQ: Get Started** from VS Code's command palette.
 
-A TermQ icon appears in the activity bar. **TermQ: Get Started** in the command
-palette opens a short walkthrough.
+**Updates.** The extension has its own version, which changes only when the
+extension does. When an update to TermQ brings a newer one, TermQ asks once
+whether to install it. Reload open VS Code windows afterwards.
+
+To remove it, uninstall **TermQ** from VS Code's Extensions view.
 
 ## 2 — Read the board
 

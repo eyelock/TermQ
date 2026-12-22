@@ -208,6 +208,14 @@ $(DEBUG_APP): $(DEBUG_BUILD_DIR)/$(APP_NAME) $(DEBUG_BUILD_DIR)/$(CLI_DEBUG_BINA
 	@plutil -replace CFBundleVersion -string "$(GIT_SHA)-debug" $(DEBUG_APP)/Contents/Info.plist
 	@plutil -replace TermQBuildSHA -string "$(GIT_SHA)" $(DEBUG_APP)/Contents/Info.plist
 	@if [ -f AppIcon.icns ]; then cp AppIcon.icns $(DEBUG_APP)/Contents/Resources/AppIcon.icns; fi
+	@# The VS Code extension. Optional here, so a debug build does not need Node.
+	@if command -v npm >/dev/null 2>&1; then \
+		$(MAKE) -C vscode-extension vsix && \
+		cp vscode-extension/dist/termq-vscode.vsix vscode-extension/dist/termq-vscode.version $(DEBUG_APP)/Contents/Resources/ \
+		|| echo "The VS Code extension did not build (it needs Node 22 or later)"; \
+	else \
+		echo "npm not found: building without the VS Code extension"; \
+	fi
 	@# Ad-hoc sign for local execution
 	@codesign --force --deep --sign - --entitlements $(ENTITLEMENTS) $(DEBUG_APP) 2>/dev/null || \
 		codesign --force --deep --sign - $(DEBUG_APP)
@@ -271,6 +279,8 @@ release-app: build-release
 	@plutil -replace CFBundleVersion -string "$(SPARKLE_VERSION)" $(SOURCE_APP)/Contents/Info.plist
 	@plutil -replace TermQBuildSHA -string "$(GIT_SHA)" $(SOURCE_APP)/Contents/Info.plist
 	@if [ -f AppIcon.icns ]; then cp AppIcon.icns $(SOURCE_APP)/Contents/Resources/AppIcon.icns; fi
+	$(MAKE) -C vscode-extension vsix
+	cp vscode-extension/dist/termq-vscode.vsix vscode-extension/dist/termq-vscode.version $(SOURCE_APP)/Contents/Resources/
 	codesign --force --deep --sign - --entitlements $(ENTITLEMENTS) $(SOURCE_APP)
 	@echo "Release app bundle created and signed ($(SPARKLE_VERSION) build $(GIT_SHA))"
 

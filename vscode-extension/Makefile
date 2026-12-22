@@ -3,7 +3,7 @@
 
 VSIX := dist/termq-vscode.vsix
 EXTENSION := eyelock.termq-vscode
-VSCE := @vscode/vsce@4.1.1
+VERSION_FILE := dist/termq-vscode.version
 # Another editor or profile: make install CODE="code --profile testing"
 CODE ?= code
 
@@ -21,7 +21,7 @@ help:
 	@echo "  clean      Remove build output"
 
 node_modules: package-lock.json
-	npm ci
+	npm ci --ignore-scripts
 	@touch node_modules
 
 build: node_modules
@@ -33,11 +33,13 @@ test: node_modules
 vsix: $(VSIX)
 
 # out/ is rebuilt from nothing so a deleted source cannot ship in the package.
+# The version file travels with the package, so TermQ knows what it carries.
 $(VSIX): $(SOURCES) node_modules
 	rm -rf out
 	npm run compile
 	@mkdir -p $(dir $@)
-	npx --yes $(VSCE) package --allow-missing-repository --skip-license --out $@
+	npx --no-install vsce package --allow-missing-repository --skip-license --out $@
+	node -p "require('./package.json').version" > $(VERSION_FILE)
 	@echo "Built $(CURDIR)/$@"
 
 install: $(VSIX)

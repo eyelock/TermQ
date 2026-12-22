@@ -5,6 +5,9 @@ macOS app that keeps terminal sessions as cards on a Kanban board.
 
 New here? Run **TermQ: Get Started** for a short walkthrough.
 
+TermQ ships with it: **Settings → Integrations → VS Code Extension → Install**.
+TermQ offers an update when it carries a newer version.
+
 ## How it works
 
 The app saves its board to `board.json` in Application Support. The extension
@@ -207,6 +210,9 @@ make install     # package to dist/termq-vscode.vsix and install into VS Code
 make uninstall
 make test        # `make help` lists the rest
 ```
+
+**Raise `version` in `package.json` with any change that ships.** TermQ offers an
+update only for a newer version, and CI fails a change that forgets.
 
 From the repository root, use `make -C vscode-extension <target>`. To keep a test
 install out of your everyday setup, add `CODE="code --profile testing"`.

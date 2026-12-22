@@ -130,6 +130,8 @@ struct SettingsView: View {
                     toolsContent(parts: selectedTab.toolsParts)
                 }
                 switch selectedTab {
+                case .integrations:
+                    SettingsVSCodeSection()
                 case .environment:
                     SettingsEnvironmentView()
                 case .wheelhouses:
@@ -172,6 +174,7 @@ struct SettingsView: View {
             }
             refreshInstallStatus()
             refreshMCPInstallStatus()
+            Task { await VSCodeExtension.shared.refresh() }
         }
         .onChange(of: coordinator.requestedTab) { _, tab in
             if let tab {

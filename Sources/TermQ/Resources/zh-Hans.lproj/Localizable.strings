@@ -1703,6 +1703,18 @@
 "actions.choose.clone.folder %@" = "选择要将 %@ 克隆到的文件夹。它会被添加到 TermQ。";
 "actions.pr.not.found %lld" = "拉取请求 #%lld 在该仓库中未处于打开状态。";
 "actions.folder.not.repository %@ %@" = "%@ 不是 %@ 的克隆，因此未添加。请选择其他文件夹。";
+"vscode.section" = "VS Code 扩展";
+"vscode.explanation" = "在 VS Code 中使用你的看板：无需离开编辑器，即可打开卡片的终端或 harness，并查看其更改。";
+"vscode.not.installed" = "未安装";
+"vscode.installed %@" = "已安装版本 %@";
+"vscode.update.available %@" = "已安装版本 %@，有可用更新";
+"vscode.install" = "安装";
+"vscode.update" = "更新";
+"vscode.walkthrough" = "显示演练";
+"vscode.not.now" = "暂不";
+"vscode.offer.title" = "要更新 VS Code 扩展吗？";
+"vscode.offer.message" = "此版本的 TermQ 包含比 VS Code 中更新的扩展。更新后请重新加载打开的 VS Code 窗口。";
+"vscode.failed" = "VS Code 无法安装该扩展。";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "终端";

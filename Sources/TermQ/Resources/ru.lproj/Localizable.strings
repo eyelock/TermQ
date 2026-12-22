@@ -1701,6 +1701,18 @@
 "actions.choose.clone.folder %@" = "Выберите папку для клонирования %@. Репозиторий будет добавлен в TermQ.";
 "actions.pr.not.found %lld" = "Pull request #%lld не открыт в этом репозитории.";
 "actions.folder.not.repository %@ %@" = "%@ не является клоном %@, поэтому не добавлен. Выберите другую папку.";
+"vscode.section" = "Расширение VS Code";
+"vscode.explanation" = "Ваша доска внутри VS Code: открывайте терминал или harness карточки и просматривайте её изменения, не выходя из редактора.";
+"vscode.not.installed" = "Не установлено";
+"vscode.installed %@" = "Установлена версия %@";
+"vscode.update.available %@" = "Установлена версия %@, доступно обновление";
+"vscode.install" = "Установить";
+"vscode.update" = "Обновить";
+"vscode.walkthrough" = "Показать обзор";
+"vscode.not.now" = "Не сейчас";
+"vscode.offer.title" = "Обновить расширение VS Code?";
+"vscode.offer.message" = "В этой версии TermQ расширение новее, чем установленное в VS Code. После этого перезагрузите открытые окна VS Code.";
+"vscode.failed" = "VS Code не удалось установить расширение.";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "Терминалы";

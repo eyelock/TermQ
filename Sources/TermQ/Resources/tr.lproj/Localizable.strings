@@ -1708,6 +1708,18 @@
 "actions.choose.clone.folder %@" = "%@ deposunun klonlanacağı klasörü seçin. TermQ'ya eklenecek.";
 "actions.pr.not.found %lld" = "#%lld numaralı pull request o depoda açık değil.";
 "actions.folder.not.repository %@ %@" = "%@, %@ deposunun bir klonu değil; bu yüzden eklenmedi. Başka bir klasör seçin.";
+"vscode.section" = "VS Code Uzantısı";
+"vscode.explanation" = "Panonuz VS Code içinde: düzenleyiciden ayrılmadan bir kartın terminalini veya harness'ini açın ve değişikliklerini görün.";
+"vscode.not.installed" = "Yüklü değil";
+"vscode.installed %@" = "%@ sürümü yüklü";
+"vscode.update.available %@" = "%@ sürümü yüklü, güncelleme var";
+"vscode.install" = "Kur";
+"vscode.update" = "Güncelle";
+"vscode.walkthrough" = "Tanıtımı Göster";
+"vscode.not.now" = "Şimdi Değil";
+"vscode.offer.title" = "VS Code uzantısı güncellensin mi?";
+"vscode.offer.message" = "TermQ'nun bu sürümünde, VS Code'dakinden daha yeni bir uzantı var. Ardından açık VS Code pencerelerini yeniden yükleyin.";
+"vscode.failed" = "VS Code uzantıyı kuramadı.";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "Terminaller";

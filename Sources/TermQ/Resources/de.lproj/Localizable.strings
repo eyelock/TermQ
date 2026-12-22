@@ -1701,6 +1701,18 @@
 "actions.choose.clone.folder %@" = "Wähle den Ordner, in den %@ geklont werden soll. Es wird zu TermQ hinzugefügt.";
 "actions.pr.not.found %lld" = "Pull-Request #%lld ist in diesem Repository nicht offen.";
 "actions.folder.not.repository %@ %@" = "%@ ist kein Klon von %@ und wurde daher nicht hinzugefügt. Wähle einen anderen Ordner.";
+"vscode.section" = "VS Code-Erweiterung";
+"vscode.explanation" = "Dein Board in VS Code: Öffne das Terminal oder Harness einer Karte und sieh dir ihre Änderungen an, ohne den Editor zu verlassen.";
+"vscode.not.installed" = "Nicht installiert";
+"vscode.installed %@" = "Version %@ installiert";
+"vscode.update.available %@" = "Version %@ installiert, Update verfügbar";
+"vscode.install" = "Installieren";
+"vscode.update" = "Aktualisieren";
+"vscode.walkthrough" = "Einführung anzeigen";
+"vscode.not.now" = "Nicht jetzt";
+"vscode.offer.title" = "VS Code-Erweiterung aktualisieren?";
+"vscode.offer.message" = "Diese Version von TermQ enthält eine neuere Erweiterung als die in VS Code. Lade geöffnete VS Code-Fenster danach neu.";
+"vscode.failed" = "VS Code konnte die Erweiterung nicht installieren.";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "Terminals";

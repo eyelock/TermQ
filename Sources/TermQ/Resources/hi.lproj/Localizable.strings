@@ -1707,6 +1707,18 @@
 "actions.choose.clone.folder %@" = "वह फ़ोल्डर चुनें जिसमें %@ क्लोन करना है। इसे TermQ में जोड़ा जाएगा।";
 "actions.pr.not.found %lld" = "pull request #%lld उस रिपॉज़िटरी में खुला नहीं है।";
 "actions.folder.not.repository %@ %@" = "%@ %@ का क्लोन नहीं है, इसलिए इसे नहीं जोड़ा गया। कोई दूसरा फ़ोल्डर चुनें।";
+"vscode.section" = "VS Code एक्सटेंशन";
+"vscode.explanation" = "VS Code के अंदर आपका बोर्ड: एडिटर छोड़े बिना किसी कार्ड का टर्मिनल या harness खोलें और उसके बदलाव देखें।";
+"vscode.not.installed" = "इंस्टॉल नहीं है";
+"vscode.installed %@" = "संस्करण %@ इंस्टॉल है";
+"vscode.update.available %@" = "संस्करण %@ इंस्टॉल है, अपडेट उपलब्ध है";
+"vscode.install" = "इंस्टॉल करें";
+"vscode.update" = "अपडेट करें";
+"vscode.walkthrough" = "वॉकथ्रू दिखाएँ";
+"vscode.not.now" = "अभी नहीं";
+"vscode.offer.title" = "VS Code एक्सटेंशन अपडेट करें?";
+"vscode.offer.message" = "TermQ के इस संस्करण में VS Code में मौजूद एक्सटेंशन से नया एक्सटेंशन है। बाद में खुली हुई VS Code विंडो रीलोड करें।";
+"vscode.failed" = "VS Code एक्सटेंशन इंस्टॉल नहीं कर सका।";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "टर्मिनल";

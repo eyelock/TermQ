@@ -1701,6 +1701,18 @@
 "actions.choose.clone.folder %@" = "اختر المجلد الذي سيُستنسخ فيه %@. ستتم إضافته إلى TermQ.";
 "actions.pr.not.found %lld" = "الـ PR رقم %lld ليس مفتوحًا في هذا المستودع.";
 "actions.folder.not.repository %@ %@" = "%@ ليس نسخة من %@، لذا لم تتم إضافته. اختر مجلدًا آخر.";
+"vscode.section" = "إضافة VS Code";
+"vscode.explanation" = "لوحتك داخل VS Code: افتح طرفية البطاقة أو الـ harness الخاص بها، واطّلع على تغييراتها، دون مغادرة المحرر.";
+"vscode.not.installed" = "غير مثبّتة";
+"vscode.installed %@" = "الإصدار %@ مثبّت";
+"vscode.update.available %@" = "الإصدار %@ مثبّت، ويتوفر تحديث";
+"vscode.install" = "تثبيت";
+"vscode.update" = "تحديث";
+"vscode.walkthrough" = "عرض الجولة التعريفية";
+"vscode.not.now" = "ليس الآن";
+"vscode.offer.title" = "هل تريد تحديث إضافة VS Code؟";
+"vscode.offer.message" = "يتضمن هذا الإصدار من TermQ إضافة أحدث من الموجودة في VS Code. أعد تحميل نوافذ VS Code المفتوحة بعد ذلك.";
+"vscode.failed" = "تعذّر على VS Code تثبيت الإضافة.";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "الطرفيات";

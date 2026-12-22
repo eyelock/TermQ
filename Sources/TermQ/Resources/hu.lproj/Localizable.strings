@@ -1707,6 +1707,18 @@
 "actions.choose.clone.folder %@" = "Válassza ki a mappát, ahová a(z) %@ klónozva lesz. Hozzáadjuk a TermQ-hoz.";
 "actions.pr.not.found %lld" = "A(z) #%lld pull request nincs nyitva abban a tárolóban.";
 "actions.folder.not.repository %@ %@" = "%@ nem a(z) %@ klónja, ezért nem lett hozzáadva. Válasszon másik mappát.";
+"vscode.section" = "VS Code-bővítmény";
+"vscode.explanation" = "A táblája a VS Code-ban: nyissa meg egy kártya terminálját vagy harnessét, és tekintse meg a változásait a szerkesztő elhagyása nélkül.";
+"vscode.not.installed" = "Nincs telepítve";
+"vscode.installed %@" = "%@ verzió telepítve";
+"vscode.update.available %@" = "%@ verzió telepítve, frissítés érhető el";
+"vscode.install" = "Telepítés";
+"vscode.update" = "Frissítés";
+"vscode.walkthrough" = "Bemutató megjelenítése";
+"vscode.not.now" = "Most nem";
+"vscode.offer.title" = "Frissíti a VS Code-bővítményt?";
+"vscode.offer.message" = "A TermQ ezen verziója újabb bővítményt tartalmaz, mint ami a VS Code-ban van. Ezután töltse újra a megnyitott VS Code-ablakokat.";
+"vscode.failed" = "A VS Code nem tudta telepíteni a bővítményt.";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "Terminálok";
