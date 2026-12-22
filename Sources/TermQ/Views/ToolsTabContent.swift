@@ -294,13 +294,6 @@ extension ToolsTabContent {
     @ViewBuilder
     func cliInstalledContent(location: InstallLocation) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(Strings.Settings.cliUsage)
-                .font(.system(.caption, design: .monospaced))
-                .foregroundColor(.secondary)
-                .textSelection(.enabled)
-
-            Divider()
-
             PathInputField(
                 label: "Install Path",
                 path: $cliInstallPath,

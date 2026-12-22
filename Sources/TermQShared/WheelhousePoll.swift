@@ -36,4 +36,30 @@ public enum WheelhousePoll {
     public static func readArguments(_ arguments: [String]) -> [String] {
         ["--readonly"] + arguments
     }
+
+    /// Whether `bd` refused `--readonly` itself. Its proxied-server Dolt
+    /// backend can't guarantee a mutation-free open, so it rejects the flag
+    /// outright rather than reading.
+    public static func refusesReadOnly(_ output: String) -> Bool {
+        output.contains("proxy.readonly.unsupported")
+    }
+
+    /// Runs a `bd` read in `root` and returns its output; nil when it fails or
+    /// outlasts `readTimeout`.
+    ///
+    /// Where `bd` refuses `--readonly`, the same command runs again without it,
+    /// so `arguments` must name a subcommand that only reads.
+    public static func read(_ bd: String, _ arguments: [String], root: String) async -> Data? {
+        func attempt(_ arguments: [String]) async -> StackProcessResult? {
+            try? await StackProcessRunner.run(
+                bd, arguments, cwd: root, env: ToolEnvironment.environment(for: bd),
+                timeout: readTimeout, terminateOnCancel: true)
+        }
+        var result = await attempt(readArguments(arguments))
+        if let refused = result, refused.exitCode != 0, refusesReadOnly(refused.stdout) {
+            result = await attempt(arguments)
+        }
+        guard let result, result.exitCode == 0 else { return nil }
+        return Data(result.stdout.utf8)
+    }
 }

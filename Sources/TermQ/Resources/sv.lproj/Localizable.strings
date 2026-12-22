@@ -333,7 +333,6 @@
 "settings.cli.uninstall" = "Avinstallera";
 "settings.cli.installed" = "Installerad";
 "settings.cli.not.installed" = "Ej installerad";
-"settings.cli.usage" = "Användning:";
 "settings.cli.location" = "Plats";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";

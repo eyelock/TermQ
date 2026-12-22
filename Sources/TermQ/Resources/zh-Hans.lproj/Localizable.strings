@@ -325,13 +325,12 @@
 // Settings - CLI section
 "settings.section.cli" = "命令行";
 "settings.cli.title" = "CLI 工具";
-"settings.cli.description" = "termqclicli 命令行工具可让您从 Shell 中打开终端。";
+"settings.cli.description" = "termqcli 命令行工具可让您从 Shell 中打开终端。";
 "settings.cli.path" = "安装位置";
 "settings.cli.install" = "安装 CLI";
 "settings.cli.uninstall" = "卸载";
 "settings.cli.installed" = "已安装";
 "settings.cli.not.installed" = "未安装";
-"settings.cli.usage" = "用法：";
 "settings.cli.location" = "位置";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";

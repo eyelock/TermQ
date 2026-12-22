@@ -332,7 +332,6 @@
 "settings.cli.uninstall" = "अनइंस्टॉल करें";
 "settings.cli.installed" = "इंस्टॉल हो गया";
 "settings.cli.not.installed" = "इंस्टॉल नहीं है";
-"settings.cli.usage" = "उपयोग:";
 "settings.cli.location" = "स्थान";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";

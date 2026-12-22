@@ -101,4 +101,42 @@ final class StackProcessRunnerTests: XCTestCase {
         }
         XCTAssertLessThan(Date().timeIntervalSince(started), StackProcessRunner.killGrace + 8)
     }
+
+    /// A stand-in `bd` that runs `script`, with its arguments logged to `calls`.
+    private func fakeBd(_ script: String) throws -> (bd: String, root: String, calls: URL) {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        addTeardownBlock { try? FileManager.default.removeItem(at: root) }
+        let calls = root.appendingPathComponent("calls")
+        let bd = root.appendingPathComponent("bd")
+        try "#!/bin/sh\necho \"$*\" >> '\(calls.path)'\n\(script)\n".write(to: bd, atomically: true, encoding: .utf8)
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: bd.path)
+        return (bd.path, root.path, calls)
+    }
+
+    private func logged(_ calls: URL) throws -> [String] {
+        try String(contentsOf: calls, encoding: .utf8).split(separator: "\n").map(String.init)
+    }
+
+    func testReadRetriesWithoutReadOnlyOnlyWhenBdRefusesTheFlag() async throws {
+        let fake = try fakeBd(
+            "[ \"$1\" = --readonly ] && { echo '{\"code\": \"proxy.readonly.unsupported\"}'; exit 1; }; echo '[]'")
+        let data = await WheelhousePoll.read(fake.bd, ["list", "--json"], root: fake.root)
+        XCTAssertEqual(data.map { String(decoding: $0, as: UTF8.self) }, "[]\n")
+        XCTAssertEqual(try logged(fake.calls), ["--readonly list --json", "list --json"])
+    }
+
+    func testReadKeepsReadOnlyWhenBdAcceptsIt() async throws {
+        let fake = try fakeBd("echo '[]'")
+        let data = await WheelhousePoll.read(fake.bd, ["list", "--json"], root: fake.root)
+        XCTAssertNotNil(data)
+        XCTAssertEqual(try logged(fake.calls), ["--readonly list --json"])
+    }
+
+    func testReadDoesNotRetryOtherFailures() async throws {
+        let fake = try fakeBd("echo 'database is locked'; exit 1")
+        let data = await WheelhousePoll.read(fake.bd, ["list", "--json"], root: fake.root)
+        XCTAssertNil(data)
+        XCTAssertEqual(try logged(fake.calls), ["--readonly list --json"])
+    }
 }

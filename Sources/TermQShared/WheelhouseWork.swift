@@ -116,19 +116,14 @@ public enum WheelhouseWork {
         candidates.first { FileManager.default.isExecutableFile(atPath: $0) }
     }
 
-    /// Runs `bd --readonly list --status in_progress --json` in `root`. Returns
+    /// Runs `bd list --status in_progress --json` in `root` through `WheelhousePoll.read`. Returns
     /// nil when `bd` is missing, fails or outlasts `WheelhousePoll.readTimeout`;
     /// never throws.
     public static func fetchInProgress(root: String) async -> [String: [WheelhouseBead]]? {
-        guard let bd = findBd() else { return nil }
-        guard
-            let result = try? await StackProcessRunner.run(
-                bd, WheelhousePoll.readArguments(["list", "--status", "in_progress", "--json"]), cwd: root,
-                env: ToolEnvironment.environment(for: bd), timeout: WheelhousePoll.readTimeout,
-                terminateOnCancel: true),
-            result.exitCode == 0
+        guard let bd = findBd(),
+            let data = await WheelhousePoll.read(bd, ["list", "--status", "in_progress", "--json"], root: root)
         else { return nil }
-        return parseInProgress(Data(result.stdout.utf8))
+        return parseInProgress(data)
     }
 }
 

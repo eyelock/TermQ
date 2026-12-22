@@ -332,7 +332,6 @@
 "settings.cli.uninstall" = "Desinstalar";
 "settings.cli.installed" = "Instalado";
 "settings.cli.not.installed" = "Não instalado";
-"settings.cli.usage" = "Utilização:";
 "settings.cli.location" = "Localização";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";

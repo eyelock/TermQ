@@ -331,7 +331,6 @@
 "settings.cli.uninstall" = "Odinštalovať";
 "settings.cli.installed" = "Nainštalované";
 "settings.cli.not.installed" = "Nenainštalované";
-"settings.cli.usage" = "Použitie:";
 "settings.cli.location" = "Umiestnenie";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
