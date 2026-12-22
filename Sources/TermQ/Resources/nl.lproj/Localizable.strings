@@ -326,13 +326,12 @@
 // Settings - CLI section
 "settings.section.cli" = "Opdrachtregel";
 "settings.cli.title" = "CLI-hulpmiddel";
-"settings.cli.description" = "Het termqclicli opdrachtregelhulpmiddel laat je terminals openen vanuit je shell.";
+"settings.cli.description" = "Het termqcli opdrachtregelhulpmiddel laat je terminals openen vanuit je shell.";
 "settings.cli.path" = "Installatielocatie";
 "settings.cli.install" = "Installeer CLI";
 "settings.cli.uninstall" = "Verwijder";
 "settings.cli.installed" = "Geïnstalleerd";
 "settings.cli.not.installed" = "Niet geïnstalleerd";
-"settings.cli.usage" = "Gebruik:";
 "settings.cli.location" = "Locatie";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";

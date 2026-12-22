@@ -326,13 +326,12 @@
 // Settings - CLI section
 "settings.section.cli" = "Ligne de commande";
 "settings.cli.title" = "Outil CLI";
-"settings.cli.description" = "L'outil de ligne de commande termqclicli vous permet d'ouvrir des terminaux depuis votre shell.";
+"settings.cli.description" = "L'outil de ligne de commande termqcli vous permet d'ouvrir des terminaux depuis votre shell.";
 "settings.cli.path" = "Emplacement d'installation";
 "settings.cli.install" = "Installer CLI";
 "settings.cli.uninstall" = "Désinstaller";
 "settings.cli.installed" = "Installé";
 "settings.cli.not.installed" = "Non installé";
-"settings.cli.usage" = "Utilisation :";
 "settings.cli.location" = "Emplacement";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";

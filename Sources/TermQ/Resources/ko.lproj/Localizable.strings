@@ -332,7 +332,6 @@
 "settings.cli.uninstall" = "제거";
 "settings.cli.installed" = "설치됨";
 "settings.cli.not.installed" = "설치되지 않음";
-"settings.cli.usage" = "사용법:";
 "settings.cli.location" = "위치";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";

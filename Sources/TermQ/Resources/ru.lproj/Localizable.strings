@@ -331,7 +331,6 @@
 "settings.cli.uninstall" = "Удалить";
 "settings.cli.installed" = "Установлено";
 "settings.cli.not.installed" = "Не установлено";
-"settings.cli.usage" = "Использование:";
 "settings.cli.location" = "Расположение";
 "settings.enable.terminal.autorun" = "Enable Queued Actions";
 "settings.enable.terminal.autorun.help" = "Controls whether {{PROMPT}} and {{NEXT_ACTION}} tokens are replaced in terminal init commands";
