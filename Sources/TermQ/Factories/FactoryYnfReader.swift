@@ -10,6 +10,12 @@ struct FactoryYnf: Sendable {
     static let features = ["lanes-show-file", "factory-show-file"]
     /// Whether it can also change a lanes file.
     var canEdit = false
+    /// Runs a command that reads what it is told on standard input.
+    var send:
+        @Sendable (_ executable: String, _ arguments: [String], _ input: Data) async throws
+            -> CommandRunner.Result = {
+                try await CommandRunner.run(executable: $0, arguments: $1, input: $2)
+            }
     static let editFeature = "lanes-edit"
 }
 
@@ -143,6 +149,57 @@ enum FactoryYnfReader {
         guard !result.didSucceed else { return }
         throw (try? JSONDecoder().decode(Failed.self, from: Data(result.stdout.utf8)))?.error
             ?? EditFailure(reason: nil, message: result.stderr)
+    }
+
+    private struct Values: Decodable {
+        struct Lane: Decodable {
+            let set: FactoryValue?
+            let effective: FactoryValue?
+        }
+
+        let fingerprint: String
+        let lanes: [String: Lane]
+    }
+
+    /// A lane's settings, to edit.
+    static func form(lane: String, in factory: Factory, with ynf: FactoryYnf) async throws -> FactoryLaneForm {
+        let file = URL(fileURLWithPath: factory.configPath).appendingPathComponent(FactoryLoader.lanesFile)
+        let output = try await output(["--format", "json", "lanes", "show", "--file", file.path], ynf)
+        let values = try JSONDecoder().decode(Values.self, from: Data(output.utf8))
+        guard let found = values.lanes[lane] else { throw EditFailure(reason: "stale_file", message: "") }
+        return FactoryLaneForm(
+            lane: lane, fingerprint: values.fingerprint, set: found.set ?? .object([:]),
+            effective: found.effective ?? .object([:]))
+    }
+
+    private struct Saved: Decodable {
+        struct Notice: Decodable {
+            let message: String
+        }
+
+        let notices: [Notice]?
+    }
+
+    /// Makes all the changes or none, and returns ynf's notes about them.
+    static func edit(
+        _ changes: [FactoryChange], fingerprint: String, in factory: Factory, with ynf: FactoryYnf
+    ) async throws -> [String] {
+        let file = URL(fileURLWithPath: factory.configPath).appendingPathComponent(FactoryLoader.lanesFile)
+        let result: CommandRunner.Result
+        do {
+            result = try await ynf.send(
+                ynf.path,
+                ["--format", "json", "lanes", "edit", "--file", file.path, "--expect", fingerprint],
+                try JSONEncoder().encode(changes))
+        } catch {
+            throw EditFailure(reason: nil, message: error.localizedDescription)
+        }
+        guard result.didSucceed else {
+            throw (try? JSONDecoder().decode(Failed.self, from: Data(result.stdout.utf8)))?.error
+                ?? EditFailure(reason: nil, message: result.stderr)
+        }
+        let saved = try? JSONDecoder().decode(Saved.self, from: Data(result.stdout.utf8))
+        return (saved?.notices ?? []).map(\.message)
     }
 
     private struct Items: Decodable {

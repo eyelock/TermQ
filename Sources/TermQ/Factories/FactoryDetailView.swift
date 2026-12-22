@@ -11,6 +11,7 @@ struct FactoryDetailView: View {
     /// Opens a terminal in the factory's folder running a lane.
     let onRun: (_ lane: String, _ command: String) -> Void
     @ObservedObject var store: FactoryStore = .shared
+    @State private var editing: FactoryLane?
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -19,6 +20,9 @@ struct FactoryDetailView: View {
                 .onChange(of: lane) { _, lane in show(lane, in: proxy) }
         }
         .id(factory.id)
+        .sheet(item: $editing) { lane in
+            FactoryLaneEditor(factory: factory, lane: lane.name, store: store) { editing = nil }
+        }
     }
 
     private func show(_ lane: String?, in proxy: ScrollViewProxy) {
@@ -51,6 +55,7 @@ struct FactoryDetailView: View {
                         store: store,
                         onRun: factory.repos.isEmpty || factory.lanesFingerprint == nil
                             ? nil : { command in onRun(lane.name, command) },
+                        edit: { editing = lane },
                         setEnabled: { enabled in
                             Task { await store.setEnabled(enabled, lane: lane.name, in: factory) }
                         }
@@ -177,6 +182,7 @@ private struct FactoryLaneView: View {
     let runs: [FactoryRun]
     let store: FactoryStore
     let onRun: ((String) -> Void)?
+    let edit: () -> Void
     let setEnabled: (Bool) -> Void
 
     var body: some View {
@@ -194,6 +200,11 @@ private struct FactoryLaneView: View {
                     .controlSize(.mini)
                     .disabled(saving != nil)
                     .accessibilityLabel("\(lane.name), \(state)")
+                    Spacer()
+                    Button(action: edit) {
+                        Label(Strings.Factories.editLane, systemImage: "pencil")
+                    }
+                    .disabled(saving != nil)
                 }
             }
             if lane.isOverride {
