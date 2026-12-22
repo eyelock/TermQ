@@ -1,6 +1,10 @@
 import { spawn, type ChildProcessWithoutNullStreams } from 'child_process';
 
 const REQUEST_TIMEOUT_MS = 60_000;
+/** For tools that push, rebase or check out, where giving up early does harm. */
+const SLOW_TIMEOUT_MS = 600_000;
+/** How long past its timeout an operation may run before the server is killed. */
+const ABANDON_LIMIT_MS = 1_800_000;
 
 interface JsonRpcResponse {
   id?: number;
@@ -29,8 +33,16 @@ export class McpClient {
   private readonly pending = new Map<number, (response: JsonRpcResponse) => void>();
   /** The handshake, performed once per process — re-initializing is rejected. */
   private ready: Promise<void> | undefined;
+  /** Requests we stopped waiting for while the server was still working. */
+  private readonly abandoned = new Set<number>();
+  private disposed = false;
 
-  constructor(private readonly serverPath: string) {}
+  constructor(
+    private readonly serverPath: string,
+    private readonly timeoutMs = REQUEST_TIMEOUT_MS,
+    private readonly slowTimeoutMs = SLOW_TIMEOUT_MS,
+    private readonly abandonLimitMs = ABANDON_LIMIT_MS
+  ) {}
 
   private start(): ChildProcessWithoutNullStreams {
     if (this.process) {
@@ -68,6 +80,7 @@ export class McpClient {
       resolve({ error: { code: -1, message } });
     }
     this.pending.clear();
+    this.abandoned.clear();
   }
 
   private consume(chunk: string): void {
@@ -93,6 +106,10 @@ export class McpClient {
     if (typeof message.id !== 'number') {
       return; // Server-initiated notification, nothing awaits it.
     }
+    if (this.abandoned.delete(message.id)) {
+      this.killIfIdle();
+      return;
+    }
     const resolve = this.pending.get(message.id);
     if (resolve) {
       this.pending.delete(message.id);
@@ -100,14 +117,29 @@ export class McpClient {
     }
   }
 
-  private request(method: string, params?: unknown): Promise<unknown> {
+  private request(method: string, params?: unknown, timeoutMs = this.timeoutMs): Promise<unknown> {
     const child = this.start();
     const id = this.nextId++;
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
         this.pending.delete(id);
-        reject(new McpError(`${method} timed out after ${REQUEST_TIMEOUT_MS / 1000}s.`));
-      }, REQUEST_TIMEOUT_MS);
+        // Only calls given their own limit outlive us: a hung handshake or read
+        // should still be killed with the client.
+        if (timeoutMs !== this.timeoutMs) {
+          this.abandoned.add(id);
+          // A server stuck for good, say on a credential prompt, must not pile up.
+          setTimeout(() => {
+            if (this.abandoned.has(id)) {
+              child.kill();
+            }
+          }, this.abandonLimitMs).unref();
+        }
+        reject(
+          new McpError(
+            `No answer after ${timeoutMs / 1000}s. The operation may still be running — check before trying again.`
+          )
+        );
+      }, timeoutMs);
 
       this.pending.set(id, (response) => {
         clearTimeout(timer);
@@ -149,9 +181,9 @@ export class McpClient {
   }
 
   /** Call a tool and return its parsed JSON payload. */
-  async callTool(name: string, args: Record<string, unknown>): Promise<unknown> {
+  async callTool(name: string, args: Record<string, unknown>, timeoutMs?: number): Promise<unknown> {
     await this.handshake();
-    const result = (await this.request('tools/call', { name, arguments: args })) as {
+    const result = (await this.request('tools/call', { name, arguments: args }, timeoutMs)) as {
       content?: Array<{ text?: string }>;
       isError?: boolean;
     };
@@ -160,6 +192,10 @@ export class McpClient {
       throw new McpError(text || `${name} failed.`);
     }
     return parseMaybeJson(text);
+  }
+
+  callSlowTool(name: string, args: Record<string, unknown>): Promise<unknown> {
+    return this.callTool(name, args, this.slowTimeoutMs);
   }
 
   /** Read a resource and return its parsed JSON payload. */
@@ -171,7 +207,16 @@ export class McpClient {
     return parseMaybeJson(result?.contents?.[0]?.text ?? '');
   }
 
+  /** Stops the server, unless it is still working on an abandoned request. */
   dispose(): void {
+    this.disposed = true;
+    this.killIfIdle();
+  }
+
+  private killIfIdle(): void {
+    if (!this.disposed || this.abandoned.size > 0) {
+      return;
+    }
     this.process?.kill();
     this.process = undefined;
     this.ready = undefined;

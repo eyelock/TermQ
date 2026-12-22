@@ -1,5 +1,9 @@
 import * as fs from 'fs';
 import * as vscode from 'vscode';
+import { tagValue, termqEnvironment } from './cardRules';
+import { isHarnessRunning } from './presence';
+import { isYnhRun, removePrompt, resumeCommand } from './resume';
+import * as ynh from './ynh';
 import type { Card } from './types';
 import type { TerminalRegistry } from './terminalRegistry';
 import { focusExplorerOn, rememberReveal, revealWhenAdded } from './explorerReveal';
@@ -11,14 +15,14 @@ import {
   resolveInitCommand,
 } from './termqConfig';
 
+/** Matches the delay TermQ leaves before typing the init command. */
+const INIT_COMMAND_DELAY_MS = 500;
+
 /**
  * URL schemes from `AppProfile` in Sources/TermQShared/AppProfile.swift.
  * The production and debug apps register different schemes, so the profile
  * setting has to pick the right one or the URL reaches the wrong app.
  */
-/** Matches the delay TermQ leaves before typing the init command. */
-const INIT_COMMAND_DELAY_MS = 500;
-
 const PROFILE_URL_SCHEMES: Record<string, string> = {
   production: 'termq',
   debug: 'termqd',
@@ -91,9 +95,14 @@ export interface TerminalLaunch {
  * Build the launch configuration TermQ would use for this card.
  *
  * Shared by the click action and the terminal profile so the two cannot drift
- * apart. Mirrors `TerminalSessionManager.startDirectProcess` + `runInitCommand`.
+ * apart. Mirrors `TerminalSessionManager.startDirectProcess`, `runInitCommand`
+ * and `resolveInitCommand` (session resume).
  */
-export function terminalLaunchFor(card: Card, profile: string): TerminalLaunch | undefined {
+export async function terminalLaunchFor(
+  card: Card,
+  profile: string,
+  options: { extraSession?: boolean } = {}
+): Promise<TerminalLaunch | undefined> {
   const directory = resolveDirectory(card);
   if (!directory) {
     return undefined;
@@ -108,11 +117,59 @@ export function terminalLaunchFor(card: Card, profile: string): TerminalLaunch |
       // same profile scripts run and PATH resolves identically.
       shellPath: shell || undefined,
       shellArgs: shell ? ['-l'] : undefined,
-      env: { ...globals.values, ...cardEnvironment(card) },
+      env: { ...termqEnvironment(card), ...globals.values, ...cardEnvironment(card) },
     },
-    initCommand: resolveInitCommand(card, autorunEnabled(profile)),
+    initCommand: await sessionCommand(
+      card,
+      resolveInitCommand(card, autorunEnabled(profile)),
+      options.extraSession === true
+    ),
     missingSecrets: [...globals.secretKeys, ...cardSecretKeys(card)],
   };
+}
+
+/**
+ * A second session alongside a running one must not resume it (two processes on
+ * one conversation) or replay the card's first prompt.
+ */
+async function sessionCommand(card: Card, command: string, extraSession: boolean): Promise<string> {
+  if (extraSession) {
+    return removePrompt(command);
+  }
+  const vendor = tagValue(card, 'vendor');
+  if (!card.autoResumeSession || !vendor || !isYnhRun(command)) {
+    return command;
+  }
+  return resumeCommand(command, await ynh.supportsResume(vendor));
+}
+
+/**
+ * Before starting a harness, check it is not already running: a second agent on
+ * one worktree is worse than a missed click. When ynh cannot say, go ahead.
+ *
+ * `clear` means nothing is running, `another` that the user wants a second
+ * session, `stop` that the launch should not happen.
+ */
+export async function checkRunning(card: Card, profile: string): Promise<'clear' | 'another' | 'stop'> {
+  if (!isYnhRun(card.initCommand ?? '')) {
+    return 'clear';
+  }
+  const sessions = await ynh.sessions();
+  if (!sessions || !isHarnessRunning(card, sessions)) {
+    return 'clear';
+  }
+  const focus = 'Open in TermQ';
+  const another = 'Start Another Anyway';
+  const choice = await vscode.window.showWarningMessage(
+    `"${card.title}" looks like it is already running.`,
+    { modal: true, detail: 'ynh reports an interactive session of this harness in the same folder.' },
+    focus,
+    another
+  );
+  if (choice === focus) {
+    focusInTermQ(card, profile);
+  }
+  return choice === another ? 'another' : 'stop';
 }
 
 /**
@@ -136,29 +193,44 @@ export function sendInitCommand(terminal: vscode.Terminal, initCommand: string):
  * against the same worktree. Pass `forceNew` — the explicit "Open Additional
  * Terminal" action — when that really is what is wanted.
  */
-export function openTerminal(
+/** Cards being launched, so a second click while ynh answers does nothing. */
+export const launching = new Set<string>();
+
+export async function openTerminal(
   card: Card,
   profile: string,
   registry: TerminalRegistry,
   options: { forceNew?: boolean } = {}
-): void {
-  if (!options.forceNew) {
-    const existing = registry.find(card.id);
-    if (existing) {
-      existing.show();
-      return;
-    }
-  }
-
-  const launch = terminalLaunchFor(card, profile);
-  if (!launch) {
+): Promise<void> {
+  const existing = registry.find(card.id);
+  if (existing && !options.forceNew) {
+    existing.show();
     return;
   }
-  const terminal = vscode.window.createTerminal(launch.options);
-  registry.register(card.id, terminal);
-  terminal.show();
-  sendInitCommand(terminal, launch.initCommand);
-  warnAboutSecrets(launch.missingSecrets);
+
+  if (launching.has(card.id)) {
+    return;
+  }
+  launching.add(card.id);
+  try {
+    const running = await checkRunning(card, profile);
+    if (running === 'stop') {
+      return;
+    }
+    const launch = await terminalLaunchFor(card, profile, {
+      extraSession: existing !== undefined || running === 'another',
+    });
+    if (!launch) {
+      return;
+    }
+    const terminal = vscode.window.createTerminal(launch.options);
+    registry.register(card.id, terminal);
+    terminal.show();
+    sendInitCommand(terminal, launch.initCommand);
+    warnAboutSecrets(launch.missingSecrets);
+  } finally {
+    launching.delete(card.id);
+  }
 }
 
 /**

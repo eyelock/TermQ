@@ -2,6 +2,9 @@ import * as vscode from 'vscode';
 import { byOrderIndex, isDeleted, type Card, type Column } from './types';
 import { loadBoard, type LoadResult } from './boardLoader';
 import type { BoardMutations } from './boardMutations';
+import { generalCards } from './cardRules';
+import { isHarnessRunning, type Session } from './presence';
+import { wheelhouseEnabled } from './termqConfig';
 
 /**
  * Intra-tree drags carry this automatically; the view id must be lowercased.
@@ -25,12 +28,12 @@ export class ColumnNode extends vscode.TreeItem {
 }
 
 export class CardNode extends vscode.TreeItem {
-  constructor(readonly card: Card, clickCommand: string | undefined) {
+  constructor(readonly card: Card, clickCommand: string | undefined, running: boolean) {
     super(card.title, vscode.TreeItemCollapsibleState.None);
     this.id = `card:${card.id}`;
     this.contextValue = 'termqCard';
     this.iconPath = new vscode.ThemeIcon(card.isFavourite ? 'star-full' : 'terminal');
-    this.description = card.badge || undefined;
+    this.description = [running ? '● running' : '', card.badge].filter(Boolean).join('  ') || undefined;
     this.tooltip = buildTooltip(card);
     if (clickCommand) {
       this.command = { command: clickCommand, title: 'Open', arguments: [this] };
@@ -66,11 +69,19 @@ export class BoardTreeProvider implements vscode.TreeDataProvider<Node> {
 
   private result: LoadResult = { status: 'missing', path: '' };
 
-  constructor(private dataDirectory: string, private clickCommand: string | undefined) {
+  private hideWheelhouse = false;
+  private sessions: Session[] = [];
+
+  constructor(
+    private dataDirectory: string,
+    private clickCommand: string | undefined,
+    private profile: string
+  ) {
     this.reload();
   }
 
-  configure(dataDirectory: string, clickCommand: string | undefined): void {
+  configure(dataDirectory: string, clickCommand: string | undefined, profile: string): void {
+    this.profile = profile;
     this.dataDirectory = dataDirectory;
     this.clickCommand = clickCommand;
     this.refresh();
@@ -83,6 +94,28 @@ export class BoardTreeProvider implements vscode.TreeDataProvider<Node> {
 
   private reload(): void {
     this.result = loadBoard(this.dataDirectory);
+    this.hideWheelhouse = wheelhouseEnabled(this.profile);
+  }
+
+  /** TermQ's own settings change without touching board.json, so recheck them. */
+  recheckSettings(): void {
+    if (wheelhouseEnabled(this.profile) !== this.hideWheelhouse) {
+      this.refresh();
+    }
+  }
+
+  /** Redraws only when which cards are running has changed. */
+  setSessions(sessions: Session[]): void {
+    const running = () =>
+      this.liveCards()
+        .filter((card) => isHarnessRunning(card, this.sessions))
+        .map((card) => card.id)
+        .join();
+    const before = running();
+    this.sessions = sessions;
+    if (running() !== before) {
+      this.onDidChangeTreeDataEmitter.fire();
+    }
   }
 
   /** Columns in board order, for pickers outside the tree. */
@@ -124,7 +157,9 @@ export class BoardTreeProvider implements vscode.TreeDataProvider<Node> {
       return [];
     }
     if (element instanceof ColumnNode) {
-      return element.cards.map((card) => new CardNode(card, this.clickCommand));
+      return element.cards.map(
+        (card) => new CardNode(card, this.clickCommand, isHarnessRunning(card, this.sessions))
+      );
     }
     return this.visibleColumns().map((column) => new ColumnNode(column, this.cardsIn(column)));
   }
@@ -140,7 +175,7 @@ export class BoardTreeProvider implements vscode.TreeDataProvider<Node> {
     if (this.result.status !== 'ok') {
       return [];
     }
-    return (this.result.board.cards ?? [])
+    return generalCards(this.result.board.cards ?? [], this.hideWheelhouse)
       .filter((card) => card.columnId === column.id && !isDeleted(card))
       .sort(byOrderIndex);
   }

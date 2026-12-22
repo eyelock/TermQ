@@ -58,10 +58,16 @@ export class TerminalRegistry implements vscode.Disposable {
       if (this.find(card.id)) {
         continue;
       }
-      const match = vscode.window.terminals.find(
-        (terminal) =>
-          terminal.name === card.title && !claimed.has(terminal) && terminal.exitStatus === undefined
+      // The card id in the terminal's environment is exact; titles can repeat.
+      // Terminals from before the id was set are still matched by name.
+      const free = vscode.window.terminals.filter(
+        (terminal) => !claimed.has(terminal) && terminal.exitStatus === undefined
       );
+      const cardId = (terminal: vscode.Terminal) =>
+        (terminal.creationOptions as vscode.TerminalOptions).env?.TERMQ_TERMINAL_ID;
+      const match =
+        free.find((terminal) => cardId(terminal) === card.id) ??
+        free.find((terminal) => !cardId(terminal) && terminal.name === card.title);
       if (match) {
         claimed.add(match);
         this.register(card.id, match);

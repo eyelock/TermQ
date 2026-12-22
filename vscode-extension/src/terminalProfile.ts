@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import type { BoardTreeProvider } from './boardTree';
 import { pickCard, type RecentCards } from './cardPicker';
-import { sendInitCommand, terminalLaunchFor, warnAboutSecrets } from './cardActions';
+import { checkRunning, launching, sendInitCommand, terminalLaunchFor, warnAboutSecrets } from './cardActions';
 import type { TerminalRegistry } from './terminalRegistry';
 
 /** How long a profile-launched terminal has to open before its init command is forgotten. */
@@ -16,7 +16,7 @@ const PENDING_INIT_TTL_MS = 10_000;
  */
 export class CardTerminalProfileProvider implements vscode.TerminalProfileProvider, vscode.Disposable {
   /**
-   * Init commands awaiting their terminal, keyed by terminal name.
+   * Init commands awaiting their terminal, keyed by card id.
    *
    * A profile provider returns options and lets the editor create the terminal,
    * so there is no handle to type into at that point. Catching the open event
@@ -25,7 +25,7 @@ export class CardTerminalProfileProvider implements vscode.TerminalProfileProvid
    */
   private readonly awaitingInit = new Map<
     string,
-    { cardId: string; initCommand: string; expiry: NodeJS.Timeout }
+    { name: string; initCommand: string; expiry: NodeJS.Timeout }
   >();
   private readonly subscription: vscode.Disposable;
 
@@ -36,15 +36,20 @@ export class CardTerminalProfileProvider implements vscode.TerminalProfileProvid
     private readonly registry: TerminalRegistry
   ) {
     this.subscription = vscode.window.onDidOpenTerminal((terminal) => {
-      const waiting = this.awaitingInit.get(terminal.name);
-      if (waiting === undefined) {
+      const id = (terminal.creationOptions as vscode.TerminalOptions).env?.TERMQ_TERMINAL_ID;
+      const cardId =
+        id && this.awaitingInit.has(id)
+          ? id
+          : [...this.awaitingInit].find(([, entry]) => entry.name === terminal.name)?.[0];
+      const waiting = cardId ? this.awaitingInit.get(cardId) : undefined;
+      if (!cardId || !waiting) {
         return;
       }
       clearTimeout(waiting.expiry);
-      this.awaitingInit.delete(terminal.name);
+      this.settle(cardId);
       // The editor creates profile terminals, so this is the first chance to
       // claim the terminal for its card and type the init command.
-      this.registry.register(waiting.cardId, terminal);
+      this.registry.register(cardId, terminal);
       sendInitCommand(terminal, waiting.initCommand);
     });
   }
@@ -72,34 +77,51 @@ export class CardTerminalProfileProvider implements vscode.TerminalProfileProvid
       return undefined;
     }
 
-    const launch = terminalLaunchFor(card, this.profileName());
-    if (!launch) {
+    // Held until the terminal is registered, so a click in the tree while ynh
+    // is still answering cannot start a second harness.
+    if (launching.has(card.id)) {
       return undefined;
     }
-    // The editor opens the terminal right after this returns, so an entry still
-    // here seconds later belongs to a terminal that never appeared. Left in
-    // place it would type this card's init command into the next terminal to
-    // open under the same name — the key is the terminal name, and card titles
-    // are not unique.
-    const name = launch.options.name ?? card.title;
-    const previous = this.awaitingInit.get(name);
-    if (previous) {
-      clearTimeout(previous.expiry);
+    launching.add(card.id);
+    let handedOver = false;
+    try {
+      const running = await checkRunning(card, this.profileName());
+      if (running === 'stop') {
+        return undefined;
+      }
+      const launch = await terminalLaunchFor(card, this.profileName(), {
+        extraSession: running === 'another',
+      });
+      if (!launch || token.isCancellationRequested) {
+        return undefined;
+      }
+      // The editor opens the terminal right after this returns, so an entry still
+      // here seconds later belongs to a terminal that never appeared.
+      this.awaitingInit.set(card.id, {
+        name: launch.options.name ?? card.title,
+        initCommand: launch.initCommand,
+        expiry: setTimeout(() => this.settle(card.id), PENDING_INIT_TTL_MS),
+      });
+      handedOver = true;
+      warnAboutSecrets(launch.missingSecrets);
+      return new vscode.TerminalProfile(launch.options);
+    } finally {
+      if (!handedOver) {
+        launching.delete(card.id);
+      }
     }
-    this.awaitingInit.set(name, {
-      cardId: card.id,
-      initCommand: launch.initCommand,
-      expiry: setTimeout(() => this.awaitingInit.delete(name), PENDING_INIT_TTL_MS),
-    });
-    warnAboutSecrets(launch.missingSecrets);
-    return new vscode.TerminalProfile(launch.options);
+  }
+
+  private settle(cardId: string): void {
+    this.awaitingInit.delete(cardId);
+    launching.delete(cardId);
   }
 
   dispose(): void {
     this.subscription.dispose();
-    for (const waiting of this.awaitingInit.values()) {
+    for (const [cardId, waiting] of this.awaitingInit) {
       clearTimeout(waiting.expiry);
+      this.settle(cardId);
     }
-    this.awaitingInit.clear();
   }
 }

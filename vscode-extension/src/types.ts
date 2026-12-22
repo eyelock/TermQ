@@ -48,6 +48,8 @@ export interface Card {
   initCommand?: string;
   /** Per-card gate on token substitution in `initCommand`. */
   allowAutorun?: boolean;
+  /** Whether reopening continues the harness's previous LLM session. */
+  autoResumeSession?: boolean;
   environmentVariables?: EnvironmentVariable[];
 
   /**

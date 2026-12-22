@@ -48,7 +48,7 @@ function readDefaults(bundleId: string): Record<string, unknown> {
  * `<data>` matters — TermQ stores GlobalEnvironmentVariables as JSON inside an
  * NSData blob, not as a string, so a string-only parser silently finds nothing.
  */
-function parsePlistTopLevel(xml: string): Record<string, unknown> {
+export function parsePlistTopLevel(xml: string): Record<string, unknown> {
   const result: Record<string, unknown> = {};
   const pattern =
     /<key>([^<]+)<\/key>\s*(?:<string>([\s\S]*?)<\/string>|<data>([\s\S]*?)<\/data>|<(true|false)\/>)/g;
@@ -118,6 +118,12 @@ export function globalEnvironment(profile: string): GlobalEnvironment {
 export function autorunEnabled(profile: string): boolean {
   const bundleId = PROFILE_BUNDLE_IDS[profile] ?? PROFILE_BUNDLE_IDS.production;
   return readDefaults(bundleId)['enableTerminalAutorun'] === true;
+}
+
+/** The app's Wheelhouses feature flag. */
+export function wheelhouseEnabled(profile: string): boolean {
+  const bundleId = PROFILE_BUNDLE_IDS[profile] ?? PROFILE_BUNDLE_IDS.production;
+  return readDefaults(bundleId)['feature.wheelhouseTab'] === true;
 }
 
 /** Mirrors `ShellEscaper.doubleQuote`. */
