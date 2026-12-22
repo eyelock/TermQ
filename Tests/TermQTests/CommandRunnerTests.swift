@@ -107,6 +107,22 @@ final class CommandRunnerTests: XCTestCase {
         )
     }
 
+    /// A command that has exited can still have output waiting to be collected. It only
+    /// shows under load, so this runs many at once and expects every one to arrive whole.
+    func testKeepsOutputWhenManyCommandsRunAtOnce() async throws {
+        let incomplete = try await withThrowingTaskGroup(of: Bool.self) { group in
+            for _ in 0..<1500 {
+                group.addTask {
+                    let result = try await CommandRunner.run(
+                        executable: "/bin/echo", arguments: ["whole"])
+                    return result.stdout != "whole\n"
+                }
+            }
+            return try await group.reduce(into: 0) { $0 += $1 ? 1 : 0 }
+        }
+        XCTAssertEqual(incomplete, 0)
+    }
+
     func testDurationIsRecorded() async throws {
         let result = try await CommandRunner.run(
             executable: "/bin/sh",
