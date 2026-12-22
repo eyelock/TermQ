@@ -177,7 +177,7 @@ The same sheet is used wherever you launch from: a harness, a worktree, a pull r
 - **Backend** — direct shell or tmux session (see [Persistent Sessions](persistent-sessions.md)).
 - **Resume previous session** — carry on the last conversation instead of starting fresh. Claude only continues the session that card started.
 - **Stay interactive after run** — on by default; the agent answers, then stays open for follow-ups. Shown for vendors that support it.
-- **Prompt** — text sent to the client on launch. With a focus chosen, **Customize** lets you edit its prompt.
+- **Focus prompt** — text sent to the client on launch. With a focus chosen, **Customize** lets you edit its prompt.
 
 Menus offer the same three choices everywhere: **Quick Launch ‹harness›** (no sheet), **Launch ‹harness›…** (this sheet) and **Launch with Focus ▸** (a focus, no sheet).
 
