@@ -203,9 +203,9 @@ error — the two directories on this machine currently hold different boards.
 ## Development
 
 ```bash
-make vsix.install     # package to dist/termq-vscode.vsix and install into VS Code
-make vsix.uninstall
-make vsix.test        # `make help` lists the rest
+make install     # package to dist/termq-vscode.vsix and install into VS Code
+make uninstall
+make test        # `make help` lists the rest
 ```
 
 From the repository root, use `make -C vscode-extension <target>`. To keep a test
