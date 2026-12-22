@@ -7,6 +7,8 @@ import TermQShared
 /// opened, copied, or handed to a seat, whose session then acts on it.
 struct WheelhouseInboxView: View {
     let items: [(wheelhouse: Wheelhouse, item: WheelhouseInboxItem)]
+    /// The names the inbox was read for.
+    let names: [String]
     let unavailable: Bool
     let refreshing: Bool
     let onRefresh: () -> Void
@@ -124,7 +126,7 @@ struct WheelhouseInboxView: View {
                 .foregroundColor(.accentColor)
                 .padding(.horizontal, 5)
                 .background(Capsule().fill(Color.accentColor.opacity(0.18)))
-            Text(WheelhouseStore.inboxAssignees().joined(separator: ", "))
+            Text(names.joined(separator: ", "))
                 .font(.system(size: 10.5))
                 .foregroundColor(.secondary)
                 .lineLimit(1)

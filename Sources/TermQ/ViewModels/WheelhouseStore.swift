@@ -31,6 +31,11 @@ final class WheelhouseStore: ObservableObject {
     @Published private(set) var workUnavailable: Set<String> = []
     /// Beads waiting on the human, per Wheelhouse root.
     @Published private(set) var inbox: [String: [WheelhouseInboxItem]] = [:]
+    /// The names each Wheelhouse's own inbox beads are assigned to, per root,
+    /// read once per launch: renaming the human in a Wheelhouse needs a restart.
+    private var discoveredHumanNames: [String: [String]] = [:]
+    /// The names each Wheelhouse root's inbox was read for.
+    @Published private(set) var inboxNames: [String: [String]] = [:]
     /// Wheelhouse roots whose inbox could not be read.
     @Published private(set) var inboxUnavailable: Set<String> = []
     /// Whether the work graph and inbox are being read right now.
@@ -49,7 +54,8 @@ final class WheelhouseStore: ObservableObject {
     static let inboxHumanNameKey = "wheelhouse.inbox.humanName"
     static let inboxOwnNameKey = "wheelhouse.inbox.ownName"
 
-    /// The names whose ready beads make up the inbox.
+    /// The names in Settings whose ready beads make up the inbox, in every
+    /// Wheelhouse; each also adds the names its own inbox beads are for.
     static func inboxAssignees(defaults: UserDefaults = .standard) -> [String] {
         WheelhouseInbox.assignees(
             humanName: defaults.string(forKey: inboxHumanNameKey) ?? WheelhouseInbox.defaultHumanName,
@@ -216,6 +222,8 @@ final class WheelhouseStore: ObservableObject {
         }
         guard force || WheelhousePoll.isStale(lastRead: lastWorkRead) else { return }
         let roots = wheelhouses.map(\.root)
+        let seats = Dictionary(
+            wheelhouses.map { ($0.root, Set($0.seats.map(\.command))) }, uniquingKeysWith: { first, _ in first })
         let assignees = Self.inboxAssignees()
         let previousWork = work
         let previousInbox = inbox
@@ -225,6 +233,7 @@ final class WheelhouseStore: ObservableObject {
             var results: [String: [String: [WheelhouseBead]]] = [:]
             var unavailable: Set<String> = []
             var inbox: [String: [WheelhouseInboxItem]] = [:]
+            var inboxNames: [String: [String]] = [:]
             var inboxUnavailable: Set<String> = []
             for root in roots {
                 if let beads = await WheelhouseWork.fetchInProgress(root: root) {
@@ -237,8 +246,16 @@ final class WheelhouseStore: ObservableObject {
                     inbox[root] = previousInbox[root]
                     continue
                 }
-                if let items = await WheelhouseInbox.fetch(root: root, assignees: assignees) {
+                // A Wheelhouse's human name is read once; a change needs a restart.
+                var humans = self?.discoveredHumanNames[root]
+                if humans == nil {
+                    humans = await WheelhouseInbox.discoverNames(root: root, seats: seats[root] ?? [])
+                    if let humans { self?.discoveredHumanNames[root] = humans }
+                }
+                let names = assignees + (humans ?? []).filter { !assignees.contains($0) }
+                if humans != nil, let items = await WheelhouseInbox.fetch(root: root, assignees: names) {
                     inbox[root] = items
+                    inboxNames[root] = names
                 } else {
                     inboxUnavailable.insert(root)
                     inbox[root] = previousInbox[root]
@@ -256,6 +273,7 @@ final class WheelhouseStore: ObservableObject {
             self.work = results
             self.workUnavailable = unavailable
             self.inbox = inbox
+            self.inboxNames = inboxNames
             self.inboxUnavailable = inboxUnavailable
             self.lastWorkRead = Date()
             self.isRefreshingWork = false
@@ -404,6 +422,17 @@ final class WheelhouseStore: ObservableObject {
         wheelhouses
             .filter { root == nil || $0.root == root }
             .flatMap { wheelhouse in (inbox[wheelhouse.root] ?? []).map { (wheelhouse, $0) } }
+    }
+
+    /// The names the inbox for `root` was read for, or every Wheelhouse's when
+    /// nil, each once; the names in Settings until a read has finished.
+    func inboxNames(root: String?) -> [String] {
+        var names: [String] = []
+        let read = wheelhouses.filter { root == nil || $0.root == root }.compactMap { inboxNames[$0.root] }
+        for list in read.isEmpty ? [Self.inboxAssignees()] : read {
+            for name in list where !names.contains(name) { names.append(name) }
+        }
+        return names
     }
 
     /// The seat a Quick Terminal was opened for, from its tags.
