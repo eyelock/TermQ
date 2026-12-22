@@ -41,6 +41,7 @@
 "card.unpin" = "Irrota terminaali";
 "card.running" = "Terminaali käynnissä";
 "card.open" = "Auki";
+"card.open.vscode" = "Avaa VS Codessa";
 
 "card.edit" = "Muokkaa tietoja...";
 

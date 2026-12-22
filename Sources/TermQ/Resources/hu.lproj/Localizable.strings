@@ -41,6 +41,7 @@
 "card.unpin" = "Terminál feloldása";
 "card.running" = "Terminál fut";
 "card.open" = "Nyitva";
+"card.open.vscode" = "Megnyitás VS Code-ban";
 
 "card.edit" = "Részletek szerkesztése...";
 

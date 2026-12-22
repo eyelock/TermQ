@@ -40,6 +40,7 @@
 "card.unpin" = "Открепить терминал";
 "card.running" = "Терминал работает";
 "card.open" = "Открыто";
+"card.open.vscode" = "Открыть в VS Code";
 
 "card.edit" = "Изменить детали...";
 

@@ -43,6 +43,7 @@
 "card.unpin" = "Unpin terminal";
 "card.running" = "Terminal is running";
 "card.open" = "Open";
+"card.open.vscode" = "Open in VS Code";
 "card.edit" = "Edit Details...";
 "card.delete" = "Delete";
 "card.duplicate" = "Duplicate";

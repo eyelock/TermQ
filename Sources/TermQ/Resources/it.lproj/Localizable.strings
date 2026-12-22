@@ -40,6 +40,7 @@
 "card.unpin" = "Rimuovi fissaggio";
 "card.running" = "Terminale in esecuzione";
 "card.open" = "Aperto";
+"card.open.vscode" = "Apri in VS Code";
 
 "card.edit" = "Modifica dettagli...";
 

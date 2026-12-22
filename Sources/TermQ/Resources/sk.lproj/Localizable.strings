@@ -40,6 +40,7 @@
 "card.unpin" = "Odopnúť terminál";
 "card.running" = "Terminál beží";
 "card.open" = "Otvorené";
+"card.open.vscode" = "Otvoriť vo VS Code";
 
 "card.edit" = "Upraviť podrobnosti...";
 

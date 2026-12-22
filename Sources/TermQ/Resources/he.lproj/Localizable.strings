@@ -41,6 +41,7 @@
 "card.unpin" = "ביטול הצמדת מסוף";
 "card.running" = "המסוף פועל";
 "card.open" = "פתוח";
+"card.open.vscode" = "פתח ב-VS Code";
 
 "card.edit" = "עריכת פרטים...";
 

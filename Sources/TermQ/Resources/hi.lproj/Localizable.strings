@@ -41,6 +41,7 @@
 "card.unpin" = "टर्मिनल अनपिन करें";
 "card.running" = "टर्मिनल चल रहा है";
 "card.open" = "खुला";
+"card.open.vscode" = "VS Code में खोलें";
 
 "card.edit" = "विवरण संपादित करें...";
 

@@ -196,6 +196,22 @@ export class BoardTreeProvider implements vscode.TreeDataProvider<Node> {
     return element;
   }
 
+  /** Needed to reveal a card in the tree. */
+  getParent(element: Node): Node | undefined {
+    if (element instanceof ColumnNode) {
+      return undefined;
+    }
+    if (element instanceof OptionNode) {
+      return this.cardNode(element.card);
+    }
+    const column = this.columnFor(element.card);
+    return column && new ColumnNode(column, this.cardsIn(column));
+  }
+
+  cardNode(card: Card): CardNode {
+    return new CardNode(card, this.clickCommand, this.isRunning(card), this.isOpenHere(card));
+  }
+
   getChildren(element?: Node): Node[] | Promise<Node[]> {
     if (element instanceof CardNode) {
       return this.optionsFor(element.card);
@@ -204,10 +220,7 @@ export class BoardTreeProvider implements vscode.TreeDataProvider<Node> {
       return [];
     }
     if (element instanceof ColumnNode) {
-      return element.cards.map(
-        (card) =>
-          new CardNode(card, this.clickCommand, this.isRunning(card), this.isOpenHere(card))
-      );
+      return element.cards.map((card) => this.cardNode(card));
     }
     return this.visibleColumns().map((column) => new ColumnNode(column, this.cardsIn(column)));
   }

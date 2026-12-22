@@ -41,6 +41,7 @@
 "card.unpin" = "Terminal sabitlemesini kaldır";
 "card.running" = "Terminal çalışıyor";
 "card.open" = "Açık";
+"card.open.vscode" = "VS Code’da aç";
 
 "card.edit" = "Ayrıntıları Düzenle...";
 

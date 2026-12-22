@@ -41,6 +41,7 @@
 "card.unpin" = "터미널 고정 해제";
 "card.running" = "터미널 실행 중";
 "card.open" = "열림";
+"card.open.vscode" = "VS Code에서 열기";
 
 "card.edit" = "세부 정보 편집...";
 

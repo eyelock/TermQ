@@ -219,6 +219,7 @@ enum Strings {
 
     // MARK: - Terminal Card
     enum Card {
+        static var openInVSCode: String { localized("card.open.vscode") }
         static var pin: String { localized("card.pin") }
         static var unpin: String { localized("card.unpin") }
         static var running: String { localized("card.running") }

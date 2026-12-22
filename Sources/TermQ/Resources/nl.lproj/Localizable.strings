@@ -41,6 +41,7 @@
 "card.unpin" = "Maak terminal los";
 "card.running" = "Terminal is actief";
 "card.open" = "Open";
+"card.open.vscode" = "Openen in VS Code";
 
 "card.edit" = "Wijzig details...";
 

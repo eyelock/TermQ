@@ -41,6 +41,7 @@
 "card.unpin" = "Відкріпити термінал";
 "card.running" = "Термінал працює";
 "card.open" = "Відкрито";
+"card.open.vscode" = "Відкрити у VS Code";
 
 "card.edit" = "Редагувати деталі...";
 

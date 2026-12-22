@@ -41,6 +41,7 @@
 "card.unpin" = "Terminal lösen";
 "card.running" = "Terminal läuft";
 "card.open" = "Offen";
+"card.open.vscode" = "In VS Code öffnen";
 
 "card.edit" = "Details bearbeiten ...";
 

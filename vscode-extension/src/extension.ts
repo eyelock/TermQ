@@ -205,9 +205,34 @@ export function activate(context: vscode.ExtensionContext): void {
     show: (id) => withCard(id, (card) => void showInTermQ(card, settings().profile)),
   });
 
+  // "Open in VS Code" on a card in TermQ. Any web page can send such a link, so
+  // it only selects the card and offers what to do next.
+  const showCard = async (uri: vscode.Uri) => {
+    const id = new URLSearchParams(uri.query).get('id')?.toLowerCase();
+    refresh();
+    const card = provider.liveCards().find((candidate) => candidate.id.toLowerCase() === id);
+    if (uri.path !== '/card' || !card) {
+      void vscode.window.showWarningMessage(
+        `TermQ: that card is not on the ${settings().profile} board. A debug build of TermQ needs termq.profile set to "debug".`
+      );
+      return;
+    }
+    await treeView.reveal(provider.cardNode(card), { select: true, focus: true });
+    const open = 'Open';
+    const add = 'Add Folder to Workspace';
+    const actions = provider.isOpenHere(card) ? [open] : [open, add];
+    const choice = await vscode.window.showInformationMessage(`TermQ: ${card.title}`, ...actions);
+    if (choice === open) {
+      await openTerminal(card, settings().profile, terminals);
+    } else if (choice === add) {
+      await openWorktree(card, context.globalState);
+    }
+  };
+
   context.subscriptions.push(
     treeView,
     watcher,
+    vscode.window.registerUriHandler({ handleUri: (uri) => void showCard(uri) }),
     boardView,
     vscode.commands.registerCommand('termq.openBoard', () => {
       boardView?.reveal();
