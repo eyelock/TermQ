@@ -1720,6 +1720,8 @@
 "wheelhouse.insight.not.reported" = "Tidak dilaporkan";
 "wheelhouse.insight.worth.a.look" = "Perlu dilihat";
 "wheelhouse.insight.nothing.stands.out" = "Tidak ada yang menonjol";
+"wheelhouse.insight.show.all %ld" = "Tampilkan Semua (%ld)";
+"wheelhouse.insight.show.fewer" = "Tampilkan Lebih Sedikit";
 "wheelhouse.insight.latest.at %@" = "Terbaru: %@";
 "wheelhouse.insight.latest" = "Sesi terbaru";
 "wheelhouse.insight.started" = "Dimulai";
@@ -1769,7 +1771,7 @@
 "wheelhouse.insight.no.memories.message %@" = "Ingatan akan muncul di sini setelah %@ menyimpan yang pertama.";
 "wheelhouse.insight.remembers %@" = "Apa yang diingat %@";
 "wheelhouse.insight.everything" = "Semua";
-"wheelhouse.insight.starts.with" = "Bekal awalnya";
+"wheelhouse.insight.starts.with" = "Yang dimuat ynm saat mulai";
 "wheelhouse.insight.all.types" = "Semua jenis";
 "wheelhouse.insight.no.matches" = "Tidak ada ingatan yang cocok";
 "wheelhouse.insight.weight.left" = "Bobot tersisa menurut usia";
@@ -1780,7 +1782,7 @@
 "wheelhouse.insight.changed" = "Diubah";
 "wheelhouse.insight.versions" = "Versi";
 "wheelhouse.insight.tags" = "Tag";
-"wheelhouse.insight.at.start" = "Saat mulai";
+"wheelhouse.insight.at.start" = "Oleh ynm saat mulai";
 "wheelhouse.insight.loaded" = "Dimuat";
 "wheelhouse.insight.loaded.pinned" = "Dimuat, disematkan";
 "wheelhouse.insight.not.loaded" = "Tidak dimuat";

@@ -1,8 +1,8 @@
 import SwiftUI
 import TermQShared
 
-/// What a seat remembers, read from ynm: every memory, or only what it would
-/// load when it starts. To look at, not to change.
+/// What a seat remembers, read from ynm: every memory, or only what ynm would
+/// load when the seat starts. To look at, not to change.
 struct WheelhouseSeatMemoryView: View {
     let wheelhouse: Wheelhouse
     let seat: WheelhouseSeat
@@ -13,6 +13,8 @@ struct WheelhouseSeatMemoryView: View {
     @State private var kind: SeatMemoryKind?
     @State private var query = ""
     @State private var picked: String?
+    /// Bumped to read again. The page's task reads, so a read ends with it.
+    @State private var readsAsked = 0
 
     private var key: String { WheelhouseInsightStore.key(seat, in: wheelhouse) }
 
@@ -33,12 +35,10 @@ struct WheelhouseSeatMemoryView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .task { await insight.readMemory(of: seat, in: wheelhouse) }
+        .task(id: readsAsked) { await insight.readMemory(of: seat, in: wheelhouse) }
     }
 
-    private func read() {
-        Task { await insight.readMemory(of: seat, in: wheelhouse) }
-    }
+    private func read() { readsAsked += 1 }
 
     private func page(_ snapshot: SeatMemorySnapshot) -> some View {
         // Without an answer from ynm the choice isn't offered, so it can't hold.

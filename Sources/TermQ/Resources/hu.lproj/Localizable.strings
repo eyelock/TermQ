@@ -1726,6 +1726,8 @@
 "wheelhouse.insight.not.reported" = "Nincs jelentve";
 "wheelhouse.insight.worth.a.look" = "Érdemes megnézni";
 "wheelhouse.insight.nothing.stands.out" = "Nincs semmi kiugró";
+"wheelhouse.insight.show.all %ld" = "Összes megjelenítése (%ld)";
+"wheelhouse.insight.show.fewer" = "Kevesebb megjelenítése";
 "wheelhouse.insight.latest.at %@" = "Legutóbbi: %@";
 "wheelhouse.insight.latest" = "Legutóbbi munkamenetek";
 "wheelhouse.insight.started" = "Kezdés";
@@ -1775,7 +1777,7 @@
 "wheelhouse.insight.no.memories.message %@" = "Az emlékek itt jelennek meg, amint %@ elmenti az elsőt.";
 "wheelhouse.insight.remembers %@" = "Amire %@ emlékszik";
 "wheelhouse.insight.everything" = "Minden";
-"wheelhouse.insight.starts.with" = "Amivel indul";
+"wheelhouse.insight.starts.with" = "Amit a ynm induláskor betölt";
 "wheelhouse.insight.all.types" = "Minden típus";
 "wheelhouse.insight.no.matches" = "Nincs egyező emlék";
 "wheelhouse.insight.weight.left" = "Kor alapján megmaradt súly";
@@ -1786,7 +1788,7 @@
 "wheelhouse.insight.changed" = "Módosítva";
 "wheelhouse.insight.versions" = "Verziók";
 "wheelhouse.insight.tags" = "Címkék";
-"wheelhouse.insight.at.start" = "Induláskor";
+"wheelhouse.insight.at.start" = "A ynm által induláskor";
 "wheelhouse.insight.loaded" = "Betöltve";
 "wheelhouse.insight.loaded.pinned" = "Betöltve, rögzítve";
 "wheelhouse.insight.not.loaded" = "Nincs betöltve";

@@ -1720,6 +1720,8 @@
 "wheelhouse.insight.not.reported" = "Нет данных";
 "wheelhouse.insight.worth.a.look" = "Стоит взглянуть";
 "wheelhouse.insight.nothing.stands.out" = "Ничего необычного";
+"wheelhouse.insight.show.all %ld" = "Показать все (%ld)";
+"wheelhouse.insight.show.fewer" = "Показать меньше";
 "wheelhouse.insight.latest.at %@" = "Последний: %@";
 "wheelhouse.insight.latest" = "Последние сеансы";
 "wheelhouse.insight.started" = "Начало";
@@ -1769,7 +1771,7 @@
 "wheelhouse.insight.no.memories.message %@" = "Воспоминания появятся здесь, когда %@ сохранит первое.";
 "wheelhouse.insight.remembers %@" = "Что помнит %@";
 "wheelhouse.insight.everything" = "Всё";
-"wheelhouse.insight.starts.with" = "С чем начинает";
+"wheelhouse.insight.starts.with" = "Что ynm загружает при запуске";
 "wheelhouse.insight.all.types" = "Все типы";
 "wheelhouse.insight.no.matches" = "Нет подходящих воспоминаний";
 "wheelhouse.insight.weight.left" = "Остаточный вес с учётом давности";
@@ -1780,7 +1782,7 @@
 "wheelhouse.insight.changed" = "Изменено";
 "wheelhouse.insight.versions" = "Версии";
 "wheelhouse.insight.tags" = "Теги";
-"wheelhouse.insight.at.start" = "При запуске";
+"wheelhouse.insight.at.start" = "Через ynm при запуске";
 "wheelhouse.insight.loaded" = "Загружено";
 "wheelhouse.insight.loaded.pinned" = "Загружено, закреплено";
 "wheelhouse.insight.not.loaded" = "Не загружено";

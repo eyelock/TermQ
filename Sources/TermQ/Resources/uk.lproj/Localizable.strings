@@ -1727,6 +1727,8 @@
 "wheelhouse.insight.not.reported" = "Не повідомлено";
 "wheelhouse.insight.worth.a.look" = "Варто глянути";
 "wheelhouse.insight.nothing.stands.out" = "Нічого особливого";
+"wheelhouse.insight.show.all %ld" = "Показати всі (%ld)";
+"wheelhouse.insight.show.fewer" = "Показати менше";
 "wheelhouse.insight.latest.at %@" = "Останнє: %@";
 "wheelhouse.insight.latest" = "Останні сеанси";
 "wheelhouse.insight.started" = "Початок";
@@ -1776,7 +1778,7 @@
 "wheelhouse.insight.no.memories.message %@" = "Спогади з’являться тут, щойно %@ збереже перший.";
 "wheelhouse.insight.remembers %@" = "Що пам’ятає %@";
 "wheelhouse.insight.everything" = "Усе";
-"wheelhouse.insight.starts.with" = "З чим починає";
+"wheelhouse.insight.starts.with" = "Що ynm завантажує на старті";
 "wheelhouse.insight.all.types" = "Усі типи";
 "wheelhouse.insight.no.matches" = "Немає відповідних спогадів";
 "wheelhouse.insight.weight.left" = "Залишок ваги з урахуванням віку";
@@ -1787,7 +1789,7 @@
 "wheelhouse.insight.changed" = "Змінено";
 "wheelhouse.insight.versions" = "Версії";
 "wheelhouse.insight.tags" = "Теги";
-"wheelhouse.insight.at.start" = "На старті";
+"wheelhouse.insight.at.start" = "Через ynm на старті";
 "wheelhouse.insight.loaded" = "Завантажено";
 "wheelhouse.insight.loaded.pinned" = "Завантажено, закріплено";
 "wheelhouse.insight.not.loaded" = "Не завантажено";

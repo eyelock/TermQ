@@ -1728,6 +1728,8 @@
 "wheelhouse.insight.not.reported" = "Không được báo cáo";
 "wheelhouse.insight.worth.a.look" = "Đáng xem qua";
 "wheelhouse.insight.nothing.stands.out" = "Không có gì nổi bật";
+"wheelhouse.insight.show.all %ld" = "Hiện tất cả (%ld)";
+"wheelhouse.insight.show.fewer" = "Hiện ít hơn";
 "wheelhouse.insight.latest.at %@" = "Mới nhất: %@";
 "wheelhouse.insight.latest" = "Các phiên mới nhất";
 "wheelhouse.insight.started" = "Bắt đầu";
@@ -1777,7 +1779,7 @@
 "wheelhouse.insight.no.memories.message %@" = "Các ghi nhớ sẽ xuất hiện ở đây khi %@ lưu ghi nhớ đầu tiên.";
 "wheelhouse.insight.remembers %@" = "Những gì %@ nhớ";
 "wheelhouse.insight.everything" = "Tất cả";
-"wheelhouse.insight.starts.with" = "Những gì có khi bắt đầu";
+"wheelhouse.insight.starts.with" = "Những gì ynm nạp khi bắt đầu";
 "wheelhouse.insight.all.types" = "Mọi loại";
 "wheelhouse.insight.no.matches" = "Không có ghi nhớ nào khớp";
 "wheelhouse.insight.weight.left" = "Trọng số còn lại theo tuổi";
@@ -1788,7 +1790,7 @@
 "wheelhouse.insight.changed" = "Đã đổi";
 "wheelhouse.insight.versions" = "Phiên bản";
 "wheelhouse.insight.tags" = "Thẻ";
-"wheelhouse.insight.at.start" = "Khi bắt đầu";
+"wheelhouse.insight.at.start" = "Do ynm khi bắt đầu";
 "wheelhouse.insight.loaded" = "Đã nạp";
 "wheelhouse.insight.loaded.pinned" = "Đã nạp, đã ghim";
 "wheelhouse.insight.not.loaded" = "Chưa nạp";

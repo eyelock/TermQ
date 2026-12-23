@@ -1720,6 +1720,8 @@
 "wheelhouse.insight.not.reported" = "Δεν αναφέρεται";
 "wheelhouse.insight.worth.a.look" = "Αξίζει μια ματιά";
 "wheelhouse.insight.nothing.stands.out" = "Τίποτα δεν ξεχωρίζει";
+"wheelhouse.insight.show.all %ld" = "Εμφάνιση όλων (%ld)";
+"wheelhouse.insight.show.fewer" = "Εμφάνιση λιγότερων";
 "wheelhouse.insight.latest.at %@" = "Τελευταία: %@";
 "wheelhouse.insight.latest" = "Τελευταίες συνεδρίες";
 "wheelhouse.insight.started" = "Έναρξη";
@@ -1769,7 +1771,7 @@
 "wheelhouse.insight.no.memories.message %@" = "Οι αναμνήσεις εμφανίζονται εδώ μόλις το %@ αποθηκεύσει την πρώτη.";
 "wheelhouse.insight.remembers %@" = "Τι θυμάται το %@";
 "wheelhouse.insight.everything" = "Όλα";
-"wheelhouse.insight.starts.with" = "Με τι ξεκινά";
+"wheelhouse.insight.starts.with" = "Τι φορτώνει το ynm στην έναρξη";
 "wheelhouse.insight.all.types" = "Όλοι οι τύποι";
 "wheelhouse.insight.no.matches" = "Καμία ανάμνηση δεν ταιριάζει";
 "wheelhouse.insight.weight.left" = "Βάρος που απομένει λόγω ηλικίας";
@@ -1780,7 +1782,7 @@
 "wheelhouse.insight.changed" = "Άλλαξε";
 "wheelhouse.insight.versions" = "Εκδόσεις";
 "wheelhouse.insight.tags" = "Ετικέτες";
-"wheelhouse.insight.at.start" = "Στην έναρξη";
+"wheelhouse.insight.at.start" = "Από το ynm στην έναρξη";
 "wheelhouse.insight.loaded" = "Φορτωμένη";
 "wheelhouse.insight.loaded.pinned" = "Φορτωμένη, καρφιτσωμένη";
 "wheelhouse.insight.not.loaded" = "Μη φορτωμένη";

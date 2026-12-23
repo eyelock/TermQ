@@ -178,6 +178,169 @@ final class WheelhouseInsightTests: XCTestCase {
         XCTAssertEqual(seats[1].rows.map(\.id), ["4", "1"])
     }
 
+    /// Without a relay ynr hears nothing of a session after it starts, so one
+    /// from yesterday isn't in today's read, but it is open all the same.
+    func testASessionFromBeforeTheWindowThatStillRunsIsOpen() {
+        let live = YnhSession(
+            address: "ynh:x", harness: "local--rook", mode: "interactive", status: "live", cwd: "/h",
+            startedAt: now.addingTimeInterval(-20 * 3600))
+        let since = now.addingTimeInterval(-14 * 3600)
+        let model = WheelhouseActivity(
+            sessions: [], since: since, wheelhouses: [wheelhouse("/h", ["rook"])], running: [live], runningAsOf: now,
+            read: YnrReadMoment(at: now, running: [live]), now: now)
+        XCTAssertEqual(model.rows.map(\.state), [.open])
+        XCTAssertEqual(model.summary.open, 1)
+        XCTAssertEqual(model.summary.time, 14 * 3600, "only the part inside the window")
+        XCTAssertTrue(model.notable.isEmpty)
+    }
+
+    /// What ynh lists must be from before ynr is asked: a session that ended
+    /// in between may have no end in the answer.
+    func testYnhIsAskedBeforeYnr() async {
+        let live = YnhSession(address: "ynh:x", harness: "rook", mode: "interactive", status: "live", cwd: "/h")
+        let moment = YnrReadMoment(at: now.addingTimeInterval(-3), running: [live])
+        let (asked, ask) = AsyncStream<String>.makeStream()
+        let store = WheelhouseInsightStore(
+            fetchSessions: { _ in
+                ask.yield("ynr")
+                return .loaded([])
+            },
+            listRunning: {
+                ask.yield("ynh")
+                return moment
+            })
+        await store.readSessions(.today, now: now)
+        ask.finish()
+        var order: [String] = []
+        for await tool in asked { order.append(tool) }
+        XCTAssertEqual(order, ["ynh", "ynr"])
+        XCTAssertEqual(store.current?.moment, moment)
+    }
+
+    /// Two Wheelhouses with the same seat, both started within a minute. ynr
+    /// has only one of the sessions, and its label says whose it is.
+    func testAnotherWheelhousesRecordDoesNotHideARunningSession() {
+        func house(_ root: String, _ label: String) -> Wheelhouse {
+            Wheelhouse(
+                root: root, roster: wheelhouse(root, ["rook"]).roster,
+                harnesses: ["rook": WheelhouseSeatHarness(launchFocus: nil, focuses: [], labels: ["wheelhouse": label])]
+            )
+        }
+        func live(_ root: String, _ secondsAgo: Double) -> YnhSession {
+            YnhSession(
+                address: "ynh:\(root)", harness: "rook", mode: "interactive", status: "live", cwd: root,
+                startedAt: now.addingTimeInterval(-secondsAgo))
+        }
+        let theirs = YnrSession(
+            id: "b", seatCommand: "rook", startedAt: now.addingTimeInterval(-600), outcome: "(open)",
+            labels: ["wheelhouse": "two"])
+        let model = WheelhouseActivity(
+            sessions: [theirs], since: .distantPast, wheelhouses: [house("/a", "one"), house("/b", "two")],
+            running: [live("/a", 600), live("/b", 580)], runningAsOf: now, now: now)
+        XCTAssertEqual(Set(model.rows.map { "\($0.wheelhouse.root) \($0.id)" }), ["/a ynh:/a", "/b b"])
+        XCTAssertEqual(model.summary.open, 2)
+    }
+
+    /// With no label to go by, a running session is placed by its folder.
+    func testARunningSessionIsPlacedByItsFolder() {
+        let houses = [wheelhouse("/a", ["rook"]), wheelhouse("/b", ["rook"])]
+        let live = YnhSession(
+            address: "ynh:x", harness: "rook", mode: "interactive", status: "live", cwd: "/b/src",
+            startedAt: now.addingTimeInterval(-600))
+        let model = WheelhouseActivity(
+            sessions: [session("1", "rook", minutesAgo: 10, ended: false)], since: .distantPast, wheelhouses: houses,
+            running: [live], runningAsOf: now, now: now)
+        XCTAssertEqual(model.rows.map { "\($0.wheelhouse.root) \($0.id)" }, ["/b 1"])
+        // With only the other one in view, it isn't taken for one of its own.
+        let scoped = WheelhouseActivity(
+            sessions: [session("1", "rook", minutesAgo: 10, ended: false)], since: .distantPast,
+            wheelhouses: [houses[0]], among: houses, running: [live], runningAsOf: now, now: now)
+        XCTAssertTrue(scoped.rows.isEmpty)
+        // One Wheelhouse inside another: the inner one's.
+        let nested = WheelhouseActivity(
+            sessions: [], since: .distantPast, wheelhouses: [wheelhouse("/", ["rook"]), houses[1]], running: [live],
+            runningAsOf: now, now: now)
+        XCTAssertEqual(nested.rows.map(\.wheelhouse.root), ["/b"])
+    }
+
+    func testALabelledRecordIsNotPairedWithAnUnlabelledWheelhousesSession() {
+        let labelled = Wheelhouse(
+            root: "/a", roster: wheelhouse("/a", ["rook"]).roster,
+            harnesses: ["rook": WheelhouseSeatHarness(launchFocus: nil, focuses: [], labels: ["wheelhouse": "one"])])
+        let live = YnhSession(
+            address: "ynh:x", harness: "rook", mode: "interactive", status: "live", cwd: "/b",
+            startedAt: now.addingTimeInterval(-600))
+        let record = YnrSession(
+            id: "a", seatCommand: "rook", startedAt: now.addingTimeInterval(-600), outcome: "(open)",
+            labels: ["wheelhouse": "one"])
+        let model = WheelhouseActivity(
+            sessions: [record], since: .distantPast, wheelhouses: [labelled, wheelhouse("/b", ["rook"])],
+            running: [live], runningAsOf: now, now: now)
+        XCTAssertEqual(Set(model.rows.map { "\($0.id) \($0.state)" }), ["a noEndRecorded", "ynh:x open"])
+    }
+
+    func testAPickedSessionStaysPickedOnceYnrHasIt() {
+        let sessions = [session("new", "rook", minutesAgo: 5), session("recorded", "rook", minutesAgo: 30)]
+        let rows = WheelhouseActivity(
+            sessions: sessions, since: .distantPast, wheelhouses: [wheelhouse("/h", ["rook"])], running: nil, now: now
+        ).rows
+        var page = WheelhouseSeatPage(root: "/h", command: "rook", tab: .activity, session: "ynh:x")
+        page.sessionStart = now.addingTimeInterval(-30 * 60 + 12)
+        XCTAssertEqual(WheelhouseSeatActivityView.picked(page, in: rows)?.id, "recorded")
+        page.session = "new"
+        XCTAssertEqual(WheelhouseSeatActivityView.picked(page, in: rows)?.id, "new")
+        page.session = "ynh:y"
+        page.sessionStart = now.addingTimeInterval(-3600)
+        XCTAssertNil(WheelhouseSeatActivityView.picked(page, in: rows))
+    }
+
+    func testASessionYnrDoesNotHaveIsNotAskedFor() async {
+        let store = WheelhouseInsightStore(fetchTimeline: { _ in .failed("no such session") })
+        let live = YnrSession(id: "ynh:x", seatCommand: "rook", startedAt: now, outcome: "(open)", isRecorded: false)
+        await store.readTimeline(of: live)
+        XCTAssertTrue(store.timelineProblems.isEmpty)
+    }
+
+    func testFreshPresenceWaitsForTheAnswerAndAsksOnlyWhenDue() async {
+        let live = YnhSession(address: "ynh:x", harness: "rook", mode: "interactive", status: "live", cwd: "/h")
+        let answers = Answers<[YnhSession]?>([[live]])
+        let store = WheelhouseStore(fetchPresence: {
+            try? await Task.sleep(for: .milliseconds(20))
+            return await answers.next()
+        })
+        XCTAssertNil(store.runningSessions, "nothing is claimed before ynh has answered")
+        let before = Date()
+        let first = await store.freshPresence()
+        XCTAssertEqual(first?.running, [live])
+        XCTAssertGreaterThanOrEqual(first?.at ?? .distantPast, before)
+        // Asked a moment ago: a second fetch would run out of answers.
+        let second = await store.freshPresence()
+        XCTAssertEqual(second, first)
+    }
+
+    func testFreshPresenceIsNilWhenYnhCannotAnswer() async {
+        let store = WheelhouseStore(fetchPresence: { nil })
+        let moment = await store.freshPresence()
+        XCTAssertNil(moment)
+        XCTAssertNil(store.runningSessions)
+    }
+
+    func testPresenceIsReadByWhicheverViewIsUp() {
+        XCTAssertTrue(WheelhouseStore.presenceIsDue(askedAt: nil, now: now))
+        XCTAssertFalse(WheelhouseStore.presenceIsDue(askedAt: now.addingTimeInterval(-5), now: now))
+        XCTAssertTrue(WheelhouseStore.presenceIsDue(askedAt: now.addingTimeInterval(-10), now: now))
+    }
+
+    func testWhatHappenedIsSplitByDay() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try XCTUnwrap(TimeZone(identifier: "UTC"))
+        let entries = [-20.0, -15, -13, -1].enumerated().map {
+            YnrTimelineEntry(id: $0.offset, time: now.addingTimeInterval($0.element * 3600), event: .started)
+        }
+        let days = WheelhouseSessionDetail.days(of: entries, calendar: calendar)
+        XCTAssertEqual(days.map { $0.entries.map(\.id) }, [[0, 1], [2, 3]])
+    }
+
     func testNotableGroupsBySeatAndWayOfGoingWrong() {
         let sessions = [
             session("1", "rook", minutesAgo: 60, outcome: "refused"),

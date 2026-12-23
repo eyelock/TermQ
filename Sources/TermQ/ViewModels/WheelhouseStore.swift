@@ -18,10 +18,16 @@ final class WheelhouseStore: ObservableObject {
 
     @Published private(set) var wheelhouses: [Wheelhouse] = []
 
+    private let fetchPresence: @Sendable () async -> [YnhSession]?
+
     /// `wheelhouses` seeds the store for tests; the app loads them with
     /// `refresh(roots:)`.
-    init(wheelhouses: [Wheelhouse] = []) {
+    init(
+        wheelhouses: [Wheelhouse] = [],
+        fetchPresence: @escaping @Sendable () async -> [YnhSession]? = { await YnhPresence.fetch() }
+    ) {
         self.wheelhouses = wheelhouses
+        self.fetchPresence = fetchPresence
     }
     @Published private(set) var failures: [WheelhouseLoader.Discovery.Failure] = []
     @Published private(set) var isLoading = false
@@ -45,10 +51,16 @@ final class WheelhouseStore: ObservableObject {
     @Published private(set) var ynhSessions: [YnhSession] = []
     /// `ynh` is missing or `ynh ps` failed: nothing is claimed about presence.
     @Published private(set) var presenceUnavailable = false
+    /// When `ynhSessions` was asked for; nil until ynh has answered once.
+    private(set) var presenceAsOf: Date?
+    private var presenceAskedAt: Date?
+
+    /// What ynh lists now, or nil when that isn't known.
+    var runningSessions: [YnhSession]? { presenceUnavailable || presenceAsOf == nil ? nil : ynhSessions }
 
     /// How often ynh's presence is re-read while someone is looking. It is
     /// quick (`ynh ps` answers in under a second) and cheap to ask often.
-    static let presenceRefreshInterval: Duration = .seconds(10)
+    nonisolated static let presenceRefreshInterval: TimeInterval = 10
 
     /// Settings: the name a Wheelhouse gives "a human", and the human's own.
     static let inboxHumanNameKey = "wheelhouse.inbox.humanName"
@@ -292,17 +304,46 @@ final class WheelhouseStore: ObservableObject {
         startPresenceRead()
     }
 
+    /// Re-reads presence every so often until the task ends. The sidebar and
+    /// the activity page both ask, and either can be up without the other, so
+    /// one leaves it alone while the other keeps it fresh.
+    func keepReadingPresence() async {
+        while !Task.isCancelled {
+            if Self.presenceIsDue(askedAt: presenceAskedAt, now: Date()) { refreshPresence() }
+            try? await Task.sleep(for: .seconds(Self.presenceRefreshInterval))
+        }
+    }
+
+    /// What ynh lists, asked for now unless it was just asked. Nil when it
+    /// can't be.
+    func freshPresence() async -> YnrReadMoment? {
+        if Self.presenceIsDue(askedAt: presenceAskedAt, now: Date()) { refreshPresence() }
+        // A newer read can replace the one waited for.
+        while let task = presenceTask { await task.value }
+        guard let running = runningSessions, let presenceAsOf else { return nil }
+        return YnrReadMoment(at: presenceAsOf, running: running)
+    }
+
+    nonisolated static func presenceIsDue(askedAt: Date?, now: Date) -> Bool {
+        askedAt.map { now.timeIntervalSince($0) >= 0.9 * presenceRefreshInterval } ?? true
+    }
+
     /// Starts a read whose answer replaces any earlier one. A read that
     /// finishes after a newer one began is stale and is dropped, so a slow
     /// read can't put back a session that has since been stopped.
     private func startPresenceRead() {
         presenceGeneration += 1
         let generation = presenceGeneration
-        presenceTask = Task { [weak self] in
-            let sessions = await YnhPresence.fetch()
+        let askedAt = Date()
+        presenceAskedAt = askedAt
+        presenceTask = Task { [weak self, fetchPresence] in
+            let sessions = await fetchPresence()
             guard let self, generation == self.presenceGeneration else { return }
             self.presenceTask = nil
             if let sessions {
+                // The first answer is news even when it is an empty list.
+                if self.presenceAsOf == nil { self.objectWillChange.send() }
+                self.presenceAsOf = askedAt
                 if sessions != self.ynhSessions { self.ynhSessions = sessions }
                 if self.presenceUnavailable { self.presenceUnavailable = false }
             } else if !self.presenceUnavailable {

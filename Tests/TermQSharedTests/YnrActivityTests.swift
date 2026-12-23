@@ -78,31 +78,120 @@ final class YnrActivityTests: XCTestCase {
 
     // MARK: State
 
+    /// How `session` stands beside what ynh lists, when it is ynr's only one.
+    private func state(
+        _ session: YnrSession, running: [YnhSession]?, read: YnrReadMoment? = nil
+    ) -> YnrSessionState {
+        YnrPresence(sessions: [session], running: running, asOf: now, read: read).resolve(session, now: now).state
+    }
+
     func testStateFromTheRecordWhenYnhCannotBeAsked() {
         let expected: [(String, YnrSessionState)] = [
             ("exited", .ended), ("failed", .failed), ("signalled", .stopped), ("refused", .didNotStart),
-            ("(open)", .open), ("(stale)", .noEndRecorded), ("something new", .ended),
+            ("(open)", .open), ("(open, no telemetry)", .open), ("(stale)", .noEndRecorded),
+            ("something new", .ended),
         ]
-        for (outcome, state) in expected {
-            XCTAssertEqual(session(minutesAgo: 90, outcome: outcome).state(running: nil, now: now), state, outcome)
+        for (outcome, expected) in expected {
+            XCTAssertEqual(state(session(minutesAgo: 90, outcome: outcome), running: nil), expected, outcome)
         }
     }
 
     func testYnhSaysWhetherASessionWithNoEndIsStillRunning() {
         // No relay: ynr hears nothing for half an hour and calls it stale.
         let quiet = session(minutesAgo: 90, outcome: "(stale)")
-        XCTAssertEqual(quiet.state(running: [live("rook", minutesAgo: 90)], now: now), .open)
-        XCTAssertEqual(quiet.state(running: [live("rook", minutesAgo: 20)], now: now), .noEndRecorded)
-        XCTAssertEqual(quiet.state(running: [live("juno", minutesAgo: 90)], now: now), .noEndRecorded)
-        XCTAssertEqual(quiet.state(running: [live("rook", minutesAgo: 90, status: "idle")], now: now), .noEndRecorded)
+        XCTAssertEqual(state(quiet, running: [live("rook", minutesAgo: 90)]), .open)
+        XCTAssertEqual(state(quiet, running: [live("rook", minutesAgo: 20)]), .noEndRecorded)
+        XCTAssertEqual(state(quiet, running: [live("juno", minutesAgo: 90)]), .noEndRecorded)
+        XCTAssertEqual(state(quiet, running: [live("rook", minutesAgo: 90, status: "idle")]), .noEndRecorded)
         // Ended is ended, whatever else the seat is running.
-        let ended = session(minutesAgo: 90, lasting: 5)
-        XCTAssertEqual(ended.state(running: [live("rook", minutesAgo: 90)], now: now), .ended)
+        XCTAssertEqual(state(session(minutesAgo: 90, lasting: 5), running: [live("rook", minutesAgo: 90)]), .ended)
     }
 
     func testASessionThatJustStartedIsNotCalledLostBeforeYnhListsIt() {
-        XCTAssertEqual(session(minutesAgo: 1, outcome: "(open)").state(running: [], now: now), .open)
-        XCTAssertEqual(session(minutesAgo: 10, outcome: "(open)").state(running: [], now: now), .noEndRecorded)
+        XCTAssertEqual(state(session(minutesAgo: 1, outcome: "(open)"), running: []), .open)
+        XCTAssertEqual(state(session(minutesAgo: 10, outcome: "(open)"), running: []), .noEndRecorded)
+    }
+
+    /// ynh is asked every few seconds and ynr every minute or more, so a
+    /// session that has just ended is missing its end until ynr is next read.
+    func testASessionThatEndedSinceYnrWasReadIsNotAProblem() {
+        let quiet = session(minutesAgo: 90, outcome: "(stale)")
+        let before = YnrReadMoment(at: now.addingTimeInterval(-30), running: [live("rook", minutesAgo: 90)])
+        XCTAssertEqual(state(quiet, running: [], read: before), .ended)
+        XCTAssertEqual(state(quiet, running: before.running, read: before), .open)
+        // It had gone before ynr was read, and ynr still has no end for it.
+        XCTAssertEqual(state(quiet, running: [], read: YnrReadMoment(at: now, running: [])), .noEndRecorded)
+        // Too new at the read for ynh to have listed it then.
+        let early = YnrReadMoment(at: now.addingTimeInterval(-3.5 * 60), running: [])
+        XCTAssertEqual(state(session(minutesAgo: 4, outcome: "(open)"), running: [], read: early), .ended)
+    }
+
+    /// A page can come back to a read made hours ago, before it reads again.
+    func testASessionThatEndedSinceYnrWasReadIsAsLongAsItWasThen() {
+        let quiet = session(minutesAgo: 200, outcome: "(open)")
+        let read = YnrReadMoment(at: now.addingTimeInterval(-190 * 60), running: [live("rook", minutesAgo: 200)])
+        let resolved = YnrPresence(sessions: [quiet], running: [], asOf: now, read: read).resolve(quiet, now: now)
+        XCTAssertEqual(resolved.state, .ended)
+        XCTAssertEqual(resolved.session.duration(state: resolved.state, now: now), 600)
+    }
+
+    func testSessionsOnlyYnhListsAreAdded() {
+        func live(_ id: String, _ seat: String, _ minutesAgo: Double?, status: String = "live") -> YnhSession {
+            YnhSession(
+                address: "ynh:\(id)", harness: "local--\(seat)", mode: "delegate", status: status, cwd: "/h",
+                parentAddress: id == "boss" ? nil : "ynh:boss", bead: "hb-7",
+                startedAt: minutesAgo.map { now.addingTimeInterval(-$0 * 60) })
+        }
+        let running = [
+            live("boss", "juno", 900), live("known", "rook", 30), live("delegate", "rook", 10),
+            live("idle", "rook", 5, status: "idle"), live("no-start", "rook", nil),
+        ]
+        let read = YnrReadMoment(at: now.addingTimeInterval(-60), running: running + [live("gone", "rook", 20)])
+        let presence = YnrPresence(
+            sessions: [session("r", minutesAgo: 30, outcome: "(open)")], running: running, asOf: now, read: read)
+        let added = presence.unrecorded
+        XCTAssertEqual(added.map(\.id), ["ynh:boss", "ynh:delegate", "ynh:gone"])
+        XCTAssertEqual(added[1].startedBy, "juno")
+        XCTAssertEqual(added[1].item, "hb-7")
+        XCTAssertFalse(added[1].isRecorded)
+        XCTAssertEqual(added.map { presence.resolve($0, now: now).state }, [.open, .open, .ended])
+        XCTAssertEqual(added[2].duration(state: .ended, now: now), 19 * 60, "until it was last known alive")
+    }
+
+    func testASeatRelaunchedWithinAMinuteHasTwoSessions() {
+        let relaunched = live("rook", minutesAgo: 9.5)
+        func added(_ session: YnrSession, asOf: Date, read: YnrReadMoment? = nil) -> Int {
+            YnrPresence(sessions: [session], running: [relaunched], asOf: asOf, read: read).unrecorded.count
+        }
+        let ended = session(minutesAgo: 10, lasting: 0.2)
+        XCTAssertEqual(added(ended, asOf: now), 1)
+        // ynh was asked before it ended, so it is the one ynh lists.
+        XCTAssertEqual(added(ended, asOf: now.addingTimeInterval(-9.9 * 60)), 0)
+        // ynr hasn't said that it ended, but ynh listed it as another session.
+        let first = YnhSession(
+            address: "ynh:first", harness: "rook", mode: "interactive", status: "live", cwd: "/",
+            startedAt: now.addingTimeInterval(-600))
+        let noEnd = session(minutesAgo: 10, outcome: "(open)")
+        let read = YnrReadMoment(at: now.addingTimeInterval(-585), running: [first])
+        XCTAssertEqual(added(noEnd, asOf: now, read: read), 1)
+        XCTAssertEqual(state(noEnd, running: [relaunched], read: read), .ended)
+    }
+
+    func testTwoSessionsOfASeatStartedTogetherArePairedNearestFirst() {
+        func live(_ id: String, _ secondsAgo: Double) -> YnhSession {
+            YnhSession(
+                address: id, harness: "rook", mode: "interactive", status: "live", cwd: "/",
+                startedAt: now.addingTimeInterval(-secondsAgo))
+        }
+        let one = session("one", minutesAgo: 10, outcome: "(open)")
+        let two = session("two", minutesAgo: 9.5, outcome: "(open)")
+        let both = YnrPresence(sessions: [one, two], running: [live("b", 569), live("a", 599)], asOf: now)
+        XCTAssertEqual(both.listing(of: one)?.address, "a")
+        XCTAssertEqual(both.listing(of: two)?.address, "b")
+        XCTAssertTrue(both.unrecorded.isEmpty)
+        let left = YnrPresence(sessions: [one, two], running: [live("b", 569)], asOf: now)
+        XCTAssertEqual(left.resolve(one, now: now).state, .noEndRecorded)
+        XCTAssertEqual(left.resolve(two, now: now).state, .open)
     }
 
     func testDurationCountsOnlyWhatIsInsideTheWindow() {
@@ -145,12 +234,13 @@ final class YnrActivityTests: XCTestCase {
             session("2", minutesAgo: 20, lasting: 10, cost: 0.5),
             session("3", seat: "juno", minutesAgo: 10, outcome: "(open)"),
         ]
-        let summary = YnrSummary(sessions: sessions, since: .distantPast, running: nil, now: now)
+        let rows = sessions.map { (session: $0, state: state($0, running: nil)) }
+        let summary = YnrSummary(sessions: rows, since: .distantPast, now: now)
         XCTAssertEqual(summary.open, 1)
         XCTAssertEqual(summary.sessions, 3)
         XCTAssertEqual(summary.time, 50 * 60)
         XCTAssertEqual(summary.costUSD, 1.5)
-        let free = YnrSummary(sessions: [sessions[2]], since: .distantPast, running: nil, now: now)
+        let free = YnrSummary(sessions: [rows[2]], since: .distantPast, now: now)
         XCTAssertNil(free.costUSD, "no report is not a cost of zero")
     }
 

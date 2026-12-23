@@ -1720,6 +1720,8 @@
 "wheelhouse.insight.not.reported" = "No informado";
 "wheelhouse.insight.worth.a.look" = "Vale la pena revisar";
 "wheelhouse.insight.nothing.stands.out" = "Nada destaca";
+"wheelhouse.insight.show.all %ld" = "Mostrar todo (%ld)";
+"wheelhouse.insight.show.fewer" = "Mostrar menos";
 "wheelhouse.insight.latest.at %@" = "Última: %@";
 "wheelhouse.insight.latest" = "Últimas sesiones";
 "wheelhouse.insight.started" = "Inicio";
@@ -1769,7 +1771,7 @@
 "wheelhouse.insight.no.memories.message %@" = "Los recuerdos aparecen aquí cuando %@ guarda el primero.";
 "wheelhouse.insight.remembers %@" = "Lo que %@ recuerda";
 "wheelhouse.insight.everything" = "Todo";
-"wheelhouse.insight.starts.with" = "Con qué empieza";
+"wheelhouse.insight.starts.with" = "Lo que ynm carga al inicio";
 "wheelhouse.insight.all.types" = "Todos los tipos";
 "wheelhouse.insight.no.matches" = "Ningún recuerdo coincide";
 "wheelhouse.insight.weight.left" = "Peso restante según su antigüedad";
@@ -1780,7 +1782,7 @@
 "wheelhouse.insight.changed" = "Modificado";
 "wheelhouse.insight.versions" = "Versiones";
 "wheelhouse.insight.tags" = "Etiquetas";
-"wheelhouse.insight.at.start" = "Al inicio";
+"wheelhouse.insight.at.start" = "Por ynm al inicio";
 "wheelhouse.insight.loaded" = "Cargado";
 "wheelhouse.insight.loaded.pinned" = "Cargado, fijado";
 "wheelhouse.insight.not.loaded" = "No cargado";

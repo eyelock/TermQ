@@ -1720,6 +1720,8 @@
 "wheelhouse.insight.not.reported" = "غير مُبلَّغ";
 "wheelhouse.insight.worth.a.look" = "يستحق النظر";
 "wheelhouse.insight.nothing.stands.out" = "لا شيء لافت";
+"wheelhouse.insight.show.all %ld" = "عرض الكل (%ld)";
+"wheelhouse.insight.show.fewer" = "عرض أقل";
 "wheelhouse.insight.latest.at %@" = "الأحدث: %@";
 "wheelhouse.insight.latest" = "أحدث الجلسات";
 "wheelhouse.insight.started" = "البدء";
@@ -1769,7 +1771,7 @@
 "wheelhouse.insight.no.memories.message %@" = "تظهر الذكريات هنا بعد أن يحفظ %@ أول ذكرى.";
 "wheelhouse.insight.remembers %@" = "ما يتذكره %@";
 "wheelhouse.insight.everything" = "الكل";
-"wheelhouse.insight.starts.with" = "ما يبدأ به";
+"wheelhouse.insight.starts.with" = "ما يحمّله ynm عند البدء";
 "wheelhouse.insight.all.types" = "كل الأنواع";
 "wheelhouse.insight.no.matches" = "لا ذكريات مطابقة";
 "wheelhouse.insight.weight.left" = "الوزن المتبقي حسب عمرها";
@@ -1780,7 +1782,7 @@
 "wheelhouse.insight.changed" = "تاريخ التغيير";
 "wheelhouse.insight.versions" = "الإصدارات";
 "wheelhouse.insight.tags" = "الوسوم";
-"wheelhouse.insight.at.start" = "عند البدء";
+"wheelhouse.insight.at.start" = "عبر ynm عند البدء";
 "wheelhouse.insight.loaded" = "محمَّلة";
 "wheelhouse.insight.loaded.pinned" = "محمَّلة ومثبَّتة";
 "wheelhouse.insight.not.loaded" = "غير محمَّلة";

@@ -110,13 +110,8 @@ struct WheelhouseSidebarTab: View {
                 store.refreshDelegateIssues()
             }
         }
-        .task {
-            // A delegate that starts or ends is seen within seconds.
-            while !Task.isCancelled {
-                store.refreshPresence()
-                try? await Task.sleep(for: WheelhouseStore.presenceRefreshInterval)
-            }
-        }
+        // A delegate that starts or ends is seen within seconds.
+        .task { await store.keepReadingPresence() }
     }
 
     // MARK: - Header

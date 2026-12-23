@@ -1720,6 +1720,8 @@
 "wheelhouse.insight.not.reported" = "Neuvedeno";
 "wheelhouse.insight.worth.a.look" = "Stojí za pozornost";
 "wheelhouse.insight.nothing.stands.out" = "Nic nevyčnívá";
+"wheelhouse.insight.show.all %ld" = "Zobrazit vše (%ld)";
+"wheelhouse.insight.show.fewer" = "Zobrazit méně";
 "wheelhouse.insight.latest.at %@" = "Poslední: %@";
 "wheelhouse.insight.latest" = "Poslední relace";
 "wheelhouse.insight.started" = "Zahájeno";
@@ -1769,7 +1771,7 @@
 "wheelhouse.insight.no.memories.message %@" = "Vzpomínky se zde objeví, jakmile %@ uloží první.";
 "wheelhouse.insight.remembers %@" = "Co si %@ pamatuje";
 "wheelhouse.insight.everything" = "Vše";
-"wheelhouse.insight.starts.with" = "S čím začíná";
+"wheelhouse.insight.starts.with" = "Co ynm načte při startu";
 "wheelhouse.insight.all.types" = "Všechny typy";
 "wheelhouse.insight.no.matches" = "Žádné vzpomínky neodpovídají";
 "wheelhouse.insight.weight.left" = "Zbývající váha podle stáří";
@@ -1780,7 +1782,7 @@
 "wheelhouse.insight.changed" = "Změněno";
 "wheelhouse.insight.versions" = "Verze";
 "wheelhouse.insight.tags" = "Štítky";
-"wheelhouse.insight.at.start" = "Při startu";
+"wheelhouse.insight.at.start" = "Přes ynm při startu";
 "wheelhouse.insight.loaded" = "Načteno";
 "wheelhouse.insight.loaded.pinned" = "Načteno, připnuto";
 "wheelhouse.insight.not.loaded" = "Nenačteno";

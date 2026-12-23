@@ -1726,6 +1726,8 @@
 "wheelhouse.insight.not.reported" = "לא דווח";
 "wheelhouse.insight.worth.a.look" = "שווה בדיקה";
 "wheelhouse.insight.nothing.stands.out" = "אין שום דבר חריג";
+"wheelhouse.insight.show.all %ld" = "הצג הכול (%ld)";
+"wheelhouse.insight.show.fewer" = "הצג פחות";
 "wheelhouse.insight.latest.at %@" = "האחרון: %@";
 "wheelhouse.insight.latest" = "סשנים אחרונים";
 "wheelhouse.insight.started" = "התחלה";
@@ -1775,7 +1777,7 @@
 "wheelhouse.insight.no.memories.message %@" = "זיכרונות יופיעו כאן לאחר ש-%@ ישמור את הראשון.";
 "wheelhouse.insight.remembers %@" = "מה %@ זוכר";
 "wheelhouse.insight.everything" = "הכול";
-"wheelhouse.insight.starts.with" = "עם מה הוא מתחיל";
+"wheelhouse.insight.starts.with" = "מה ש‑ynm טוען בהתחלה";
 "wheelhouse.insight.all.types" = "כל הסוגים";
 "wheelhouse.insight.no.matches" = "אין זיכרונות תואמים";
 "wheelhouse.insight.weight.left" = "משקל שנותר לפי הגיל";
@@ -1786,7 +1788,7 @@
 "wheelhouse.insight.changed" = "שונה";
 "wheelhouse.insight.versions" = "גרסאות";
 "wheelhouse.insight.tags" = "תוויות";
-"wheelhouse.insight.at.start" = "בהתחלה";
+"wheelhouse.insight.at.start" = "על ידי ynm בהתחלה";
 "wheelhouse.insight.loaded" = "נטען";
 "wheelhouse.insight.loaded.pinned" = "נטען, מוצמד";
 "wheelhouse.insight.not.loaded" = "לא נטען";

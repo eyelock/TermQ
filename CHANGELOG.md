@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Wheelhouse activity** — switch the stage from Terminals to Activity to see every seat's sessions: which are open, how each ended, how long it took and what it cost. Needs a version of ynr that can list sessions.
-- **Seat memory** — see what a seat remembers in ynm, by type, and what it loads when it starts.
+- **Seat memory** — see what a seat remembers in ynm, by type, and which of it ynm loads when the seat starts.
 
 ## [1.0.0] - 2026-12-22
 

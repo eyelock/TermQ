@@ -1720,6 +1720,8 @@
 "wheelhouse.insight.not.reported" = "No informat";
 "wheelhouse.insight.worth.a.look" = "Val la pena mirar-ho";
 "wheelhouse.insight.nothing.stands.out" = "No destaca res";
+"wheelhouse.insight.show.all %ld" = "Mostra-ho tot (%ld)";
+"wheelhouse.insight.show.fewer" = "Mostra’n menys";
 "wheelhouse.insight.latest.at %@" = "Darrera: %@";
 "wheelhouse.insight.latest" = "Darreres sessions";
 "wheelhouse.insight.started" = "Inici";
@@ -1769,7 +1771,7 @@
 "wheelhouse.insight.no.memories.message %@" = "Els records apareixen aquí quan %@ desa el primer.";
 "wheelhouse.insight.remembers %@" = "Què recorda %@";
 "wheelhouse.insight.everything" = "Tot";
-"wheelhouse.insight.starts.with" = "Amb què comença";
+"wheelhouse.insight.starts.with" = "Què carrega ynm a l’inici";
 "wheelhouse.insight.all.types" = "Tots els tipus";
 "wheelhouse.insight.no.matches" = "Cap record coincideix";
 "wheelhouse.insight.weight.left" = "Pes restant segons l’antiguitat";
@@ -1780,7 +1782,7 @@
 "wheelhouse.insight.changed" = "Modificat";
 "wheelhouse.insight.versions" = "Versions";
 "wheelhouse.insight.tags" = "Etiquetes";
-"wheelhouse.insight.at.start" = "A l’inici";
+"wheelhouse.insight.at.start" = "Per ynm a l’inici";
 "wheelhouse.insight.loaded" = "Carregat";
 "wheelhouse.insight.loaded.pinned" = "Carregat, fixat";
 "wheelhouse.insight.not.loaded" = "No carregat";

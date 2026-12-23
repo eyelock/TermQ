@@ -1727,6 +1727,8 @@
 "wheelhouse.insight.not.reported" = "ไม่มีรายงาน";
 "wheelhouse.insight.worth.a.look" = "น่าตรวจดู";
 "wheelhouse.insight.nothing.stands.out" = "ไม่มีอะไรผิดสังเกต";
+"wheelhouse.insight.show.all %ld" = "แสดงทั้งหมด (%ld)";
+"wheelhouse.insight.show.fewer" = "แสดงน้อยลง";
 "wheelhouse.insight.latest.at %@" = "ล่าสุด: %@";
 "wheelhouse.insight.latest" = "เซสชันล่าสุด";
 "wheelhouse.insight.started" = "เริ่มเมื่อ";
@@ -1776,7 +1778,7 @@
 "wheelhouse.insight.no.memories.message %@" = "ความจำจะแสดงที่นี่เมื่อ %@ บันทึกรายการแรก";
 "wheelhouse.insight.remembers %@" = "สิ่งที่ %@ จำได้";
 "wheelhouse.insight.everything" = "ทั้งหมด";
-"wheelhouse.insight.starts.with" = "สิ่งที่มีตอนเริ่มต้น";
+"wheelhouse.insight.starts.with" = "สิ่งที่ ynm โหลดตอนเริ่ม";
 "wheelhouse.insight.all.types" = "ทุกประเภท";
 "wheelhouse.insight.no.matches" = "ไม่มีความจำที่ตรงกัน";
 "wheelhouse.insight.weight.left" = "น้ำหนักที่เหลือตามอายุ";
@@ -1787,7 +1789,7 @@
 "wheelhouse.insight.changed" = "เปลี่ยนเมื่อ";
 "wheelhouse.insight.versions" = "เวอร์ชัน";
 "wheelhouse.insight.tags" = "แท็ก";
-"wheelhouse.insight.at.start" = "ตอนเริ่ม";
+"wheelhouse.insight.at.start" = "โดย ynm ตอนเริ่ม";
 "wheelhouse.insight.loaded" = "โหลดแล้ว";
 "wheelhouse.insight.loaded.pinned" = "โหลดแล้ว ปักหมุดไว้";
 "wheelhouse.insight.not.loaded" = "ไม่ได้โหลด";

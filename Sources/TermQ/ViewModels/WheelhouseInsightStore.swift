@@ -20,12 +20,17 @@ final class WheelhouseInsightStore: ObservableObject {
     struct SessionsRead: Equatable {
         var sessions: [YnrSession]
         var since: Date
-        var at: Date
+        /// When ynr was asked, and what ynh listed then.
+        var moment: YnrReadMoment
+        var at: Date { moment.at }
     }
 
     typealias SessionsFetch = @Sendable (Date) async -> YnrActivity.Outcome<[YnrSession]>
     typealias TimelineFetch = @Sendable (YnrSession) async -> YnrActivity.Outcome<[YnrTimelineEntry]>
     typealias MemoryFetch = @Sendable (_ seatCommand: String, _ root: String) async -> SeatMemoryReader.Outcome
+
+    /// What ynh lists and when it was asked, or nil when it can't be.
+    typealias RunningFetch = @MainActor () async -> YnrReadMoment?
 
     @Published var window: YnrWindow = .today
     /// The last good read of each window, so switching back shows it at once.
@@ -47,15 +52,18 @@ final class WheelhouseInsightStore: ObservableObject {
     private let fetchSessions: SessionsFetch
     private let fetchTimeline: TimelineFetch
     private let fetchMemory: MemoryFetch
+    private let listRunning: RunningFetch
 
     init(
         fetchSessions: @escaping SessionsFetch = { await YnrActivity.fetchSessions(since: $0) },
         fetchTimeline: @escaping TimelineFetch = { await YnrActivity.fetchTimeline(of: $0) },
-        fetchMemory: @escaping MemoryFetch = { await SeatMemoryReader.fetch(seatCommand: $0, root: $1) }
+        fetchMemory: @escaping MemoryFetch = { await SeatMemoryReader.fetch(seatCommand: $0, root: $1) },
+        listRunning: @escaping RunningFetch = { await WheelhouseStore.shared.freshPresence() }
     ) {
         self.fetchSessions = fetchSessions
         self.fetchTimeline = fetchTimeline
         self.fetchMemory = fetchMemory
+        self.listRunning = listRunning
     }
 
     var current: SessionsRead? { reads[window] }
@@ -90,11 +98,14 @@ final class WheelhouseInsightStore: ObservableObject {
         sessionReadsUnderWay += 1
         defer { sessionReadsUnderWay -= 1 }
         let since = window.start(now: now)
+        // Asked first: a session that ends after this may be missing its end.
+        let moment = await listRunning() ?? YnrReadMoment(at: now, running: [])
+        guard !Task.isCancelled else { return }
         let outcome = await fetchSessions(since)
         guard !Task.isCancelled else { return }
         switch outcome {
         case .loaded(let sessions):
-            reads[window] = SessionsRead(sessions: sessions, since: since, at: now)
+            reads[window] = SessionsRead(sessions: sessions, since: since, moment: moment)
             sessionsProblems[window] = nil
             return
         case .notInstalled: sessionsProblems[window] = .notInstalled
@@ -109,7 +120,7 @@ final class WheelhouseInsightStore: ObservableObject {
     /// Reads what happened in `session`, again each time until it has ended
     /// and settled.
     func readTimeline(of session: YnrSession, now: Date = Date()) async {
-        guard !settledTimelines.contains(session.id) else { return }
+        guard session.isRecorded, !settledTimelines.contains(session.id) else { return }
         let outcome = await fetchTimeline(session)
         guard !Task.isCancelled else { return }
         guard case .loaded(let entries) = outcome else {
@@ -185,28 +196,59 @@ struct WheelhouseActivity {
     let seatsReportingCost: Int
 
     /// A session is counted once, in the first Wheelhouse it fits: two can have
-    /// the same seat and nothing that tells their sessions apart.
-    init(sessions: [YnrSession], since: Date, wheelhouses: [Wheelhouse], running: [YnhSession]?, now: Date) {
+    /// the same seat and nothing that tells their sessions apart. A running one
+    /// is told apart by its folder. `running` is what ynh listed at
+    /// `runningAsOf`; a session only ynh knows gets a row too. `among` is every
+    /// Wheelhouse there is, so a session of one not in view isn't taken for one
+    /// of these.
+    init(
+        sessions: [YnrSession], since: Date, wheelhouses: [Wheelhouse], among: [Wheelhouse]? = nil,
+        running: [YnhSession]?, runningAsOf: Date? = nil, read: YnrReadMoment? = nil, now: Date
+    ) {
+        let homes = Self.homes(of: (running ?? []) + (read?.running ?? []), among: among ?? wheelhouses)
+        let labels = Set((among ?? wheelhouses).compactMap(\.label))
+        let presence = YnrPresence(sessions: sessions, running: running, asOf: runningAsOf, read: read) {
+            guard let theirs = $0.labels["wheelhouse"], let home = homes[$1.address] else { return true }
+            // A Wheelhouse with no label can't have a session with another's.
+            return home.label.map { $0 == theirs } ?? !labels.contains(theirs)
+        }
+        func root(of session: YnrSession) -> String? {
+            presence.listing(of: session).flatMap { homes[$0.address]?.root }
+        }
         var rows: [Row] = []
         var placed: Set<String> = []
         for wheelhouse in wheelhouses {
             let seats = Dictionary(wheelhouse.seats.map { ($0.command, $0) }, uniquingKeysWith: { first, _ in first })
-            for session in YnrActivity.sessions(sessions, in: wheelhouse) {
+            let known = YnrActivity.sessions(sessions, in: wheelhouse)
+                .filter { (root(of: $0) ?? wheelhouse.root) == wheelhouse.root }
+            let others = presence.unrecorded.filter { root(of: $0) == wheelhouse.root }
+            for session in known + others {
                 guard let seat = seats[session.seatCommand], placed.insert(session.id).inserted else { continue }
-                rows.append(
-                    Row(
-                        session: session, seat: seat, wheelhouse: wheelhouse,
-                        state: session.state(running: running, now: now)))
+                let (session, state) = presence.resolve(session, now: now)
+                rows.append(Row(session: session, seat: seat, wheelhouse: wheelhouse, state: state))
             }
         }
         self.rows = rows.sorted { $0.session.startedAt > $1.session.startedAt }
-        let mine = self.rows.map(\.session)
-        summary = YnrSummary(sessions: mine, since: since, running: running, now: now)
+        summary = YnrSummary(sessions: self.rows.map { ($0.session, $0.state) }, since: since, now: now)
         notable = Self.notable(self.rows)
         seatsReportingCost = Set(self.rows.filter { $0.session.costUSD != nil }.map(\.seatKey)).count
         seatCount = wheelhouses.reduce(0) { $0 + $1.seats.count }
         self.since = since
         self.now = now
+    }
+
+    /// The Wheelhouse each running session is in, by its address: the innermost
+    /// that holds its folder and has its seat.
+    private static func homes(of running: [YnhSession], among wheelhouses: [Wheelhouse]) -> [String: Wheelhouse] {
+        let innermost = wheelhouses.sorted { $0.root.count > $1.root.count }
+        var homes: [String: Wheelhouse] = [:]
+        for live in running where homes[live.address] == nil {
+            homes[live.address] = innermost.first { house in
+                YnhPresence.isWithin(live.cwd, root: house.root)
+                    && house.seats.contains { $0.command == live.seatCommand }
+            }
+        }
+        return homes
     }
 
     /// One entry per seat and way of going wrong, the most pressing first, then

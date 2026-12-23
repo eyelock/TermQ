@@ -32,6 +32,14 @@ struct WheelhouseInsightView: View {
     @ObservedObject private var stage: WheelhouseStage = .shared
     @ObservedObject private var insight: WheelhouseInsightStore = .shared
     @ObservedObject private var store: WheelhouseStore = .shared
+    /// Bumped to read again now. Reads belong to the page's task, so one asked
+    /// for by hand ends with the page too.
+    @State private var readsAsked = 0
+
+    private struct ReadKey: Equatable {
+        let window: YnrWindow
+        let asked: Int
+    }
 
     private struct OpenSeat {
         let page: WheelhouseSeatPage
@@ -65,7 +73,11 @@ struct WheelhouseInsightView: View {
                 .id(WheelhouseInsightStore.key(found.seat, in: found.wheelhouse))
         } else {
             activity
-                .task(id: insight.window) { await insight.keepReadingSessions(insight.window) }
+                .task(id: ReadKey(window: insight.window, asked: readsAsked)) {
+                    await insight.keepReadingSessions(insight.window)
+                }
+                // The sidebar asks too, but it can be hidden.
+                .task { await store.keepReadingPresence() }
         }
     }
 
@@ -76,8 +88,9 @@ struct WheelhouseInsightView: View {
             TimelineView(.periodic(from: .now, by: 30)) { context in
                 let model = WheelhouseActivity(
                     sessions: read.sessions, since: read.since,
-                    wheelhouses: seatPage.map { [$0.wheelhouse] } ?? wheelhouses,
-                    running: store.presenceUnavailable ? nil : store.ynhSessions, now: context.date)
+                    wheelhouses: seatPage.map { [$0.wheelhouse] } ?? wheelhouses, among: store.wheelhouses,
+                    running: store.runningSessions, runningAsOf: store.presenceAsOf, read: read.moment,
+                    now: context.date)
                 if let found = seatPage {
                     WheelhouseSeatActivityView(
                         rows: model.rows.filter { $0.seat.command == found.seat.command },
@@ -87,9 +100,7 @@ struct WheelhouseInsightView: View {
                 }
             }
         } else if let problem = insight.sessionsProblem {
-            WheelhouseInsightProblem(problem: problem, subject: .activity) {
-                Task { await insight.readSessions(insight.window) }
-            }
+            WheelhouseInsightProblem(problem: problem, subject: .activity) { readsAsked += 1 }
         } else {
             ProgressView(Strings.WheelhouseInsight.reading)
                 .controlSize(.small)
@@ -173,7 +184,7 @@ struct WheelhouseInsightView: View {
                 .foregroundColor(.secondary)
         }
         Button {
-            Task { await insight.readSessions(insight.window) }
+            readsAsked += 1
         } label: {
             Image(systemName: "arrow.clockwise")
         }

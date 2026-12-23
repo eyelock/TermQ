@@ -86,6 +86,9 @@ extension ContentView {
     /// sight, so shortcuts leave them as they are.
     var pageCoversTerminals: Bool { showsWheelhouseStage && !wheelhouseStage.showsTerminals }
 
+    /// The selected terminal, unless a page has it out of sight.
+    var cardInView: TerminalCard? { pageCoversTerminals ? nil : viewModel.selectedCard }
+
     /// ⌘+ and ⌘−.
     func adjustFontSizeInView(by delta: CGFloat) {
         if !pageCoversTerminals { viewModel.adjustSelectedFontSize(by: delta) }

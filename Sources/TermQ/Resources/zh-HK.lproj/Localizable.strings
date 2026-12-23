@@ -1720,6 +1720,8 @@
 "wheelhouse.insight.not.reported" = "未回報";
 "wheelhouse.insight.worth.a.look" = "值得留意";
 "wheelhouse.insight.nothing.stands.out" = "沒有異常狀況";
+"wheelhouse.insight.show.all %ld" = "全部顯示 (%ld)";
+"wheelhouse.insight.show.fewer" = "收合";
 "wheelhouse.insight.latest.at %@" = "最近：%@";
 "wheelhouse.insight.latest" = "最近的工作階段";
 "wheelhouse.insight.started" = "開始時間";
@@ -1769,7 +1771,7 @@
 "wheelhouse.insight.no.memories.message %@" = "%@ 儲存第一則記憶後，記憶便會顯示在這裡。";
 "wheelhouse.insight.remembers %@" = "%@ 記得的內容";
 "wheelhouse.insight.everything" = "全部";
-"wheelhouse.insight.starts.with" = "啟動時帶有的內容";
+"wheelhouse.insight.starts.with" = "啟動時 ynm 載入的內容";
 "wheelhouse.insight.all.types" = "所有類型";
 "wheelhouse.insight.no.matches" = "沒有相符的記憶";
 "wheelhouse.insight.weight.left" = "依時間衰減後的剩餘權重";
@@ -1780,7 +1782,7 @@
 "wheelhouse.insight.changed" = "更改時間";
 "wheelhouse.insight.versions" = "版本";
 "wheelhouse.insight.tags" = "標籤";
-"wheelhouse.insight.at.start" = "啟動時";
+"wheelhouse.insight.at.start" = "啟動時由 ynm 載入";
 "wheelhouse.insight.loaded" = "已載入";
 "wheelhouse.insight.loaded.pinned" = "已載入，已釘選";
 "wheelhouse.insight.not.loaded" = "未載入";

@@ -1727,6 +1727,8 @@
 "wheelhouse.insight.not.reported" = "보고되지 않음";
 "wheelhouse.insight.worth.a.look" = "살펴볼 항목";
 "wheelhouse.insight.nothing.stands.out" = "눈에 띄는 항목 없음";
+"wheelhouse.insight.show.all %ld" = "모두 보기(%ld)";
+"wheelhouse.insight.show.fewer" = "간단히 보기";
 "wheelhouse.insight.latest.at %@" = "최근: %@";
 "wheelhouse.insight.latest" = "최근 세션";
 "wheelhouse.insight.started" = "시작 시각";
@@ -1776,7 +1778,7 @@
 "wheelhouse.insight.no.memories.message %@" = "%@이(가) 첫 기억을 저장하면 여기에 표시됩니다.";
 "wheelhouse.insight.remembers %@" = "%@이(가) 기억하는 것";
 "wheelhouse.insight.everything" = "전체";
-"wheelhouse.insight.starts.with" = "시작할 때 갖는 기억";
+"wheelhouse.insight.starts.with" = "시작할 때 ynm이 로드하는 기억";
 "wheelhouse.insight.all.types" = "모든 유형";
 "wheelhouse.insight.no.matches" = "일치하는 기억 없음";
 "wheelhouse.insight.weight.left" = "경과에 따른 남은 가중치";
@@ -1787,7 +1789,7 @@
 "wheelhouse.insight.changed" = "변경";
 "wheelhouse.insight.versions" = "버전";
 "wheelhouse.insight.tags" = "태그";
-"wheelhouse.insight.at.start" = "시작 시";
+"wheelhouse.insight.at.start" = "시작 시 ynm 로드";
 "wheelhouse.insight.loaded" = "로드됨";
 "wheelhouse.insight.loaded.pinned" = "로드됨, 고정";
 "wheelhouse.insight.not.loaded" = "로드 안 됨";

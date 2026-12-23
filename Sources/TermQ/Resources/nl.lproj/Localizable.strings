@@ -1725,6 +1725,8 @@
 "wheelhouse.insight.not.reported" = "Niet gerapporteerd";
 "wheelhouse.insight.worth.a.look" = "Het bekijken waard";
 "wheelhouse.insight.nothing.stands.out" = "Niets valt op";
+"wheelhouse.insight.show.all %ld" = "Toon alles (%ld)";
+"wheelhouse.insight.show.fewer" = "Toon minder";
 "wheelhouse.insight.latest.at %@" = "Laatste: %@";
 "wheelhouse.insight.latest" = "Laatste sessies";
 "wheelhouse.insight.started" = "Gestart";
@@ -1774,7 +1776,7 @@
 "wheelhouse.insight.no.memories.message %@" = "Herinneringen verschijnen hier zodra %@ de eerste opslaat.";
 "wheelhouse.insight.remembers %@" = "Wat %@ onthoudt";
 "wheelhouse.insight.everything" = "Alles";
-"wheelhouse.insight.starts.with" = "Waarmee het begint";
+"wheelhouse.insight.starts.with" = "Wat ynm bij start laadt";
 "wheelhouse.insight.all.types" = "Alle typen";
 "wheelhouse.insight.no.matches" = "Geen herinneringen gevonden";
 "wheelhouse.insight.weight.left" = "Resterend gewicht op basis van leeftijd";
@@ -1785,7 +1787,7 @@
 "wheelhouse.insight.changed" = "Gewijzigd";
 "wheelhouse.insight.versions" = "Versies";
 "wheelhouse.insight.tags" = "Tags";
-"wheelhouse.insight.at.start" = "Bij start";
+"wheelhouse.insight.at.start" = "Door ynm bij start";
 "wheelhouse.insight.loaded" = "Geladen";
 "wheelhouse.insight.loaded.pinned" = "Geladen, vastgezet";
 "wheelhouse.insight.not.loaded" = "Niet geladen";

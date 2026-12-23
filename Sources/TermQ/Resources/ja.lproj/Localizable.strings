@@ -1720,6 +1720,8 @@
 "wheelhouse.insight.not.reported" = "報告なし";
 "wheelhouse.insight.worth.a.look" = "要チェック";
 "wheelhouse.insight.nothing.stands.out" = "特に気になる点はありません";
+"wheelhouse.insight.show.all %ld" = "すべて表示 (%ld)";
+"wheelhouse.insight.show.fewer" = "表示を減らす";
 "wheelhouse.insight.latest.at %@" = "最新: %@";
 "wheelhouse.insight.latest" = "最新のセッション";
 "wheelhouse.insight.started" = "開始";
@@ -1769,7 +1771,7 @@
 "wheelhouse.insight.no.memories.message %@" = "%@ が最初の記憶を保存すると、ここに表示されます。";
 "wheelhouse.insight.remembers %@" = "%@ が覚えていること";
 "wheelhouse.insight.everything" = "すべて";
-"wheelhouse.insight.starts.with" = "開始時に持っているもの";
+"wheelhouse.insight.starts.with" = "開始時に ynm が読み込むもの";
 "wheelhouse.insight.all.types" = "すべての種類";
 "wheelhouse.insight.no.matches" = "一致する記憶はありません";
 "wheelhouse.insight.weight.left" = "経過時間による残りの重み";
@@ -1780,7 +1782,7 @@
 "wheelhouse.insight.changed" = "変更";
 "wheelhouse.insight.versions" = "バージョン";
 "wheelhouse.insight.tags" = "タグ";
-"wheelhouse.insight.at.start" = "開始時";
+"wheelhouse.insight.at.start" = "開始時の ynm による読み込み";
 "wheelhouse.insight.loaded" = "読み込み済み";
 "wheelhouse.insight.loaded.pinned" = "読み込み済み、ピン留め";
 "wheelhouse.insight.not.loaded" = "未読み込み";

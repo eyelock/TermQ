@@ -1720,6 +1720,8 @@
 "wheelhouse.insight.not.reported" = "Neraportat";
 "wheelhouse.insight.worth.a.look" = "De verificat";
 "wheelhouse.insight.nothing.stands.out" = "Nimic nu iese în evidență";
+"wheelhouse.insight.show.all %ld" = "Afișează tot (%ld)";
+"wheelhouse.insight.show.fewer" = "Afișează mai puțin";
 "wheelhouse.insight.latest.at %@" = "Cea mai recentă: %@";
 "wheelhouse.insight.latest" = "Cele mai recente sesiuni";
 "wheelhouse.insight.started" = "Începută";
@@ -1769,7 +1771,7 @@
 "wheelhouse.insight.no.memories.message %@" = "Amintirile apar aici după ce %@ salvează prima.";
 "wheelhouse.insight.remembers %@" = "Ce își amintește %@";
 "wheelhouse.insight.everything" = "Totul";
-"wheelhouse.insight.starts.with" = "Cu ce începe";
+"wheelhouse.insight.starts.with" = "Ce încarcă ynm la pornire";
 "wheelhouse.insight.all.types" = "Toate tipurile";
 "wheelhouse.insight.no.matches" = "Nicio amintire potrivită";
 "wheelhouse.insight.weight.left" = "Pondere rămasă după vechime";
@@ -1780,7 +1782,7 @@
 "wheelhouse.insight.changed" = "Modificată";
 "wheelhouse.insight.versions" = "Versiuni";
 "wheelhouse.insight.tags" = "Etichete";
-"wheelhouse.insight.at.start" = "La pornire";
+"wheelhouse.insight.at.start" = "De ynm la pornire";
 "wheelhouse.insight.loaded" = "Încărcată";
 "wheelhouse.insight.loaded.pinned" = "Încărcată, fixată";
 "wheelhouse.insight.not.loaded" = "Neîncărcată";

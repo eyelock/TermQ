@@ -21,4 +21,7 @@ struct WheelhouseSeatPage: Equatable {
     var tab: Tab
     /// The session picked on the activity tab.
     var session: String?
+    /// When that session started. A session ynr hasn't recorded yet gets
+    /// another id once it has, and is found again by this.
+    var sessionStart: Date?
 }

@@ -27,7 +27,7 @@ public struct YnrSession: Equatable, Sendable, Identifiable {
     public let item: String?
     public let startedAt: Date
     public let endedAt: Date?
-    public let lastSeenAt: Date
+    public private(set) var lastSeenAt: Date
     /// As ynr gives it: `exited`, `failed`, `(open)`, `(stale)` and so on.
     public let outcome: String
     public let exitCode: Int?
@@ -40,12 +40,15 @@ public struct YnrSession: Equatable, Sendable, Identifiable {
     public let waitingSeconds: Double?
     /// The run's labels, such as `wheelhouse:harbour`.
     public let labels: [String: String]
+    /// Whether ynr has it. One that only ynh lists has no timeline to read.
+    public let isRecorded: Bool
 
     public init(
         id: String, seatCommand: String, startedBy: String? = nil, item: String? = nil, startedAt: Date,
         endedAt: Date? = nil, lastSeenAt: Date? = nil, outcome: String, exitCode: Int? = nil, requests: Int? = nil,
         inputTokens: Int? = nil, outputTokens: Int? = nil, costUSD: Double? = nil, modelSeconds: Double? = nil,
-        toolSeconds: Double? = nil, waitingSeconds: Double? = nil, labels: [String: String] = [:]
+        toolSeconds: Double? = nil, waitingSeconds: Double? = nil, labels: [String: String] = [:],
+        isRecorded: Bool = true
     ) {
         self.id = id
         self.seatCommand = seatCommand
@@ -64,30 +67,24 @@ public struct YnrSession: Equatable, Sendable, Identifiable {
         self.toolSeconds = toolSeconds
         self.waitingSeconds = waitingSeconds
         self.labels = labels
+        self.isRecorded = isRecorded
     }
 
     /// Whether the vendor's own records say where the time went.
     public var hasBreakdown: Bool { modelSeconds != nil || toolSeconds != nil }
 
-    /// How far apart ynh and the session's own record can put its start.
-    static let startTolerance: TimeInterval = 60
-
-    /// Whether `live` is this session. ynh's list and the telemetry give a
-    /// session different ids, so it is told by its seat and when it started.
-    func isSame(as live: YnhSession) -> Bool {
-        guard live.isRunning, live.seatCommand == seatCommand, let start = live.startedAt else { return false }
-        return abs(start.timeIntervalSince(startedAt)) <= Self.startTolerance
+    /// This session, known to have still been alive at `date`.
+    func alive(at date: Date) -> YnrSession {
+        var copy = self
+        copy.lastSeenAt = max(lastSeenAt, date)
+        return copy
     }
 
-    /// `running` is what ynh lists now, or nil when ynh can't be asked. ynh
-    /// knows which sessions are alive; ynr only knows how long it is since it
-    /// heard from one, so ynh's word wins once it has had time to list it.
-    public func state(running: [YnhSession]?, now: Date = Date()) -> YnrSessionState {
-        if endedAt == nil, let running, now.timeIntervalSince(startedAt) > 2 * Self.startTolerance {
-            return running.contains(where: isSame) ? .open : .noEndRecorded
-        }
+    /// How its own record says it stands.
+    var recordedState: YnrSessionState {
         switch outcome {
-        case "(open)": return .open
+        // Without the vendor's telemetry ynr can't tell when one goes quiet.
+        case "(open)", "(open, no telemetry)": return .open
         case "(stale)": return .noEndRecorded
         case "failed": return .failed
         case "signalled": return .stopped
@@ -265,13 +262,11 @@ public struct YnrSummary: Equatable, Sendable {
     /// Nil when no session reported a cost.
     public let costUSD: Double?
 
-    public init(sessions: [YnrSession], since: Date, running: [YnhSession]?, now: Date) {
-        open = sessions.filter { $0.state(running: running, now: now) == .open }.count
+    public init(sessions: [(session: YnrSession, state: YnrSessionState)], since: Date, now: Date) {
+        open = sessions.filter { $0.state == .open }.count
         self.sessions = sessions.count
-        time = sessions.reduce(0) {
-            $0 + $1.duration(since: since, state: $1.state(running: running, now: now), now: now)
-        }
-        let costs = sessions.compactMap(\.costUSD)
+        time = sessions.reduce(0) { $0 + $1.session.duration(since: since, state: $1.state, now: now) }
+        let costs = sessions.compactMap(\.session.costUSD)
         costUSD = costs.isEmpty ? nil : costs.reduce(0, +)
     }
 }

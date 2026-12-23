@@ -1725,6 +1725,8 @@
 "wheelhouse.insight.not.reported" = "Ikke rapportert";
 "wheelhouse.insight.worth.a.look" = "Verdt å se på";
 "wheelhouse.insight.nothing.stands.out" = "Ingenting skiller seg ut";
+"wheelhouse.insight.show.all %ld" = "Vis alle (%ld)";
+"wheelhouse.insight.show.fewer" = "Vis færre";
 "wheelhouse.insight.latest.at %@" = "Siste: %@";
 "wheelhouse.insight.latest" = "Siste økter";
 "wheelhouse.insight.started" = "Startet";
@@ -1774,7 +1776,7 @@
 "wheelhouse.insight.no.memories.message %@" = "Minner vises her når %@ har lagret sitt første.";
 "wheelhouse.insight.remembers %@" = "Det %@ husker";
 "wheelhouse.insight.everything" = "Alt";
-"wheelhouse.insight.starts.with" = "Det den starter med";
+"wheelhouse.insight.starts.with" = "Det ynm laster ved start";
 "wheelhouse.insight.all.types" = "Alle typer";
 "wheelhouse.insight.no.matches" = "Ingen minner samsvarer";
 "wheelhouse.insight.weight.left" = "Gjenværende vekt ut fra alder";
@@ -1785,7 +1787,7 @@
 "wheelhouse.insight.changed" = "Endret";
 "wheelhouse.insight.versions" = "Versjoner";
 "wheelhouse.insight.tags" = "Tagger";
-"wheelhouse.insight.at.start" = "Ved start";
+"wheelhouse.insight.at.start" = "Av ynm ved start";
 "wheelhouse.insight.loaded" = "Lastet";
 "wheelhouse.insight.loaded.pinned" = "Lastet, festet";
 "wheelhouse.insight.not.loaded" = "Ikke lastet";

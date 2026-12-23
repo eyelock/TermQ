@@ -13,7 +13,14 @@ struct WheelhouseSeatActivityView: View {
     @ObservedObject private var insight: WheelhouseInsightStore = .shared
 
     private var picked: WheelhouseActivity.Row? {
-        rows.first { $0.id == page.session } ?? rows.first
+        Self.picked(page, in: rows) ?? rows.first
+    }
+
+    static func picked(_ page: WheelhouseSeatPage, in rows: [WheelhouseActivity.Row]) -> WheelhouseActivity.Row? {
+        if let row = rows.first(where: { $0.id == page.session }) { return row }
+        guard page.session != nil, let start = page.sessionStart else { return nil }
+        func gap(_ row: WheelhouseActivity.Row) -> TimeInterval { abs(row.session.startedAt.timeIntervalSince(start)) }
+        return rows.min { gap($0) < gap($1) }.flatMap { gap($0) <= 60 ? $0 : nil }
     }
 
     private var days: [(day: Date, rows: [WheelhouseActivity.Row])] {
@@ -74,6 +81,7 @@ struct WheelhouseSeatActivityView: View {
         return Button {
             var next = page
             next.session = row.id
+            next.sessionStart = row.session.startedAt
             stage.showSeat(next)
         } label: {
             HStack(spacing: 8) {
@@ -253,22 +261,43 @@ struct WheelhouseSessionDetail: View {
     private var happened: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(Wording.whatHappened).font(.system(size: 13, weight: .semibold))
-            ForEach(entries) { entry in
-                HStack(alignment: .firstTextBaseline, spacing: 12) {
-                    Text(entry.time.formatted(date: .omitted, time: .shortened))
-                        .monospacedDigit()
+            let days = Self.days(of: entries)
+            ForEach(days, id: \.day) { day, entries in
+                // The heading has the day of a session that kept to one.
+                if days.count > 1 {
+                    Text(day.formatted(.dateTime.weekday(.wide).day().month()))
+                        .font(.system(size: 11, weight: .semibold))
                         .foregroundColor(.secondary)
-                        .frame(width: 64, alignment: .leading)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(title(entry.event))
-                        if let more = detail(entry.event) {
-                            Text(more).foregroundColor(.secondary)
-                        }
-                    }
+                        .padding(.top, 4)
                 }
-                .font(.system(size: 12))
+                ForEach(entries) { line($0) }
             }
         }
+    }
+
+    /// `entries` by the day they happened, in order.
+    static func days(
+        of entries: [YnrTimelineEntry], calendar: Calendar = .current
+    ) -> [(day: Date, entries: [YnrTimelineEntry])] {
+        Dictionary(grouping: entries) { calendar.startOfDay(for: $0.time) }
+            .map { ($0.key, $0.value) }
+            .sorted { $0.0 < $1.0 }
+    }
+
+    private func line(_ entry: YnrTimelineEntry) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text(entry.time.formatted(date: .omitted, time: .shortened))
+                .monospacedDigit()
+                .foregroundColor(.secondary)
+                .frame(width: 64, alignment: .leading)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title(entry.event))
+                if let more = detail(entry.event) {
+                    Text(more).foregroundColor(.secondary)
+                }
+            }
+        }
+        .font(.system(size: 12))
     }
 
     private func title(_ event: YnrTimelineEntry.Event) -> String {

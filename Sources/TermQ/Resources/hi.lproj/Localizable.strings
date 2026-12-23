@@ -1726,6 +1726,8 @@
 "wheelhouse.insight.not.reported" = "रिपोर्ट नहीं हुआ";
 "wheelhouse.insight.worth.a.look" = "देखने लायक";
 "wheelhouse.insight.nothing.stands.out" = "कुछ खास नहीं";
+"wheelhouse.insight.show.all %ld" = "सभी दिखाएँ (%ld)";
+"wheelhouse.insight.show.fewer" = "कम दिखाएँ";
 "wheelhouse.insight.latest.at %@" = "नवीनतम: %@";
 "wheelhouse.insight.latest" = "नवीनतम सत्र";
 "wheelhouse.insight.started" = "शुरू हुआ";
@@ -1775,7 +1777,7 @@
 "wheelhouse.insight.no.memories.message %@" = "%@ के पहली स्मृति सहेजने पर स्मृतियाँ यहाँ दिखेंगी।";
 "wheelhouse.insight.remembers %@" = "%@ को क्या याद है";
 "wheelhouse.insight.everything" = "सब कुछ";
-"wheelhouse.insight.starts.with" = "यह किसके साथ शुरू होता है";
+"wheelhouse.insight.starts.with" = "शुरू में ynm क्या लोड करता है";
 "wheelhouse.insight.all.types" = "सभी प्रकार";
 "wheelhouse.insight.no.matches" = "कोई स्मृति मेल नहीं खाती";
 "wheelhouse.insight.weight.left" = "आयु के आधार पर बचा भार";
@@ -1786,7 +1788,7 @@
 "wheelhouse.insight.changed" = "बदला गया";
 "wheelhouse.insight.versions" = "संस्करण";
 "wheelhouse.insight.tags" = "टैग";
-"wheelhouse.insight.at.start" = "शुरू में";
+"wheelhouse.insight.at.start" = "शुरू में ynm द्वारा";
 "wheelhouse.insight.loaded" = "लोड किया गया";
 "wheelhouse.insight.loaded.pinned" = "लोड किया गया, पिन किया हुआ";
 "wheelhouse.insight.not.loaded" = "लोड नहीं किया गया";

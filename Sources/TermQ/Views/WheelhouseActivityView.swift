@@ -12,6 +12,8 @@ struct WheelhouseActivityView: View {
     @ObservedObject private var stage: WheelhouseStage = .shared
 
     private static let latestCount = 12
+    private static let notableCount = 6
+    @State private var showsAllNotable = false
 
     var body: some View {
         if model.rows.isEmpty {
@@ -52,7 +54,8 @@ struct WheelhouseActivityView: View {
     private func open(_ row: WheelhouseActivity.Row) {
         stage.showSeat(
             WheelhouseSeatPage(
-                root: row.wheelhouse.root, command: row.seat.command, tab: .activity, session: row.session.id))
+                root: row.wheelhouse.root, command: row.seat.command, tab: .activity, session: row.session.id,
+                sessionStart: row.session.startedAt))
     }
 
     private func sectionTitle(_ text: String) -> some View {
@@ -107,8 +110,15 @@ struct WheelhouseActivityView: View {
                     .font(.system(size: 12))
                     .foregroundColor(.secondary)
             }
-            ForEach(model.notable.prefix(6)) { item in
+            ForEach(model.notable.prefix(showsAllNotable ? .max : Self.notableCount)) { item in
                 notableRow(item)
+            }
+            if model.notable.count > Self.notableCount {
+                Button(showsAllNotable ? Wording.showFewer : Wording.showAll(model.notable.count)) {
+                    showsAllNotable.toggle()
+                }
+                .buttonStyle(.link)
+                .font(.system(size: 12))
             }
         }
     }

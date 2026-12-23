@@ -1727,6 +1727,8 @@
 "wheelhouse.insight.not.reported" = "Ni sporočeno";
 "wheelhouse.insight.worth.a.look" = "Vredno ogleda";
 "wheelhouse.insight.nothing.stands.out" = "Nič ne izstopa";
+"wheelhouse.insight.show.all %ld" = "Pokaži vse (%ld)";
+"wheelhouse.insight.show.fewer" = "Pokaži manj";
 "wheelhouse.insight.latest.at %@" = "Zadnje: %@";
 "wheelhouse.insight.latest" = "Zadnje seje";
 "wheelhouse.insight.started" = "Začetek";
@@ -1776,7 +1778,7 @@
 "wheelhouse.insight.no.memories.message %@" = "Spomini se prikažejo tukaj, ko %@ shrani prvega.";
 "wheelhouse.insight.remembers %@" = "Česa se %@ spominja";
 "wheelhouse.insight.everything" = "Vse";
-"wheelhouse.insight.starts.with" = "S čim začne";
+"wheelhouse.insight.starts.with" = "Kaj ynm naloži ob zagonu";
 "wheelhouse.insight.all.types" = "Vse vrste";
 "wheelhouse.insight.no.matches" = "Ni ujemajočih se spominov";
 "wheelhouse.insight.weight.left" = "Preostala teža glede na starost";
@@ -1787,7 +1789,7 @@
 "wheelhouse.insight.changed" = "Spremenjeno";
 "wheelhouse.insight.versions" = "Različice";
 "wheelhouse.insight.tags" = "Oznake";
-"wheelhouse.insight.at.start" = "Ob zagonu";
+"wheelhouse.insight.at.start" = "Prek ynm ob zagonu";
 "wheelhouse.insight.loaded" = "Naložen";
 "wheelhouse.insight.loaded.pinned" = "Naložen, pripet";
 "wheelhouse.insight.not.loaded" = "Ni naložen";

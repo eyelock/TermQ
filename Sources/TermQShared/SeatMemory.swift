@@ -82,7 +82,8 @@ public struct SeatMemory: Equatable, Sendable, Identifiable {
 public struct SeatMemorySnapshot: Equatable, Sendable {
     /// Newest first, as ynm lists them.
     public let memories: [SeatMemory]
-    /// The ids of every memory a session here starts with, this seat's or not.
+    /// The ids of every memory ynm loads when a session starts here, this
+    /// seat's or not. A seat can look up more as it wakes; ynm can't say which.
     /// Nil when ynm couldn't say.
     public let loadedAtStart: Set<String>?
 

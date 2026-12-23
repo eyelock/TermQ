@@ -1727,6 +1727,8 @@
 "wheelhouse.insight.not.reported" = "Bildirilmedi";
 "wheelhouse.insight.worth.a.look" = "Göz atmaya değer";
 "wheelhouse.insight.nothing.stands.out" = "Öne çıkan bir şey yok";
+"wheelhouse.insight.show.all %ld" = "Tümünü Göster (%ld)";
+"wheelhouse.insight.show.fewer" = "Daha Az Göster";
 "wheelhouse.insight.latest.at %@" = "En son: %@";
 "wheelhouse.insight.latest" = "Son oturumlar";
 "wheelhouse.insight.started" = "Başlangıç";
@@ -1776,7 +1778,7 @@
 "wheelhouse.insight.no.memories.message %@" = "%@ ilk kaydını yaptığında bellek kayıtları burada görünür.";
 "wheelhouse.insight.remembers %@" = "%@ neleri hatırlıyor";
 "wheelhouse.insight.everything" = "Tümü";
-"wheelhouse.insight.starts.with" = "Neyle başlıyor";
+"wheelhouse.insight.starts.with" = "ynm’nin başlangıçta yükledikleri";
 "wheelhouse.insight.all.types" = "Tüm türler";
 "wheelhouse.insight.no.matches" = "Eşleşen bellek kaydı yok";
 "wheelhouse.insight.weight.left" = "Yaşına göre kalan ağırlık";
@@ -1787,7 +1789,7 @@
 "wheelhouse.insight.changed" = "Değiştirilme";
 "wheelhouse.insight.versions" = "Sürümler";
 "wheelhouse.insight.tags" = "Etiketler";
-"wheelhouse.insight.at.start" = "Başlangıçta";
+"wheelhouse.insight.at.start" = "Başlangıçta ynm tarafından";
 "wheelhouse.insight.loaded" = "Yüklendi";
 "wheelhouse.insight.loaded.pinned" = "Yüklendi, sabitlenmiş";
 "wheelhouse.insight.not.loaded" = "Yüklenmedi";

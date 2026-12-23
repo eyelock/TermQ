@@ -34,6 +34,8 @@ extension Strings {
         static var worthALook: String { localized("wheelhouse.insight.worth.a.look") }
         static var nothingStandsOut: String { localized("wheelhouse.insight.nothing.stands.out") }
         static func latestAt(_ time: String) -> String { localized("wheelhouse.insight.latest.at %@", time) }
+        static func showAll(_ count: Int) -> String { localized("wheelhouse.insight.show.all %ld", count) }
+        static var showFewer: String { localized("wheelhouse.insight.show.fewer") }
         static var latest: String { localized("wheelhouse.insight.latest") }
         static var started: String { localized("wheelhouse.insight.started") }
         static var seat: String { localized("wheelhouse.insight.seat") }

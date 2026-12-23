@@ -1726,6 +1726,8 @@
 "wheelhouse.insight.not.reported" = "Ei raportoitu";
 "wheelhouse.insight.worth.a.look" = "Kannattaa katsoa";
 "wheelhouse.insight.nothing.stands.out" = "Ei mitään erityistä";
+"wheelhouse.insight.show.all %ld" = "Näytä kaikki (%ld)";
+"wheelhouse.insight.show.fewer" = "Näytä vähemmän";
 "wheelhouse.insight.latest.at %@" = "Viimeisin: %@";
 "wheelhouse.insight.latest" = "Viimeisimmät istunnot";
 "wheelhouse.insight.started" = "Aloitettu";
@@ -1775,7 +1777,7 @@
 "wheelhouse.insight.no.memories.message %@" = "Muistot näkyvät täällä, kun %@ tallentaa ensimmäisensä.";
 "wheelhouse.insight.remembers %@" = "Mitä %@ muistaa";
 "wheelhouse.insight.everything" = "Kaikki";
-"wheelhouse.insight.starts.with" = "Mitä sillä on aluksi";
+"wheelhouse.insight.starts.with" = "Mitä ynm lataa alussa";
 "wheelhouse.insight.all.types" = "Kaikki tyypit";
 "wheelhouse.insight.no.matches" = "Yksikään muisto ei vastaa hakua";
 "wheelhouse.insight.weight.left" = "Iän mukaan jäljellä oleva paino";
@@ -1786,7 +1788,7 @@
 "wheelhouse.insight.changed" = "Muutettu";
 "wheelhouse.insight.versions" = "Versiot";
 "wheelhouse.insight.tags" = "Tunnisteet";
-"wheelhouse.insight.at.start" = "Alussa";
+"wheelhouse.insight.at.start" = "ynm:n lataus alussa";
 "wheelhouse.insight.loaded" = "Ladattu";
 "wheelhouse.insight.loaded.pinned" = "Ladattu, kiinnitetty";
 "wheelhouse.insight.not.loaded" = "Ei ladattu";

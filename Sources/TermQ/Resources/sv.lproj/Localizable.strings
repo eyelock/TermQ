@@ -1727,6 +1727,8 @@
 "wheelhouse.insight.not.reported" = "Inte rapporterat";
 "wheelhouse.insight.worth.a.look" = "Värt en titt";
 "wheelhouse.insight.nothing.stands.out" = "Inget sticker ut";
+"wheelhouse.insight.show.all %ld" = "Visa alla (%ld)";
+"wheelhouse.insight.show.fewer" = "Visa färre";
 "wheelhouse.insight.latest.at %@" = "Senast: %@";
 "wheelhouse.insight.latest" = "Senaste sessionerna";
 "wheelhouse.insight.started" = "Startad";
@@ -1776,7 +1778,7 @@
 "wheelhouse.insight.no.memories.message %@" = "Minnen visas här när %@ sparar sitt första.";
 "wheelhouse.insight.remembers %@" = "Vad %@ minns";
 "wheelhouse.insight.everything" = "Allt";
-"wheelhouse.insight.starts.with" = "Vad den börjar med";
+"wheelhouse.insight.starts.with" = "Vad ynm läser in vid start";
 "wheelhouse.insight.all.types" = "Alla typer";
 "wheelhouse.insight.no.matches" = "Inga minnen matchar";
 "wheelhouse.insight.weight.left" = "Kvarvarande vikt efter ålder";
@@ -1787,7 +1789,7 @@
 "wheelhouse.insight.changed" = "Ändrat";
 "wheelhouse.insight.versions" = "Versioner";
 "wheelhouse.insight.tags" = "Taggar";
-"wheelhouse.insight.at.start" = "Vid start";
+"wheelhouse.insight.at.start" = "Av ynm vid start";
 "wheelhouse.insight.loaded" = "Inläst";
 "wheelhouse.insight.loaded.pinned" = "Inläst, fäst";
 "wheelhouse.insight.not.loaded" = "Inte inläst";

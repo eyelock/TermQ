@@ -148,11 +148,12 @@ Set the names in Settings › **Wheelhouses**: **Inbox name for any human** and 
 **Activity** shows what your seats have been doing. Switch the main panel between **Terminals** and **Activity** at the top of the stage; your terminals keep running behind it.
 
 - Pick **Today**, **7 Days** or **30 Days**. The page reads again by itself while it's open.
+- **Open now** counts the sessions ynh has running, including ones started before the time you picked.
 - **Worth a look** lists seats whose sessions failed, didn't start, or never recorded an end.
 - **Sessions by seat** draws every session as a bar. Point at one for its times; click it, or a seat's name, to open that seat.
 - A seat's own page lists its sessions, where the time went (the model, tools, waiting for you), its tokens and cost, and what happened in order. It never shows prompts or replies.
 
-**Memory** shows what a seat remembers: right-click it and choose **Memory**, or switch to it from the seat's activity. Memories are grouped by type, each with what that type is for. **What it starts with** narrows the list to those it would load if it started now; other memories, such as ones about you, load too and aren't shown here. You can read memories here but not change them.
+**Memory** shows what a seat remembers: right-click it and choose **Memory**, or switch to it from the seat's activity. Memories are grouped by type, each with what that type is for. **What ynm loads at start** narrows the list to those ynm would load by itself if the seat started now. ynm also loads other memories then, such as ones about you, which aren't shown here. A seat can look up more as it gets going, such as its last handoff notes, and those aren't marked. You can read memories here but not change them.
 
 Activity needs [ynr](https://github.com/eyelock/ynr), and Memory needs [ynm](https://github.com/eyelock/ynm). TermQ runs them only while a page is open and in view, and leaves nothing running. Costs, tokens and time spent appear only for sessions that ran with an ynr relay; without one you still see when each session ran and how it ended.
 

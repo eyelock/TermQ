@@ -1720,6 +1720,8 @@
 "wheelhouse.insight.not.reported" = "Ikke oplyst";
 "wheelhouse.insight.worth.a.look" = "Værd at se på";
 "wheelhouse.insight.nothing.stands.out" = "Intet skiller sig ud";
+"wheelhouse.insight.show.all %ld" = "Vis alle (%ld)";
+"wheelhouse.insight.show.fewer" = "Vis færre";
 "wheelhouse.insight.latest.at %@" = "Seneste: %@";
 "wheelhouse.insight.latest" = "Seneste sessioner";
 "wheelhouse.insight.started" = "Startet";
@@ -1769,7 +1771,7 @@
 "wheelhouse.insight.no.memories.message %@" = "Minder vises her, når %@ gemmer det første.";
 "wheelhouse.insight.remembers %@" = "Det, %@ husker";
 "wheelhouse.insight.everything" = "Alt";
-"wheelhouse.insight.starts.with" = "Det, den starter med";
+"wheelhouse.insight.starts.with" = "Det, ynm indlæser ved start";
 "wheelhouse.insight.all.types" = "Alle typer";
 "wheelhouse.insight.no.matches" = "Ingen minder matcher";
 "wheelhouse.insight.weight.left" = "Vægt tilbage efter alder";
@@ -1780,7 +1782,7 @@
 "wheelhouse.insight.changed" = "Ændret";
 "wheelhouse.insight.versions" = "Versioner";
 "wheelhouse.insight.tags" = "Tags";
-"wheelhouse.insight.at.start" = "Ved start";
+"wheelhouse.insight.at.start" = "Af ynm ved start";
 "wheelhouse.insight.loaded" = "Indlæst";
 "wheelhouse.insight.loaded.pinned" = "Indlæst, fastgjort";
 "wheelhouse.insight.not.loaded" = "Ikke indlæst";
