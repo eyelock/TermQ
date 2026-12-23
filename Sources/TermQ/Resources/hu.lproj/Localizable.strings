@@ -40,11 +40,11 @@
 "card.pin" = "Terminál rögzítése";
 "card.unpin" = "Terminál feloldása";
 "card.running" = "Terminál fut";
-"card.open" = "Open";
+"card.open" = "Nyitva";
 
-"card.edit" = "Edit Details...";
+"card.edit" = "Részletek szerkesztése...";
 
-"card.delete" = "Delete";
+"card.delete" = "Törlés";
 
 "card.duplicate" = "Duplicate";
 "card.wired" = "Csatlakoztatva";

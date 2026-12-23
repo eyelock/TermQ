@@ -40,11 +40,11 @@
 "card.pin" = "Semat terminal";
 "card.unpin" = "Nyahsemat terminal";
 "card.running" = "Terminal sedang berjalan";
-"card.open" = "Open";
+"card.open" = "Terbuka";
 
-"card.edit" = "Edit Details...";
+"card.edit" = "Edit Butiran...";
 
-"card.delete" = "Delete";
+"card.delete" = "Padam";
 
 "card.duplicate" = "Duplicate";
 "card.wired" = "Bersambung";

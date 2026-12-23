@@ -40,11 +40,11 @@
 "card.pin" = "הצמדת מסוף";
 "card.unpin" = "ביטול הצמדת מסוף";
 "card.running" = "המסוף פועל";
-"card.open" = "Open";
+"card.open" = "פתוח";
 
-"card.edit" = "Edit Details...";
+"card.edit" = "עריכת פרטים...";
 
-"card.delete" = "Delete";
+"card.delete" = "מחיקה";
 
 "card.duplicate" = "Duplicate";
 "card.wired" = "מחובר";

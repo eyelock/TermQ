@@ -40,12 +40,12 @@
 "card.pin" = "Terminal anheften";
 "card.unpin" = "Terminal lösen";
 "card.running" = "Terminal läuft";
-"card.open" = "Open";
-
-"card.edit" = "Edit Details...";
-
-"card.delete" = "Delete";
-
+"card.open" = "Offen";
+
+"card.edit" = "Details bearbeiten ...";
+
+"card.delete" = "Löschen";
+
 "card.duplicate" = "Duplicate";
 "card.wired" = "Verbunden";
 "card.wired.help" = "Mit MCP-Agent verbunden";
@@ -160,8 +160,8 @@
 // MARK: - Delete Confirmation
 "delete.title" = "Terminal löschen";
 "delete.move.to.bin" = "In den Papierkorb verschieben";
-"delete.message %@" = "Möchten Sie „%@" wirklich löschen?";
-"delete.bin.message %@" = "„%@" wird in den Papierkorb verschoben, wo es 30 Tage lang wiederhergestellt werden kann.";
+"delete.message %@" = "Möchten Sie „%@\" wirklich löschen?";
+"delete.bin.message %@" = "„%@\" wird in den Papierkorb verschoben, wo es 30 Tage lang wiederhergestellt werden kann.";
 "delete.cancel" = "Abbrechen";
 "delete.confirm" = "Löschen";
 "delete.permanent" = "Dauerhaft löschen";
@@ -585,7 +585,7 @@
 "sidebar.workspace.add.to" = "Zu Workspace hinzufügen";
 "sidebar.workspace.delete.title" = "Workspace löschen?";
 "sidebar.workspace.delete.confirm" = "Löschen";
-"sidebar.workspace.delete.message %@" = "„%@" wird entfernt. Die enthaltenen Repositories werden nicht gelöscht.";
+"sidebar.workspace.delete.message %@" = "„%@\" wird entfernt. Die enthaltenen Repositories werden nicht gelöscht.";
 "sidebar.workspace.empty.message" = "Keine Repositories in diesem Arbeitsbereich.\nKlicken Sie mit der rechten Maustaste auf ein Repository unter „Alle Repositories“, um es hier hinzuzufügen.";
 "sidebar.add.button.help" = "Repository hinzufügen";
 "sidebar.empty.message" = "Keine Repositories hinzugefügt.\nAuf + klicken, um ein Git-Repository hinzuzufügen.";
@@ -886,7 +886,7 @@
 "marketplace.add.section.vendor" = "Anbieter";
 "marketplace.detail.last.fetched %@" = "Zuletzt abgerufen %@";
 "marketplace.detail.search.placeholder" = "Plugins suchen…";
-"marketplace.detail.search.empty %@" = "Keine Plugins stimmen mit „%@" überein";
+"marketplace.detail.search.empty %@" = "Keine Plugins stimmen mit „%@\" überein";
 "marketplace.detail.empty" = "Keine Plugins in diesem Marktplatz";
 "marketplace.detail.empty.hint" = "Aktualisieren Sie, um den aktuellen Index abzurufen.";
 "marketplace.plugin.add.to.harness" = "Zum Harness hinzufügen";
@@ -929,7 +929,7 @@
 "harness.wizard.retry" = "Wiederholen";
 "harness.wizard.error.name.required" = "Name ist erforderlich";
 "harness.wizard.error.name.invalid" = "Der Name darf nur Buchstaben, Zahlen, Bindestriche und Unterstriche enthalten";
-"harness.wizard.error.name.duplicate %@" = "Ein Harness namens „%@" existiert bereits";
+"harness.wizard.error.name.duplicate %@" = "Ein Harness namens „%@\" existiert bereits";
 "settings.marketplaces.reset" = "Zurücksetzen";
 "settings.marketplaces.section.ynh.registries" = "YNH-Registries";
 "settings.marketplaces.ynh.registries.empty" = "Keine Registries hinzugefügt";
@@ -1161,7 +1161,7 @@
 "harnesses.include.add.button" = "Include hinzufügen…";
 "harnesses.include.add.edit.existing" = "Bearbeiten";
 "harnesses.include.add.search.placeholder" = "Plugins suchen…";
-"harnesses.include.add.no.marketplaces" = "Keine Marktplätze konfiguriert. Fügen Sie einen über den Tab „Marktplätze" hinzu.";
+"harnesses.include.add.no.marketplaces" = "Keine Marktplätze konfiguriert. Fügen Sie einen über den Tab „Marktplätze\" hinzu.";
 "harnesses.include.add.no.matches" = "Keine Plugins gefunden.";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1169,7 +1169,7 @@
 "harnesses.include.add.gitref.placeholder" = "Branch, Tag oder Commit (optional)";
 "harnesses.include.add.gitpath.label" = "Pfad";
 "harnesses.include.add.gitpath.placeholder" = "Unterverzeichnis im Quell-Repository (optional)";
-"harnesses.include.add.giturl.hint" = "Die Auswahl umfasst standardmäßig alles, was die Quelle bereitstellt. Verwenden Sie „Include bearbeiten" nach dem Hinzufügen, um sie einzugrenzen.";
+"harnesses.include.add.giturl.hint" = "Die Auswahl umfasst standardmäßig alles, was die Quelle bereitstellt. Verwenden Sie „Include bearbeiten\" nach dem Hinzufügen, um sie einzugrenzen.";
 "harnesses.include.add.picks.prompt" = "Wählen Sie die einzuschließenden Artefakte aus.";
 "harnesses.include.add.apply" = "Anwenden";
 "harnesses.include.add.already.installed" = "Bereits hinzugefügt";

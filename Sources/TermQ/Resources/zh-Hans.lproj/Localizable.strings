@@ -39,12 +39,12 @@
 "card.pin" = "固定终端";
 "card.unpin" = "取消固定终端";
 "card.running" = "终端运行中";
-"card.open" = "Open";
-
-"card.edit" = "Edit Details...";
-
-"card.delete" = "Delete";
-
+"card.open" = "打开";
+
+"card.edit" = "编辑详情...";
+
+"card.delete" = "删除";
+
 "card.duplicate" = "Duplicate";
 "card.wired" = "已连接";
 "card.wired.help" = "已连接到 MCP 代理";
@@ -240,7 +240,7 @@
 "editor.field.persistent.context.help" = "上下文在会话间保持";
 "editor.field.next.action" = "下一步操作";
 "editor.field.next.action.help" = "下次执行的操作";
-"editor.next.action.requires.injection" = "下一个操作需要在设置 → 数据与安全中"Enable Queued Actions"";
+"editor.next.action.requires.injection" = "下一个操作需要在设置 → 数据与安全中\"Enable Queued Actions\"";
 
 // Editor - Command Generator section
 "editor.section.command.generator" = "命令生成器";
@@ -584,7 +584,7 @@
 "sidebar.workspace.add.to" = "添加到工作区";
 "sidebar.workspace.delete.title" = "删除工作区？";
 "sidebar.workspace.delete.confirm" = "删除";
-"sidebar.workspace.delete.message %@" = ""%@"将被移除。其中的仓库不会被删除。";
+"sidebar.workspace.delete.message %@" = "\"%@\"将被移除。其中的仓库不会被删除。";
 "sidebar.workspace.empty.message" = "此工作区没有仓库。\n在“所有仓库”中右键点击一个仓库以将其添加到此处。";
 "sidebar.add.button.help" = "添加仓库";
 "sidebar.empty.message" = "未添加任何仓库。\n点击 + 添加 Git 仓库。";
@@ -1163,7 +1163,7 @@
 "harnesses.include.add.button" = "添加包含…";
 "harnesses.include.add.edit.existing" = "编辑";
 "harnesses.include.add.search.placeholder" = "搜索插件…";
-"harnesses.include.add.no.marketplaces" = "未配置应用市场。请使用"应用市场"标签页添加一个。";
+"harnesses.include.add.no.marketplaces" = "未配置应用市场。请使用\"应用市场\"标签页添加一个。";
 "harnesses.include.add.no.matches" = "没有匹配的插件。";
 "harnesses.include.add.giturl.label" = "URL";
 "harnesses.include.add.giturl.placeholder" = "https://github.com/owner/repo";
@@ -1171,7 +1171,7 @@
 "harnesses.include.add.gitref.placeholder" = "分支、标签或提交（可选）";
 "harnesses.include.add.gitpath.label" = "路径";
 "harnesses.include.add.gitpath.placeholder" = "源仓库中的子目录（可选）";
-"harnesses.include.add.giturl.hint" = "默认选择来源提供的所有内容。添加后使用"编辑包含"来缩小范围。";
+"harnesses.include.add.giturl.hint" = "默认选择来源提供的所有内容。添加后使用\"编辑包含\"来缩小范围。";
 "harnesses.include.add.picks.prompt" = "选择要包含的构件。";
 "harnesses.include.add.apply" = "应用";
 "harnesses.include.add.already.installed" = "已添加";
@@ -1233,7 +1233,7 @@
 "harnesses.focus.remove.button" = "移除";
 "harnesses.focus.remove.confirm.title" = "移除焦点";
 "harnesses.focus.remove.confirm.button" = "移除";
-"harnesses.focus.remove.confirm.message %@" = "移除焦点"%@"？";
+"harnesses.focus.remove.confirm.message %@" = "移除焦点\"%@\"？";
 
 // MARK: - Focus editor — fields
 "harnesses.focus.name" = "名称";
@@ -1265,7 +1265,7 @@
 "harnesses.profile.remove.button" = "移除";
 "harnesses.profile.remove.confirm.title" = "移除配置文件";
 "harnesses.profile.remove.confirm.button" = "移除";
-"harnesses.profile.remove.confirm.message %@" = "移除配置文件"%@"？";
+"harnesses.profile.remove.confirm.message %@" = "移除配置文件\"%@\"？";
 
 // MARK: - Profile editor — fields
 "harnesses.profile.name" = "名称";

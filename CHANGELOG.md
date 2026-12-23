@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Settings → Integrations** no longer repeats the status of `gh`, stacked PRs and ynh. Each is in the section it belongs to: Git & Stacks and Harnesses. The number of active tmux sessions moves to the tmux group.
 
+### Fixed
+
+- In 19 languages, including German, Japanese, Russian and both forms of Chinese, only the first few translations loaded. All of them load now, and **Open**, **Edit Details…** and **Delete** on cards are translated again.
+
 ## [1.0.0] - 2026-12-22
 
 ### Highlights

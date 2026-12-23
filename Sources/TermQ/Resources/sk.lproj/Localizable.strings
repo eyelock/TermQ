@@ -39,12 +39,12 @@
 "card.pin" = "Pripnúť terminál";
 "card.unpin" = "Odopnúť terminál";
 "card.running" = "Terminál beží";
-"card.open" = "Open";
-
-"card.edit" = "Edit Details...";
-
-"card.delete" = "Delete";
-
+"card.open" = "Otvorené";
+
+"card.edit" = "Upraviť podrobnosti...";
+
+"card.delete" = "Zmazať";
+
 "card.duplicate" = "Duplicate";
 "card.wired" = "Pripojené";
 "card.wired.help" = "Pripojené k agentovi MCP";
@@ -584,7 +584,7 @@
 "sidebar.workspace.add.to" = "Pridať do pracovného priestoru";
 "sidebar.workspace.delete.title" = "Zmazať pracovný priestor?";
 "sidebar.workspace.delete.confirm" = "Zmazať";
-"sidebar.workspace.delete.message %@" = "„%@" bude odstránený. Repozitáre v ňom nebudú zmazané.";
+"sidebar.workspace.delete.message %@" = "„%@\" bude odstránený. Repozitáre v ňom nebudú zmazané.";
 "sidebar.workspace.empty.message" = "V tomto pracovnom priestore nie sú žiadne repozitáre.\nKliknite pravým tlačidlom na repozitár v „Všetky repozitáre“ a pridajte ho sem.";
 "sidebar.add.button.help" = "Pridať repozitár";
 "sidebar.empty.message" = "Neboli pridané žiadne repozitáre.\nKliknite na + a pridajte git repozitár.";
