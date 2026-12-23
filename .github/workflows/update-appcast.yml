@@ -18,7 +18,13 @@ jobs:
   update-appcast:
     name: Update Appcast
     runs-on: ubuntu-latest
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    # A pull request can change release.yml to run on itself, and its run would then start this job,
+    # which holds APPCAST_TOKEN. Only a release from this repository may.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       contains(fromJSON('["push", "workflow_dispatch"]'), github.event.workflow_run.event))
 
     steps:
       - name: Checkout
@@ -52,12 +58,13 @@ jobs:
         if: steps.changes.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.APPCAST_TOKEN }}
+          # Passed as a variable, never written into the script: a branch name can hold shell code.
+          RELEASE_TAG: ${{ github.event.workflow_run.head_branch || 'manual' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
           BRANCH="hotfix/appcast-update"
-          RELEASE_TAG="${{ github.event.workflow_run.head_branch || 'manual' }}"
 
           git checkout -B "$BRANCH"
           git add Docs/appcast.xml Docs/appcast-beta.xml
