@@ -190,7 +190,7 @@ enum FactoryYnfReader {
             result = try await ynf.send(
                 ynf.path,
                 ["--format", "json", "lanes", "edit", "--file", file.path, "--expect", fingerprint],
-                try JSONEncoder().encode(changes))
+                try Self.body(of: changes))
         } catch {
             throw EditFailure(reason: nil, message: error.localizedDescription)
         }
@@ -200,6 +200,44 @@ enum FactoryYnfReader {
         }
         let saved = try? JSONDecoder().decode(Saved.self, from: Data(result.stdout.utf8))
         return (saved?.notices ?? []).map(\.message)
+    }
+
+    /// A lane's YAML as saving `changes` would leave it. ynf makes the changes
+    /// to a throwaway copy, so the text is its own and the file isn't touched.
+    static func preview(
+        _ changes: [FactoryChange], fingerprint: String, lane: String, in factory: Factory, with ynf: FactoryYnf
+    ) async throws -> (yaml: String, problems: [String]) {
+        let manager = FileManager.default
+        let folder = manager.temporaryDirectory.appendingPathComponent("factory-preview-\(UUID().uuidString)")
+        try manager.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? manager.removeItem(at: folder) }
+        let copy = folder.appendingPathComponent(FactoryLoader.lanesFile)
+        // The bytes, not the file: copying a symlink would leave ynf editing the original.
+        try Data(
+            contentsOf: URL(fileURLWithPath: factory.configPath).appendingPathComponent(FactoryLoader.lanesFile)
+        ).write(to: copy)
+        if !changes.isEmpty {
+            var scratch = factory
+            scratch.configPath = folder.path
+            _ = try await edit(changes, fingerprint: fingerprint, in: scratch, with: ynf)
+        }
+        let shown = await show(Lanes.self, "lanes", copy, ynf)
+        // A lane overriding one in the configuration repository may lack settings.
+        let partial = (shown?.notChecked ?? []).contains { $0.code == "incomplete_lane" }
+        guard let shown else {
+            throw EditFailure(reason: nil, message: Strings.Factories.checkNotRun)
+        }
+        let problems = (shown.problems ?? [])
+            .filter { $0.path.hasPrefix(Finding.path(of: lane) + "/") && !(partial && $0.code == "missing") }
+            .map { "\($0.path): \($0.message)" }
+        return (FactoryLaneYaml.excerpt(lane: lane, of: try String(contentsOf: copy, encoding: .utf8)), problems)
+    }
+
+    /// ynf reads each value as YAML, which has no `\/`, so slashes stay bare.
+    static func body(of changes: [FactoryChange]) throws -> Data {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .withoutEscapingSlashes
+        return try encoder.encode(changes)
     }
 
     private struct Items: Decodable {

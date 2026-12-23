@@ -231,6 +231,47 @@ final class FactoryStore: ObservableObject {
         while await !refresh(repositories: repositories) {}
     }
 
+    /// What the lane editor's pickers can offer for a factory.
+    func editorSources(for factory: Factory) async -> FactoryEditorSources {
+        var sources = FactoryEditorSources()
+        sources.repositories = factory.repos.map(FactoryText.shortRepo)
+        // The checkout this copy of the factory is in.
+        var own = URL(fileURLWithPath: factory.path).standardizedFileURL
+        if factory.relativePath != "." {
+            for _ in factory.relativePath.split(separator: "/") { own.deleteLastPathComponent() }
+        }
+        if let first = sources.repositories.first {
+            sources.root = await checkout(of: FactoryRepositoryName(first), preferring: own)
+        } else {
+            // It works on the repository it is kept in.
+            sources.root = own
+        }
+        sources.harnesses = sources.root.map(FactoryHarnessChoice.all(in:)) ?? []
+        await HarnessRepository.shared.refresh()
+        sources.installed = HarnessRepository.shared.harnesses
+        await VendorService.shared.refresh()
+        sources.vendors = VendorService.shared.vendors.map(\.vendorID)
+        for lane in found.flatMap(\.factories).flatMap(\.lanes) {
+            guard let model = lane.model else { continue }
+            sources.models[lane.vendor ?? Factory.ynfDefaultVendor, default: []].insert(model)
+        }
+        sources.variables = GlobalEnvironmentManager.shared.variables.map(\.key)
+        return sources
+    }
+
+    /// A checkout whose `origin` is that repository: the factory's own when it
+    /// is one, else one added to TermQ.
+    private func checkout(of wanted: FactoryRepositoryName, preferring own: URL) async -> URL? {
+        for folder in [own] + repositories.map({ URL(fileURLWithPath: $0.path) }) {
+            if let remote = try? await GitService.shared.remoteURL(repoPath: folder.path),
+                FactoryRepositoryName(remote: remote)?.isSame(as: wanted) == true
+            {
+                return folder
+            }
+        }
+        return nil
+    }
+
     func form(lane: String, in factory: Factory) async throws -> FactoryLaneForm {
         try await FactoryYnfReader.form(lane: lane, in: factory, with: try await editingYnf())
     }
@@ -241,6 +282,17 @@ final class FactoryStore: ObservableObject {
         let notices = try await FactoryYnfReader.edit(changes, fingerprint: fingerprint, in: factory, with: ynf)
         while await !refresh(repositories: repositories) {}
         return notices
+    }
+
+    /// A lane as saving `changes` would leave it: its YAML and what ynf finds
+    /// wrong with it.
+    func preview(
+        _ changes: [FactoryChange], fingerprint: String, lane: String, in factory: Factory
+    ) async throws
+        -> (yaml: String, problems: [String])
+    {
+        try await FactoryYnfReader.preview(
+            changes, fingerprint: fingerprint, lane: lane, in: factory, with: try await editingYnf())
     }
 
     private func editingYnf() async throws -> FactoryYnf {

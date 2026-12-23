@@ -193,7 +193,7 @@ private struct FactoryLaneView: View {
                 if factory.lanesFingerprint == nil {
                     Text(state).font(.caption).foregroundColor(.secondary)
                 } else {
-                    Toggle(isOn: Binding(get: { shownEnabled }, set: setEnabled)) {
+                    Toggle(isOn: Binding(get: { shownEnabled }, set: { setEnabled($0) })) {
                         Text(state).font(.caption).foregroundColor(.secondary)
                     }
                     .toggleStyle(.switch)
