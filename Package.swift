@@ -42,7 +42,7 @@ let package = Package(
             revision: "fe4fb45d5888ce33ff3788d6873870a73894a41b"),
         .package(url: "https://github.com/apple/swift-argument-parser", from: "1.2.0"),
         // MCP Swift SDK for Model Context Protocol support
-        .package(url: "https://github.com/modelcontextprotocol/swift-sdk.git", from: "0.12.0"),
+        .package(url: "https://github.com/modelcontextprotocol/swift-sdk.git", from: "1.0.0"),
         // Sparkle for auto-updates
         .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.6.0")
     ],
