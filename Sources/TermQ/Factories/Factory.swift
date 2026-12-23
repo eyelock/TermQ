@@ -13,7 +13,7 @@ struct Factory: Equatable, Sendable, Identifiable {
     /// `path` relative to the repository; `"."` at the root.
     let relativePath: String
     /// The folder with `factory.yaml` and `lanes.yaml`.
-    let configPath: String
+    var configPath: String
     /// Repositories the factory works on, as `factory.yaml` lists them.
     var repos: [String] = []
     /// The harness kept beside the factory, if there is one.

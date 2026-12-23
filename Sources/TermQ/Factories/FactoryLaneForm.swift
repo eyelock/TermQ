@@ -66,6 +66,14 @@ indirect enum FactoryValue: Codable, Equatable, Sendable {
         }
     }
 
+    /// A one-entry list's text without the brackets: a string quoted as a rule needs it.
+    var quotedEntry: String {
+        guard case .array(let values) = self, case .string(let text)? = values.first else { return inline }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .withoutEscapingSlashes
+        return (try? encoder.encode(text)).flatMap { String(data: $0, encoding: .utf8) } ?? text
+    }
+
     /// Inside a list or mapping, a string is quoted unless it reads back as
     /// itself without.
     private var nested: String {
@@ -252,6 +260,8 @@ struct FactoryLaneForm: Equatable, Sendable {
     private let set: FactoryValue
     private let effective: FactoryValue
     var texts: [String: String] = [:]
+    /// Lists the editor removed every entry of.
+    var emptied: Set<String> = []
     var searches: [Search]
     private let originalSearches: [Search]
 
@@ -306,8 +316,15 @@ struct FactoryLaneForm: Equatable, Sendable {
         }
         for field in fields where !isLocked(field) {
             let text = texts[field.id] ?? ""
-            guard text != Self.text(set[field.keys], field) else { continue }
             let keys = ["lanes", lane] + field.keys
+            if emptied.contains(field.id), text.isEmpty {
+                // Nothing to write when nothing applied.
+                if case .array(let old)? = set[field.keys] ?? effective[field.keys], !old.isEmpty {
+                    changes.append(.set(keys, .array([])))
+                }
+                continue
+            }
+            guard text != Self.text(set[field.keys], field) else { continue }
             let lines = text.split(whereSeparator: \.isNewline)
                 .map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
             if lines.isEmpty {
