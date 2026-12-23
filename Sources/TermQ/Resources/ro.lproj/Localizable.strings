@@ -39,12 +39,12 @@
 "card.pin" = "Fixare terminal";
 "card.unpin" = "Eliberare terminal";
 "card.running" = "Terminalul rulează";
-"card.open" = "Open";
-
-"card.edit" = "Edit Details...";
-
-"card.delete" = "Delete";
-
+"card.open" = "Deschis";
+
+"card.edit" = "Editare detalii...";
+
+"card.delete" = "Ștergere";
+
 "card.duplicate" = "Duplicate";
 "card.wired" = "Conectat";
 "card.wired.help" = "Conectat la agentul MCP";
@@ -587,7 +587,7 @@
 "sidebar.workspace.add.to" = "Adaugă la spaţiul de lucru";
 "sidebar.workspace.delete.title" = "Ştergeţi spaţiul de lucru?";
 "sidebar.workspace.delete.confirm" = "Ştergere";
-"sidebar.workspace.delete.message %@" = "„%@" va fi eliminat. Depozitele din el nu vor fi şterse.";
+"sidebar.workspace.delete.message %@" = "„%@\" va fi eliminat. Depozitele din el nu vor fi şterse.";
 "sidebar.workspace.empty.message" = "Nu există depozite în acest spațiu de lucru.\nDaţi clic dreapta pe un depozit din „Toate depozitele“ pentru a-l adăuga aici.";
 "sidebar.add.button.help" = "Adaugă depozit";
 "sidebar.empty.message" = "Nu au fost adăugate depozite.\nFă clic pe + pentru a adăuga un depozit git.";

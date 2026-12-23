@@ -40,11 +40,11 @@
 "card.pin" = "Ghim terminal";
 "card.unpin" = "Bỏ ghim terminal";
 "card.running" = "Terminal đang chạy";
-"card.open" = "Open";
+"card.open" = "Mở";
 
-"card.edit" = "Edit Details...";
+"card.edit" = "Sửa chi tiết...";
 
-"card.delete" = "Delete";
+"card.delete" = "Xóa";
 
 "card.duplicate" = "Duplicate";
 "card.wired" = "Đã kết nối";

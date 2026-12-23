@@ -5,6 +5,12 @@ All notable changes to TermQ will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- In 19 languages, including German, Japanese, Russian and both forms of Chinese, only the first few translations loaded. All of them load now, and **Open**, **Edit Details…** and **Delete** on cards are translated again.
+
 ## [1.0.0] - 2026-12-22
 
 ### Highlights
