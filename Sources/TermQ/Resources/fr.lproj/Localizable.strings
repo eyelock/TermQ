@@ -40,11 +40,11 @@
 "card.pin" = "Épingler le terminal";
 "card.unpin" = "Désépingler le terminal";
 "card.running" = "Terminal en cours d'exécution";
-"card.open" = "Open";
+"card.open" = "Ouvert";
 
-"card.edit" = "Edit Details...";
+"card.edit" = "Modifier les détails...";
 
-"card.delete" = "Delete";
+"card.delete" = "Supprimer";
 
 "card.duplicate" = "Duplicate";
 "card.wired" = "Connecté";

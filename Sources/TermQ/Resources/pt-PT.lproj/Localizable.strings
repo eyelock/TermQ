@@ -40,11 +40,11 @@
 "card.pin" = "Fixar terminal";
 "card.unpin" = "Desafixar terminal";
 "card.running" = "Terminal em execução";
-"card.open" = "Open";
+"card.open" = "Aberto";
 
-"card.edit" = "Edit Details...";
+"card.edit" = "Editar Detalhes...";
 
-"card.delete" = "Delete";
+"card.delete" = "Eliminar";
 
 "card.duplicate" = "Duplicate";
 "card.wired" = "Ligado";

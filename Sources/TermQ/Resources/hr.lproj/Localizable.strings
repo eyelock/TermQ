@@ -40,11 +40,11 @@
 "card.pin" = "Prikvači terminal";
 "card.unpin" = "Otkvači terminal";
 "card.running" = "Terminal je aktivan";
-"card.open" = "Open";
+"card.open" = "Otvoreno";
 
-"card.edit" = "Edit Details...";
+"card.edit" = "Uredi detalje...";
 
-"card.delete" = "Delete";
+"card.delete" = "Obriši";
 
 "card.duplicate" = "Duplicate";
 "card.wired" = "Povezano";

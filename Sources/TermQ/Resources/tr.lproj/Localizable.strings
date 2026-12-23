@@ -40,11 +40,11 @@
 "card.pin" = "Terminali sabitle";
 "card.unpin" = "Terminal sabitlemesini kaldır";
 "card.running" = "Terminal çalışıyor";
-"card.open" = "Open";
+"card.open" = "Açık";
 
-"card.edit" = "Edit Details...";
+"card.edit" = "Ayrıntıları Düzenle...";
 
-"card.delete" = "Delete";
+"card.delete" = "Sil";
 
 "card.duplicate" = "Duplicate";
 "card.wired" = "Bağlı";

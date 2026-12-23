@@ -40,12 +40,12 @@
 "card.pin" = "Fastgør terminal";
 "card.unpin" = "Frigør terminal";
 "card.running" = "Terminal kører";
-"card.open" = "Open";
-
-"card.edit" = "Edit Details...";
-
-"card.delete" = "Delete";
-
+"card.open" = "Åben";
+
+"card.edit" = "Rediger detaljer...";
+
+"card.delete" = "Slet";
+
 "card.duplicate" = "Duplicate";
 "card.wired" = "Forbundet";
 "card.wired.help" = "Forbundet til MCP-agent";
@@ -588,7 +588,7 @@
 "sidebar.workspace.add.to" = "Tilføj til arbejdsområde";
 "sidebar.workspace.delete.title" = "Slet arbejdsområde?";
 "sidebar.workspace.delete.confirm" = "Slet";
-"sidebar.workspace.delete.message %@" = ""%@" fjernes. Arkiverne i det slettes ikke.";
+"sidebar.workspace.delete.message %@" = "\"%@\" fjernes. Arkiverne i det slettes ikke.";
 "sidebar.workspace.empty.message" = "Ingen arkiver i dette arbejdsområde.\nHøjreklik på et arkiv i “Alle arkiver” for at tilføje det her.";
 "sidebar.add.button.help" = "Tilføj arkiv";
 "sidebar.empty.message" = "Ingen arkiver tilføjet.\nKlik + for at tilføje et git-arkiv.";

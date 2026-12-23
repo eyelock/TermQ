@@ -42,9 +42,9 @@
 "card.running" = "Terminal is actief";
 "card.open" = "Open";
 
-"card.edit" = "Edit Details...";
+"card.edit" = "Wijzig details...";
 
-"card.delete" = "Delete";
+"card.delete" = "Verwijder";
 
 "card.duplicate" = "Duplicate";
 "card.wired" = "Verbonden";

@@ -40,12 +40,12 @@
 "card.pin" = "Fijar terminal";
 "card.unpin" = "Desfijar terminal";
 "card.running" = "Terminal en ejecución";
-"card.open" = "Open";
-
-"card.edit" = "Edit Details...";
-
-"card.delete" = "Delete";
-
+"card.open" = "Abierto";
+
+"card.edit" = "Editar detalles...";
+
+"card.delete" = "Eliminar";
+
 "card.duplicate" = "Duplicate";
 "card.wired" = "Conectado";
 "card.wired.help" = "Conectado al agente MCP";

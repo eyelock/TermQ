@@ -40,11 +40,11 @@
 "card.pin" = "Kiinnitä terminaali";
 "card.unpin" = "Irrota terminaali";
 "card.running" = "Terminaali käynnissä";
-"card.open" = "Open";
+"card.open" = "Auki";
 
-"card.edit" = "Edit Details...";
+"card.edit" = "Muokkaa tietoja...";
 
-"card.delete" = "Delete";
+"card.delete" = "Poista";
 
 "card.duplicate" = "Duplicate";
 "card.wired" = "Yhdistetty";
