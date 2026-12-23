@@ -18,6 +18,9 @@ on:
 env:
   XCODE_DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
 
+permissions:
+  contents: read
+
 jobs:
   # Detect which files changed to determine what checks to run
   changes:
@@ -135,6 +138,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: [changes, build, test, lint, format]
     if: always()
+    permissions: {}
 
     steps:
       - name: Check if any required job failed
