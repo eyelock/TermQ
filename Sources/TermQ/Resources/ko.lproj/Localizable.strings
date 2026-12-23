@@ -40,11 +40,11 @@
 "card.pin" = "터미널 고정";
 "card.unpin" = "터미널 고정 해제";
 "card.running" = "터미널 실행 중";
-"card.open" = "Open";
+"card.open" = "열림";
 
-"card.edit" = "Edit Details...";
+"card.edit" = "세부 정보 편집...";
 
-"card.delete" = "Delete";
+"card.delete" = "삭제";
 
 "card.duplicate" = "Duplicate";
 "card.wired" = "연결됨";

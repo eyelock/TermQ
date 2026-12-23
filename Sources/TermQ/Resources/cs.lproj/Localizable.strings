@@ -40,12 +40,12 @@
 "card.pin" = "Připnout terminál";
 "card.unpin" = "Odepnout terminál";
 "card.running" = "Terminál běží";
-"card.open" = "Open";
-
-"card.edit" = "Edit Details...";
-
-"card.delete" = "Delete";
-
+"card.open" = "Otevřeno";
+
+"card.edit" = "Upravit podrobnosti...";
+
+"card.delete" = "Smazat";
+
 "card.duplicate" = "Duplicate";
 "card.wired" = "Připojeno";
 "card.wired.help" = "Připojeno k agentovi MCP";
@@ -585,7 +585,7 @@
 "sidebar.workspace.add.to" = "Přidat do pracovního prostoru";
 "sidebar.workspace.delete.title" = "Smazat pracovní prostor?";
 "sidebar.workspace.delete.confirm" = "Smazat";
-"sidebar.workspace.delete.message %@" = "„%@" bude odstraněn. Repozitáře v něm obsažené nebudou smazány.";
+"sidebar.workspace.delete.message %@" = "„%@\" bude odstraněn. Repozitáře v něm obsažené nebudou smazány.";
 "sidebar.workspace.empty.message" = "V tomto pracovním prostoru nejsou žádné repozitáře.\nKlepněte pravým tlačítkem na repozitář ve „Všechna repozitáře“ a přidejte jej sem.";
 "sidebar.add.button.help" = "Přidat repozitář";
 "sidebar.empty.message" = "Nejsou přidány žádné repozitáře.\nKlikněte na + pro přidání git repozitáře.";

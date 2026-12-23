@@ -40,11 +40,11 @@
 "card.pin" = "Fest terminal";
 "card.unpin" = "Løsne terminal";
 "card.running" = "Terminal kjører";
-"card.open" = "Open";
+"card.open" = "Åpen";
 
-"card.edit" = "Edit Details...";
+"card.edit" = "Rediger detaljer...";
 
-"card.delete" = "Delete";
+"card.delete" = "Slett";
 
 "card.duplicate" = "Duplicate";
 "card.wired" = "Tilkoblet";

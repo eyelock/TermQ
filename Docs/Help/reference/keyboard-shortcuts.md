@@ -12,6 +12,7 @@ A few shortcuts act on the focused seat while the [Wheelhouses](../tutorials/whe
 | **⌘Q** | Quit (confirmation shown if Direct sessions are running) |
 | **⌘M** | Minimise window |
 | **⌘H** | Hide application |
+| **⌘⌥D** | Open the TermQ Diagnostics (logging) window |
 | **⌘?** | Open Help |
 
 ## Terminal Management
@@ -41,6 +42,10 @@ A few shortcuts act on the focused seat while the [Wheelhouses](../tutorials/whe
 | Shortcut | Action |
 |---|---|
 | **⌘⌥Z** | Toggle zoom mode. *On the Wheelhouse stage:* zoom the focused pane |
+| **⌘⇧L** | Show or hide the sidebar |
+| **⌘+** | Increase text size of the current terminal |
+| **⌘-** | Decrease text size of the current terminal |
+| **⌘0** | Reset the current terminal's text size to the default in Settings |
 | **⌘F** | Find in terminal buffer |
 | **⌘⇧S** | Export session to file |
 

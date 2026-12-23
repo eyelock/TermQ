@@ -40,11 +40,11 @@
 "card.pin" = "ปักหมุดเทอร์มินัล";
 "card.unpin" = "เลิกปักหมุดเทอร์มินัล";
 "card.running" = "เทอร์มินัลกำลังทำงาน";
-"card.open" = "Open";
+"card.open" = "เปิด";
 
-"card.edit" = "Edit Details...";
+"card.edit" = "แก้ไขรายละเอียด...";
 
-"card.delete" = "Delete";
+"card.delete" = "ลบ";
 
 "card.duplicate" = "Duplicate";
 "card.wired" = "เชื่อมต่อแล้ว";

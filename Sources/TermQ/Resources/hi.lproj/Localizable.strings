@@ -40,11 +40,11 @@
 "card.pin" = "टर्मिनल पिन करें";
 "card.unpin" = "टर्मिनल अनपिन करें";
 "card.running" = "टर्मिनल चल रहा है";
-"card.open" = "Open";
+"card.open" = "खुला";
 
-"card.edit" = "Edit Details...";
+"card.edit" = "विवरण संपादित करें...";
 
-"card.delete" = "Delete";
+"card.delete" = "हटाएं";
 
 "card.duplicate" = "Duplicate";
 "card.wired" = "जुड़ा हुआ";

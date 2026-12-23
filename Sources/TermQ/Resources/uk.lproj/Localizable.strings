@@ -40,11 +40,11 @@
 "card.pin" = "Закріпити термінал";
 "card.unpin" = "Відкріпити термінал";
 "card.running" = "Термінал працює";
-"card.open" = "Open";
+"card.open" = "Відкрито";
 
-"card.edit" = "Edit Details...";
+"card.edit" = "Редагувати деталі...";
 
-"card.delete" = "Delete";
+"card.delete" = "Видалити";
 
 "card.duplicate" = "Duplicate";
 "card.wired" = "Підключено";

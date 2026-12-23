@@ -40,12 +40,12 @@
 "card.pin" = "Καρφίτσωμα τερματικού";
 "card.unpin" = "Ξεκαρφίτσωμα τερματικού";
 "card.running" = "Το τερματικό εκτελείται";
-"card.open" = "Open";
-
-"card.edit" = "Edit Details...";
-
-"card.delete" = "Delete";
-
+"card.open" = "Ανοικτό";
+
+"card.edit" = "Επεξεργασία λεπτομερειών...";
+
+"card.delete" = "Διαγραφή";
+
 "card.duplicate" = "Duplicate";
 "card.wired" = "Συνδεδεμένο";
 "card.wired.help" = "Συνδεδεμένο σε πράκτορα MCP";

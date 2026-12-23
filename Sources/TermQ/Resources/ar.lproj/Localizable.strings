@@ -40,12 +40,12 @@
 "card.pin" = "تثبيت الطرفية";
 "card.unpin" = "إلغاء تثبيت الطرفية";
 "card.running" = "الطرفية تعمل";
-"card.open" = "Open";
-
-"card.edit" = "Edit Details...";
-
-"card.delete" = "Delete";
-
+"card.open" = "مفتوح";
+
+"card.edit" = "تعديل التفاصيل...";
+
+"card.delete" = "حذف";
+
 "card.duplicate" = "Duplicate";
 "card.wired" = "متصل";
 "card.wired.help" = "متصل بوكيل MCP";
