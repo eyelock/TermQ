@@ -578,7 +578,7 @@ extension ContentView {
     /// carry the shortcut.
     @ViewBuilder
     private var fontZoomShortcutAliases: some View {
-        Button("") { viewModel.adjustSelectedFontSize(by: 1) }
+        Button("") { adjustFontSizeInView(by: 1) }
             .keyboardShortcut("=", modifiers: .command)
             .disabled(viewModel.selectedCard == nil)
             .hidden()
@@ -614,7 +614,7 @@ extension ContentView {
                 }
             },
             closeTab: {
-                if let card = viewModel.selectedCard {
+                if !pageCoversTerminals, let card = viewModel.selectedCard {
                     viewModel.closeTab(card)
                 }
             },
@@ -639,9 +639,9 @@ extension ContentView {
             toggleSidebar: {
                 isSidebarCollapsed.toggle()
             },
-            increaseFontSize: { viewModel.adjustSelectedFontSize(by: 1) },
-            decreaseFontSize: { viewModel.adjustSelectedFontSize(by: -1) },
-            resetFontSize: { viewModel.resetSelectedFontSize() }
+            increaseFontSize: { adjustFontSizeInView(by: 1) },
+            decreaseFontSize: { adjustFontSizeInView(by: -1) },
+            resetFontSize: { if !pageCoversTerminals { viewModel.resetSelectedFontSize() } }
         )
     }
 

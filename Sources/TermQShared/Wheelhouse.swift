@@ -291,6 +291,13 @@ public struct Wheelhouse: Equatable, Sendable, Identifiable {
 
     public var seats: [WheelhouseSeat] { roster.seats }
 
+    /// The name its seats' sessions are labelled with (`wheelhouse`), when
+    /// their manifests agree on one.
+    public var label: String? {
+        let labels = Set(harnesses.values.compactMap { $0.labels["wheelhouse"] })
+        return labels.count == 1 ? labels.first : nil
+    }
+
     /// Seats grouped by group, groups in plugin order, seats in roster order.
     public var seatsByGroup: [(group: WheelhouseGroup, seats: [WheelhouseSeat])] {
         var order: [WheelhouseGroup] = []
@@ -428,10 +435,13 @@ public struct WheelhouseSeatHarness: Equatable, Sendable {
     public let launchFocus: String?
     /// The manifest's focuses, sorted with the launch focus first, then by name.
     public let focuses: [WheelhouseFocus]
+    /// The labels ynh puts on the seat's sessions, such as `wheelhouse`.
+    public let labels: [String: String]
 
-    public init(launchFocus: String?, focuses: [WheelhouseFocus]) {
+    public init(launchFocus: String?, focuses: [WheelhouseFocus], labels: [String: String] = [:]) {
         self.launchFocus = launchFocus
         self.focuses = focuses
+        self.labels = labels
     }
 
     /// Parses a ynh plugin manifest; nil when it isn't a JSON object.
@@ -448,6 +458,7 @@ public struct WheelhouseSeatHarness: Equatable, Sendable {
             if rhs.name == launch { return false }
             return lhs.name < rhs.name
         }
-        return WheelhouseSeatHarness(launchFocus: launch, focuses: focuses)
+        let labels = (object["labels"] as? [String: Any] ?? [:]).compactMapValues { $0 as? String }
+        return WheelhouseSeatHarness(launchFocus: launch, focuses: focuses, labels: labels)
     }
 }

@@ -1,0 +1,250 @@
+import Foundation
+import TermQShared
+import XCTest
+
+@testable import TermQ
+
+/// The Wheelhouse's Activity and Memory pages: where they sit beside the
+/// terminals, how reads land, and what the page works out from them.
+@MainActor
+final class WheelhouseInsightTests: XCTestCase {
+    private let now = Date(timeIntervalSince1970: 1_797_948_000)  // 2026-12-22T14:00:00Z
+
+    private func makeStage() throws -> WheelhouseStage {
+        WheelhouseStage(defaults: try XCTUnwrap(UserDefaults(suiteName: "WheelhouseInsightTests-\(UUID().uuidString)")))
+    }
+
+    private func wheelhouse(_ root: String, _ commands: [String]) -> Wheelhouse {
+        let seats = commands.map { WheelhouseSeat(name: $0.capitalized, group: .crew, command: $0) }
+        return Wheelhouse(root: root, roster: WheelhouseRoster(seats: seats))
+    }
+
+    private func session(
+        _ id: String, _ seat: String, minutesAgo: Double, ended: Bool = true, outcome: String = "exited"
+    ) -> YnrSession {
+        let start = now.addingTimeInterval(-minutesAgo * 60)
+        return YnrSession(
+            id: id, seatCommand: seat, startedAt: start, endedAt: ended ? start.addingTimeInterval(60) : nil,
+            outcome: outcome)
+    }
+
+    // MARK: The panel
+
+    func testAPageEndsTheZoomAndShowingATerminalLeavesThePage() throws {
+        let stage = try makeStage()
+        let card = UUID()
+        XCTAssertTrue(stage.showsTerminals)
+        stage.zoom(card)
+        stage.showActivity()
+        XCTAssertNil(stage.zoomed)
+        XCTAssertFalse(stage.showsTerminals)
+        XCTAssertTrue(stage.isOnStage(card), "the terminal stays on the stage behind the page")
+        stage.show(card)
+        XCTAssertTrue(stage.showsTerminals)
+    }
+
+    func testASeatsPageKeepsItsTabAndSession() throws {
+        let stage = try makeStage()
+        let page = WheelhouseSeatPage(root: "/h", command: "rook", tab: .memory, session: "a1")
+        stage.showSeat(page)
+        XCTAssertEqual(stage.panel, .seat(page))
+        stage.showTerminals()
+        XCTAssertTrue(stage.showsTerminals)
+    }
+
+    func testPickingAnotherWheelhouseClosesASeatsPageButFocusModeDoesNot() throws {
+        let stage = try makeStage()
+        let page = WheelhouseSeatPage(root: "/b", command: "rook", tab: .memory)
+        stage.showSeat(page)
+        stage.focusMode = true
+        XCTAssertEqual(stage.panel, .seat(page))
+        stage.selectedRoot = "/b"
+        XCTAssertEqual(stage.panel, .seat(page))
+        stage.selectedRoot = "/a"
+        XCTAssertEqual(stage.panel, .activity)
+    }
+
+    // MARK: Reads
+
+    func testAFailedReadKeepsWhatWasShown() async {
+        let answers = Answers<YnrActivity.Outcome<[YnrSession]>>([
+            .loaded([session("1", "rook", minutesAgo: 5)]), .failed("no"), .needsNewerYnr, .loaded([]),
+        ])
+        let store = WheelhouseInsightStore(fetchSessions: { _ in await answers.next() })
+        await store.readSessions(.today, now: now)
+        XCTAssertEqual(store.current?.sessions.count, 1)
+        XCTAssertNil(store.sessionsProblem)
+        await store.readSessions(.today, now: now)
+        XCTAssertEqual(store.current?.sessions.count, 1)
+        XCTAssertEqual(store.sessionsProblem, .failed("no"))
+        await store.readSessions(.today, now: now)
+        XCTAssertEqual(store.sessionsProblem, .needsNewerVersion)
+        await store.readSessions(.today, now: now)
+        XCTAssertEqual(store.current?.sessions.count, 0)
+        XCTAssertNil(store.sessionsProblem)
+        XCTAssertFalse(store.isReadingSessions)
+    }
+
+    func testEachWindowKeepsItsOwnRead() async {
+        let old = session("old", "rook", minutesAgo: 9000)
+        let twoDaysAgo = now.addingTimeInterval(-2 * 86_400)
+        let store = WheelhouseInsightStore(fetchSessions: { since in .loaded(since < twoDaysAgo ? [old] : []) })
+        await store.readSessions(.month, now: now)
+        XCTAssertNil(store.current, "the month's sessions are not shown as today's")
+        store.window = .month
+        XCTAssertEqual(store.current?.sessions.map(\.id), ["old"])
+    }
+
+    func testYesterdaysSessionsAreNotKeptAsTodaysWhenTheReadFails() async {
+        let answers = Answers<YnrActivity.Outcome<[YnrSession]>>([
+            .loaded([session("1", "rook", minutesAgo: 5)]), .failed("no"),
+        ])
+        let store = WheelhouseInsightStore(fetchSessions: { _ in await answers.next() })
+        await store.readSessions(.today, now: now)
+        await store.readSessions(.today, now: now.addingTimeInterval(86_400))
+        XCTAssertNil(store.current)
+        XCTAssertEqual(store.sessionsProblem, .failed("no"))
+        store.window = .week
+        XCTAssertNil(store.sessionsProblem, "one window's failure is not another's")
+    }
+
+    /// A session read while it was open is read again once it ends, and for a
+    /// while after: its last records arrive late.
+    func testATimelineIsReadUntilItsSessionHasEndedAndSettled() async {
+        let count = Answers<Int>([1, 2, 3, 4])
+        let store = WheelhouseInsightStore(fetchTimeline: { _ in
+            let read = await count.next()
+            return .loaded([YnrTimelineEntry(id: read, time: .distantPast, event: .started)])
+        })
+        await store.readTimeline(of: session("a", "rook", minutesAgo: 9, ended: false), now: now)
+        let ended = session("a", "rook", minutesAgo: 9)  // Ended 8 minutes before `now`.
+        await store.readTimeline(of: ended, now: now.addingTimeInterval(-6 * 60))
+        XCTAssertEqual(store.timelines["a"]?.first?.id, 2, "just ended: read again")
+        await store.readTimeline(of: ended, now: now)
+        await store.readTimeline(of: ended, now: now)
+        XCTAssertEqual(store.timelines["a"]?.first?.id, 3, "settled: read once more, then kept")
+    }
+
+    func testAFailedTimelineReadSaysSoAndKeepsWhatWasShown() async {
+        let answers = Answers<YnrActivity.Outcome<[YnrTimelineEntry]>>([
+            .loaded([YnrTimelineEntry(id: 1, time: .distantPast, event: .started)]), .failed("no"), .loaded([]),
+        ])
+        let store = WheelhouseInsightStore(fetchTimeline: { _ in await answers.next() })
+        let open = session("o", "rook", minutesAgo: 9, ended: false)
+        await store.readTimeline(of: open)
+        await store.readTimeline(of: open)
+        XCTAssertEqual(store.timelines["o"]?.count, 1)
+        XCTAssertEqual(store.timelineProblems, ["o"])
+        await store.readTimeline(of: open)
+        XCTAssertTrue(store.timelineProblems.isEmpty)
+    }
+
+    func testMemoriesAreKeptPerSeatAndWheelhouse() async throws {
+        let store = WheelhouseInsightStore(fetchMemory: { command, root in
+            root == "/none"
+                ? .notInstalled
+                : .loaded(
+                    SeatMemorySnapshot(
+                        memories: [SeatMemory(id: root + command, kind: .semantic, title: "t", content: "c")],
+                        loadedAtStart: nil))
+        })
+        let one = wheelhouse("/a", ["rook"])
+        let two = wheelhouse("/b", ["rook"])
+        let missing = wheelhouse("/none", ["rook"])
+        for house in [one, two, missing] { await store.readMemory(of: house.seats[0], in: house) }
+        func key(_ house: Wheelhouse) -> String { WheelhouseInsightStore.key(house.seats[0], in: house) }
+        XCTAssertEqual(store.memories[key(one)]?.memories.map(\.id), ["/arook"])
+        XCTAssertEqual(store.memories[key(two)]?.memories.map(\.id), ["/brook"])
+        XCTAssertNil(store.memories[key(missing)])
+        XCTAssertEqual(store.memoryProblems[key(missing)], .notInstalled)
+    }
+
+    // MARK: What the page works out
+
+    func testActivityHasOnlyTheWheelhousesSeatsNewestFirst() {
+        let house = wheelhouse("/h", ["juno", "rook", "pike"])
+        let sessions = [
+            session("1", "rook", minutesAgo: 60), session("2", "greeter", minutesAgo: 50),
+            session("3", "juno", minutesAgo: 40, outcome: "refused"), session("4", "rook", minutesAgo: 30),
+        ]
+        let model = WheelhouseActivity(
+            sessions: sessions, since: .distantPast, wheelhouses: [house], running: nil, now: now)
+        XCTAssertEqual(model.rows.map(\.id), ["4", "3", "1"])
+        XCTAssertEqual(model.summary.sessions, 3)
+        XCTAssertEqual(model.seatCount, 3)
+        XCTAssertEqual(model.notable.map(\.latest.seat.command), ["juno"])
+        let seats = model.bySeat([house])
+        XCTAssertEqual(seats.map(\.seat.command), ["juno", "rook"], "roster order, only seats with sessions")
+        XCTAssertEqual(seats[1].rows.map(\.id), ["4", "1"])
+    }
+
+    func testNotableGroupsBySeatAndWayOfGoingWrong() {
+        let sessions = [
+            session("1", "rook", minutesAgo: 60, outcome: "refused"),
+            session("2", "rook", minutesAgo: 30, outcome: "refused"),
+            session("3", "rook", minutesAgo: 20, outcome: "failed"),
+            session("4", "juno", minutesAgo: 10, outcome: "refused"), session("5", "rook", minutesAgo: 5),
+        ]
+        let model = WheelhouseActivity(
+            sessions: sessions, since: .distantPast, wheelhouses: [wheelhouse("/h", ["juno", "rook"])], running: nil,
+            now: now)
+        XCTAssertEqual(model.notable.map(\.id), ["4", "2", "3"], "launches that didn't start come first")
+        XCTAssertEqual(model.notable.map(\.count), [1, 2, 1])
+    }
+
+    func testTwoWheelhousesWithTheSameSeatCountASessionOnce() {
+        let houses = [wheelhouse("/a", ["rook"]), wheelhouse("/b", ["rook"])]
+        let paid = YnrSession(id: "1", seatCommand: "rook", startedAt: now, endedAt: now, outcome: "exited", costUSD: 2)
+        let model = WheelhouseActivity(
+            sessions: [paid], since: .distantPast, wheelhouses: houses, running: nil, now: now)
+        XCTAssertEqual(model.rows.map(\.wheelhouse.root), ["/a"])
+        XCTAssertEqual(model.summary.costUSD, 2)
+        XCTAssertEqual(model.seatsReportingCost, 1)
+        XCTAssertEqual(model.seatCount, 2)
+    }
+
+    func testACancelledReadIsNotShown() async {
+        let (entered, enter) = AsyncStream<Void>.makeStream()
+        let store = WheelhouseInsightStore(fetchSessions: { _ in
+            enter.yield()
+            try? await Task.sleep(for: .seconds(30))
+            return .loaded([])
+        })
+        let reading = Task { await store.readSessions(.today) }
+        for await _ in entered { break }
+        reading.cancel()
+        await reading.value
+        XCTAssertNil(store.current)
+        XCTAssertFalse(store.isReadingSessions)
+    }
+
+    func testTodaysTimelineStartsAtTheFirstSessionsHour() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try XCTUnwrap(TimeZone(identifier: "UTC"))
+        let since = YnrWindow.today.start(now: now, calendar: calendar)
+        let model = WheelhouseActivity(
+            sessions: [session("1", "rook", minutesAgo: 95)], since: since, wheelhouses: [wheelhouse("/h", ["rook"])],
+            running: nil, now: now)
+        XCTAssertEqual(model.span(.today, calendar: calendar), now.addingTimeInterval(-2 * 3600)...now)
+        XCTAssertEqual(model.span(.week, calendar: calendar), since...now)
+    }
+
+    func testTheAxisHasAFewRoundTimes() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try XCTUnwrap(TimeZone(identifier: "UTC"))
+        for hours: Double in [1, 5, 24, 168, 720] {
+            let ticks = WheelhouseSessionTimeline.tickDates(
+                in: now.addingTimeInterval(-hours * 3600)...now, calendar: calendar)
+            XCTAssertFalse(ticks.isEmpty, "\(hours) hours")
+            XCTAssertLessThanOrEqual(ticks.count, 10, "\(hours) hours")
+            XCTAssertTrue(ticks.allSatisfy { calendar.component(.minute, from: $0) == 0 }, "\(hours) hours")
+        }
+    }
+}
+
+/// Hands out its values in order, one per call.
+private actor Answers<Value: Sendable> {
+    private var values: [Value]
+    init(_ values: [Value]) { self.values = values }
+    func next() -> Value { values.removeFirst() }
+}

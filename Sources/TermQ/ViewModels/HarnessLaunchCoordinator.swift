@@ -357,6 +357,9 @@ final class HarnessLaunchCoordinator {
         case .launchDialog:
             // Run by ContentView, which owns the launch sheet.
             return nil
+        case .activity, .memory:
+            // Shown by ContentView: neither opens nor starts the seat.
+            return nil
         case .install:
             // Run by ContentView, which owns the install progress sheet.
             return nil

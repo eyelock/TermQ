@@ -22,6 +22,11 @@ struct WheelhouseStageView: View {
     /// Only the selected Wheelhouse's seats in focus mode or when one is picked.
     private var scopeRoot: String? { stage.scopeRoot(in: store.wheelhouses) }
 
+    /// The Wheelhouse in view, or all of them.
+    private var scopedWheelhouses: [Wheelhouse] {
+        store.wheelhouses.filter { scopeRoot == nil || $0.root == scopeRoot }
+    }
+
     private var seatCards: [TerminalCard] {
         store.seatCards(in: boardVM.allTerminals, root: scopeRoot)
     }
@@ -125,7 +130,9 @@ struct WheelhouseStageView: View {
                 Divider()
                 needsYouRail
                 Divider()
-                if stageEntries.isEmpty {
+                if !stage.showsTerminals {
+                    WheelhouseInsightView(wheelhouses: scopedWheelhouses, onSeatAction: onSeatAction)
+                } else if stageEntries.isEmpty {
                     emptyStage
                 } else {
                     panes
@@ -138,6 +145,7 @@ struct WheelhouseStageView: View {
             stage.healZoom(visible: Set(ids))
             fillEmptyStage()
         }
+        .onChange(of: stage.showsTerminals) { fillEmptyStage() }
         .onChange(of: stage.quickTerminalPlacement) { moveQuickTerminalsIntoPanels() }
         .sheet(item: $fixing) { WheelhouseSeatFixSheet(request: $0, onSeatAction: onSeatAction) }
         .onDisappear { clickMonitor.stop() }
@@ -166,6 +174,7 @@ struct WheelhouseStageView: View {
                 .foregroundColor(.accentColor)
             Text(store.wheelhouses.first { $0.root == scopeRoot }?.title ?? Strings.Wheelhouse.stageTitle)
                 .font(.system(size: 13, weight: .semibold))
+            WheelhousePanelPicker()
             if !openSeatCards.isEmpty {
                 Divider().frame(height: 16)
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -625,7 +634,7 @@ extension WheelhouseStageView {
     /// When the last pane goes while other seats are still open, the stage
     /// shows the next of them rather than looking as if nothing is open.
     func fillEmptyStage() {
-        guard stageEntries.isEmpty,
+        guard stage.showsTerminals, stageEntries.isEmpty,
             let next = WheelhouseStage.nextToShow(
                 open: openSeatCards.map(\.id), onStage: Set(stage.visible), excluding: stage.lastRemoved)
         else { return }
@@ -728,10 +737,12 @@ extension WheelhouseStageView {
             Button("") { stage.focusMode.toggle() }
                 .keyboardShortcut("f", modifiers: [.command, .control])
             Button("") {
-                if let found = focusedSeat { onSeatAction(found.wheelhouse, found.seat, .harnessDetails) }
+                if stage.showsTerminals, let found = focusedSeat {
+                    onSeatAction(found.wheelhouse, found.seat, .harnessDetails)
+                }
             }
             .keyboardShortcut(WheelhouseStageShortcut.harnessDetails)
-            Button("") { stage.togglePinFocused() }
+            Button("") { if stage.showsTerminals { stage.togglePinFocused() } }
                 .keyboardShortcut(WheelhouseStageShortcut.keepOnStage)
         }
         .opacity(0)
@@ -866,6 +877,16 @@ struct WheelhouseSeatActionItems: View {
         .stageShortcut(showsShortcuts ? WheelhouseStageShortcut.quickTerminal : nil)
         seatGroup
         Divider()
+        Button {
+            onSeatAction(wheelhouse, seat, .activity)
+        } label: {
+            Label(Strings.WheelhouseInsight.activity, systemImage: WheelhouseMenuIcon.activity)
+        }
+        Button {
+            onSeatAction(wheelhouse, seat, .memory)
+        } label: {
+            Label(Strings.WheelhouseInsight.memory, systemImage: WheelhouseMenuIcon.memory)
+        }
         Button {
             onSeatAction(wheelhouse, seat, .harnessDetails)
         } label: {

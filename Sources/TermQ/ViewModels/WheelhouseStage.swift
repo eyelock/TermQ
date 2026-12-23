@@ -34,12 +34,35 @@ final class WheelhouseStage: ObservableObject {
 
     /// The Wheelhouse picked in the sidebar, or "" for all of them.
     @Published var selectedRoot: String {
-        didSet { defaults.set(selectedRoot, forKey: Self.selectedRootKey) }
+        didSet {
+            defaults.set(selectedRoot, forKey: Self.selectedRootKey)
+            // Another Wheelhouse was picked: the open page's seat isn't in it.
+            if case .seat(let page) = panel, !selectedRoot.isEmpty, page.root != selectedRoot { showActivity() }
+        }
     }
 
     /// The pane zoomed to fill the window (⌥⌘Z), if any. Not persisted: a
     /// relaunch comes back to the whole stage.
     @Published private(set) var zoomed: UUID?
+
+    /// What fills the main panel: the terminals, or a page about the seats.
+    /// Not persisted: a relaunch comes back to the terminals.
+    @Published private(set) var panel: WheelhousePanel = .terminals
+
+    var showsTerminals: Bool { panel == .terminals }
+
+    func showTerminals() { panel = .terminals }
+
+    /// Zoom belongs to the terminals, so a page about the seats ends it.
+    func showActivity() {
+        zoomed = nil
+        panel = .activity
+    }
+
+    func showSeat(_ page: WheelhouseSeatPage) {
+        zoomed = nil
+        panel = .seat(page)
+    }
 
     /// Cards whose close-out check is under way.
     private var closing: Set<UUID> = []
@@ -191,6 +214,7 @@ final class WheelhouseStage: ObservableObject {
     /// Brings `card` on stage and focuses it. Asking for another pane while
     /// one is zoomed comes back to the whole stage.
     func show(_ card: UUID) {
+        panel = .terminals
         if let zoomed, zoomed != card { self.zoomed = nil }
         // Only the change that emptied the stage skips the seat taken off.
         if lastRemoved != card { lastRemoved = nil }
@@ -322,6 +346,10 @@ enum WheelhouseSeatAction: Equatable {
     case closeTerminal
     /// Show the seat's ynh harness on the harness detail page, to read or edit it.
     case harnessDetails
+    /// Show what the seat did: its sessions, read from ynr.
+    case activity
+    /// Show what the seat remembers, read from ynm.
+    case memory
     /// Open a plain shell for the seat, where the seat is working. It does not
     /// start or touch the seat's own session.
     case quickTerminal

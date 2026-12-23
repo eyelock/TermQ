@@ -1,0 +1,239 @@
+import AppKit
+import TermQShared
+
+/// What the Wheelhouse's Activity and Memory pages show: sessions read from
+/// ynr, and a seat's memories read from ynm. Both only read.
+///
+/// Reads are `async` and end with the task that asked, so leaving a page, or
+/// picking another window, stops the command it was waiting on.
+@MainActor
+final class WheelhouseInsightStore: ObservableObject {
+    static let shared = WheelhouseInsightStore()
+
+    /// Why there is nothing to show.
+    enum Problem: Equatable {
+        case notInstalled
+        case needsNewerVersion
+        case failed(String)
+    }
+
+    struct SessionsRead: Equatable {
+        var sessions: [YnrSession]
+        var since: Date
+        var at: Date
+    }
+
+    typealias SessionsFetch = @Sendable (Date) async -> YnrActivity.Outcome<[YnrSession]>
+    typealias TimelineFetch = @Sendable (YnrSession) async -> YnrActivity.Outcome<[YnrTimelineEntry]>
+    typealias MemoryFetch = @Sendable (_ seatCommand: String, _ root: String) async -> SeatMemoryReader.Outcome
+
+    @Published var window: YnrWindow = .today
+    /// The last good read of each window, so switching back shows it at once.
+    @Published private(set) var reads: [YnrWindow: SessionsRead] = [:]
+    @Published private var sessionsProblems: [YnrWindow: Problem] = [:]
+    @Published private(set) var sessionReadsUnderWay = 0
+
+    @Published private(set) var timelines: [String: [YnrTimelineEntry]] = [:]
+    @Published private(set) var timelineProblems: Set<String> = []
+    /// Sessions whose timeline was read long enough after they ended to be all
+    /// there: records reach ynr a little after the fact.
+    private var settledTimelines: Set<String> = []
+    private static let settlingTime: TimeInterval = 300
+
+    @Published private(set) var memories: [String: SeatMemorySnapshot] = [:]
+    @Published private(set) var memoryProblems: [String: Problem] = [:]
+    @Published private(set) var memoryReadsUnderWay = 0
+
+    private let fetchSessions: SessionsFetch
+    private let fetchTimeline: TimelineFetch
+    private let fetchMemory: MemoryFetch
+
+    init(
+        fetchSessions: @escaping SessionsFetch = { await YnrActivity.fetchSessions(since: $0) },
+        fetchTimeline: @escaping TimelineFetch = { await YnrActivity.fetchTimeline(of: $0) },
+        fetchMemory: @escaping MemoryFetch = { await SeatMemoryReader.fetch(seatCommand: $0, root: $1) }
+    ) {
+        self.fetchSessions = fetchSessions
+        self.fetchTimeline = fetchTimeline
+        self.fetchMemory = fetchMemory
+    }
+
+    var current: SessionsRead? { reads[window] }
+    var sessionsProblem: Problem? { sessionsProblems[window] }
+    var isReadingSessions: Bool { sessionReadsUnderWay > 0 }
+    var isReadingMemory: Bool { memoryReadsUnderWay > 0 }
+
+    // MARK: Sessions
+
+    /// How long to wait between reads while a page is open. A longer window
+    /// takes longer to read and changes less.
+    static func refreshInterval(_ window: YnrWindow) -> Duration {
+        window == .today ? .seconds(60) : .seconds(300)
+    }
+
+    /// Reads `window` now, and again every so often until the task ends. While
+    /// nobody can see TermQ it waits, and reads soon after it is back in view.
+    func keepReadingSessions(_ window: YnrWindow) async {
+        while !Task.isCancelled {
+            guard NSApp?.occlusionState.contains(.visible) != false else {
+                try? await Task.sleep(for: .seconds(2))
+                continue
+            }
+            await readSessions(window)
+            try? await Task.sleep(for: Self.refreshInterval(window))
+        }
+    }
+
+    /// Reads `window` once. A failed read says what went wrong, and keeps what
+    /// was shown before unless the window has moved on: yesterday isn't today.
+    func readSessions(_ window: YnrWindow, now: Date = Date()) async {
+        sessionReadsUnderWay += 1
+        defer { sessionReadsUnderWay -= 1 }
+        let since = window.start(now: now)
+        let outcome = await fetchSessions(since)
+        guard !Task.isCancelled else { return }
+        switch outcome {
+        case .loaded(let sessions):
+            reads[window] = SessionsRead(sessions: sessions, since: since, at: now)
+            sessionsProblems[window] = nil
+            return
+        case .notInstalled: sessionsProblems[window] = .notInstalled
+        case .needsNewerYnr: sessionsProblems[window] = .needsNewerVersion
+        case .failed(let message):
+            sessionsProblems[window] = .failed(message)
+            TermQLogger.ui.warning("wheelhouse activity: ynr query failed")
+        }
+        if reads[window]?.since != since { reads[window] = nil }
+    }
+
+    /// Reads what happened in `session`, again each time until it has ended
+    /// and settled.
+    func readTimeline(of session: YnrSession, now: Date = Date()) async {
+        guard !settledTimelines.contains(session.id) else { return }
+        let outcome = await fetchTimeline(session)
+        guard !Task.isCancelled else { return }
+        guard case .loaded(let entries) = outcome else {
+            timelineProblems.insert(session.id)
+            TermQLogger.ui.warning("wheelhouse activity: ynr session query failed")
+            return
+        }
+        timelines[session.id] = entries
+        timelineProblems.remove(session.id)
+        if let ended = session.endedAt, now.timeIntervalSince(ended) > Self.settlingTime {
+            settledTimelines.insert(session.id)
+        }
+    }
+
+    // MARK: Memory
+
+    nonisolated static func key(_ seat: WheelhouseSeat, in wheelhouse: Wheelhouse) -> String {
+        "\(wheelhouse.root)\n\(seat.command)"
+    }
+
+    func readMemory(of seat: WheelhouseSeat, in wheelhouse: Wheelhouse) async {
+        memoryReadsUnderWay += 1
+        defer { memoryReadsUnderWay -= 1 }
+        let key = Self.key(seat, in: wheelhouse)
+        let outcome = await fetchMemory(seat.command, wheelhouse.root)
+        guard !Task.isCancelled else { return }
+        switch outcome {
+        case .loaded(let snapshot):
+            memories[key] = snapshot
+            memoryProblems[key] = nil
+        case .notInstalled: memoryProblems[key] = .notInstalled
+        case .failed(let message):
+            memoryProblems[key] = .failed(message)
+            // Not the message: it can quote the store.
+            TermQLogger.ui.warning("wheelhouse memory: ynm list failed")
+        }
+    }
+}
+
+/// The sessions of the Wheelhouses in view, each with its seat and how it
+/// stands, worked out once for a page.
+struct WheelhouseActivity {
+    struct Row: Identifiable {
+        let session: YnrSession
+        let seat: WheelhouseSeat
+        let wheelhouse: Wheelhouse
+        let state: YnrSessionState
+        var id: String { session.id }
+        var seatKey: String { WheelhouseInsightStore.key(seat, in: wheelhouse) }
+    }
+
+    /// One seat's sessions, newest first.
+    struct SeatRows {
+        let seat: WheelhouseSeat
+        let rows: [Row]
+    }
+
+    /// A seat whose sessions keep going wrong the same way.
+    struct Notable: Identifiable {
+        /// The newest that did.
+        let latest: Row
+        let count: Int
+        var id: String { latest.id }
+    }
+
+    /// Newest first.
+    let rows: [Row]
+    let summary: YnrSummary
+    let notable: [Notable]
+    let since: Date
+    let now: Date
+    let seatCount: Int
+    let seatsReportingCost: Int
+
+    /// A session is counted once, in the first Wheelhouse it fits: two can have
+    /// the same seat and nothing that tells their sessions apart.
+    init(sessions: [YnrSession], since: Date, wheelhouses: [Wheelhouse], running: [YnhSession]?, now: Date) {
+        var rows: [Row] = []
+        var placed: Set<String> = []
+        for wheelhouse in wheelhouses {
+            let seats = Dictionary(wheelhouse.seats.map { ($0.command, $0) }, uniquingKeysWith: { first, _ in first })
+            for session in YnrActivity.sessions(sessions, in: wheelhouse) {
+                guard let seat = seats[session.seatCommand], placed.insert(session.id).inserted else { continue }
+                rows.append(
+                    Row(
+                        session: session, seat: seat, wheelhouse: wheelhouse,
+                        state: session.state(running: running, now: now)))
+            }
+        }
+        self.rows = rows.sorted { $0.session.startedAt > $1.session.startedAt }
+        let mine = self.rows.map(\.session)
+        summary = YnrSummary(sessions: mine, since: since, running: running, now: now)
+        notable = Self.notable(self.rows)
+        seatsReportingCost = Set(self.rows.filter { $0.session.costUSD != nil }.map(\.seatKey)).count
+        seatCount = wheelhouses.reduce(0) { $0 + $1.seats.count }
+        self.since = since
+        self.now = now
+    }
+
+    /// One entry per seat and way of going wrong, the most pressing first, then
+    /// the newest. `rows` is newest first.
+    private static func notable(_ rows: [Row]) -> [Notable] {
+        YnrSessionState.notable.flatMap { state in
+            Dictionary(grouping: rows.filter { $0.state == state }, by: \.seatKey).values
+                .map { Notable(latest: $0[0], count: $0.count) }
+                .sorted { $0.latest.session.startedAt > $1.latest.session.startedAt }
+        }
+    }
+
+    /// The rows of each seat that has any, in roster order.
+    func bySeat(_ wheelhouses: [Wheelhouse]) -> [SeatRows] {
+        let groups = Dictionary(grouping: rows, by: \.seatKey)
+        return wheelhouses.flatMap { wheelhouse in
+            wheelhouse.seats.compactMap { seat in
+                groups[WheelhouseInsightStore.key(seat, in: wheelhouse)].map { SeatRows(seat: seat, rows: $0) }
+            }
+        }
+    }
+
+    /// The span the timeline draws: today starts at the hour of the first
+    /// session, so an afternoon isn't squeezed against an empty morning.
+    func span(_ window: YnrWindow, calendar: Calendar = .current) -> ClosedRange<Date> {
+        guard window == .today, let first = rows.last?.session.startedAt else { return since...max(now, since) }
+        let hour = calendar.dateInterval(of: .hour, for: max(first, since))?.start ?? since
+        return hour...max(now, hour.addingTimeInterval(3600))
+    }
+}

@@ -22,6 +22,9 @@ enum WheelhouseMenuIcon {
     static let stopSession = "stop.circle"
     /// Repositories: harness items.
     static let harnessDetails = "puzzlepiece.extension"
+    /// What a seat did, and what it remembers.
+    static let activity = "chart.bar.xaxis"
+    static let memory = "brain"
     static let pin = "pin"
     static let pinned = "pin.fill"
     /// Repositories: Copy Pathname.

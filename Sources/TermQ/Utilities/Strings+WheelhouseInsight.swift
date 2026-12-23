@@ -1,0 +1,147 @@
+import Foundation
+import TermQShared
+
+// MARK: - Wheelhouse activity and seat memory
+
+extension Strings {
+    enum WheelhouseInsight {
+        static var terminals: String { localized("wheelhouse.insight.terminals") }
+        static var activity: String { localized("wheelhouse.insight.activity") }
+        static var memory: String { localized("wheelhouse.insight.memory") }
+        static var allSeats: String { localized("wheelhouse.insight.all.seats") }
+        static func readAt(_ time: String) -> String { localized("wheelhouse.insight.read.at %@", time) }
+        static var reading: String { localized("wheelhouse.insight.reading") }
+        static var readAgain: String { localized("wheelhouse.insight.read.again") }
+
+        static func window(_ window: YnrWindow) -> String {
+            switch window {
+            case .today: return localized("wheelhouse.insight.window.today")
+            case .week: return localized("wheelhouse.insight.window.week")
+            case .month: return localized("wheelhouse.insight.window.month")
+            }
+        }
+
+        // MARK: Activity
+
+        static var openNow: String { localized("wheelhouse.insight.open.now") }
+        static var sessions: String { localized("wheelhouse.insight.sessions") }
+        static var sessionTime: String { localized("wheelhouse.insight.session.time") }
+        static var cost: String { localized("wheelhouse.insight.cost") }
+        static func costReported(_ seats: Int, of all: Int) -> String {
+            localized("wheelhouse.insight.cost.reported %ld %ld", seats, all)
+        }
+        static var notReported: String { localized("wheelhouse.insight.not.reported") }
+        static var worthALook: String { localized("wheelhouse.insight.worth.a.look") }
+        static var nothingStandsOut: String { localized("wheelhouse.insight.nothing.stands.out") }
+        static func latestAt(_ time: String) -> String { localized("wheelhouse.insight.latest.at %@", time) }
+        static var latest: String { localized("wheelhouse.insight.latest") }
+        static var started: String { localized("wheelhouse.insight.started") }
+        static var seat: String { localized("wheelhouse.insight.seat") }
+        static var startedBy: String { localized("wheelhouse.insight.started.by") }
+        static var result: String { localized("wheelhouse.insight.result") }
+        static var length: String { localized("wheelhouse.insight.length") }
+        static var sessionsBySeat: String { localized("wheelhouse.insight.sessions.by.seat") }
+
+        static func state(_ state: YnrSessionState) -> String {
+            switch state {
+            case .open: return localized("wheelhouse.insight.state.open")
+            case .ended: return localized("wheelhouse.insight.state.ended")
+            case .failed: return localized("wheelhouse.insight.state.failed")
+            case .stopped: return localized("wheelhouse.insight.state.stopped")
+            case .didNotStart: return localized("wheelhouse.insight.state.did.not.start")
+            case .noEndRecorded: return localized("wheelhouse.insight.state.no.end")
+            }
+        }
+
+        // MARK: One seat's activity
+
+        static var whereTimeWent: String { localized("wheelhouse.insight.where.time.went") }
+        static var model: String { localized("wheelhouse.insight.model") }
+        static var tools: String { localized("wheelhouse.insight.tools") }
+        static var waitingForYou: String { localized("wheelhouse.insight.waiting.for.you") }
+        static var idle: String { localized("wheelhouse.insight.idle") }
+        static var modelRequests: String { localized("wheelhouse.insight.model.requests") }
+        static var tokensIn: String { localized("wheelhouse.insight.tokens.in") }
+        static var tokensOut: String { localized("wheelhouse.insight.tokens.out") }
+        static var noBreakdown: String { localized("wheelhouse.insight.no.breakdown") }
+        static var noBreakdownHelp: String { localized("wheelhouse.insight.no.breakdown.help") }
+        static var whatHappened: String { localized("wheelhouse.insight.what.happened") }
+        static func exitCode(_ code: Int) -> String { localized("wheelhouse.insight.exit.code %ld", code) }
+        static var sessionStarted: String { localized("wheelhouse.insight.event.started") }
+        static var sessionFinished: String { localized("wheelhouse.insight.event.finished") }
+        static func startedSeat(_ seat: String) -> String {
+            localized("wheelhouse.insight.event.started.seat %@", seat)
+        }
+        static func usedSkill(_ name: String) -> String { localized("wheelhouse.insight.event.skill %@", name) }
+        static func tookItem(_ item: String) -> String { localized("wheelhouse.insight.event.took %@", item) }
+        static func releasedItem(_ item: String) -> String { localized("wheelhouse.insight.event.released %@", item) }
+        static func closedItem(_ item: String) -> String { localized("wheelhouse.insight.event.closed %@", item) }
+        static func toolsFailed(_ count: Int) -> String {
+            localized("wheelhouse.insight.event.tools.failed %ld", count)
+        }
+        static func waited(_ tool: String, _ time: String) -> String {
+            localized("wheelhouse.insight.event.waited %@ %@", tool, time)
+        }
+
+        // MARK: Empty and failed
+
+        static var installYnr: String { localized("wheelhouse.insight.install.ynr") }
+        static var installYnrMessage: String { localized("wheelhouse.insight.install.ynr.message") }
+        static var updateYnr: String { localized("wheelhouse.insight.update.ynr") }
+        static var updateYnrMessage: String { localized("wheelhouse.insight.update.ynr.message") }
+        static var activityFailed: String { localized("wheelhouse.insight.activity.failed") }
+        static var noSessions: String { localized("wheelhouse.insight.no.sessions") }
+        static var noSessionsMessage: String { localized("wheelhouse.insight.no.sessions.message") }
+        static var installYnm: String { localized("wheelhouse.insight.install.ynm") }
+        static var installYnmMessage: String { localized("wheelhouse.insight.install.ynm.message") }
+        static var memoryFailed: String { localized("wheelhouse.insight.memory.failed") }
+        static func noMemories(_ seat: String) -> String { localized("wheelhouse.insight.no.memories %@", seat) }
+        static func noMemoriesMessage(_ seat: String) -> String {
+            localized("wheelhouse.insight.no.memories.message %@", seat)
+        }
+
+        // MARK: Memory
+
+        static func remembers(_ seat: String) -> String { localized("wheelhouse.insight.remembers %@", seat) }
+        static var everything: String { localized("wheelhouse.insight.everything") }
+        static var startsWith: String { localized("wheelhouse.insight.starts.with") }
+        static var allTypes: String { localized("wheelhouse.insight.all.types") }
+        static var noMatches: String { localized("wheelhouse.insight.no.matches") }
+        static var weightLeft: String { localized("wheelhouse.insight.weight.left") }
+        static var weightLeftHelp: String { localized("wheelhouse.insight.weight.left.help") }
+        static var type: String { localized("wheelhouse.insight.type") }
+        static var importance: String { localized("wheelhouse.insight.importance") }
+        static var written: String { localized("wheelhouse.insight.written") }
+        static var changed: String { localized("wheelhouse.insight.changed") }
+        static var versions: String { localized("wheelhouse.insight.versions") }
+        static var tags: String { localized("wheelhouse.insight.tags") }
+        static var atStart: String { localized("wheelhouse.insight.at.start") }
+        static var loaded: String { localized("wheelhouse.insight.loaded") }
+        static var loadedPinned: String { localized("wheelhouse.insight.loaded.pinned") }
+        static var notLoaded: String { localized("wheelhouse.insight.not.loaded") }
+
+        static func kind(_ kind: SeatMemoryKind) -> String {
+            switch kind {
+            case .working: return localized("wheelhouse.insight.kind.working")
+            case .episodic: return localized("wheelhouse.insight.kind.episodic")
+            case .semantic: return localized("wheelhouse.insight.kind.semantic")
+            case .procedural: return localized("wheelhouse.insight.kind.procedural")
+            case .reflective: return localized("wheelhouse.insight.kind.reflective")
+            case .reference: return localized("wheelhouse.insight.kind.reference")
+            case .other(let raw): return raw.capitalized
+            }
+        }
+
+        static func kindPurpose(_ kind: SeatMemoryKind) -> String? {
+            switch kind {
+            case .working: return localized("wheelhouse.insight.kind.working.purpose")
+            case .episodic: return localized("wheelhouse.insight.kind.episodic.purpose")
+            case .semantic: return localized("wheelhouse.insight.kind.semantic.purpose")
+            case .procedural: return localized("wheelhouse.insight.kind.procedural.purpose")
+            case .reflective: return localized("wheelhouse.insight.kind.reflective.purpose")
+            case .reference: return localized("wheelhouse.insight.kind.reference.purpose")
+            case .other: return nil
+            }
+        }
+    }
+}
