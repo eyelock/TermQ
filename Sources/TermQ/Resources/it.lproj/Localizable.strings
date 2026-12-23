@@ -39,12 +39,12 @@
 "card.pin" = "Fissa terminale";
 "card.unpin" = "Rimuovi fissaggio";
 "card.running" = "Terminale in esecuzione";
-"card.open" = "Open";
-
-"card.edit" = "Edit Details...";
-
-"card.delete" = "Delete";
-
+"card.open" = "Aperto";
+
+"card.edit" = "Modifica dettagli...";
+
+"card.delete" = "Elimina";
+
 "card.duplicate" = "Duplicate";
 "card.wired" = "Connesso";
 "card.wired.help" = "Connesso all'agente MCP";

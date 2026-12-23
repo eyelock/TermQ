@@ -39,12 +39,12 @@
 "card.pin" = "Sematkan terminal";
 "card.unpin" = "Lepas sematan terminal";
 "card.running" = "Terminal sedang berjalan";
-"card.open" = "Open";
-
-"card.edit" = "Edit Details...";
-
-"card.delete" = "Delete";
-
+"card.open" = "Terbuka";
+
+"card.edit" = "Edit Detail...";
+
+"card.delete" = "Hapus";
+
 "card.duplicate" = "Duplicate";
 "card.wired" = "Terhubung";
 "card.wired.help" = "Terhubung ke agen MCP";
@@ -587,7 +587,7 @@
 "sidebar.workspace.add.to" = "Tambahkan ke ruang kerja";
 "sidebar.workspace.delete.title" = "Hapus ruang kerja?";
 "sidebar.workspace.delete.confirm" = "Hapus";
-"sidebar.workspace.delete.message %@" = ""%@" akan dihapus. Repositori di dalamnya tidak akan dihapus.";
+"sidebar.workspace.delete.message %@" = "\"%@\" akan dihapus. Repositori di dalamnya tidak akan dihapus.";
 "sidebar.workspace.empty.message" = "Tidak ada repositori di ruang kerja ini.\nKlik kanan repositori di “Semua repositori” untuk menambahkannya di sini.";
 "sidebar.add.button.help" = "Tambah repositori";
 "sidebar.empty.message" = "Tidak ada repositori yang ditambahkan.\nKlik + untuk menambahkan repositori git.";
