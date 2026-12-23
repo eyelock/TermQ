@@ -61,13 +61,26 @@ final class HarnessRepository: ObservableObject {
     /// always pass `harness.id`, never `harness.name`.
     @Published var selectedHarnessId: String?
 
-    /// Full detail for the selected harness (info + composition).
-    @Published private(set) var selectedDetail: HarnessDetail?
-    @Published private(set) var isLoadingDetail = false
-    @Published private(set) var detailError: String?
+    /// Full detail for the selected harness (info + composition), or nil until
+    /// it has loaded. Derived from the selection, so one harness's detail can
+    /// never show under another's name.
+    var selectedDetail: HarnessDetail? { selectedHarnessId.flatMap { detailCache[$0] } }
+    /// True while the selected harness's detail is being fetched.
+    var isLoadingDetail: Bool { selectedHarnessId.map { detailFetches[$0] != nil } ?? false }
+    /// Why the selected harness's detail could not be loaded.
+    var detailError: String? { selectedHarnessId.flatMap { detailErrors[$0] } }
 
-    /// Per-session cache of fetched details keyed by `Harness.id`.
-    private var detailCache: [String: HarnessDetail] = [:]
+    /// A detail fetch in flight. The token tells it apart from a later fetch
+    /// of the same harness, started after an invalidation.
+    private struct DetailFetch {
+        let token: UUID
+        let task: Task<Void, Never>
+    }
+
+    // Detail state, keyed by `Harness.id`. Details are cached per session.
+    @Published private var detailCache: [String: HarnessDetail] = [:]
+    @Published private var detailErrors: [String: String] = [:]
+    @Published private var detailFetches: [String: DetailFetch] = [:]
 
     private let ynhDetector: any YNHDetectorProtocol
     private let commandRunner: any YNHCommandRunner
@@ -198,55 +211,68 @@ final class HarnessRepository: ObservableObject {
 
     // MARK: - Detail
 
-    /// Fetch the full detail for the named harness.
+    /// Fetch the full detail for the harness with this id.
     ///
-    /// Runs `ynh info <name> --format json` then `ynd compose <info.path>`.
+    /// Runs `ynh info <id> --format json` then `ynd compose <info.path>`.
     /// Results are cached per session; call ``invalidateDetail(for:)`` after
-    /// mutations to force a refetch.
+    /// mutations to force a refetch. Joins a fetch of the same harness that is
+    /// already in flight. Read the result with ``cachedDetail(for:)``: the
+    /// harness fetched need not be the selected one.
     func fetchDetail(for id: String) async {
-        if let cached = detailCache[id] {
-            selectedDetail = cached
-            detailError = nil
+        if detailCache[id] != nil {
+            detailErrors[id] = nil
             return
         }
 
-        guard case .ready(let ynhPath, let yndPath, _) = ynhDetector.status else {
-            detailError = "YNH toolchain not ready"
-            return
+        if detailFetches[id] == nil {
+            guard case .ready(let ynhPath, let yndPath, _) = ynhDetector.status else {
+                detailErrors[id] = "YNH toolchain not ready"
+                return
+            }
+            detailErrors[id] = nil
+            let token = UUID()
+            let task = Task {
+                await loadDetail(id: id, token: token, ynhPath: ynhPath, yndPath: yndPath)
+            }
+            detailFetches[id] = DetailFetch(token: token, task: task)
         }
 
-        isLoadingDetail = true
-        detailError = nil
-        defer { isLoadingDetail = false }
+        // A finished fetch removes itself, so one still here after the wait is
+        // newer: ours was invalidated, and the result to return with is its.
+        while let fetch = detailFetches[id] {
+            await fetch.task.value
+        }
+    }
 
+    private func loadDetail(id: String, token: UUID, ynhPath: String, yndPath: String?) async {
+        var detail: HarnessDetail?
+        var message: String?
         do {
-            let detail = try await buildDetail(id: id, ynhPath: ynhPath, yndPath: yndPath)
-            detailCache[id] = detail
-            selectedDetail = detail
-        } catch let error as YNHDetectionError {
-            if TermQLogger.fileLoggingEnabled {
-                TermQLogger.ui.info("HarnessRepository: detail fetch failed error=\(error)")
-            } else {
-                TermQLogger.ui.info("HarnessRepository: detail fetch failed")
-            }
-            selectedDetail = nil
-            if case .commandFailed(_, let stderr) = error {
-                detailError = ynhErrorMessage(from: stderr) ?? "Failed to load harness detail"
-            } else {
-                detailError = "Failed to load harness detail"
-            }
-        } catch HarnessDetailError.missingYnd {
-            selectedDetail = nil
-            detailError = "ynd binary not found — install the YNH dev tools for full detail"
+            detail = try await buildDetail(id: id, ynhPath: ynhPath, yndPath: yndPath)
         } catch {
-            if TermQLogger.fileLoggingEnabled {
-                TermQLogger.ui.info("HarnessRepository: detail fetch failed error=\(error)")
-            } else {
-                TermQLogger.ui.info("HarnessRepository: detail fetch failed")
-            }
-            selectedDetail = nil
-            detailError = "Failed to load harness detail"
+            message = detailMessage(for: error)
         }
+
+        // Invalidated while in flight: this result may predate the change.
+        guard detailFetches[id]?.token == token else { return }
+        detailCache[id] = detail
+        detailErrors[id] = message
+        detailFetches[id] = nil
+    }
+
+    private func detailMessage(for error: Error) -> String {
+        if case HarnessDetailError.missingYnd = error {
+            return "ynd binary not found — install the YNH dev tools for full detail"
+        }
+        if TermQLogger.fileLoggingEnabled {
+            TermQLogger.ui.info("HarnessRepository: detail fetch failed error=\(error)")
+        } else {
+            TermQLogger.ui.info("HarnessRepository: detail fetch failed")
+        }
+        if case YNHDetectionError.commandFailed(_, let stderr) = error {
+            return ynhErrorMessage(from: stderr) ?? "Failed to load harness detail"
+        }
+        return "Failed to load harness detail"
     }
 
     private func buildDetail(id: String, ynhPath: String, yndPath: String?) async throws -> HarnessDetail {
@@ -280,16 +306,16 @@ final class HarnessRepository: ObservableObject {
 
     /// Invalidate cached detail for a specific harness (call after mutations). Pass `harness.id`.
     func invalidateDetail(for id: String) {
-        detailCache.removeValue(forKey: id)
-        if selectedHarness?.id == id {
-            selectedDetail = nil
-        }
+        detailCache[id] = nil
+        detailErrors[id] = nil
+        detailFetches[id] = nil
     }
 
     /// Invalidate all cached details (call after bulk operations).
     func invalidateAllDetails() {
         detailCache.removeAll()
-        selectedDetail = nil
+        detailErrors.removeAll()
+        detailFetches.removeAll()
     }
 
     /// Returns a previously-fetched detail from the cache, or nil if not yet loaded.
