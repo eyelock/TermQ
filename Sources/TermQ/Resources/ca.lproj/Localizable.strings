@@ -1705,6 +1705,7 @@
 "wheelhouse.insight.terminals" = "Terminals";
 "wheelhouse.insight.activity" = "Activitat";
 "wheelhouse.insight.memory" = "Memòria";
+"wheelhouse.insight.memories" = "Memòries";
 "wheelhouse.insight.all.seats" = "Tots els seients";
 "wheelhouse.insight.read.at %@" = "Llegit a les %@";
 "wheelhouse.insight.reading" = "S’està llegint…";
@@ -1736,6 +1737,12 @@
 "wheelhouse.insight.state.stopped" = "Aturada";
 "wheelhouse.insight.state.did.not.start" = "No s’ha iniciat";
 "wheelhouse.insight.state.no.end" = "Sense final registrat";
+"wheelhouse.insight.state.killed" = "Forçada a tancar";
+"wheelhouse.insight.advice.stopped" = "Alguna cosa externa a la sessió l'ha finalitzat abans que acabés.";
+"wheelhouse.insight.advice.killed" = "S'ha forçat a tancar, potser per falta de memòria. Si torna a passar, comproveu la memòria en ús.";
+"wheelhouse.insight.advice.failed" = "Ha acabat amb un error. Els darrers passos a «Què ha passat» poden indicar-ne el motiu.";
+"wheelhouse.insight.ask.seat %@" = "Pregunta-ho a %@";
+"wheelhouse.insight.ask.seat.help" = "Inicia el lloc amb un model ràpid. Un lloc que ja s'executa manté el seu.";
 "wheelhouse.insight.where.time.went" = "On se n’ha anat el temps";
 "wheelhouse.insight.model" = "Model";
 "wheelhouse.insight.tools" = "Eines";

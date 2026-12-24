@@ -1710,6 +1710,7 @@
 "wheelhouse.insight.terminals" = "Terminals";
 "wheelhouse.insight.activity" = "Activiteit";
 "wheelhouse.insight.memory" = "Geheugen";
+"wheelhouse.insight.memories" = "Herinneringen";
 "wheelhouse.insight.all.seats" = "Alle plekken";
 "wheelhouse.insight.read.at %@" = "Gelezen om %@";
 "wheelhouse.insight.reading" = "Lezen…";
@@ -1741,6 +1742,12 @@
 "wheelhouse.insight.state.stopped" = "Gestopt";
 "wheelhouse.insight.state.did.not.start" = "Niet gestart";
 "wheelhouse.insight.state.no.end" = "Geen einde vastgelegd";
+"wheelhouse.insight.state.killed" = "Geforceerd gestopt";
+"wheelhouse.insight.advice.stopped" = "Iets buiten de sessie heeft haar beëindigd voordat ze klaar was.";
+"wheelhouse.insight.advice.killed" = "De sessie is geforceerd gestopt, mogelijk door geheugengebrek. Gebeurt het weer, controleer dan het geheugengebruik.";
+"wheelhouse.insight.advice.failed" = "De sessie eindigde met een fout. De laatste stappen onder Wat er gebeurde kunnen laten zien waarom.";
+"wheelhouse.insight.ask.seat %@" = "Vraag het aan %@";
+"wheelhouse.insight.ask.seat.help" = "Start de plek met een snel model. Een plek die al draait houdt haar eigen model.";
 "wheelhouse.insight.where.time.went" = "Waar de tijd naartoe ging";
 "wheelhouse.insight.model" = "Model";
 "wheelhouse.insight.tools" = "Tools";

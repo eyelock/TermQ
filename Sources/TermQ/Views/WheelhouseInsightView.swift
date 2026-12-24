@@ -1,14 +1,22 @@
 import SwiftUI
 import TermQShared
 
-/// Terminals or Activity: what fills the Wheelhouse's main panel.
+/// Terminals, Activity or Memories: what fills the Wheelhouse's main panel.
 struct WheelhousePanelPicker: View {
     @ObservedObject private var stage: WheelhouseStage = .shared
+    @ObservedObject private var store: WheelhouseStore = .shared
+
+    private enum Choice {
+        case terminals
+        case activity
+        case memories
+    }
 
     var body: some View {
-        Picker(Strings.Wheelhouse.stageTitle, selection: showsActivity) {
-            Text(Strings.WheelhouseInsight.terminals).tag(false)
-            Text(Strings.WheelhouseInsight.activity).tag(true)
+        Picker(Strings.Wheelhouse.stageTitle, selection: choice) {
+            Text(Strings.WheelhouseInsight.terminals).tag(Choice.terminals)
+            Text(Strings.WheelhouseInsight.activity).tag(Choice.activity)
+            Text(Strings.WheelhouseInsight.memories).tag(Choice.memories)
         }
         .pickerStyle(.segmented)
         .labelsHidden()
@@ -16,10 +24,39 @@ struct WheelhousePanelPicker: View {
         .fixedSize()
     }
 
-    private var showsActivity: Binding<Bool> {
+    private var choice: Binding<Choice> {
         Binding(
-            get: { !stage.showsTerminals },
-            set: { if $0 { stage.showActivity() } else { stage.showTerminals() } })
+            get: {
+                switch stage.panel {
+                case .terminals: return .terminals
+                case .activity: return .activity
+                case .seat(let page): return page.tab == .memory ? .memories : .activity
+                }
+            },
+            set: {
+                let wheelhouses = WheelhouseStore.shared.wheelhouses
+                stage.forgetPages { page in
+                    wheelhouses.contains { wheelhouse in
+                        wheelhouse.root == page.root && wheelhouse.seats.contains { $0.command == page.command }
+                    }
+                }
+                switch $0 {
+                case .terminals: stage.showTerminals()
+                case .activity: stage.showActivityTab()
+                case .memories: stage.showMemoriesTab(fallback: firstSeat)
+                }
+            })
+    }
+
+    /// The first seat of the Wheelhouse in view.
+    private var firstSeat: WheelhouseSeatPage? {
+        let inView = store.wheelhouses.filter { stage.selectedRoot.isEmpty || $0.root == stage.selectedRoot }
+        for wheelhouse in inView {
+            if let seat = wheelhouse.seats.first {
+                return WheelhouseSeatPage(root: wheelhouse.root, command: seat.command, tab: .memory)
+            }
+        }
+        return nil
     }
 }
 
@@ -93,8 +130,8 @@ struct WheelhouseInsightView: View {
                     now: context.date)
                 if let found = seatPage {
                     WheelhouseSeatActivityView(
-                        rows: model.rows.filter { $0.seat.command == found.seat.command },
-                        page: found.page, now: context.date)
+                        rows: model.rows.filter { $0.seat.command == found.seat.command }, everySeats: model.rows,
+                        page: found.page, now: context.date, ask: ask)
                 } else {
                     WheelhouseActivityView(model: model, wheelhouses: wheelhouses, window: insight.window)
                 }
@@ -112,11 +149,10 @@ struct WheelhouseInsightView: View {
 
     private var header: some View {
         HStack(spacing: 10) {
+            seatMenu
             if let found = seatPage {
-                seatHeader(found.page, found.wheelhouse, found.seat)
-            } else {
-                Text(Strings.WheelhouseInsight.activity)
-                    .font(.system(size: 13, weight: .semibold))
+                WheelhouseRolePill(seat: found.seat)
+                terminalButton(found.seat, in: found.wheelhouse)
             }
             Spacer(minLength: 8)
             if seatPage?.page.tab != .memory { sessionControls }
@@ -125,39 +161,44 @@ struct WheelhouseInsightView: View {
         .frame(height: 38)
     }
 
-    @ViewBuilder
-    private func seatHeader(_ page: WheelhouseSeatPage, _ wheelhouse: Wheelhouse, _ seat: WheelhouseSeat) -> some View {
-        Button {
-            stage.showActivity()
+    /// Whose page this is, on both tabs. Activity can also show every seat.
+    private var seatMenu: some View {
+        let page = seatPage?.page
+        let tab = page?.tab ?? .activity
+        return Menu {
+            if tab == .activity {
+                Button(Strings.WheelhouseInsight.allSeats) { stage.showActivity() }
+                Divider()
+            }
+            ForEach(wheelhouses, id: \.root) { wheelhouse in
+                Section(wheelhouses.count > 1 ? wheelhouse.name : "") {
+                    ForEach(wheelhouse.seats, id: \.command) { seat in
+                        Button(seat.name) {
+                            stage.showSeat(
+                                WheelhouseSeatPage(root: wheelhouse.root, command: seat.command, tab: tab))
+                        }
+                    }
+                }
+            }
         } label: {
-            Label(Strings.WheelhouseInsight.allSeats, systemImage: "chevron.left")
+            Text(seatPage?.seat.name ?? Strings.WheelhouseInsight.allSeats)
+                .font(.system(size: 13, weight: .bold))
         }
-        .buttonStyle(.borderless)
-        Text(seat.name)
-            .font(.system(size: 13, weight: .bold))
-        WheelhouseRolePill(seat: seat)
-        Picker(seat.name, selection: tab(page)) {
-            Text(Strings.WheelhouseInsight.activity).tag(WheelhouseSeatPage.Tab.activity)
-            Text(Strings.WheelhouseInsight.memory).tag(WheelhouseSeatPage.Tab.memory)
-        }
-        .pickerStyle(.segmented)
-        .labelsHidden()
-        .controlSize(.small)
         .fixedSize()
+    }
+
+    /// Opens the seat of a session that didn't finish and tells it which one.
+    private func ask(about row: WheelhouseActivity.Row) {
+        let question = WheelhouseSessionDetail.question(about: row.session, state: row.state)
+        onSeatAction(row.wheelhouse, row.seat, .ask(question))
+    }
+
+    @ViewBuilder
+    private func terminalButton(_ seat: WheelhouseSeat, in wheelhouse: Wheelhouse) -> some View {
         if hasRunningTerminal(seat, in: wheelhouse) {
             Button(Strings.Wheelhouse.showTerminal) { onSeatAction(wheelhouse, seat, .open) }
                 .controlSize(.small)
         }
-    }
-
-    private func tab(_ page: WheelhouseSeatPage) -> Binding<WheelhouseSeatPage.Tab> {
-        Binding(
-            get: { page.tab },
-            set: { tab in
-                var next = page
-                next.tab = tab
-                stage.showSeat(next)
-            })
     }
 
     /// Only a seat that is running has a terminal to show: this button never
@@ -259,7 +300,7 @@ extension YnrSessionState {
         switch self {
         case .open: return WheelhouseInsightColor.blue
         case .ended, .stopped: return WheelhouseInsightColor.blue.opacity(0.45)
-        case .failed, .didNotStart: return WheelhouseInsightColor.orange
+        case .failed, .killed, .didNotStart: return WheelhouseInsightColor.orange
         case .noEndRecorded: return .secondary
         }
     }
@@ -268,7 +309,7 @@ extension YnrSessionState {
     var symbolColor: Color {
         switch self {
         case .ended, .stopped: return .secondary
-        case .open, .failed, .didNotStart, .noEndRecorded: return color
+        case .open, .failed, .killed, .didNotStart, .noEndRecorded: return color
         }
     }
 
@@ -277,7 +318,7 @@ extension YnrSessionState {
         case .open: return "circle.fill"
         case .ended: return "checkmark.circle"
         case .stopped: return "stop.circle"
-        case .failed: return "xmark.circle.fill"
+        case .failed, .killed: return "xmark.circle.fill"
         case .didNotStart: return "exclamationmark.circle.fill"
         case .noEndRecorded: return "questionmark.circle"
         }

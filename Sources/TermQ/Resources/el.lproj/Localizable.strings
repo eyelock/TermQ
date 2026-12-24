@@ -1705,6 +1705,7 @@
 "wheelhouse.insight.terminals" = "Τερματικά";
 "wheelhouse.insight.activity" = "Δραστηριότητα";
 "wheelhouse.insight.memory" = "Μνήμη";
+"wheelhouse.insight.memories" = "Μνήμες";
 "wheelhouse.insight.all.seats" = "Όλες οι θέσεις";
 "wheelhouse.insight.read.at %@" = "Αναγνώστηκε στις %@";
 "wheelhouse.insight.reading" = "Ανάγνωση…";
@@ -1736,6 +1737,12 @@
 "wheelhouse.insight.state.stopped" = "Διακόπηκε";
 "wheelhouse.insight.state.did.not.start" = "Δεν ξεκίνησε";
 "wheelhouse.insight.state.no.end" = "Δεν καταγράφηκε λήξη";
+"wheelhouse.insight.state.killed" = "Τερματίστηκε βίαια";
+"wheelhouse.insight.advice.stopped" = "Κάτι εκτός της συνεδρίας την τερμάτισε πριν ολοκληρωθεί.";
+"wheelhouse.insight.advice.killed" = "Αναγκάστηκε να κλείσει, πιθανώς από έλλειψη μνήμης. Αν συμβεί ξανά, ελέγξτε τη μνήμη σε χρήση.";
+"wheelhouse.insight.advice.failed" = "Τελείωσε με σφάλμα. Τα τελευταία βήματα στην ενότητα «Τι συνέβη» ίσως δείχνουν γιατί.";
+"wheelhouse.insight.ask.seat %@" = "Ρωτήστε: %@";
+"wheelhouse.insight.ask.seat.help" = "Ξεκινά τη θέση με γρήγορο μοντέλο. Μια θέση που ήδη εκτελείται κρατά το δικό της.";
 "wheelhouse.insight.where.time.went" = "Πού πήγε ο χρόνος";
 "wheelhouse.insight.model" = "Μοντέλο";
 "wheelhouse.insight.tools" = "Εργαλεία";

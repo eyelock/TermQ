@@ -1705,6 +1705,7 @@
 "wheelhouse.insight.terminals" = "Terminal";
 "wheelhouse.insight.activity" = "Aktivitas";
 "wheelhouse.insight.memory" = "Memori";
+"wheelhouse.insight.memories" = "Memori";
 "wheelhouse.insight.all.seats" = "Semua Kursi";
 "wheelhouse.insight.read.at %@" = "Dibaca pada %@";
 "wheelhouse.insight.reading" = "Membaca…";
@@ -1736,6 +1737,12 @@
 "wheelhouse.insight.state.stopped" = "Dihentikan";
 "wheelhouse.insight.state.did.not.start" = "Tidak dimulai";
 "wheelhouse.insight.state.no.end" = "Akhir tidak tercatat";
+"wheelhouse.insight.state.killed" = "Dipaksa berhenti";
+"wheelhouse.insight.advice.stopped" = "Sesuatu di luar sesi mengakhirinya sebelum selesai.";
+"wheelhouse.insight.advice.killed" = "Sesi dipaksa berhenti, mungkin karena kekurangan memori. Jika terjadi lagi, periksa memori yang terpakai.";
+"wheelhouse.insight.advice.failed" = "Sesi berakhir dengan kesalahan. Langkah terakhir di bawah Yang terjadi mungkin menunjukkan penyebabnya.";
+"wheelhouse.insight.ask.seat %@" = "Tanyakan kepada %@";
+"wheelhouse.insight.ask.seat.help" = "Memulai kursi dengan model cepat. Kursi yang sudah berjalan memakai modelnya sendiri.";
 "wheelhouse.insight.where.time.went" = "Ke mana waktu terpakai";
 "wheelhouse.insight.model" = "Model";
 "wheelhouse.insight.tools" = "Alat";

@@ -1705,6 +1705,7 @@
 "wheelhouse.insight.terminals" = "الطرفيات";
 "wheelhouse.insight.activity" = "النشاط";
 "wheelhouse.insight.memory" = "الذاكرة";
+"wheelhouse.insight.memories" = "الذكريات";
 "wheelhouse.insight.all.seats" = "كل المقاعد";
 "wheelhouse.insight.read.at %@" = "تمت القراءة في %@";
 "wheelhouse.insight.reading" = "جارٍ القراءة…";
@@ -1736,6 +1737,12 @@
 "wheelhouse.insight.state.stopped" = "أُوقفت";
 "wheelhouse.insight.state.did.not.start" = "لم تبدأ";
 "wheelhouse.insight.state.no.end" = "لم تُسجَّل نهاية";
+"wheelhouse.insight.state.killed" = "أُنهيت قسرًا";
+"wheelhouse.insight.advice.stopped" = "أنهى شيء خارج الجلسة عملها قبل أن تكتمل.";
+"wheelhouse.insight.advice.killed" = "أُجبرت على الإغلاق، ربما لنقص الذاكرة. إذا تكرر ذلك، فتحقق من الذاكرة المستخدمة.";
+"wheelhouse.insight.advice.failed" = "انتهت بخطأ. قد تبيّن الخطوات الأخيرة ضمن «ما حدث» السبب.";
+"wheelhouse.insight.ask.seat %@" = "اسأل %@ عنها";
+"wheelhouse.insight.ask.seat.help" = "يشغّل المقعد بنموذج سريع. المقعد العامل بالفعل يحتفظ بنموذجه.";
 "wheelhouse.insight.where.time.went" = "أين ذهب الوقت";
 "wheelhouse.insight.model" = "النموذج";
 "wheelhouse.insight.tools" = "الأدوات";

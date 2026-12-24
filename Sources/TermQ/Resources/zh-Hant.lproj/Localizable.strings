@@ -1705,6 +1705,7 @@
 "wheelhouse.insight.terminals" = "終端機";
 "wheelhouse.insight.activity" = "活動";
 "wheelhouse.insight.memory" = "記憶";
+"wheelhouse.insight.memories" = "記憶";
 "wheelhouse.insight.all.seats" = "所有席位";
 "wheelhouse.insight.read.at %@" = "讀取於 %@";
 "wheelhouse.insight.reading" = "正在讀取…";
@@ -1736,6 +1737,12 @@
 "wheelhouse.insight.state.stopped" = "已停止";
 "wheelhouse.insight.state.did.not.start" = "未啟動";
 "wheelhouse.insight.state.no.end" = "沒有結束紀錄";
+"wheelhouse.insight.state.killed" = "已被強制結束";
+"wheelhouse.insight.advice.stopped" = "工作階段以外的某個操作在其完成前將它結束了。";
+"wheelhouse.insight.advice.killed" = "它被強制結束，可能是記憶體不足。如果再次發生，請檢查記憶體使用量。";
+"wheelhouse.insight.advice.failed" = "它因錯誤結束。「發生了什麼」中的最後幾步可能說明原因。";
+"wheelhouse.insight.ask.seat %@" = "詢問 %@";
+"wheelhouse.insight.ask.seat.help" = "以快速模型啟動該席位。已在執行的席位維持原有模型。";
 "wheelhouse.insight.where.time.went" = "時間花在哪裡";
 "wheelhouse.insight.model" = "模型";
 "wheelhouse.insight.tools" = "工具";

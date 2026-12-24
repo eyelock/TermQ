@@ -96,6 +96,17 @@ final class YnrActivityTests: XCTestCase {
         }
     }
 
+    func testAFailureFromASignalIsNotAnError() {
+        let expected: [(Int, YnrSessionState)] = [
+            (1, .failed), (130, .stopped), (137, .killed), (143, .stopped),
+        ]
+        for (code, expected) in expected {
+            let session = YnrSession(
+                id: "a", seatCommand: "rook", startedAt: now, outcome: "failed", exitCode: code)
+            XCTAssertEqual(state(session, running: nil), expected, "\(code)")
+        }
+    }
+
     func testYnhSaysWhetherASessionWithNoEndIsStillRunning() {
         // No relay: ynr hears nothing for half an hour and calls it stale.
         let quiet = session(minutesAgo: 90, outcome: "(stale)")
@@ -261,6 +272,22 @@ final class YnrActivityTests: XCTestCase {
 
     // MARK: Timeline
 
+    func testARequestsFiguresGoOnTheFirstCallItAskedFor() throws {
+        func row(_ name: String, _ second: Int, _ more: String) -> String {
+            #"{"time":"2026-12-23T10:00:0\#(second)Z","name":"\#(name)","session":"a1",\#(more)}"#
+        }
+        let rows = [
+            row("claude_code.llm_request", 0, #""request_id":"r1","cost_usd":0.5,"input_tokens":10,"output_tokens":2"#),
+            row("claude_code.tool.execution", 1, #""detail":"Bash","tool_use_id":"t1""#),
+            row("tool_result", 2, #""tool_use_id":"t1","request_id":"r1""#),
+            row("claude_code.tool.execution", 3, #""detail":"Read","tool_use_id":"t2""#),
+            row("tool_result", 4, #""tool_use_id":"t2","request_id":"r1""#),
+        ]
+        let data = Data(#"{"version":1,"rows":[\#(rows.joined(separator: ","))]}"#.utf8)
+        let line = try XCTUnwrap(YnrTimeline.parse(data, session: "a1")?.first)
+        XCTAssertEqual(line.calls.map(\.usage), [.init(inputTokens: 10, outputTokens: 2, costUSD: 0.5), nil])
+    }
+
     func testTimelineFoldsToolCallsAndLeavesOutSetup() throws {
         func row(_ minute: Int, _ name: String, _ more: String = "") -> String {
             #"{"time": "2026-12-22T13:\#(minute):00Z", "name": "\#(name)", "session": "a1"\#(more)}"#
@@ -282,6 +309,13 @@ final class YnrActivityTests: XCTestCase {
         ]
         let data = Data("{\"rows\": [\(rows.joined(separator: ","))]}".utf8)
         let timeline = try XCTUnwrap(YnrTimeline.parse(data, session: "a1"))
+        for entry in timeline {
+            guard case .startedSeat = entry.event else {
+                XCTAssertNil(entry.startedSession)
+                continue
+            }
+            XCTAssertNotNil(entry.startedSession)
+        }
         XCTAssertEqual(
             timeline.map(\.event),
             [

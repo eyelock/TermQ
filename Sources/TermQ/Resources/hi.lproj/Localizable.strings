@@ -1711,6 +1711,7 @@
 "wheelhouse.insight.terminals" = "टर्मिनल";
 "wheelhouse.insight.activity" = "गतिविधि";
 "wheelhouse.insight.memory" = "मेमोरी";
+"wheelhouse.insight.memories" = "स्मृतियाँ";
 "wheelhouse.insight.all.seats" = "सभी सीटें";
 "wheelhouse.insight.read.at %@" = "%@ पर पढ़ा गया";
 "wheelhouse.insight.reading" = "पढ़ा जा रहा है…";
@@ -1742,6 +1743,12 @@
 "wheelhouse.insight.state.stopped" = "रोका गया";
 "wheelhouse.insight.state.did.not.start" = "शुरू नहीं हुआ";
 "wheelhouse.insight.state.no.end" = "कोई समाप्ति दर्ज नहीं";
+"wheelhouse.insight.state.killed" = "ज़बरन बंद";
+"wheelhouse.insight.advice.stopped" = "सत्र के बाहर की किसी चीज़ ने इसे पूरा होने से पहले खत्म कर दिया।";
+"wheelhouse.insight.advice.killed" = "इसे ज़बरन बंद किया गया, शायद मेमोरी की कमी से। ऐसा दोबारा हो तो उपयोग में मेमोरी जाँचें।";
+"wheelhouse.insight.advice.failed" = "यह त्रुटि के साथ खत्म हुआ। \"क्या हुआ\" के आखिरी चरण कारण बता सकते हैं।";
+"wheelhouse.insight.ask.seat %@" = "%@ से इसके बारे में पूछें";
+"wheelhouse.insight.ask.seat.help" = "सीट को तेज़ मॉडल पर शुरू करता है। पहले से चल रही सीट अपना मॉडल रखती है।";
 "wheelhouse.insight.where.time.went" = "समय कहाँ गया";
 "wheelhouse.insight.model" = "मॉडल";
 "wheelhouse.insight.tools" = "टूल";

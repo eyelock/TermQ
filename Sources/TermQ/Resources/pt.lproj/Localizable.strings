@@ -1710,6 +1710,7 @@
 "wheelhouse.insight.terminals" = "Terminais";
 "wheelhouse.insight.activity" = "Atividade";
 "wheelhouse.insight.memory" = "Memória";
+"wheelhouse.insight.memories" = "Memórias";
 "wheelhouse.insight.all.seats" = "Todos os assentos";
 "wheelhouse.insight.read.at %@" = "Lido às %@";
 "wheelhouse.insight.reading" = "Lendo…";
@@ -1741,6 +1742,12 @@
 "wheelhouse.insight.state.stopped" = "Interrompida";
 "wheelhouse.insight.state.did.not.start" = "Não iniciou";
 "wheelhouse.insight.state.no.end" = "Sem término registrado";
+"wheelhouse.insight.state.killed" = "Encerrada à força";
+"wheelhouse.insight.advice.stopped" = "Algo externo à sessão encerrou-a antes de terminar.";
+"wheelhouse.insight.advice.killed" = "Foi forçada a encerrar, possivelmente por falta de memória. Se voltar a acontecer, verifique a memória em uso.";
+"wheelhouse.insight.advice.failed" = "Terminou com um erro. Os últimos passos em «O que aconteceu» podem mostrar porquê.";
+"wheelhouse.insight.ask.seat %@" = "Perguntar a %@";
+"wheelhouse.insight.ask.seat.help" = "Inicia o lugar com um modelo rápido. Um lugar já em execução mantém o seu.";
 "wheelhouse.insight.where.time.went" = "Para onde foi o tempo";
 "wheelhouse.insight.model" = "Modelo";
 "wheelhouse.insight.tools" = "Ferramentas";

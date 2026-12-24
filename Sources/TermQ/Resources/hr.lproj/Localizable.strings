@@ -1711,6 +1711,7 @@
 "wheelhouse.insight.terminals" = "Terminali";
 "wheelhouse.insight.activity" = "Aktivnost";
 "wheelhouse.insight.memory" = "Memorija";
+"wheelhouse.insight.memories" = "Sjećanja";
 "wheelhouse.insight.all.seats" = "Sva mjesta";
 "wheelhouse.insight.read.at %@" = "Pročitano u %@";
 "wheelhouse.insight.reading" = "Čitanje…";
@@ -1742,6 +1743,12 @@
 "wheelhouse.insight.state.stopped" = "Zaustavljena";
 "wheelhouse.insight.state.did.not.start" = "Nije pokrenuta";
 "wheelhouse.insight.state.no.end" = "Kraj nije zabilježen";
+"wheelhouse.insight.state.killed" = "Prisilno zatvorena";
+"wheelhouse.insight.advice.stopped" = "Nešto izvan sesije završilo ju je prije nego što je dovršena.";
+"wheelhouse.insight.advice.killed" = "Prisilno je zatvorena, moguće zbog manjka memorije. Ako se ponovi, provjerite zauzeće memorije.";
+"wheelhouse.insight.advice.failed" = "Završila je pogreškom. Zadnji koraci pod „Što se dogodilo” mogu pokazati zašto.";
+"wheelhouse.insight.ask.seat %@" = "Pitaj: %@";
+"wheelhouse.insight.ask.seat.help" = "Pokreće mjesto s brzim modelom. Mjesto koje već radi zadržava svoj.";
 "wheelhouse.insight.where.time.went" = "Kamo je otišlo vrijeme";
 "wheelhouse.insight.model" = "Model";
 "wheelhouse.insight.tools" = "Alati";

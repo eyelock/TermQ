@@ -1712,6 +1712,7 @@
 "wheelhouse.insight.terminals" = "Terminaller";
 "wheelhouse.insight.activity" = "Etkinlik";
 "wheelhouse.insight.memory" = "Bellek";
+"wheelhouse.insight.memories" = "Anılar";
 "wheelhouse.insight.all.seats" = "Tüm Koltuklar";
 "wheelhouse.insight.read.at %@" = "Okunma: %@";
 "wheelhouse.insight.reading" = "Okunuyor…";
@@ -1743,6 +1744,12 @@
 "wheelhouse.insight.state.stopped" = "Durduruldu";
 "wheelhouse.insight.state.did.not.start" = "Başlamadı";
 "wheelhouse.insight.state.no.end" = "Bitiş kaydı yok";
+"wheelhouse.insight.state.killed" = "Zorla kapatıldı";
+"wheelhouse.insight.advice.stopped" = "Oturumun dışındaki bir şey, oturumu bitmeden sonlandırdı.";
+"wheelhouse.insight.advice.killed" = "Belki bellek yetersizliğinden zorla kapatıldı. Tekrarlanırsa kullanılan belleği kontrol edin.";
+"wheelhouse.insight.advice.failed" = "Bir hatayla sona erdi. “Neler oldu” altındaki son adımlar nedenini gösterebilir.";
+"wheelhouse.insight.ask.seat %@" = "%@ ile bunu sor";
+"wheelhouse.insight.ask.seat.help" = "Koltuğu hızlı bir modelle başlatır. Zaten çalışan koltuk kendi modelini korur.";
 "wheelhouse.insight.where.time.went" = "Zaman nereye gitti";
 "wheelhouse.insight.model" = "Model";
 "wheelhouse.insight.tools" = "Araçlar";

@@ -1705,6 +1705,7 @@
 "wheelhouse.insight.terminals" = "Terminaler";
 "wheelhouse.insight.activity" = "Aktivitet";
 "wheelhouse.insight.memory" = "Hukommelse";
+"wheelhouse.insight.memories" = "Erindringer";
 "wheelhouse.insight.all.seats" = "Alle pladser";
 "wheelhouse.insight.read.at %@" = "Læst %@";
 "wheelhouse.insight.reading" = "Læser…";
@@ -1736,6 +1737,12 @@
 "wheelhouse.insight.state.stopped" = "Stoppet";
 "wheelhouse.insight.state.did.not.start" = "Startede ikke";
 "wheelhouse.insight.state.no.end" = "Ingen afslutning registreret";
+"wheelhouse.insight.state.killed" = "Tvunget lukket";
+"wheelhouse.insight.advice.stopped" = "Noget uden for sessionen afsluttede den, før den var færdig.";
+"wheelhouse.insight.advice.killed" = "Den blev tvunget til at lukke, muligvis på grund af manglende hukommelse. Sker det igen, så tjek hukommelsesforbruget.";
+"wheelhouse.insight.advice.failed" = "Den sluttede med en fejl. De sidste trin under Hvad der skete kan vise hvorfor.";
+"wheelhouse.insight.ask.seat %@" = "Spørg %@ om det";
+"wheelhouse.insight.ask.seat.help" = "Starter pladsen med en hurtig model. En plads, der allerede kører, beholder sin egen.";
 "wheelhouse.insight.where.time.went" = "Hvor tiden gik";
 "wheelhouse.insight.model" = "Model";
 "wheelhouse.insight.tools" = "Værktøjer";

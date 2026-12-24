@@ -9,14 +9,21 @@ struct WheelhouseSeatMemoryView: View {
 
     private typealias Wording = Strings.WheelhouseInsight
     @ObservedObject var insight: WheelhouseInsightStore = .shared
-    @State private var wantsStartOnly = false
-    @State private var kind: SeatMemoryKind?
-    @State private var query = ""
-    @State private var picked: String?
     /// Bumped to read again. The page's task reads, so a read ends with it.
     @State private var readsAsked = 0
 
     private var key: String { WheelhouseInsightStore.key(seat, in: wheelhouse) }
+
+    /// Kept by the store, so it outlasts a switch to another tab.
+    private var state: Binding<WheelhouseInsightStore.MemoryViewState> {
+        Binding(
+            get: { insight.memoryViews[key] ?? .init() },
+            set: { insight.memoryViews[key] = $0 })
+    }
+    private var wantsStartOnly: Bool { state.wrappedValue.startOnly }
+    private var kind: SeatMemoryKind? { state.wrappedValue.kind }
+    private var query: String { state.wrappedValue.query }
+    private var picked: String? { state.wrappedValue.picked }
 
     var body: some View {
         Group {
@@ -71,7 +78,7 @@ struct WheelhouseSeatMemoryView: View {
             Text(Wording.remembers(seat.name))
                 .font(.system(size: 13, weight: .semibold))
             if snapshot.loadedAtStart != nil {
-                Picker(Wording.remembers(seat.name), selection: $wantsStartOnly) {
+                Picker(Wording.remembers(seat.name), selection: state.startOnly) {
                     Text(Wording.everything).tag(false)
                     Text(Wording.startsWith).tag(true)
                 }
@@ -93,7 +100,7 @@ struct WheelhouseSeatMemoryView: View {
                 .disabled(insight.isReadingMemory)
                 .help(Wording.readAgain)
                 .accessibilityLabel(Wording.readAgain)
-            TextField(Strings.Diagnostics.searchPlaceholder, text: $query)
+            TextField(Strings.Diagnostics.searchPlaceholder, text: state.query)
                 .textFieldStyle(.roundedBorder)
                 .controlSize(.small)
                 .frame(width: 180)
@@ -121,7 +128,7 @@ struct WheelhouseSeatMemoryView: View {
 
     private func kindRow(_ value: SeatMemoryKind?, name: String, purpose: String?, count: Int) -> some View {
         Button {
-            kind = value
+            state.wrappedValue.kind = value
         } label: {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 1) {
@@ -163,7 +170,7 @@ struct WheelhouseSeatMemoryView: View {
 
     private func row(_ memory: SeatMemory, isPicked: Bool) -> some View {
         Button {
-            picked = memory.id
+            state.wrappedValue.picked = memory.id
         } label: {
             VStack(alignment: .leading, spacing: 3) {
                 Text(memory.title)

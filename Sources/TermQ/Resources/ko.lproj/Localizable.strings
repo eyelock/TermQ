@@ -1712,6 +1712,7 @@
 "wheelhouse.insight.terminals" = "터미널";
 "wheelhouse.insight.activity" = "활동";
 "wheelhouse.insight.memory" = "메모리";
+"wheelhouse.insight.memories" = "메모리";
 "wheelhouse.insight.all.seats" = "모든 좌석";
 "wheelhouse.insight.read.at %@" = "%@에 읽음";
 "wheelhouse.insight.reading" = "읽는 중…";
@@ -1743,6 +1744,12 @@
 "wheelhouse.insight.state.stopped" = "중지됨";
 "wheelhouse.insight.state.did.not.start" = "시작 안 됨";
 "wheelhouse.insight.state.no.end" = "종료 기록 없음";
+"wheelhouse.insight.state.killed" = "강제 종료됨";
+"wheelhouse.insight.advice.stopped" = "세션 외부의 무언가가 완료 전에 세션을 종료했습니다.";
+"wheelhouse.insight.advice.killed" = "메모리 부족 때문에 강제 종료되었을 수 있습니다. 다시 발생하면 사용 중인 메모리를 확인하세요.";
+"wheelhouse.insight.advice.failed" = "오류로 끝났습니다. '일어난 일'의 마지막 단계에서 원인을 알 수 있습니다.";
+"wheelhouse.insight.ask.seat %@" = "%@에게 물어보기";
+"wheelhouse.insight.ask.seat.help" = "빠른 모델로 자리를 시작합니다. 이미 실행 중인 자리는 원래 모델을 유지합니다.";
 "wheelhouse.insight.where.time.went" = "시간 사용 내역";
 "wheelhouse.insight.model" = "모델";
 "wheelhouse.insight.tools" = "도구";

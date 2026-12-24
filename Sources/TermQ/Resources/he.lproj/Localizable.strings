@@ -1711,6 +1711,7 @@
 "wheelhouse.insight.terminals" = "טרמינלים";
 "wheelhouse.insight.activity" = "פעילות";
 "wheelhouse.insight.memory" = "זיכרון";
+"wheelhouse.insight.memories" = "זיכרונות";
 "wheelhouse.insight.all.seats" = "כל המושבים";
 "wheelhouse.insight.read.at %@" = "נקרא ב-%@";
 "wheelhouse.insight.reading" = "קורא…";
@@ -1742,6 +1743,12 @@
 "wheelhouse.insight.state.stopped" = "נעצר";
 "wheelhouse.insight.state.did.not.start" = "לא התחיל";
 "wheelhouse.insight.state.no.end" = "לא נרשם סיום";
+"wheelhouse.insight.state.killed" = "נסגרה בכפייה";
+"wheelhouse.insight.advice.stopped" = "משהו מחוץ להפעלה סיים אותה לפני שהושלמה.";
+"wheelhouse.insight.advice.killed" = "היא אולצה להיסגר, אולי בגלל מחסור בזיכרון. אם זה חוזר, בדקו את הזיכרון שבשימוש.";
+"wheelhouse.insight.advice.failed" = "היא הסתיימה בשגיאה. ייתכן שהצעדים האחרונים תחת \"מה קרה\" יראו למה.";
+"wheelhouse.insight.ask.seat %@" = "שאלו את %@ על כך";
+"wheelhouse.insight.ask.seat.help" = "מפעיל את העמדה עם מודל מהיר. עמדה שכבר פועלת נשארת עם המודל שלה.";
 "wheelhouse.insight.where.time.went" = "לאן הלך הזמן";
 "wheelhouse.insight.model" = "מודל";
 "wheelhouse.insight.tools" = "כלים";

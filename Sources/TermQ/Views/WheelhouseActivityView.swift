@@ -214,7 +214,7 @@ struct WheelhouseActivityView: View {
         HStack(spacing: 12) {
             key(.open)
             key(.ended, .stopped)
-            key(.failed, .didNotStart)
+            key(.failed, .killed, .didNotStart)
             key(.noEndRecorded)
         }
         .font(.system(size: 11))

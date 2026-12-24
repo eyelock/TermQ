@@ -64,6 +64,63 @@ final class WheelhouseInsightTests: XCTestCase {
         XCTAssertEqual(stage.panel, .activity)
     }
 
+    func testTheSeatInViewFollowsFromOneTabToTheOther() throws {
+        let stage = try makeStage()
+        let rook = WheelhouseSeatPage(root: "/h", command: "rook", tab: .activity, session: "a1")
+        stage.showSeat(rook)
+        stage.showSeat(WheelhouseSeatPage(root: "/h", command: "finch", tab: .memory))
+        stage.showTerminals()
+        stage.showActivityTab()
+        XCTAssertEqual(stage.panel, .seat(WheelhouseSeatPage(root: "/h", command: "finch", tab: .activity)))
+        stage.showMemoriesTab(fallback: nil)
+        XCTAssertEqual(stage.panel, .seat(WheelhouseSeatPage(root: "/h", command: "finch", tab: .memory)))
+    }
+
+    func testTheSameSeatComesBackWithItsPickedSession() throws {
+        let stage = try makeStage()
+        let activity = WheelhouseSeatPage(root: "/h", command: "rook", tab: .activity, session: "a1")
+        stage.showSeat(activity)
+        stage.showMemoriesTab(fallback: nil)
+        stage.showActivityTab()
+        XCTAssertEqual(stage.panel, .seat(activity))
+    }
+
+    func testMemoriesStartsOnTheSeatWhoseActivityIsOpenElseTheFallback() throws {
+        let stage = try makeStage()
+        let first = WheelhouseSeatPage(root: "/h", command: "finch", tab: .memory)
+        stage.showMemoriesTab(fallback: first)
+        XCTAssertEqual(stage.panel, .seat(first))
+
+        let other = try makeStage()
+        other.showSeat(WheelhouseSeatPage(root: "/h", command: "rook", tab: .activity))
+        other.showMemoriesTab(fallback: first)
+        XCTAssertEqual(other.panel, .seat(WheelhouseSeatPage(root: "/h", command: "rook", tab: .memory)))
+    }
+
+    func testAPlaceInAnotherWheelhouseIsNotComeBackTo() throws {
+        let stage = try makeStage()
+        stage.showSeat(WheelhouseSeatPage(root: "/b", command: "rook", tab: .activity))
+        stage.showSeat(WheelhouseSeatPage(root: "/b", command: "rook", tab: .memory))
+        stage.showTerminals()
+        stage.selectedRoot = "/a"
+        stage.showActivityTab()
+        XCTAssertEqual(stage.panel, .activity)
+        let fallback = WheelhouseSeatPage(root: "/a", command: "finch", tab: .memory)
+        stage.showMemoriesTab(fallback: fallback)
+        XCTAssertEqual(stage.panel, .seat(fallback))
+    }
+
+    func testAPageForARemovedSeatIsNotComeBackTo() throws {
+        let stage = try makeStage()
+        stage.showSeat(WheelhouseSeatPage(root: "/h", command: "rook", tab: .memory))
+        stage.showActivity()
+        stage.showTerminals()
+        stage.forgetPages { _ in false }
+        let fallback = WheelhouseSeatPage(root: "/h", command: "finch", tab: .memory)
+        stage.showMemoriesTab(fallback: fallback)
+        XCTAssertEqual(stage.panel, .seat(fallback))
+    }
+
     // MARK: Reads
 
     func testAFailedReadKeepsWhatWasShown() async {

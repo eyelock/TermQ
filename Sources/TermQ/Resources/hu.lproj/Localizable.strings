@@ -1711,6 +1711,7 @@
 "wheelhouse.insight.terminals" = "Terminálok";
 "wheelhouse.insight.activity" = "Aktivitás";
 "wheelhouse.insight.memory" = "Memória";
+"wheelhouse.insight.memories" = "Emlékek";
 "wheelhouse.insight.all.seats" = "Minden hely";
 "wheelhouse.insight.read.at %@" = "Beolvasva: %@";
 "wheelhouse.insight.reading" = "Beolvasás…";
@@ -1742,6 +1743,12 @@
 "wheelhouse.insight.state.stopped" = "Leállítva";
 "wheelhouse.insight.state.did.not.start" = "Nem indult el";
 "wheelhouse.insight.state.no.end" = "Nincs rögzített befejezés";
+"wheelhouse.insight.state.killed" = "Kényszerítve bezárva";
+"wheelhouse.insight.advice.stopped" = "Valami a munkameneten kívül leállította, mielőtt befejeződött volna.";
+"wheelhouse.insight.advice.killed" = "Kényszerítve lépett ki, talán kevés volt a memória. Ha megismétlődik, ellenőrizze a memóriahasználatot.";
+"wheelhouse.insight.advice.failed" = "Hibával ért véget. A „Mi történt” utolsó lépései megmutathatják az okát.";
+"wheelhouse.insight.ask.seat %@" = "%@ megkérdezése";
+"wheelhouse.insight.ask.seat.help" = "Gyors modellel indítja a helyet. A már futó hely megtartja a sajátját.";
 "wheelhouse.insight.where.time.went" = "Mire ment el az idő";
 "wheelhouse.insight.model" = "Modell";
 "wheelhouse.insight.tools" = "Eszközök";

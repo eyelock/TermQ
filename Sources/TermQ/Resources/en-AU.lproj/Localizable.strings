@@ -1703,6 +1703,7 @@
 "wheelhouse.insight.terminals" = "Terminals";
 "wheelhouse.insight.activity" = "Activity";
 "wheelhouse.insight.memory" = "Memory";
+"wheelhouse.insight.memories" = "Memories";
 "wheelhouse.insight.all.seats" = "All Seats";
 "wheelhouse.insight.read.at %@" = "Read at %@";
 "wheelhouse.insight.reading" = "Reading…";
@@ -1734,6 +1735,12 @@
 "wheelhouse.insight.state.stopped" = "Stopped";
 "wheelhouse.insight.state.did.not.start" = "Didn't start";
 "wheelhouse.insight.state.no.end" = "No end recorded";
+"wheelhouse.insight.state.killed" = "Killed";
+"wheelhouse.insight.advice.stopped" = "Something outside the session ended it before it finished.";
+"wheelhouse.insight.advice.killed" = "It was forced to quit, possibly for lack of memory. If it happens again, check the memory in use.";
+"wheelhouse.insight.advice.failed" = "It ended with an error. The last steps under What happened may show why.";
+"wheelhouse.insight.ask.seat %@" = "Ask %@ About It";
+"wheelhouse.insight.ask.seat.help" = "Starts the seat on a fast model. A seat that is already running keeps its own.";
 "wheelhouse.insight.where.time.went" = "Where the time went";
 "wheelhouse.insight.model" = "Model";
 "wheelhouse.insight.tools" = "Tools";

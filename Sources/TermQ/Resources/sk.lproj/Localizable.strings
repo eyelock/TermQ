@@ -1705,6 +1705,7 @@
 "wheelhouse.insight.terminals" = "Terminály";
 "wheelhouse.insight.activity" = "Aktivita";
 "wheelhouse.insight.memory" = "Pamäť";
+"wheelhouse.insight.memories" = "Spomienky";
 "wheelhouse.insight.all.seats" = "Všetky miesta";
 "wheelhouse.insight.read.at %@" = "Načítané o %@";
 "wheelhouse.insight.reading" = "Načítava sa…";
@@ -1736,6 +1737,12 @@
 "wheelhouse.insight.state.stopped" = "Zastavená";
 "wheelhouse.insight.state.did.not.start" = "Nespustila sa";
 "wheelhouse.insight.state.no.end" = "Koniec nie je zaznamenaný";
+"wheelhouse.insight.state.killed" = "Nútene ukončené";
+"wheelhouse.insight.advice.stopped" = "Reláciu pred dokončením ukončilo niečo mimo nej.";
+"wheelhouse.insight.advice.killed" = "Bola nútene ukončená, možno pre nedostatok pamäte. Ak sa to zopakuje, skontrolujte využitie pamäte.";
+"wheelhouse.insight.advice.failed" = "Skončila chybou. Príčinu môžu ukázať posledné kroky v časti „Čo sa stalo“.";
+"wheelhouse.insight.ask.seat %@" = "Opýtať sa: %@";
+"wheelhouse.insight.ask.seat.help" = "Spustí miesto s rýchlym modelom. Už bežiace miesto si ponechá svoj.";
 "wheelhouse.insight.where.time.went" = "Na čo sa minul čas";
 "wheelhouse.insight.model" = "Model";
 "wheelhouse.insight.tools" = "Nástroje";

@@ -1705,6 +1705,7 @@
 "wheelhouse.insight.terminals" = "Терминалы";
 "wheelhouse.insight.activity" = "Активность";
 "wheelhouse.insight.memory" = "Память";
+"wheelhouse.insight.memories" = "Воспоминания";
 "wheelhouse.insight.all.seats" = "Все места";
 "wheelhouse.insight.read.at %@" = "Прочитано в %@";
 "wheelhouse.insight.reading" = "Чтение…";
@@ -1736,6 +1737,12 @@
 "wheelhouse.insight.state.stopped" = "Остановлен";
 "wheelhouse.insight.state.did.not.start" = "Не запустился";
 "wheelhouse.insight.state.no.end" = "Завершение не записано";
+"wheelhouse.insight.state.killed" = "Принудительно завершён";
+"wheelhouse.insight.advice.stopped" = "Что-то вне сеанса завершило его раньше, чем он закончил работу.";
+"wheelhouse.insight.advice.killed" = "Сеанс был принудительно закрыт, возможно из-за нехватки памяти. Если это повторится, проверьте расход памяти.";
+"wheelhouse.insight.advice.failed" = "Сеанс завершился с ошибкой. Причину могут показать последние шаги в разделе «Что произошло».";
+"wheelhouse.insight.ask.seat %@" = "Спросить: %@";
+"wheelhouse.insight.ask.seat.help" = "Запускает место на быстрой модели. Уже работающее место сохраняет свою.";
 "wheelhouse.insight.where.time.went" = "На что ушло время";
 "wheelhouse.insight.model" = "Модель";
 "wheelhouse.insight.tools" = "Инструменты";

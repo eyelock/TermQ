@@ -6,6 +6,8 @@ public enum YnrSessionState: Hashable, Sendable {
     case ended
     /// Its harness exited with an error.
     case failed
+    /// Forced to quit, which can be the system short of memory.
+    case killed
     /// Ended by a signal: stopped, or its terminal was closed.
     case stopped
     /// ynh refused to launch it.
@@ -14,7 +16,7 @@ public enum YnrSessionState: Hashable, Sendable {
     case noEndRecorded
 
     /// Worth pointing out to the human, most pressing first.
-    public static let notable: [YnrSessionState] = [.didNotStart, .failed, .noEndRecorded]
+    public static let notable: [YnrSessionState] = [.didNotStart, .failed, .killed, .noEndRecorded]
 }
 
 /// One session of a seat: a row of `ynr query sessions --format json`.
@@ -86,7 +88,14 @@ public struct YnrSession: Equatable, Sendable, Identifiable {
         // Without the vendor's telemetry ynr can't tell when one goes quiet.
         case "(open)", "(open, no telemetry)": return .open
         case "(stale)": return .noEndRecorded
-        case "failed": return .failed
+        // A harness that catches a signal and exits gives 128 plus its number,
+        // which reads as a failure though something else ended it.
+        case "failed":
+            switch exitCode {
+            case 130, 143: return .stopped  // interrupted, terminated
+            case 137: return .killed
+            default: return .failed
+            }
         case "signalled": return .stopped
         case "refused": return .didNotStart
         default: return .ended

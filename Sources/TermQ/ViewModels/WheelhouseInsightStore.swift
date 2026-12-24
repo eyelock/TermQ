@@ -33,6 +33,15 @@ final class WheelhouseInsightStore: ObservableObject {
     typealias RunningFetch = @MainActor () async -> YnrReadMoment?
 
     @Published var window: YnrWindow = .today
+
+    /// What a seat's memory page has picked and filtered.
+    struct MemoryViewState: Equatable {
+        var startOnly = false
+        var kind: SeatMemoryKind?
+        var query = ""
+        var picked: String?
+    }
+    @Published var memoryViews: [String: MemoryViewState] = [:]
     /// The last good read of each window, so switching back shows it at once.
     @Published private(set) var reads: [YnrWindow: SessionsRead] = [:]
     @Published private var sessionsProblems: [YnrWindow: Problem] = [:]

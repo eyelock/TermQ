@@ -181,9 +181,14 @@ final class HarnessLaunchCoordinator {
     /// the seat so they are found again later.
     @discardableResult
     func launchSeat(
-        _ seat: WheelhouseSeat, in wheelhouse: Wheelhouse, focus: WheelhouseFocus? = nil, prompt: String? = nil
+        _ seat: WheelhouseSeat, in wheelhouse: Wheelhouse, focus: WheelhouseFocus? = nil, prompt: String? = nil,
+        fast: Bool = false
     ) -> UUID? {
-        let config = seatLaunchConfig(seat, in: wheelhouse, focus: focus, prompt: prompt)
+        var config = seatLaunchConfig(seat, in: wheelhouse, focus: focus, prompt: prompt)
+        if fast {
+            config.vendorArguments = Self.fastArguments(
+                vendor: config.defaultVendor, ynhCapabilities: YNHDetector.shared.capabilities)
+        }
         let existing = seatCard(seat, in: wheelhouse)
         let running = existing.map { TerminalSessionManager.shared.hasActiveSession(for: $0.id) } ?? false
         let text = focus?.prompt ?? prompt
@@ -192,8 +197,15 @@ final class HarnessLaunchCoordinator {
         case .launchNew:
             // Its own card: another terminal at the Wheelhouse root running
             // the same harness is not the seat.
-            launchHarness(config, reuseExisting: false)
-            return seatCard(seat, in: wheelhouse)?.id
+            // A card keeps the command it is made with, so one made to say
+            // something is made plain and says it this once.
+            let oneOff = prompt != nil
+            launchHarness(
+                oneOff ? seatLaunchConfig(seat, in: wheelhouse, focus: focus, prompt: nil) : config,
+                reuseExisting: false)
+            guard let card = seatCard(seat, in: wheelhouse) else { return nil }
+            if oneOff { startOnce(card, with: config) }
+            return card.id
         case .startFresh:
             if let existing {
                 existing.resumeOverrideForNextLaunch = false
@@ -207,7 +219,7 @@ final class HarnessLaunchCoordinator {
                 remakeStoppedPane(existing)
             }
         case .sendToSession:
-            if let existing, let text { send(text, toCard: existing.id) }
+            if let existing, let text { say(text, to: existing, else: config) }
         case .showResumingIfExited:
             if let existing { resumeIfHarnessExited(existing) }
         }
@@ -230,6 +242,15 @@ final class HarnessLaunchCoordinator {
         remakeStoppedPane(existing)
         boardViewModel.selectCard(existing)
         return existing.id
+    }
+
+    /// A quick follow-up: ynh turns `fast` into the vendor's own fast model,
+    /// from capabilities 0.15 (ynh 0.19). An older one would hand the vendor
+    /// the word as a model name, so it gets neither flag. Effort ynh passes on
+    /// untouched, so only Claude's spelling is sent.
+    static func fastArguments(vendor: String, ynhCapabilities: String?) -> [String] {
+        guard YNHDetector.capabilityMeets(ynhCapabilities, minimum: "0.15.0") else { return [] }
+        return vendor == "claude" ? ["--model=fast", "--effort=high"] : ["--model=fast"]
     }
 
     /// The id of the ynh harness a seat runs.
@@ -255,6 +276,22 @@ final class HarnessLaunchCoordinator {
             guard harnessRunning == false, card.deletedAt == nil, probe.sessionStart(for: card.id) == session
             else { return }
             card.resumeOverrideForNextLaunch = true
+            WheelhouseStage.shared.restart(card, board: boardViewModel)
+        }
+    }
+
+    /// Types `text` into the seat's harness. A shell left behind by a harness
+    /// that has exited would run it as a command, so the seat is started again
+    /// with `config`, which says it, instead.
+    private func say(_ text: String, to card: TerminalCard, else config: HarnessLaunchConfig) {
+        Task { @MainActor in
+            let probe = TerminalSessionManager.shared
+            let session = probe.sessionStart(for: card.id)
+            let harnessRunning = await probe.isForegroundProgramRunning(for: card)
+            guard card.deletedAt == nil, probe.sessionStart(for: card.id) == session else { return }
+            // Unknown is a harness still launching, which reads what is typed.
+            guard harnessRunning == false else { return send(text, toCard: card.id) }
+            startOnce(card, with: config)
             WheelhouseStage.shared.restart(card, board: boardViewModel)
         }
     }
@@ -371,6 +408,8 @@ final class HarnessLaunchCoordinator {
             return openQuickTerminal(for: seat, in: wheelhouse)
         case .send(let text):
             return launchSeat(seat, in: wheelhouse, prompt: text)
+        case .ask(let text):
+            return launchSeat(seat, in: wheelhouse, prompt: text, fast: true)
         }
     }
 

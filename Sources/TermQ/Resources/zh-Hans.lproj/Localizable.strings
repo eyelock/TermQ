@@ -1707,6 +1707,7 @@
 "wheelhouse.insight.terminals" = "终端";
 "wheelhouse.insight.activity" = "活动";
 "wheelhouse.insight.memory" = "记忆";
+"wheelhouse.insight.memories" = "记忆";
 "wheelhouse.insight.all.seats" = "所有席位";
 "wheelhouse.insight.read.at %@" = "读取于 %@";
 "wheelhouse.insight.reading" = "正在读取…";
@@ -1738,6 +1739,12 @@
 "wheelhouse.insight.state.stopped" = "已停止";
 "wheelhouse.insight.state.did.not.start" = "未启动";
 "wheelhouse.insight.state.no.end" = "无结束记录";
+"wheelhouse.insight.state.killed" = "已被强制结束";
+"wheelhouse.insight.advice.stopped" = "会话之外的某个操作在其完成前将它结束了。";
+"wheelhouse.insight.advice.killed" = "它被强制退出，可能是内存不足。如果再次发生，请检查内存使用情况。";
+"wheelhouse.insight.advice.failed" = "它因错误结束。“发生了什么”中的最后几步可能说明原因。";
+"wheelhouse.insight.ask.seat %@" = "询问 %@";
+"wheelhouse.insight.ask.seat.help" = "用快速模型启动该席位。已在运行的席位保持原有模型。";
 "wheelhouse.insight.where.time.went" = "时间花在哪里";
 "wheelhouse.insight.model" = "模型";
 "wheelhouse.insight.tools" = "工具";

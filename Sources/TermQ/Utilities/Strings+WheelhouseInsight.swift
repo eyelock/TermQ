@@ -8,6 +8,7 @@ extension Strings {
         static var terminals: String { localized("wheelhouse.insight.terminals") }
         static var activity: String { localized("wheelhouse.insight.activity") }
         static var memory: String { localized("wheelhouse.insight.memory") }
+        static var memories: String { localized("wheelhouse.insight.memories") }
         static var allSeats: String { localized("wheelhouse.insight.all.seats") }
         static func readAt(_ time: String) -> String { localized("wheelhouse.insight.read.at %@", time) }
         static var reading: String { localized("wheelhouse.insight.reading") }
@@ -50,10 +51,24 @@ extension Strings {
             case .ended: return localized("wheelhouse.insight.state.ended")
             case .failed: return localized("wheelhouse.insight.state.failed")
             case .stopped: return localized("wheelhouse.insight.state.stopped")
+            case .killed: return localized("wheelhouse.insight.state.killed")
             case .didNotStart: return localized("wheelhouse.insight.state.did.not.start")
             case .noEndRecorded: return localized("wheelhouse.insight.state.no.end")
             }
         }
+
+        /// What a session that didn't finish means for the person reading.
+        static func advice(_ state: YnrSessionState) -> String? {
+            switch state {
+            case .stopped: return localized("wheelhouse.insight.advice.stopped")
+            case .killed: return localized("wheelhouse.insight.advice.killed")
+            case .failed: return localized("wheelhouse.insight.advice.failed")
+            case .open, .ended, .didNotStart, .noEndRecorded: return nil
+            }
+        }
+
+        static func askSeat(_ seat: String) -> String { localized("wheelhouse.insight.ask.seat %@", seat) }
+        static var askSeatHelp: String { localized("wheelhouse.insight.ask.seat.help") }
 
         // MARK: One seat's activity
 

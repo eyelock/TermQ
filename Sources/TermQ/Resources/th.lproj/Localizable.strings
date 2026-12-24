@@ -1712,6 +1712,7 @@
 "wheelhouse.insight.terminals" = "เทอร์มินัล";
 "wheelhouse.insight.activity" = "กิจกรรม";
 "wheelhouse.insight.memory" = "ความจำ";
+"wheelhouse.insight.memories" = "ความจำ";
 "wheelhouse.insight.all.seats" = "ที่นั่งทั้งหมด";
 "wheelhouse.insight.read.at %@" = "อ่านเมื่อ %@";
 "wheelhouse.insight.reading" = "กำลังอ่าน…";
@@ -1743,6 +1744,12 @@
 "wheelhouse.insight.state.stopped" = "ถูกหยุด";
 "wheelhouse.insight.state.did.not.start" = "ไม่ได้เริ่ม";
 "wheelhouse.insight.state.no.end" = "ไม่มีบันทึกการสิ้นสุด";
+"wheelhouse.insight.state.killed" = "ถูกบังคับปิด";
+"wheelhouse.insight.advice.stopped" = "มีบางอย่างภายนอกเซสชันยุติเซสชันก่อนที่จะเสร็จ";
+"wheelhouse.insight.advice.killed" = "เซสชันถูกบังคับปิด อาจเพราะหน่วยความจำไม่พอ หากเกิดซ้ำ ให้ตรวจสอบหน่วยความจำที่ใช้อยู่";
+"wheelhouse.insight.advice.failed" = "เซสชันจบด้วยข้อผิดพลาด ขั้นตอนสุดท้ายใน \"สิ่งที่เกิดขึ้น\" อาจบอกสาเหตุ";
+"wheelhouse.insight.ask.seat %@" = "ถาม %@ เกี่ยวกับเรื่องนี้";
+"wheelhouse.insight.ask.seat.help" = "เริ่มที่นั่งด้วยโมเดลเร็ว ที่นั่งที่ทำงานอยู่แล้วใช้โมเดลเดิม";
 "wheelhouse.insight.where.time.went" = "เวลาถูกใช้ไปกับอะไร";
 "wheelhouse.insight.model" = "โมเดล";
 "wheelhouse.insight.tools" = "เครื่องมือ";

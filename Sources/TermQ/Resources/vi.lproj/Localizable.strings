@@ -1713,6 +1713,7 @@
 "wheelhouse.insight.terminals" = "Terminal";
 "wheelhouse.insight.activity" = "Hoạt động";
 "wheelhouse.insight.memory" = "Trí nhớ";
+"wheelhouse.insight.memories" = "Ký ức";
 "wheelhouse.insight.all.seats" = "Tất cả ghế";
 "wheelhouse.insight.read.at %@" = "Đọc lúc %@";
 "wheelhouse.insight.reading" = "Đang đọc…";
@@ -1744,6 +1745,12 @@
 "wheelhouse.insight.state.stopped" = "Đã dừng";
 "wheelhouse.insight.state.did.not.start" = "Không khởi động";
 "wheelhouse.insight.state.no.end" = "Không ghi nhận kết thúc";
+"wheelhouse.insight.state.killed" = "Bị buộc dừng";
+"wheelhouse.insight.advice.stopped" = "Có tác nhân bên ngoài đã kết thúc phiên trước khi hoàn tất.";
+"wheelhouse.insight.advice.killed" = "Phiên bị buộc thoát, có thể do thiếu bộ nhớ. Nếu lặp lại, hãy kiểm tra bộ nhớ đang dùng.";
+"wheelhouse.insight.advice.failed" = "Phiên kết thúc với lỗi. Các bước cuối trong mục Đã xảy ra có thể cho biết lý do.";
+"wheelhouse.insight.ask.seat %@" = "Hỏi %@ về việc này";
+"wheelhouse.insight.ask.seat.help" = "Khởi động chỗ bằng mô hình nhanh. Chỗ đang chạy giữ nguyên mô hình của nó.";
 "wheelhouse.insight.where.time.went" = "Thời gian đã dùng vào đâu";
 "wheelhouse.insight.model" = "Mô hình";
 "wheelhouse.insight.tools" = "Công cụ";

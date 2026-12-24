@@ -1705,6 +1705,7 @@
 "wheelhouse.insight.terminals" = "Terminale";
 "wheelhouse.insight.activity" = "Activitate";
 "wheelhouse.insight.memory" = "Memorie";
+"wheelhouse.insight.memories" = "Amintiri";
 "wheelhouse.insight.all.seats" = "Toate locurile";
 "wheelhouse.insight.read.at %@" = "Citit la %@";
 "wheelhouse.insight.reading" = "Se citește…";
@@ -1736,6 +1737,12 @@
 "wheelhouse.insight.state.stopped" = "Oprită";
 "wheelhouse.insight.state.did.not.start" = "Nu a pornit";
 "wheelhouse.insight.state.no.end" = "Niciun final înregistrat";
+"wheelhouse.insight.state.killed" = "Închisă forțat";
+"wheelhouse.insight.advice.stopped" = "Ceva din afara sesiunii a încheiat-o înainte să se termine.";
+"wheelhouse.insight.advice.killed" = "A fost forțată să se închidă, posibil din lipsă de memorie. Dacă se repetă, verificați memoria folosită.";
+"wheelhouse.insight.advice.failed" = "S-a încheiat cu o eroare. Ultimii pași din „Ce s-a întâmplat” pot arăta de ce.";
+"wheelhouse.insight.ask.seat %@" = "Întreabă: %@";
+"wheelhouse.insight.ask.seat.help" = "Pornește locul cu un model rapid. Un loc deja pornit îl păstrează pe al său.";
 "wheelhouse.insight.where.time.went" = "Unde s-a dus timpul";
 "wheelhouse.insight.model" = "Model";
 "wheelhouse.insight.tools" = "Instrumente";

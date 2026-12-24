@@ -1712,6 +1712,7 @@
 "wheelhouse.insight.terminals" = "Terminaler";
 "wheelhouse.insight.activity" = "Aktivitet";
 "wheelhouse.insight.memory" = "Minne";
+"wheelhouse.insight.memories" = "Minnen";
 "wheelhouse.insight.all.seats" = "Alla platser";
 "wheelhouse.insight.read.at %@" = "Läst %@";
 "wheelhouse.insight.reading" = "Läser…";
@@ -1743,6 +1744,12 @@
 "wheelhouse.insight.state.stopped" = "Stoppad";
 "wheelhouse.insight.state.did.not.start" = "Startade inte";
 "wheelhouse.insight.state.no.end" = "Inget slut registrerat";
+"wheelhouse.insight.state.killed" = "Tvingad att avsluta";
+"wheelhouse.insight.advice.stopped" = "Något utanför sessionen avslutade den innan den var klar.";
+"wheelhouse.insight.advice.killed" = "Den tvingades avslutas, möjligen på grund av minnesbrist. Händer det igen, kontrollera minnesanvändningen.";
+"wheelhouse.insight.advice.failed" = "Den slutade med ett fel. De sista stegen under Vad som hände kan visa varför.";
+"wheelhouse.insight.ask.seat %@" = "Fråga %@ om det";
+"wheelhouse.insight.ask.seat.help" = "Startar platsen med en snabb modell. En plats som redan körs behåller sin egen.";
 "wheelhouse.insight.where.time.went" = "Vart tiden tog vägen";
 "wheelhouse.insight.model" = "Modell";
 "wheelhouse.insight.tools" = "Verktyg";

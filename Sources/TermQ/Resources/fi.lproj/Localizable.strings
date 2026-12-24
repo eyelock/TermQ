@@ -1711,6 +1711,7 @@
 "wheelhouse.insight.terminals" = "Päätteet";
 "wheelhouse.insight.activity" = "Toiminta";
 "wheelhouse.insight.memory" = "Muisti";
+"wheelhouse.insight.memories" = "Muistot";
 "wheelhouse.insight.all.seats" = "Kaikki paikat";
 "wheelhouse.insight.read.at %@" = "Luettu %@";
 "wheelhouse.insight.reading" = "Luetaan…";
@@ -1742,6 +1743,12 @@
 "wheelhouse.insight.state.stopped" = "Pysäytetty";
 "wheelhouse.insight.state.did.not.start" = "Ei käynnistynyt";
 "wheelhouse.insight.state.no.end" = "Loppua ei kirjattu";
+"wheelhouse.insight.state.killed" = "Pakkolopetettu";
+"wheelhouse.insight.advice.stopped" = "Jokin istunnon ulkopuolinen lopetti sen ennen kuin se valmistui.";
+"wheelhouse.insight.advice.killed" = "Se pakotettiin sulkeutumaan, mahdollisesti muistin puutteen vuoksi. Jos näin käy uudelleen, tarkista muistin käyttö.";
+"wheelhouse.insight.advice.failed" = "Se päättyi virheeseen. Viimeiset vaiheet kohdassa Mitä tapahtui voivat kertoa syyn.";
+"wheelhouse.insight.ask.seat %@" = "Kysy asiasta: %@";
+"wheelhouse.insight.ask.seat.help" = "Käynnistää paikan nopealla mallilla. Jo käynnissä oleva paikka pitää omansa.";
 "wheelhouse.insight.where.time.went" = "Mihin aika kului";
 "wheelhouse.insight.model" = "Malli";
 "wheelhouse.insight.tools" = "Työkalut";
