@@ -20,6 +20,12 @@ public struct StackProcessResult: Sendable {
 public enum StackProcessError: Error, Equatable, Sendable {
     /// It ran longer than its timeout and was ended.
     case timedOut
+
+    /// What to tell the human about `error`, thrown while running `command`.
+    static func describe(_ error: Error, command: String, timeout: TimeInterval) -> String {
+        error as? StackProcessError == .timedOut
+            ? "\(command) took longer than \(Int(timeout)) seconds" : error.localizedDescription
+    }
 }
 
 /// Spawns provider subprocesses with non-interactivity enforced at the spawn site.

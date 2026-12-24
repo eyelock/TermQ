@@ -33,6 +33,9 @@ struct HarnessLaunchConfig {
     /// the working directory. Declared with a default so existing memberwise
     /// call sites keep compiling.
     var resumeSession: Bool = false
+    /// Flags for this launch that `ynh run` passes to the vendor CLI, each in
+    /// its `--name=value` form so none takes the next word as its value.
+    var vendorArguments: [String] = []
 
     // Note: `--resume` is deliberately *not* emitted here. The init command is
     // persisted on the card and replayed on every open, so baking the flag in
@@ -63,6 +66,7 @@ struct HarnessLaunchConfig {
         if let sessionName {
             parts.append(contentsOf: ["--session-name", sessionName])
         }
+        parts.append(contentsOf: vendorArguments)
         if let prompt, !prompt.isEmpty {
             parts.append("--")
             parts.append(shellQuote(prompt))

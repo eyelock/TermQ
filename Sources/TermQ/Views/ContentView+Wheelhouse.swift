@@ -21,6 +21,12 @@ extension ContentView {
             installSeat(seat, in: wheelhouse)
             return
         }
+        if action == .activity || action == .memory {
+            wheelhouseStage.showSeat(
+                WheelhouseSeatPage(
+                    root: wheelhouse.root, command: seat.command, tab: action == .memory ? .memory : .activity))
+            return
+        }
         if action == .launchDialog {
             // The sheet starts a seat; a running one is just shown.
             let running =
@@ -69,17 +75,33 @@ extension ContentView {
             viewModel.quickNewTerminal()
             return
         }
-        if let found = focusedStageSeat {
+        if wheelhouseStage.showsTerminals, let found = focusedStageSeat {
             seatAction(found.wheelhouse, found.seat, .quickTerminal)
         } else {
             NSSound.beep()
         }
     }
 
+    /// An activity or memory page is up: the terminals behind it are out of
+    /// sight, so shortcuts leave them as they are.
+    var pageCoversTerminals: Bool { showsWheelhouseStage && !wheelhouseStage.showsTerminals }
+
+    /// The selected terminal, unless a page has it out of sight.
+    var cardInView: TerminalCard? { pageCoversTerminals ? nil : viewModel.selectedCard }
+
+    /// ⌘+ and ⌘−.
+    func adjustFontSizeInView(by delta: CGFloat) {
+        if !pageCoversTerminals { viewModel.adjustSelectedFontSize(by: delta) }
+    }
+
     /// ⌘⌫: on the stage, close the focused pane the way its ✕ does (a seat
     /// still running only leaves the stage, so no confirmation is needed);
     /// elsewhere the board's Delete Terminal, which asks first.
     func deleteTerminalOrCloseStagePane() {
+        if pageCoversTerminals {
+            NSSound.beep()
+            return
+        }
         guard showsWheelhouseStage, let id = wheelhouseStage.focused,
             let card = viewModel.allTerminals.first(where: { $0.id == id && $0.deletedAt == nil })
         else {
@@ -103,6 +125,7 @@ extension ContentView {
     func toggleZoomOrStageZoom() {
         withAnimation(.easeInOut(duration: 0.2)) {
             if showsWheelhouseStage {
+                guard wheelhouseStage.showsTerminals else { return }
                 wheelhouseStage.toggleZoom()
             } else {
                 isZoomed.toggle()

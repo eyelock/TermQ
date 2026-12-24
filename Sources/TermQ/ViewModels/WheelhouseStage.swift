@@ -34,12 +34,84 @@ final class WheelhouseStage: ObservableObject {
 
     /// The Wheelhouse picked in the sidebar, or "" for all of them.
     @Published var selectedRoot: String {
-        didSet { defaults.set(selectedRoot, forKey: Self.selectedRootKey) }
+        didSet {
+            defaults.set(selectedRoot, forKey: Self.selectedRootKey)
+            // Another Wheelhouse was picked: a page about a seat outside it is
+            // left, and isn't come back to.
+            guard !selectedRoot.isEmpty else { return }
+            if let page = lastMemory, page.root != selectedRoot { lastMemory = nil }
+            if case .seat(let page) = lastShown, page.root != selectedRoot { lastShown = .activity }
+            if case .seat(let page) = lastActivity, page.root != selectedRoot { lastActivity = .activity }
+            if case .seat(let page) = panel, page.root != selectedRoot { showActivity() }
+        }
     }
 
     /// The pane zoomed to fill the window (⌥⌘Z), if any. Not persisted: a
     /// relaunch comes back to the whole stage.
     @Published private(set) var zoomed: UUID?
+
+    /// What fills the main panel: the terminals, or a page about the seats.
+    /// Not persisted: a relaunch comes back to the terminals.
+    @Published private(set) var panel: WheelhousePanel = .terminals
+
+    var showsTerminals: Bool { panel == .terminals }
+
+    func showTerminals() { panel = .terminals }
+
+    /// Where each tab was left, so switching tabs doesn't lose the place.
+    private var lastActivity: WheelhousePanel = .activity
+    private var lastMemory: WheelhouseSeatPage?
+    /// The last page about seats, of either tab: its seat follows to the other.
+    private var lastShown: WheelhousePanel = .activity
+
+    /// Zoom belongs to the terminals, so a page about the seats ends it.
+    func showActivity() {
+        zoomed = nil
+        panel = .activity
+        lastActivity = panel
+        lastShown = panel
+    }
+
+    func showSeat(_ page: WheelhouseSeatPage) {
+        zoomed = nil
+        panel = .seat(page)
+        lastShown = panel
+        if page.tab == .memory { lastMemory = page } else { lastActivity = panel }
+    }
+
+    /// Drops the remembered pages whose seat `exists` no longer knows.
+    func forgetPages(where exists: (WheelhouseSeatPage) -> Bool) {
+        if let page = lastMemory, !exists(page) { lastMemory = nil }
+        if case .seat(let page) = lastShown, !exists(page) { lastShown = .activity }
+        if case .seat(let page) = lastActivity, !exists(page) { lastActivity = .activity }
+    }
+
+    /// The Activity tab: of the seat just read about on Memories, else where
+    /// it was left.
+    func showActivityTab() {
+        zoomed = nil
+        guard case .seat(var page) = lastShown, page.tab == .memory else {
+            panel = lastActivity
+            lastShown = panel
+            return
+        }
+        // Left on this seat: its picked session is still there.
+        if case .seat(let left) = lastActivity, left.root == page.root, left.command == page.command {
+            return showSeat(left)
+        }
+        page.tab = .activity
+        showSeat(page)
+    }
+
+    /// The Memories tab: of the seat whose activity was just read, else the
+    /// seat last read there, else `fallback`.
+    func showMemoriesTab(fallback: WheelhouseSeatPage?) {
+        if case .seat(var page) = lastShown {
+            page.tab = .memory
+            return showSeat(page)
+        }
+        if let page = lastMemory ?? fallback { showSeat(page) }
+    }
 
     /// Cards whose close-out check is under way.
     private var closing: Set<UUID> = []
@@ -191,6 +263,7 @@ final class WheelhouseStage: ObservableObject {
     /// Brings `card` on stage and focuses it. Asking for another pane while
     /// one is zoomed comes back to the whole stage.
     func show(_ card: UUID) {
+        panel = .terminals
         if let zoomed, zoomed != card { self.zoomed = nil }
         // Only the change that emptied the stage skips the seat taken off.
         if lastRemoved != card { lastRemoved = nil }
@@ -322,12 +395,19 @@ enum WheelhouseSeatAction: Equatable {
     case closeTerminal
     /// Show the seat's ynh harness on the harness detail page, to read or edit it.
     case harnessDetails
+    /// Show what the seat did: its sessions, read from ynr.
+    case activity
+    /// Show what the seat remembers, read from ynm.
+    case memory
     /// Open a plain shell for the seat, where the seat is working. It does not
     /// start or touch the seat's own session.
     case quickTerminal
     /// Type a message into the seat's session (starting it if needed), such
     /// as a bead handed over from the human's inbox. The stage is left as is.
     case send(String)
+    /// Put a question about one of its sessions to the seat and show the
+    /// answer. A seat that isn't running is started for it on a fast model.
+    case ask(String)
 }
 
 extension WheelhouseStage {

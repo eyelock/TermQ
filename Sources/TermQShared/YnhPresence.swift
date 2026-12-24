@@ -212,12 +212,17 @@ public enum YnhPresence {
         }
     }
 
-    /// Runs `ynh ps --json`. Nil when `ynh` is missing or fails; never throws.
+    /// `ynh ps` answers in under a second. The activity page waits for it, so
+    /// one that hangs is given up on.
+    static let fetchTimeout: TimeInterval = 15
+
+    /// Runs `ynh ps --json`. Nil when `ynh` is missing, fails or takes too
+    /// long; never throws.
     public static func fetch() async -> [YnhSession]? {
         guard let ynh = findYnh() else { return nil }
         guard
             let result = try? await StackProcessRunner.run(
-                ynh, ["ps", "--json"], cwd: nil, env: ToolEnvironment.environment(for: ynh)),
+                ynh, ["ps", "--json"], cwd: nil, env: ToolEnvironment.environment(for: ynh), timeout: fetchTimeout),
             result.exitCode == 0
         else { return nil }
         return parse(Data(result.stdout.utf8))

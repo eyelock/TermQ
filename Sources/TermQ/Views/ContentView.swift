@@ -398,7 +398,7 @@ struct ContentView: View {
 
                 // Focused view controls
                 ToolbarItemGroup(placement: .primaryAction) {
-                    if let selectedCard = viewModel.selectedCard {
+                    if let selectedCard = cardInView {
                         // Move to column button with popover
                         if let currentColumn = viewModel.board.columns.first(where: { $0.id == selectedCard.columnId })
                         {
@@ -578,7 +578,7 @@ extension ContentView {
     /// carry the shortcut.
     @ViewBuilder
     private var fontZoomShortcutAliases: some View {
-        Button("") { viewModel.adjustSelectedFontSize(by: 1) }
+        Button("") { adjustFontSizeInView(by: 1) }
             .keyboardShortcut("=", modifiers: .command)
             .disabled(viewModel.selectedCard == nil)
             .hidden()
@@ -599,14 +599,14 @@ extension ContentView {
                 viewModel.deselectCard()
             },
             toggleFavourite: {
-                if let card = viewModel.selectedCard {
+                if let card = cardInView {
                     viewModel.toggleFavourite(card)
                 }
             },
-            nextTab: { viewModel.nextTab() },
-            previousTab: { viewModel.previousTab() },
+            nextTab: { if !pageCoversTerminals { viewModel.nextTab() } },
+            previousTab: { if !pageCoversTerminals { viewModel.previousTab() } },
             openInTerminalApp: {
-                if let selectedCard = viewModel.selectedCard {
+                if let selectedCard = cardInView {
                     let currentDir =
                         TerminalSessionManager.shared.getCurrentDirectory(for: selectedCard.id)
                         ?? selectedCard.workingDirectory
@@ -614,19 +614,15 @@ extension ContentView {
                 }
             },
             closeTab: {
-                if let card = viewModel.selectedCard {
+                if let card = cardInView {
                     viewModel.closeTab(card)
                 }
             },
             deleteTerminal: { deleteTerminalOrCloseStagePane() },
             toggleZoom: { toggleZoomOrStageZoom() },
-            toggleSearch: {
-                withAnimation(.easeInOut(duration: 0.15)) {
-                    isSearching.toggle()
-                }
-            },
+            toggleSearch: { toggleSearchInView() },
             exportSession: {
-                if let selectedCard = viewModel.selectedCard {
+                if let selectedCard = cardInView {
                     exportTerminalSession(for: selectedCard)
                 }
             },
@@ -639,10 +635,16 @@ extension ContentView {
             toggleSidebar: {
                 isSidebarCollapsed.toggle()
             },
-            increaseFontSize: { viewModel.adjustSelectedFontSize(by: 1) },
-            decreaseFontSize: { viewModel.adjustSelectedFontSize(by: -1) },
-            resetFontSize: { viewModel.resetSelectedFontSize() }
+            increaseFontSize: { adjustFontSizeInView(by: 1) },
+            decreaseFontSize: { adjustFontSizeInView(by: -1) },
+            resetFontSize: { if !pageCoversTerminals { viewModel.resetSelectedFontSize() } }
         )
+    }
+
+    /// ⌘F.
+    private func toggleSearchInView() {
+        guard !pageCoversTerminals else { return }
+        withAnimation(.easeInOut(duration: 0.15)) { isSearching.toggle() }
     }
 
     /// Handle command palette actions
@@ -656,11 +658,9 @@ extension ContentView {
         case .toggleZoom:
             toggleZoomOrStageZoom()
         case .toggleSearch:
-            withAnimation(.easeInOut(duration: 0.15)) {
-                isSearching.toggle()
-            }
+            toggleSearchInView()
         case .exportSession:
-            if let selectedCard = viewModel.selectedCard {
+            if let selectedCard = cardInView {
                 exportTerminalSession(for: selectedCard)
             }
         case .backToBoard:
@@ -668,14 +668,14 @@ extension ContentView {
             isSearching = false
             viewModel.deselectCard()
         case .openInTerminalApp:
-            if let selectedCard = viewModel.selectedCard {
+            if let selectedCard = cardInView {
                 let currentDir =
                     TerminalSessionManager.shared.getCurrentDirectory(for: selectedCard.id)
                     ?? selectedCard.workingDirectory
                 launchNativeTerminal(at: currentDir)
             }
         case .toggleFavourite:
-            if let card = viewModel.selectedCard {
+            if let card = cardInView {
                 viewModel.toggleFavourite(card)
             }
         }

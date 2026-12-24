@@ -48,7 +48,7 @@ The sidebar lists every seat, grouped the way the plugin groups them — **Desk*
   Hover the dot for its meaning and, where ynh records it, who started the session. TermQ learns this from `ynh ps`, so background and connected seats need a ynh that has it.
 - **Numbered badges** — the seat's Quick Terminals (see below). Click one to bring it up; right-click to close it.
 - **The line underneath** — the bead the seat is working on, read from the Wheelhouse's work graph, *waiting on #…* when it waits on a pull request, or *idle*.
-- **⚠ Action required** — something stops the seat from running (see [Seats that can't run](#10--seats-that-cant-run)).
+- **⚠ Action required** — something stops the seat from running (see [Seats that can't run](#11--seats-that-cant-run)).
 
 Click any seat to open it. Right-click the Wheelhouse's own row for **Reveal in Finder**, **Open in Terminal**, **Copy Pathname** and **Open In** your editor, for the Wheelhouse folder.
 
@@ -143,13 +143,35 @@ Set the names in Settings › **Wheelhouses**: **Inbox name for any human** and 
 
 ---
 
-## 9 — Focus mode
+## 9 — Activity and memory
+
+**Activity** shows what your seats have been doing. Switch the main panel between **Terminals**, **Activity** and **Memories** at the top of the stage; your terminals keep running behind it, and each tab comes back where you left it. The seat you are looking at follows you between **Activity** and **Memories**.
+
+- Pick **Today**, **7 Days** or **30 Days**. The page reads again by itself while it's open.
+- **Open now** counts the sessions ynh has running, including ones started before the time you picked.
+- **Worth a look** lists seats whose sessions failed, didn't start, or never recorded an end.
+- **Sessions by seat** draws every session as a bar. Point at one for its times; click it, or a seat's name, to open that seat.
+- A seat's own page lists its sessions, where the time went (the model, tools, waiting for you), its tokens and cost, and what happened in order. It never shows prompts or replies.
+
+A session shows as **Failed** when it ended with an error, **Stopped** when something outside it ended it, and **Killed** when it was forced to quit. Point at the state for the exit code. On a seat's page, **Ask … About It** opens the seat and tells it which session it was; it checks what that session had done and waits for your reply before changing anything. A seat that isn't running is started for this on its vendor's fast model (with high effort on Claude), which needs ynh 0.19 or later; a running seat keeps the model it has.
+
+Where a session started another, the line shows how that one went, how long it took and what it cost, and takes you to it.
+
+Click a **Tools** line in a session to list each call with how long it took. With a ynr that reports it, you also see tokens and cost. They belong to the model request that asked for the call: one request can ask for several, so they show on the first of them, and requests that called no tool count only in the session's totals.
+
+**Memories** shows what a seat remembers: pick the seat at the top of the tab, as on **Activity**, or right-click it and choose **Memory**. Memories are grouped by type, each with what that type is for. **What ynm loads at start** narrows the list to those ynm would load by itself if the seat started now. ynm also loads other memories then, such as ones about you, which aren't shown here. A seat can look up more as it gets going, such as its last handoff notes, and those aren't marked. You can read memories here but not change them.
+
+Activity needs [ynr](https://github.com/eyelock/ynr), and Memories needs [ynm](https://github.com/eyelock/ynm). TermQ runs them only while a page is open and in view, and leaves nothing running. Costs, tokens and time spent appear only for sessions that ran with an ynr relay; without one you still see when each session ran and how it ended.
+
+---
+
+## 10 — Focus mode
 
 **⌃⌘F** (or **Focus** at the top right) hides everything but the Wheelhouse: no toolbar, no other tabs. Press it again, or **Exit Focus**, to come back.
 
 ---
 
-## 10 — Seats that can't run
+## 11 — Seats that can't run
 
 A seat that can't start shows **⚠ Action required** instead of *idle*, in the sidebar and in its pane's header. Hover the warning for what's wrong; click the seat and, instead of a launch that would fail, a panel shows each problem with the step that fixes it:
 
