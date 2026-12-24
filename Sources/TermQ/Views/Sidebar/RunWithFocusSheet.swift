@@ -414,13 +414,16 @@ struct RunWithFocusSheet: View {
         guard !harnessId.isEmpty else { return }
         if !force, let cached = harnessRepository.cachedDetail(for: harnessId) {
             detail = cached
+            isLoadingDetail = false
             return
         }
-        harnessRepository.invalidateDetail(for: harnessId)
+        if force { harnessRepository.invalidateDetail(for: harnessId) }
         isLoadingDetail = true
         Task {
             await harnessRepository.fetchDetail(for: harnessId)
-            detail = harnessRepository.selectedDetail
+            // Another harness was picked while this one loaded.
+            guard harnessId == selectedHarnessId else { return }
+            detail = harnessRepository.cachedDetail(for: harnessId)
             isLoadingDetail = false
         }
     }

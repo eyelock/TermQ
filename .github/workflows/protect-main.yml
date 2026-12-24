@@ -4,14 +4,18 @@ on:
   pull_request:
     branches: [main]
 
+permissions: {}
+
 jobs:
   check-source-branch:
     name: Verify PR source branch
     runs-on: ubuntu-latest
     steps:
       - name: Check that PR targets main only from develop or hotfix/*
+        env:
+          # Passed as a variable, never written into the script: a branch name can hold shell code.
+          SOURCE: ${{ github.head_ref }}
         run: |
-          SOURCE="${{ github.head_ref }}"
           echo "PR source branch: $SOURCE"
 
           if [[ "$SOURCE" == "develop" ]] || [[ "$SOURCE" == hotfix/* ]] || [[ "$SOURCE" == release/* ]]; then

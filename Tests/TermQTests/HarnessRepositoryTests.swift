@@ -87,6 +87,7 @@ final class HarnessRepositoryFetchDetailTests: XCTestCase {
     func test_fetchDetail_whenStatusIsMissing_setsToolchainNotReadyError() async {
         let detector = MockYNHDetector(status: .missing)
         let repo = HarnessRepository(ynhDetector: detector)
+        repo.selectedHarnessId = "my-harness"
         await repo.fetchDetail(for: "my-harness")
         XCTAssertEqual(repo.detailError, "YNH toolchain not ready")
     }
@@ -94,6 +95,7 @@ final class HarnessRepositoryFetchDetailTests: XCTestCase {
     func test_fetchDetail_whenStatusIsBinaryOnly_setsToolchainNotReadyError() async {
         let detector = MockYNHDetector(status: .binaryOnly(ynhPath: "/usr/local/bin/ynh"))
         let repo = HarnessRepository(ynhDetector: detector)
+        repo.selectedHarnessId = "my-harness"
         await repo.fetchDetail(for: "my-harness")
         XCTAssertEqual(repo.detailError, "YNH toolchain not ready")
     }
@@ -101,6 +103,7 @@ final class HarnessRepositoryFetchDetailTests: XCTestCase {
     func test_fetchDetail_whenNotReady_selectedDetailRemainsNil() async {
         let detector = MockYNHDetector(status: .missing)
         let repo = HarnessRepository(ynhDetector: detector)
+        repo.selectedHarnessId = "my-harness"
         await repo.fetchDetail(for: "my-harness")
         XCTAssertNil(repo.selectedDetail)
     }
@@ -108,8 +111,165 @@ final class HarnessRepositoryFetchDetailTests: XCTestCase {
     func test_fetchDetail_whenNotReady_doesNotSetLoadingTrue() async {
         let detector = MockYNHDetector(status: .missing)
         let repo = HarnessRepository(ynhDetector: detector)
+        repo.selectedHarnessId = "my-harness"
         await repo.fetchDetail(for: "my-harness")
         XCTAssertFalse(repo.isLoadingDetail)
+    }
+}
+
+// MARK: - HarnessRepository detail follows the selection
+
+/// Holds each harness's `ynh info` until the test releases it.
+@MainActor
+private final class GatedDetailRunner: YNHCommandRunner {
+    private var waiting: [String: [CheckedContinuation<Void, Never>]] = [:]
+    private(set) var infoCalls: [String] = []
+    private(set) var composeCalls = 0
+    /// Harness ids whose `ynh info` fails.
+    var failing: Set<String> = []
+
+    func release(_ id: String) {
+        guard var queue = waiting[id], !queue.isEmpty else { return XCTFail("nothing waiting for \(id)") }
+        let next = queue.removeFirst()
+        waiting[id] = queue
+        next.resume()
+    }
+
+    func run(
+        executable: String,
+        arguments: [String],
+        environment: [String: String]?,
+        currentDirectory: String?,
+        onStdoutLine: (@Sendable (String) -> Void)?,
+        onStderrLine: (@Sendable (String) -> Void)?
+    ) async throws -> CommandRunner.Result {
+        let subject = arguments[1]
+        if arguments[0] == "info" {
+            infoCalls.append(subject)
+            let version = infoCalls.count
+            await withCheckedContinuation { waiting[subject, default: []].append($0) }
+            if failing.contains(subject) {
+                return CommandRunner.Result(exitCode: 1, stdout: "", stderr: "no \(subject)", duration: 0)
+            }
+            return result(
+                """
+                {"capabilities":"0.4.0","ynh_version":"1","harness":
+                {"name":"\(subject)","version_installed":"\(version)","default_vendor":"claude","path":"\(subject)"}}
+                """)
+        }
+        composeCalls += 1
+        return result(
+            """
+            {"name":"\(subject)","version":"1","default_vendor":"claude",
+            "artifacts":{"skills":[],"agents":[],"rules":[],"commands":[]},
+            "includes":[],"delegates_to":[],"profiles":{},
+            "counts":{"skills":0,"agents":0,"rules":0,"commands":0}}
+            """)
+    }
+
+    private func result(_ stdout: String) -> CommandRunner.Result {
+        CommandRunner.Result(exitCode: 0, stdout: stdout, stderr: "", duration: 0)
+    }
+}
+
+@MainActor
+final class HarnessRepositoryDetailSelectionTests: XCTestCase {
+    private lazy var runner = GatedDetailRunner()
+    private lazy var repo = HarnessRepository(
+        ynhDetector: MockYNHDetector(
+            status: .ready(ynhPath: "/bin/ynh", yndPath: "/bin/ynd", paths: makePaths())),
+        commandRunner: runner)
+
+    /// Starts a fetch and returns once its `ynh info` call is waiting.
+    private func startFetch(_ id: String) async -> Task<Void, Never> {
+        let calls = runner.infoCalls.count
+        let task = Task { await repo.fetchDetail(for: id) }
+        for _ in 0..<1000 where runner.infoCalls.count == calls { await Task.yield() }
+        XCTAssertEqual(runner.infoCalls.count, calls + 1)
+        return task
+    }
+
+    private func load(_ id: String) async {
+        let task = await startFetch(id)
+        runner.release(id)
+        await task.value
+    }
+
+    func test_selectingAnotherHarness_hidesThePreviousDetailWhileLoading() async {
+        repo.selectedHarnessId = "media"
+        await load("media")
+        XCTAssertEqual(repo.selectedDetail?.info.name, "media")
+
+        repo.selectedHarnessId = "weir"
+        XCTAssertNil(repo.selectedDetail)
+        let weir = await startFetch("weir")
+        XCTAssertNil(repo.selectedDetail)
+        XCTAssertTrue(repo.isLoadingDetail)
+
+        runner.release("weir")
+        await weir.value
+        XCTAssertEqual(repo.selectedDetail?.info.name, "weir")
+        XCTAssertFalse(repo.isLoadingDetail)
+    }
+
+    func test_slowerEarlierFetch_doesNotReplaceTheSelectedDetail() async {
+        repo.selectedHarnessId = "media"
+        let media = await startFetch("media")
+        repo.selectedHarnessId = "weir"
+        await load("weir")
+
+        runner.release("media")
+        await media.value
+        XCTAssertEqual(repo.selectedDetail?.info.name, "weir")
+        XCTAssertEqual(repo.cachedDetail(for: "media")?.info.name, "media")
+    }
+
+    func test_failedBackgroundFetch_leavesTheSelectedHarnessAlone() async {
+        repo.selectedHarnessId = "weir"
+        await load("weir")
+
+        runner.failing = ["media"]
+        let media = await startFetch("media")
+        XCTAssertFalse(repo.isLoadingDetail)
+        runner.release("media")
+        await media.value
+        XCTAssertEqual(repo.selectedDetail?.info.name, "weir")
+        XCTAssertNil(repo.detailError)
+
+        repo.selectedHarnessId = "media"
+        XCTAssertEqual(repo.detailError, "no media")
+    }
+
+    func test_secondFetchOfTheSameHarness_joinsTheFirst() async {
+        let first = await startFetch("weir")
+        let second = Task { await repo.fetchDetail(for: "weir") }
+        for _ in 0..<20 { await Task.yield() }
+        XCTAssertEqual(runner.infoCalls, ["weir"])
+
+        // Release every call, so a fetch that failed to join can't hang the test.
+        for _ in runner.infoCalls { runner.release("weir") }
+        await first.value
+        await second.value
+    }
+
+    func test_invalidatedWhileInFlight_dropsTheOldResult() async {
+        repo.selectedHarnessId = "weir"
+        let old = await startFetch("weir")
+        repo.invalidateDetail(for: "weir")
+        let new = await startFetch("weir")
+
+        runner.release("weir")
+        for _ in 0..<1000 where runner.composeCalls == 0 { await Task.yield() }
+        XCTAssertEqual(runner.composeCalls, 1)
+        for _ in 0..<20 { await Task.yield() }
+        XCTAssertNil(repo.selectedDetail)
+        XCTAssertTrue(repo.isLoadingDetail)
+
+        // The first caller waits for the newer fetch rather than returning empty.
+        runner.release("weir")
+        await old.value
+        XCTAssertEqual(repo.selectedDetail?.info.version, "2")
+        await new.value
     }
 }
 
@@ -143,11 +303,13 @@ final class HarnessRepositoryEnvironmentTests: XCTestCase {
         let detector = MockYNHDetector(status: .binaryOnly(ynhPath: "/usr/local/bin/ynh"))
         let repo = HarnessRepository(ynhDetector: detector)
 
+        repo.selectedHarnessId = "h1"
         await repo.fetchDetail(for: "h1")
         XCTAssertEqual(repo.detailError, "YNH toolchain not ready")
 
         // Flip to missing — error should still be set on next call
         detector.status = .missing
+        repo.selectedHarnessId = "h2"
         await repo.fetchDetail(for: "h2")
         XCTAssertEqual(repo.detailError, "YNH toolchain not ready")
     }
