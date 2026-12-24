@@ -1709,6 +1709,18 @@
 "wheelhouse.insight.all.seats" = "كل المقاعد";
 "wheelhouse.insight.read.at %@" = "تمت القراءة في %@";
 "wheelhouse.insight.reading" = "جارٍ القراءة…";
+"wheelhouse.insight.all.days" = "كل الأيام";
+"wheelhouse.insight.range %ld %ld %ld" = "%1$ld–%2$ld من %3$ld";
+"wheelhouse.insight.reset.zoom" = "إعادة ضبط التكبير";
+"wheelhouse.insight.zoom.hint" = "اسحب على المخطط الزمني للتكبير";
+"wheelhouse.insight.cost.with.started" = "التكلفة (مع الجلسات التي بدأها)";
+"wheelhouse.insight.back" = "رجوع";
+"wheelhouse.insight.forward" = "تقدّم";
+"wheelhouse.insight.nothing.found" = "لم يُعثر على شيء";
+"wheelhouse.insight.total" = "الإجمالي";
+"wheelhouse.insight.latest.change" = "آخر تغيير";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld من %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "تعذّرت قراءة ذاكرة Wheelhouse";
 "wheelhouse.insight.read.again" = "إعادة القراءة";
 "wheelhouse.insight.window.today" = "اليوم";
 "wheelhouse.insight.window.week" = "7 أيام";
@@ -1724,7 +1736,6 @@
 "wheelhouse.insight.show.all %ld" = "عرض الكل (%ld)";
 "wheelhouse.insight.show.fewer" = "عرض أقل";
 "wheelhouse.insight.latest.at %@" = "الأحدث: %@";
-"wheelhouse.insight.latest" = "أحدث الجلسات";
 "wheelhouse.insight.started" = "البدء";
 "wheelhouse.insight.seat" = "المقعد";
 "wheelhouse.insight.started.by" = "بدأها";

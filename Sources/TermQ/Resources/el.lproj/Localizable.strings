@@ -1709,6 +1709,18 @@
 "wheelhouse.insight.all.seats" = "Όλες οι θέσεις";
 "wheelhouse.insight.read.at %@" = "Αναγνώστηκε στις %@";
 "wheelhouse.insight.reading" = "Ανάγνωση…";
+"wheelhouse.insight.all.days" = "Όλες οι ημέρες";
+"wheelhouse.insight.range %ld %ld %ld" = "%1$ld–%2$ld από %3$ld";
+"wheelhouse.insight.reset.zoom" = "Επαναφορά ζουμ";
+"wheelhouse.insight.zoom.hint" = "Σύρετε στο χρονολόγιο για μεγέθυνση";
+"wheelhouse.insight.cost.with.started" = "Κόστος (με τις συνεδρίες που ξεκίνησε)";
+"wheelhouse.insight.back" = "Πίσω";
+"wheelhouse.insight.forward" = "Εμπρός";
+"wheelhouse.insight.nothing.found" = "Δεν βρέθηκε τίποτα";
+"wheelhouse.insight.total" = "Σύνολο";
+"wheelhouse.insight.latest.change" = "Τελευταία αλλαγή";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld από %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "Δεν ήταν δυνατή η ανάγνωση της μνήμης του Wheelhouse";
 "wheelhouse.insight.read.again" = "Ανάγνωση ξανά";
 "wheelhouse.insight.window.today" = "Σήμερα";
 "wheelhouse.insight.window.week" = "7 ημέρες";
@@ -1724,7 +1736,6 @@
 "wheelhouse.insight.show.all %ld" = "Εμφάνιση όλων (%ld)";
 "wheelhouse.insight.show.fewer" = "Εμφάνιση λιγότερων";
 "wheelhouse.insight.latest.at %@" = "Τελευταία: %@";
-"wheelhouse.insight.latest" = "Τελευταίες συνεδρίες";
 "wheelhouse.insight.started" = "Έναρξη";
 "wheelhouse.insight.seat" = "Θέση";
 "wheelhouse.insight.started.by" = "Έναρξη από";

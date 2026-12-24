@@ -1715,6 +1715,18 @@
 "wheelhouse.insight.all.seats" = "כל המושבים";
 "wheelhouse.insight.read.at %@" = "נקרא ב-%@";
 "wheelhouse.insight.reading" = "קורא…";
+"wheelhouse.insight.all.days" = "כל הימים";
+"wheelhouse.insight.range %ld %ld %ld" = "%1$ld–%2$ld מתוך %3$ld";
+"wheelhouse.insight.reset.zoom" = "איפוס התקריב";
+"wheelhouse.insight.zoom.hint" = "יש לגרור על ציר הזמן כדי להתקרב";
+"wheelhouse.insight.cost.with.started" = "עלות (כולל ההפעלות שהתחיל)";
+"wheelhouse.insight.back" = "חזרה";
+"wheelhouse.insight.forward" = "קדימה";
+"wheelhouse.insight.nothing.found" = "לא נמצא דבר";
+"wheelhouse.insight.total" = "סה״כ";
+"wheelhouse.insight.latest.change" = "שינוי אחרון";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld מתוך %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "לא ניתן לקרוא את הזיכרון של ה-Wheelhouse";
 "wheelhouse.insight.read.again" = "קרא שוב";
 "wheelhouse.insight.window.today" = "היום";
 "wheelhouse.insight.window.week" = "7 ימים";
@@ -1730,7 +1742,6 @@
 "wheelhouse.insight.show.all %ld" = "הצג הכול (%ld)";
 "wheelhouse.insight.show.fewer" = "הצג פחות";
 "wheelhouse.insight.latest.at %@" = "האחרון: %@";
-"wheelhouse.insight.latest" = "סשנים אחרונים";
 "wheelhouse.insight.started" = "התחלה";
 "wheelhouse.insight.seat" = "מושב";
 "wheelhouse.insight.started.by" = "הופעל על ידי";

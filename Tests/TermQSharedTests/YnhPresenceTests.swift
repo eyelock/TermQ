@@ -200,9 +200,65 @@ final class ToolEnvironmentTests: XCTestCase {
 
     func testAGuiAppPathGainsHomebrewSoBdCanFindDolt() {
         let guiPath = "/usr/bin:/bin:/usr/sbin:/sbin"
-        let env = ToolEnvironment.environment(for: "/opt/homebrew/bin/bd", inherited: ["PATH": guiPath])
+        let env = ToolEnvironment.environment(
+            for: "/opt/homebrew/bin/bd", loginShellPath: nil, inherited: ["PATH": guiPath])
         XCTAssertEqual(env["NO_COLOR"], "1")
         XCTAssertTrue(env["PATH"]?.split(separator: ":").contains("/opt/homebrew/bin") ?? false)
         XCTAssertTrue(env["PATH"]?.hasPrefix(guiPath) ?? false)
+    }
+
+    func testAToolGainsTheLoginShellsFoldersSoAShimCanFindNode() {
+        let env = ToolEnvironment.environment(
+            for: "/h/.ynm/bin/ynm", loginShellPath: "/h/.nvm/bin:/usr/bin", inherited: ["PATH": "/usr/bin"])
+        XCTAssertEqual(env["PATH"]?.hasPrefix("/usr/bin:/h/.ynm/bin:/h/.nvm/bin:"), true)
+    }
+}
+
+final class LoginShellPathTests: XCTestCase {
+    private var folder: URL!
+
+    override func setUpWithError() throws {
+        folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    }
+
+    override func tearDownWithError() throws {
+        try FileManager.default.removeItem(at: folder)
+    }
+
+    /// A stand-in shell. It is run as `shell -i -l -c <command>`, so `$4` is
+    /// the command.
+    private func shell(_ body: String) throws -> String {
+        let file = folder.appendingPathComponent("shell")
+        try "#!/bin/sh\n\(body)\n".write(to: file, atomically: true, encoding: .utf8)
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: file.path)
+        return file.path
+    }
+
+    func testReadsThePathPastWhateverTheStartupFilesPrint() async throws {
+        let path = try shell("echo welcome; export PATH=/from/startup:/usr/bin:/bin; eval \"$4\"")
+        let value = await LoginShellPath(shell: path).value()
+        XCTAssertEqual(value, "/from/startup:/usr/bin:/bin")
+    }
+
+    func testGivesUpOnAShellThatHangs() async throws {
+        let path = try shell("exec sleep 30")
+        let value = await LoginShellPath(shell: path, timeout: 0.5).value()
+        XCTAssertNil(value)
+    }
+
+    func testAsksAgainAfterAFailureRatherThanKeepingIt() async throws {
+        let file = folder.appendingPathComponent("shell")
+        let lookup = LoginShellPath(shell: file.path, retryAfter: 0)
+        let before = await lookup.value()
+        XCTAssertNil(before)
+        _ = try shell("export PATH=/later:/usr/bin:/bin; eval \"$4\"")
+        let after = await lookup.value()
+        XCTAssertEqual(after, "/later:/usr/bin:/bin")
+    }
+
+    func testSaysNothingWhenTheShellIsMissing() async {
+        let value = await LoginShellPath(shell: "/no/such/shell").value()
+        XCTAssertNil(value)
     }
 }

@@ -1709,6 +1709,18 @@
 "wheelhouse.insight.all.seats" = "すべての席";
 "wheelhouse.insight.read.at %@" = "%@ に読み込み";
 "wheelhouse.insight.reading" = "読み込み中…";
+"wheelhouse.insight.all.days" = "すべての日";
+"wheelhouse.insight.range %ld %ld %ld" = "%3$ld件中%1$ld–%2$ld件";
+"wheelhouse.insight.reset.zoom" = "ズームをリセット";
+"wheelhouse.insight.zoom.hint" = "タイムライン上をドラッグして拡大";
+"wheelhouse.insight.cost.with.started" = "コスト（開始したセッションを含む）";
+"wheelhouse.insight.back" = "戻る";
+"wheelhouse.insight.forward" = "進む";
+"wheelhouse.insight.nothing.found" = "何も見つかりません";
+"wheelhouse.insight.total" = "合計";
+"wheelhouse.insight.latest.change" = "最新の変更";
+"wheelhouse.insight.shown.of %ld %ld" = "%2$ld件中%1$ld件";
+"wheelhouse.insight.wheelhouse.memory.failed" = "Wheelhouseのメモリを読み取れませんでした";
 "wheelhouse.insight.read.again" = "再読み込み";
 "wheelhouse.insight.window.today" = "今日";
 "wheelhouse.insight.window.week" = "7 日間";
@@ -1724,7 +1736,6 @@
 "wheelhouse.insight.show.all %ld" = "すべて表示 (%ld)";
 "wheelhouse.insight.show.fewer" = "表示を減らす";
 "wheelhouse.insight.latest.at %@" = "最新: %@";
-"wheelhouse.insight.latest" = "最新のセッション";
 "wheelhouse.insight.started" = "開始";
 "wheelhouse.insight.seat" = "席";
 "wheelhouse.insight.started.by" = "開始元";

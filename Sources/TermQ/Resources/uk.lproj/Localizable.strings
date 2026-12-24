@@ -1716,6 +1716,18 @@
 "wheelhouse.insight.all.seats" = "Усі місця";
 "wheelhouse.insight.read.at %@" = "Прочитано: %@";
 "wheelhouse.insight.reading" = "Читання…";
+"wheelhouse.insight.all.days" = "Усі дні";
+"wheelhouse.insight.range %ld %ld %ld" = "%1$ld–%2$ld з %3$ld";
+"wheelhouse.insight.reset.zoom" = "Скинути масштаб";
+"wheelhouse.insight.zoom.hint" = "Проведіть по шкалі часу, щоб збільшити";
+"wheelhouse.insight.cost.with.started" = "Вартість (із запущеними сеансами)";
+"wheelhouse.insight.back" = "Назад";
+"wheelhouse.insight.forward" = "Вперед";
+"wheelhouse.insight.nothing.found" = "Нічого не знайдено";
+"wheelhouse.insight.total" = "Усього";
+"wheelhouse.insight.latest.change" = "Остання зміна";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld з %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "Не вдалося прочитати памʼять Wheelhouse";
 "wheelhouse.insight.read.again" = "Прочитати знову";
 "wheelhouse.insight.window.today" = "Сьогодні";
 "wheelhouse.insight.window.week" = "7 днів";
@@ -1731,7 +1743,6 @@
 "wheelhouse.insight.show.all %ld" = "Показати всі (%ld)";
 "wheelhouse.insight.show.fewer" = "Показати менше";
 "wheelhouse.insight.latest.at %@" = "Останнє: %@";
-"wheelhouse.insight.latest" = "Останні сеанси";
 "wheelhouse.insight.started" = "Початок";
 "wheelhouse.insight.seat" = "Місце";
 "wheelhouse.insight.started.by" = "Ким запущено";

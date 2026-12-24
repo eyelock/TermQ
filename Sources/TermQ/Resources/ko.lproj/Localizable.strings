@@ -1716,6 +1716,18 @@
 "wheelhouse.insight.all.seats" = "모든 좌석";
 "wheelhouse.insight.read.at %@" = "%@에 읽음";
 "wheelhouse.insight.reading" = "읽는 중…";
+"wheelhouse.insight.all.days" = "모든 날짜";
+"wheelhouse.insight.range %ld %ld %ld" = "%3$ld개 중 %1$ld–%2$ld";
+"wheelhouse.insight.reset.zoom" = "확대/축소 재설정";
+"wheelhouse.insight.zoom.hint" = "타임라인을 드래그하여 확대";
+"wheelhouse.insight.cost.with.started" = "비용(시작한 세션 포함)";
+"wheelhouse.insight.back" = "뒤로";
+"wheelhouse.insight.forward" = "앞으로";
+"wheelhouse.insight.nothing.found" = "찾은 항목 없음";
+"wheelhouse.insight.total" = "합계";
+"wheelhouse.insight.latest.change" = "최근 변경";
+"wheelhouse.insight.shown.of %ld %ld" = "%2$ld개 중 %1$ld개";
+"wheelhouse.insight.wheelhouse.memory.failed" = "Wheelhouse의 메모리를 읽을 수 없습니다";
 "wheelhouse.insight.read.again" = "다시 읽기";
 "wheelhouse.insight.window.today" = "오늘";
 "wheelhouse.insight.window.week" = "7일";
@@ -1731,7 +1743,6 @@
 "wheelhouse.insight.show.all %ld" = "모두 보기(%ld)";
 "wheelhouse.insight.show.fewer" = "간단히 보기";
 "wheelhouse.insight.latest.at %@" = "최근: %@";
-"wheelhouse.insight.latest" = "최근 세션";
 "wheelhouse.insight.started" = "시작 시각";
 "wheelhouse.insight.seat" = "좌석";
 "wheelhouse.insight.started.by" = "시작한 주체";

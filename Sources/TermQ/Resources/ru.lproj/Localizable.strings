@@ -1709,6 +1709,18 @@
 "wheelhouse.insight.all.seats" = "Все места";
 "wheelhouse.insight.read.at %@" = "Прочитано в %@";
 "wheelhouse.insight.reading" = "Чтение…";
+"wheelhouse.insight.all.days" = "Все дни";
+"wheelhouse.insight.range %ld %ld %ld" = "%1$ld–%2$ld из %3$ld";
+"wheelhouse.insight.reset.zoom" = "Сбросить масштаб";
+"wheelhouse.insight.zoom.hint" = "Проведите по шкале времени, чтобы увеличить";
+"wheelhouse.insight.cost.with.started" = "Стоимость (с запущенными сеансами)";
+"wheelhouse.insight.back" = "Назад";
+"wheelhouse.insight.forward" = "Вперёд";
+"wheelhouse.insight.nothing.found" = "Ничего не найдено";
+"wheelhouse.insight.total" = "Всего";
+"wheelhouse.insight.latest.change" = "Последнее изменение";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld из %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "Не удалось прочитать память Wheelhouse";
 "wheelhouse.insight.read.again" = "Прочитать снова";
 "wheelhouse.insight.window.today" = "Сегодня";
 "wheelhouse.insight.window.week" = "7 дней";
@@ -1724,7 +1736,6 @@
 "wheelhouse.insight.show.all %ld" = "Показать все (%ld)";
 "wheelhouse.insight.show.fewer" = "Показать меньше";
 "wheelhouse.insight.latest.at %@" = "Последний: %@";
-"wheelhouse.insight.latest" = "Последние сеансы";
 "wheelhouse.insight.started" = "Начало";
 "wheelhouse.insight.seat" = "Место";
 "wheelhouse.insight.started.by" = "Кем запущен";

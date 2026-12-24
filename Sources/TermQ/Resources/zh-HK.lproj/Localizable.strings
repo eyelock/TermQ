@@ -1709,6 +1709,18 @@
 "wheelhouse.insight.all.seats" = "所有席位";
 "wheelhouse.insight.read.at %@" = "讀取於 %@";
 "wheelhouse.insight.reading" = "正在讀取…";
+"wheelhouse.insight.all.days" = "所有日期";
+"wheelhouse.insight.range %ld %ld %ld" = "第 %1$ld–%2$ld 項，共 %3$ld 項";
+"wheelhouse.insight.reset.zoom" = "重設縮放";
+"wheelhouse.insight.zoom.hint" = "在時間軸上拖曳即可放大";
+"wheelhouse.insight.cost.with.started" = "費用（包括其啟動的工作階段）";
+"wheelhouse.insight.back" = "返回";
+"wheelhouse.insight.forward" = "前進";
+"wheelhouse.insight.nothing.found" = "找不到任何內容";
+"wheelhouse.insight.total" = "總計";
+"wheelhouse.insight.latest.change" = "最近變更";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld / %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "無法讀取 Wheelhouse 的記憶";
 "wheelhouse.insight.read.again" = "重新讀取";
 "wheelhouse.insight.window.today" = "今天";
 "wheelhouse.insight.window.week" = "7 天";
@@ -1724,7 +1736,6 @@
 "wheelhouse.insight.show.all %ld" = "全部顯示 (%ld)";
 "wheelhouse.insight.show.fewer" = "收合";
 "wheelhouse.insight.latest.at %@" = "最近：%@";
-"wheelhouse.insight.latest" = "最近的工作階段";
 "wheelhouse.insight.started" = "開始時間";
 "wheelhouse.insight.seat" = "席位";
 "wheelhouse.insight.started.by" = "啟動者";

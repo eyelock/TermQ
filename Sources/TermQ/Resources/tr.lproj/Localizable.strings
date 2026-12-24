@@ -1716,6 +1716,18 @@
 "wheelhouse.insight.all.seats" = "Tüm Koltuklar";
 "wheelhouse.insight.read.at %@" = "Okunma: %@";
 "wheelhouse.insight.reading" = "Okunuyor…";
+"wheelhouse.insight.all.days" = "Tüm günler";
+"wheelhouse.insight.range %ld %ld %ld" = "%1$ld–%2$ld / %3$ld";
+"wheelhouse.insight.reset.zoom" = "Yakınlaştırmayı Sıfırla";
+"wheelhouse.insight.zoom.hint" = "Yakınlaştırmak için zaman çizelgesinde sürükleyin";
+"wheelhouse.insight.cost.with.started" = "Maliyet (başlattığı oturumlarla)";
+"wheelhouse.insight.back" = "Geri";
+"wheelhouse.insight.forward" = "İleri";
+"wheelhouse.insight.nothing.found" = "Hiçbir şey bulunamadı";
+"wheelhouse.insight.total" = "Toplam";
+"wheelhouse.insight.latest.change" = "Son değişiklik";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld / %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "Wheelhouse belleği okunamadı";
 "wheelhouse.insight.read.again" = "Yeniden oku";
 "wheelhouse.insight.window.today" = "Bugün";
 "wheelhouse.insight.window.week" = "7 Gün";
@@ -1731,7 +1743,6 @@
 "wheelhouse.insight.show.all %ld" = "Tümünü Göster (%ld)";
 "wheelhouse.insight.show.fewer" = "Daha Az Göster";
 "wheelhouse.insight.latest.at %@" = "En son: %@";
-"wheelhouse.insight.latest" = "Son oturumlar";
 "wheelhouse.insight.started" = "Başlangıç";
 "wheelhouse.insight.seat" = "Koltuk";
 "wheelhouse.insight.started.by" = "Başlatan";

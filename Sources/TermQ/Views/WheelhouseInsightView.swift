@@ -3,6 +3,9 @@ import TermQShared
 
 /// Terminals, Activity or Memories: what fills the Wheelhouse's main panel.
 struct WheelhousePanelPicker: View {
+    /// Small, for the stage's top bar.
+    var compact = false
+
     @ObservedObject private var stage: WheelhouseStage = .shared
     @ObservedObject private var store: WheelhouseStore = .shared
 
@@ -20,43 +23,57 @@ struct WheelhousePanelPicker: View {
         }
         .pickerStyle(.segmented)
         .labelsHidden()
-        .controlSize(.small)
+        .controlSize(compact ? .small : .regular)
         .fixedSize()
     }
 
     private var choice: Binding<Choice> {
         Binding(
             get: {
-                switch stage.panel {
-                case .terminals: return .terminals
+                switch stage.panel.tab {
+                case nil: return .terminals
                 case .activity: return .activity
-                case .seat(let page): return page.tab == .memory ? .memories : .activity
+                case .memory: return .memories
                 }
             },
             set: {
-                let wheelhouses = WheelhouseStore.shared.wheelhouses
-                stage.forgetPages { page in
-                    wheelhouses.contains { wheelhouse in
-                        wheelhouse.root == page.root && wheelhouse.seats.contains { $0.command == page.command }
-                    }
-                }
+                stage.forgetRemovedPages()
                 switch $0 {
                 case .terminals: stage.showTerminals()
                 case .activity: stage.showActivityTab()
-                case .memories: stage.showMemoriesTab(fallback: firstSeat)
+                case .memories: stage.showMemoriesTab(fallback: firstWheelhouse)
                 }
             })
     }
 
-    /// The first seat of the Wheelhouse in view.
-    private var firstSeat: WheelhouseSeatPage? {
-        let inView = store.wheelhouses.filter { stage.selectedRoot.isEmpty || $0.root == stage.selectedRoot }
-        for wheelhouse in inView {
-            if let seat = wheelhouse.seats.first {
-                return WheelhouseSeatPage(root: wheelhouse.root, command: seat.command, tab: .memory)
-            }
-        }
-        return nil
+    /// The first Wheelhouse in view.
+    private var firstWheelhouse: WheelhousePanel? {
+        store.wheelhouses.first { stage.selectedRoot.isEmpty || $0.root == stage.selectedRoot }
+            .map { .wheelhouse(root: $0.root, tab: .memory) }
+    }
+}
+
+/// The picker sits in the sidebar; with that hidden, the stage's top bar has
+/// it, so the other tabs stay in reach.
+struct WheelhouseTopBarPicker: View {
+    @AppStorage(SidebarState.sidebarCollapsedKey) private var isSidebarCollapsed = false
+
+    var body: some View {
+        if isSidebarCollapsed { WheelhousePanelPicker(compact: true) }
+    }
+}
+
+extension WheelhouseStage {
+    /// Forgets the pages of seats and Wheelhouses that have since gone.
+    func forgetRemovedPages() {
+        let wheelhouses = WheelhouseStore.shared.wheelhouses
+        forgetPages(
+            where: { page in
+                wheelhouses.contains { wheelhouse in
+                    wheelhouse.root == page.root && wheelhouse.seats.contains { $0.command == page.command }
+                }
+            },
+            wheelhouseExists: { root in wheelhouses.contains { $0.root == root } })
     }
 }
 
@@ -69,6 +86,7 @@ struct WheelhouseInsightView: View {
     @ObservedObject private var stage: WheelhouseStage = .shared
     @ObservedObject private var insight: WheelhouseInsightStore = .shared
     @ObservedObject private var store: WheelhouseStore = .shared
+    @AppStorage(SidebarState.sidebarCollapsedKey) private var isSidebarCollapsed = false
     /// Bumped to read again now. Reads belong to the page's task, so one asked
     /// for by hand ends with the page too.
     @State private var readsAsked = 0
@@ -94,6 +112,12 @@ struct WheelhouseInsightView: View {
         return OpenSeat(page: page, wheelhouse: wheelhouse, seat: seat)
     }
 
+    /// The one Wheelhouse the page is about, if it is about one.
+    private var pageWheelhouse: Wheelhouse? {
+        guard case .wheelhouse(let root, _) = stage.panel else { return nil }
+        return store.wheelhouses.first { $0.root == root }
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             header
@@ -108,6 +132,9 @@ struct WheelhouseInsightView: View {
         if let found = seatPage, found.page.tab == .memory {
             WheelhouseSeatMemoryView(wheelhouse: found.wheelhouse, seat: found.seat)
                 .id(WheelhouseInsightStore.key(found.seat, in: found.wheelhouse))
+        } else if let wheelhouse = pageWheelhouse, stage.panel.tab == .memory {
+            WheelhouseMemoryOverview(wheelhouse: wheelhouse)
+                .id(wheelhouse.root)
         } else {
             activity
                 .task(id: ReadKey(window: insight.window, asked: readsAsked)) {
@@ -123,9 +150,10 @@ struct WheelhouseInsightView: View {
         if let read = insight.current {
             // Each tick moves the open sessions on.
             TimelineView(.periodic(from: .now, by: 30)) { context in
+                let shown = pageWheelhouse.map { [$0] } ?? wheelhouses
                 let model = WheelhouseActivity(
                     sessions: read.sessions, since: read.since,
-                    wheelhouses: seatPage.map { [$0.wheelhouse] } ?? wheelhouses, among: store.wheelhouses,
+                    wheelhouses: seatPage.map { [$0.wheelhouse] } ?? shown, among: store.wheelhouses,
                     running: store.runningSessions, runningAsOf: store.presenceAsOf, read: read.moment,
                     now: context.date)
                 if let found = seatPage {
@@ -133,7 +161,7 @@ struct WheelhouseInsightView: View {
                         rows: model.rows.filter { $0.seat.command == found.seat.command }, everySeats: model.rows,
                         page: found.page, now: context.date, ask: ask)
                 } else {
-                    WheelhouseActivityView(model: model, wheelhouses: wheelhouses, window: insight.window)
+                    WheelhouseActivityView(model: model, wheelhouses: shown, window: insight.window)
                 }
             }
         } else if let problem = insight.sessionsProblem {
@@ -149,22 +177,64 @@ struct WheelhouseInsightView: View {
 
     private var header: some View {
         HStack(spacing: 10) {
-            seatMenu
+            historyButtons
+            // The sidebar picks the page; with it hidden, this menu does.
+            if isSidebarCollapsed {
+                seatMenu
+            } else {
+                Text(pageTitle)
+                    .font(.system(size: 13, weight: .bold))
+            }
             if let found = seatPage {
                 WheelhouseRolePill(seat: found.seat)
                 terminalButton(found.seat, in: found.wheelhouse)
             }
             Spacer(minLength: 8)
-            if seatPage?.page.tab != .memory { sessionControls }
+            if stage.panel.tab != .memory { sessionControls }
         }
         .padding(.horizontal, 14)
         .frame(height: 38)
     }
 
+    private var historyButtons: some View {
+        HStack(spacing: 2) {
+            historyButton(
+                "chevron.left", Strings.WheelhouseInsight.back, enabled: !stage.history.earlier.isEmpty
+            ) {
+                stage.forgetRemovedPages()
+                stage.goBack()
+            }
+            historyButton(
+                "chevron.right", Strings.WheelhouseInsight.forward, enabled: !stage.history.later.isEmpty
+            ) {
+                stage.forgetRemovedPages()
+                stage.goForward()
+            }
+        }
+    }
+
+    private func historyButton(
+        _ symbol: String, _ name: String, enabled: Bool, action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .frame(width: 20, height: 20)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.borderless)
+        .disabled(!enabled)
+        .help(name)
+        .accessibilityLabel(name)
+    }
+
+    private var pageTitle: String {
+        seatPage?.seat.name ?? pageWheelhouse?.title ?? Strings.WheelhouseInsight.allSeats
+    }
+
     /// Whose page this is, on both tabs. Activity can also show every seat.
     private var seatMenu: some View {
         let page = seatPage?.page
-        let tab = page?.tab ?? .activity
+        let tab = stage.panel.tab ?? .activity
         return Menu {
             if tab == .activity {
                 Button(Strings.WheelhouseInsight.allSeats) { stage.showActivity() }
@@ -172,6 +242,7 @@ struct WheelhouseInsightView: View {
             }
             ForEach(wheelhouses, id: \.root) { wheelhouse in
                 Section(wheelhouses.count > 1 ? wheelhouse.name : "") {
+                    Button(wheelhouse.title) { stage.showWheelhouse(wheelhouse.root, tab: tab) }
                     ForEach(wheelhouse.seats, id: \.command) { seat in
                         Button(seat.name) {
                             stage.showSeat(
@@ -181,7 +252,7 @@ struct WheelhouseInsightView: View {
                 }
             }
         } label: {
-            Text(seatPage?.seat.name ?? Strings.WheelhouseInsight.allSeats)
+            Text(pageTitle)
                 .font(.system(size: 13, weight: .bold))
         }
         .fixedSize()
@@ -250,6 +321,7 @@ struct WheelhouseInsightProblem: View {
     enum Subject {
         case activity
         case memory
+        case wheelhouseMemory
     }
 
     let problem: WheelhouseInsightStore.Problem
@@ -261,10 +333,12 @@ struct WheelhouseInsightProblem: View {
     private var wording: (title: String, message: String) {
         switch (problem, subject) {
         case (.notInstalled, .activity): return (Wording.installYnr, Wording.installYnrMessage)
-        case (.notInstalled, .memory): return (Wording.installYnm, Wording.installYnmMessage)
+        case (.notInstalled, .memory), (.notInstalled, .wheelhouseMemory):
+            return (Wording.installYnm, Wording.installYnmMessage)
         case (.needsNewerVersion, _): return (Wording.updateYnr, Wording.updateYnrMessage)
         case (.failed(let reason), .activity): return (Wording.activityFailed, reason)
         case (.failed(let reason), .memory): return (Wording.memoryFailed, reason)
+        case (.failed(let reason), .wheelhouseMemory): return (Wording.wheelhouseMemoryFailed, reason)
         }
     }
 
@@ -363,6 +437,13 @@ enum WheelhouseInsightFormat {
     }
 
     static func cost(_ usd: Double) -> String { usd.formatted(.currency(code: "USD")) }
+
+    /// A session's own cost, then in brackets the total with the sessions it
+    /// started. Nil when neither is known.
+    static func cost(_ own: Double?, withStarted total: Double?) -> String? {
+        guard let total else { return own.map(cost) }
+        return "\(own.map(cost) ?? "–") (\(cost(total)))"
+    }
 
     static func count(_ value: Int) -> String { value.formatted(.number.notation(.compactName)) }
 

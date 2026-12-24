@@ -50,7 +50,9 @@ The sidebar lists every seat, grouped the way the plugin groups them — **Desk*
 - **The line underneath** — the bead the seat is working on, read from the Wheelhouse's work graph, *waiting on #…* when it waits on a pull request, or *idle*.
 - **⚠ Action required** — something stops the seat from running (see [Seats that can't run](#11--seats-that-cant-run)).
 
-Click any seat to open it. Right-click the Wheelhouse's own row for **Reveal in Finder**, **Open in Terminal**, **Copy Pathname** and **Open In** your editor, for the Wheelhouse folder.
+Above the list, **Terminals**, **Activity** and **Memories** choose what the main panel shows, and what a click does. On **Terminals**, clicking a seat opens it. On the other two it shows that seat's page and launches nothing, and clicking the Wheelhouse's name shows every seat of it. The arrow beside the name collapses the Wheelhouse on all three. A seat's right-click menu is the same on all three.
+
+Right-click the Wheelhouse's own row for **Reveal in Finder**, **Open in Terminal**, **Copy Pathname** and **Open In** your editor, for the Wheelhouse folder.
 
 ---
 
@@ -145,8 +147,12 @@ Set the names in Settings › **Wheelhouses**: **Inbox name for any human** and 
 
 ## 9 — Activity and memory
 
-**Activity** shows what your seats have been doing. Switch the main panel between **Terminals**, **Activity** and **Memories** at the top of the stage; your terminals keep running behind it, and each tab comes back where you left it. The seat you are looking at follows you between **Activity** and **Memories**.
+**Activity** shows what your seats have been doing. Switch the main panel between **Terminals**, **Activity** and **Memories** at the top of the sidebar (at the top of the stage while the sidebar is hidden); your terminals keep running behind it, and each tab comes back where you left it. The seat you are looking at follows you between **Activity** and **Memories**.
 
+- The arrows at the top left go back and forward through the pages you have looked at, such as after following a session one seat started for another.
+- A session that started others shows its own cost, then in brackets the total with all of those.
+- **Sessions** lists every session, 25 to a page. Pick a day to see only that one.
+- Drag across the timeline to zoom in on a stretch of it, and **Reset Zoom** to see it all again.
 - Pick **Today**, **7 Days** or **30 Days**. The page reads again by itself while it's open.
 - **Open now** counts the sessions ynh has running, including ones started before the time you picked.
 - **Worth a look** lists seats whose sessions failed, didn't start, or never recorded an end.
@@ -159,7 +165,7 @@ Where a session started another, the line shows how that one went, how long it t
 
 Click a **Tools** line in a session to list each call with how long it took. With a ynr that reports it, you also see tokens and cost. They belong to the model request that asked for the call: one request can ask for several, so they show on the first of them, and requests that called no tool count only in the session's totals.
 
-**Memories** shows what a seat remembers: pick the seat at the top of the tab, as on **Activity**, or right-click it and choose **Memory**. Memories are grouped by type, each with what that type is for. **What ynm loads at start** narrows the list to those ynm would load by itself if the seat started now. ynm also loads other memories then, such as ones about you, which aren't shown here. A seat can look up more as it gets going, such as its last handoff notes, and those aren't marked. You can read memories here but not change them.
+**Memories** shows what a seat remembers: click the seat in the sidebar, or right-click it and choose **Memory**. Click the Wheelhouse's name instead for every seat at once: a count for each seat by type, with its latest change, above one list of all their memories that you can search. Memories are grouped by type, each with what that type is for. **What ynm loads at start** narrows the list to those ynm would load by itself if the seat started now. ynm also loads other memories then, such as ones about you, which aren't shown here. A seat can look up more as it gets going, such as its last handoff notes, and those aren't marked. You can read memories here but not change them.
 
 Activity needs [ynr](https://github.com/eyelock/ynr), and Memories needs [ynm](https://github.com/eyelock/ynm). TermQ runs them only while a page is open and in view, and leaves nothing running. Costs, tokens and time spent appear only for sessions that ran with an ynr relay; without one you still see when each session ran and how it ended.
 

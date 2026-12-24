@@ -201,7 +201,7 @@ public enum WheelhouseInbox {
         guard let bd = WheelhouseWork.findBd() else { return "bd not found" }
         do {
             let result = try await StackProcessRunner.run(
-                bd, args, cwd: root, env: ToolEnvironment.environment(for: bd))
+                bd, args, cwd: root, env: await ToolEnvironment.environment(for: bd))
             guard result.exitCode != 0 else { return nil }
             let message = result.stderr.trimmingCharacters(in: .whitespacesAndNewlines)
             return message.isEmpty ? "bd exited with status \(result.exitCode)" : message

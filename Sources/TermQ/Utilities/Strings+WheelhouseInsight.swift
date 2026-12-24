@@ -12,6 +12,22 @@ extension Strings {
         static var allSeats: String { localized("wheelhouse.insight.all.seats") }
         static func readAt(_ time: String) -> String { localized("wheelhouse.insight.read.at %@", time) }
         static var reading: String { localized("wheelhouse.insight.reading") }
+        static var back: String { localized("wheelhouse.insight.back") }
+        static var forward: String { localized("wheelhouse.insight.forward") }
+        static var nothingFound: String { localized("wheelhouse.insight.nothing.found") }
+        static var allDays: String { localized("wheelhouse.insight.all.days") }
+        static func range(_ first: Int, _ last: Int, of all: Int) -> String {
+            localized("wheelhouse.insight.range %ld %ld %ld", first, last, all)
+        }
+        static var resetZoom: String { localized("wheelhouse.insight.reset.zoom") }
+        static var zoomHint: String { localized("wheelhouse.insight.zoom.hint") }
+        static var costWithStarted: String { localized("wheelhouse.insight.cost.with.started") }
+        static var total: String { localized("wheelhouse.insight.total") }
+        static var latestChange: String { localized("wheelhouse.insight.latest.change") }
+        static func shownOf(_ shown: Int, _ total: Int) -> String {
+            localized("wheelhouse.insight.shown.of %ld %ld", shown, total)
+        }
+        static var wheelhouseMemoryFailed: String { localized("wheelhouse.insight.wheelhouse.memory.failed") }
         static var readAgain: String { localized("wheelhouse.insight.read.again") }
 
         static func window(_ window: YnrWindow) -> String {
@@ -37,7 +53,6 @@ extension Strings {
         static func latestAt(_ time: String) -> String { localized("wheelhouse.insight.latest.at %@", time) }
         static func showAll(_ count: Int) -> String { localized("wheelhouse.insight.show.all %ld", count) }
         static var showFewer: String { localized("wheelhouse.insight.show.fewer") }
-        static var latest: String { localized("wheelhouse.insight.latest") }
         static var started: String { localized("wheelhouse.insight.started") }
         static var seat: String { localized("wheelhouse.insight.seat") }
         static var startedBy: String { localized("wheelhouse.insight.started.by") }

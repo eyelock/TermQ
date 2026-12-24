@@ -1711,6 +1711,18 @@
 "wheelhouse.insight.all.seats" = "所有席位";
 "wheelhouse.insight.read.at %@" = "读取于 %@";
 "wheelhouse.insight.reading" = "正在读取…";
+"wheelhouse.insight.all.days" = "所有日期";
+"wheelhouse.insight.range %ld %ld %ld" = "第 %1$ld–%2$ld 项，共 %3$ld 项";
+"wheelhouse.insight.reset.zoom" = "还原缩放";
+"wheelhouse.insight.zoom.hint" = "在时间线上拖动以放大";
+"wheelhouse.insight.cost.with.started" = "费用（含其启动的会话）";
+"wheelhouse.insight.back" = "后退";
+"wheelhouse.insight.forward" = "前进";
+"wheelhouse.insight.nothing.found" = "未找到任何内容";
+"wheelhouse.insight.total" = "总计";
+"wheelhouse.insight.latest.change" = "最近更改";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld / %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "无法读取 Wheelhouse 的记忆";
 "wheelhouse.insight.read.again" = "重新读取";
 "wheelhouse.insight.window.today" = "今天";
 "wheelhouse.insight.window.week" = "7 天";
@@ -1726,7 +1738,6 @@
 "wheelhouse.insight.show.all %ld" = "全部显示 (%ld)";
 "wheelhouse.insight.show.fewer" = "收起";
 "wheelhouse.insight.latest.at %@" = "最近：%@";
-"wheelhouse.insight.latest" = "最近的会话";
 "wheelhouse.insight.started" = "开始时间";
 "wheelhouse.insight.seat" = "席位";
 "wheelhouse.insight.started.by" = "启动者";

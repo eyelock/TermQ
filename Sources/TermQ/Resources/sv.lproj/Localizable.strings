@@ -1716,6 +1716,18 @@
 "wheelhouse.insight.all.seats" = "Alla platser";
 "wheelhouse.insight.read.at %@" = "Läst %@";
 "wheelhouse.insight.reading" = "Läser…";
+"wheelhouse.insight.all.days" = "Alla dagar";
+"wheelhouse.insight.range %ld %ld %ld" = "%1$ld–%2$ld av %3$ld";
+"wheelhouse.insight.reset.zoom" = "Återställ zoom";
+"wheelhouse.insight.zoom.hint" = "Dra över tidslinjen för att zooma in";
+"wheelhouse.insight.cost.with.started" = "Kostnad (med sessioner den startade)";
+"wheelhouse.insight.back" = "Bakåt";
+"wheelhouse.insight.forward" = "Framåt";
+"wheelhouse.insight.nothing.found" = "Inget hittades";
+"wheelhouse.insight.total" = "Totalt";
+"wheelhouse.insight.latest.change" = "Senaste ändring";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld av %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "Det gick inte att läsa Wheelhouse-minnet";
 "wheelhouse.insight.read.again" = "Läs om";
 "wheelhouse.insight.window.today" = "I dag";
 "wheelhouse.insight.window.week" = "7 dagar";
@@ -1731,7 +1743,6 @@
 "wheelhouse.insight.show.all %ld" = "Visa alla (%ld)";
 "wheelhouse.insight.show.fewer" = "Visa färre";
 "wheelhouse.insight.latest.at %@" = "Senast: %@";
-"wheelhouse.insight.latest" = "Senaste sessionerna";
 "wheelhouse.insight.started" = "Startad";
 "wheelhouse.insight.seat" = "Plats";
 "wheelhouse.insight.started.by" = "Startad av";

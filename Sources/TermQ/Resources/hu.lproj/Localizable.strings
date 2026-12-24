@@ -1715,6 +1715,18 @@
 "wheelhouse.insight.all.seats" = "Minden hely";
 "wheelhouse.insight.read.at %@" = "Beolvasva: %@";
 "wheelhouse.insight.reading" = "Beolvasás…";
+"wheelhouse.insight.all.days" = "Minden nap";
+"wheelhouse.insight.range %ld %ld %ld" = "%1$ld–%2$ld / %3$ld";
+"wheelhouse.insight.reset.zoom" = "Nagyítás visszaállítása";
+"wheelhouse.insight.zoom.hint" = "Nagyításhoz húzza végig az idővonalon";
+"wheelhouse.insight.cost.with.started" = "Költség (az indított munkamenetekkel)";
+"wheelhouse.insight.back" = "Vissza";
+"wheelhouse.insight.forward" = "Előre";
+"wheelhouse.insight.nothing.found" = "Nincs találat";
+"wheelhouse.insight.total" = "Összesen";
+"wheelhouse.insight.latest.change" = "Legutóbbi módosítás";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld / %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "Nem sikerült beolvasni a Wheelhouse memóriáját";
 "wheelhouse.insight.read.again" = "Újraolvasás";
 "wheelhouse.insight.window.today" = "Ma";
 "wheelhouse.insight.window.week" = "7 nap";
@@ -1730,7 +1742,6 @@
 "wheelhouse.insight.show.all %ld" = "Összes megjelenítése (%ld)";
 "wheelhouse.insight.show.fewer" = "Kevesebb megjelenítése";
 "wheelhouse.insight.latest.at %@" = "Legutóbbi: %@";
-"wheelhouse.insight.latest" = "Legutóbbi munkamenetek";
 "wheelhouse.insight.started" = "Kezdés";
 "wheelhouse.insight.seat" = "Hely";
 "wheelhouse.insight.started.by" = "Indította";

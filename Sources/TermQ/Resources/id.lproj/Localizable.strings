@@ -1709,6 +1709,18 @@
 "wheelhouse.insight.all.seats" = "Semua Kursi";
 "wheelhouse.insight.read.at %@" = "Dibaca pada %@";
 "wheelhouse.insight.reading" = "Membaca…";
+"wheelhouse.insight.all.days" = "Semua hari";
+"wheelhouse.insight.range %ld %ld %ld" = "%1$ld–%2$ld dari %3$ld";
+"wheelhouse.insight.reset.zoom" = "Atur Ulang Zoom";
+"wheelhouse.insight.zoom.hint" = "Seret di linimasa untuk memperbesar";
+"wheelhouse.insight.cost.with.started" = "Biaya (termasuk sesi yang dimulainya)";
+"wheelhouse.insight.back" = "Kembali";
+"wheelhouse.insight.forward" = "Maju";
+"wheelhouse.insight.nothing.found" = "Tidak ada yang ditemukan";
+"wheelhouse.insight.total" = "Total";
+"wheelhouse.insight.latest.change" = "Perubahan terbaru";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld dari %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "Tidak dapat membaca memori Wheelhouse";
 "wheelhouse.insight.read.again" = "Baca lagi";
 "wheelhouse.insight.window.today" = "Hari ini";
 "wheelhouse.insight.window.week" = "7 Hari";
@@ -1724,7 +1736,6 @@
 "wheelhouse.insight.show.all %ld" = "Tampilkan Semua (%ld)";
 "wheelhouse.insight.show.fewer" = "Tampilkan Lebih Sedikit";
 "wheelhouse.insight.latest.at %@" = "Terbaru: %@";
-"wheelhouse.insight.latest" = "Sesi terbaru";
 "wheelhouse.insight.started" = "Dimulai";
 "wheelhouse.insight.seat" = "Kursi";
 "wheelhouse.insight.started.by" = "Dimulai oleh";

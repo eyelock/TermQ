@@ -1715,6 +1715,18 @@
 "wheelhouse.insight.all.seats" = "Sva mjesta";
 "wheelhouse.insight.read.at %@" = "Pročitano u %@";
 "wheelhouse.insight.reading" = "Čitanje…";
+"wheelhouse.insight.all.days" = "Svi dani";
+"wheelhouse.insight.range %ld %ld %ld" = "%1$ld–%2$ld od %3$ld";
+"wheelhouse.insight.reset.zoom" = "Poništi zumiranje";
+"wheelhouse.insight.zoom.hint" = "Povucite po vremenskoj crti za uvećanje";
+"wheelhouse.insight.cost.with.started" = "Trošak (s pokrenutim sesijama)";
+"wheelhouse.insight.back" = "Natrag";
+"wheelhouse.insight.forward" = "Naprijed";
+"wheelhouse.insight.nothing.found" = "Ništa nije pronađeno";
+"wheelhouse.insight.total" = "Ukupno";
+"wheelhouse.insight.latest.change" = "Zadnja promjena";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld od %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "Nije moguće pročitati memoriju Wheelhousea";
 "wheelhouse.insight.read.again" = "Pročitaj ponovno";
 "wheelhouse.insight.window.today" = "Danas";
 "wheelhouse.insight.window.week" = "7 dana";
@@ -1730,7 +1742,6 @@
 "wheelhouse.insight.show.all %ld" = "Prikaži sve (%ld)";
 "wheelhouse.insight.show.fewer" = "Prikaži manje";
 "wheelhouse.insight.latest.at %@" = "Zadnja: %@";
-"wheelhouse.insight.latest" = "Najnovije sesije";
 "wheelhouse.insight.started" = "Početak";
 "wheelhouse.insight.seat" = "Mjesto";
 "wheelhouse.insight.started.by" = "Pokrenuo";

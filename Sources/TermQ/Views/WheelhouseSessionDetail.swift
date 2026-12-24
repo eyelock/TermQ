@@ -5,7 +5,10 @@ import TermQShared
 struct WheelhouseSessionDetail: View {
     let row: WheelhouseActivity.Row
     let others: [WheelhouseActivity.Row]
-    let entries: [YnrTimelineEntry]
+    /// Cost with the sessions started, by session id.
+    let totals: [String: Double]
+    /// Nil until what happened has been read.
+    let entries: [YnrTimelineEntry]?
     /// Whether the last read of what happened failed.
     let failed: Bool
     let now: Date
@@ -23,7 +26,7 @@ struct WheelhouseSessionDetail: View {
                 heading
                 advice
                 breakdown
-                if !entries.isEmpty { happened }
+                happened
                 if failed {
                     Label(Wording.activityFailed, systemImage: "exclamationmark.triangle")
                         .font(.system(size: 12))
@@ -152,7 +155,7 @@ struct WheelhouseSessionDetail: View {
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: 8).fill(Color.primary.opacity(0.05)))
-            if session.costUSD != nil { figures }
+            if session.costUSD != nil || totals[row.id] != nil { figures }
         }
     }
 
@@ -179,7 +182,9 @@ struct WheelhouseSessionDetail: View {
             figure(session.requests.map(WheelhouseInsightFormat.count), Wording.modelRequests)
             figure(session.inputTokens.map(WheelhouseInsightFormat.count), Wording.tokensIn)
             figure(session.outputTokens.map(WheelhouseInsightFormat.count), Wording.tokensOut)
-            figure(session.costUSD.map(WheelhouseInsightFormat.cost), Wording.cost)
+            figure(
+                WheelhouseInsightFormat.cost(session.costUSD, withStarted: totals[row.id]),
+                totals[row.id] == nil ? Wording.cost : Wording.costWithStarted)
         }
     }
 
@@ -199,7 +204,19 @@ struct WheelhouseSessionDetail: View {
     private var happened: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(Wording.whatHappened).font(.system(size: 13, weight: .semibold))
-            let days = Self.days(of: entries)
+            if entries == nil && !failed {
+                HStack(spacing: 8) {
+                    ProgressView().controlSize(.small)
+                    Text(Wording.reading)
+                }
+                .font(.system(size: 12))
+                .foregroundColor(.secondary)
+            } else if entries?.isEmpty == true {
+                Text(Wording.nothingFound)
+                    .font(.system(size: 12))
+                    .foregroundColor(.secondary)
+            }
+            let days = Self.days(of: entries ?? [])
             ForEach(days, id: \.day) { day, entries in
                 // The heading has the day of a session that kept to one.
                 if days.count > 1 {
@@ -257,6 +274,12 @@ struct WheelhouseSessionDetail: View {
         .font(.system(size: 12))
     }
 
+    private func page(of row: WheelhouseActivity.Row) -> WheelhouseSeatPage {
+        WheelhouseSeatPage(
+            root: row.wheelhouse.root, command: row.seat.command, tab: .activity, session: row.id,
+            sessionStart: row.session.startedAt)
+    }
+
     private func startedRow(_ entry: YnrTimelineEntry) -> WheelhouseActivity.Row? {
         guard let id = entry.startedSession else { return nil }
         return others.first { $0.id == id }
@@ -266,10 +289,7 @@ struct WheelhouseSessionDetail: View {
     @ViewBuilder
     private func startedLine(_ entry: YnrTimelineEntry, _ child: WheelhouseActivity.Row) -> some View {
         Button {
-            stage.showSeat(
-                WheelhouseSeatPage(
-                    root: child.wheelhouse.root, command: child.seat.command, tab: .activity, session: child.id,
-                    sessionStart: child.session.startedAt))
+            stage.follow(from: page(of: row), to: page(of: child))
         } label: {
             HStack(spacing: 4) {
                 Text(title(entry.event))
@@ -282,7 +302,9 @@ struct WheelhouseSessionDetail: View {
         HStack(spacing: 8) {
             WheelhouseSessionStateLabel(state: child.state)
             Text(WheelhouseInsightFormat.length(child.session.duration(state: child.state, now: now)))
-            if let cost = child.session.costUSD { Text(WheelhouseInsightFormat.cost(cost)) }
+            if let cost = WheelhouseInsightFormat.cost(child.session.costUSD, withStarted: totals[child.id]) {
+                Text(cost)
+            }
         }
         .monospacedDigit()
         .foregroundColor(.secondary)
