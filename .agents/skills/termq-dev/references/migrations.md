@@ -8,7 +8,7 @@ The right shape exists on the YNH side already and is the model TermQ should fol
 
 ## Reference: YNH's filter-chain
 
-`/Users/david/Storage/Workspace/eyelock/ynh/internal/migration/migration.go` defines:
+[`internal/migration/migration.go`](https://github.com/eyelock/ynh/blob/develop/internal/migration/migration.go) in `eyelock/ynh` defines:
 
 ```go
 // Migrator is a single format migration step.

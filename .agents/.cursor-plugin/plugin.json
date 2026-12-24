@@ -1,0 +1,13 @@
+{
+  "name": "termq-dev",
+  "description": "Contribute to TermQ itself: the contributor skills, agents and commands, the quality gate and the release procedure.",
+  "author": {
+    "name": "eyelock",
+    "url": "https://github.com/eyelock"
+  },
+  "keywords": [
+    "termq",
+    "development",
+    "contributing"
+  ]
+}

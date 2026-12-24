@@ -96,6 +96,30 @@ Building needs Xcode 26 or later. See [CONTRIBUTING.md](./CONTRIBUTING.md) for d
 - [CLI Reference](./Docs/Help/reference/cli.md)
 - [MCP Reference](./Docs/Help/reference/mcp.md)
 
+## Use it with your AI assistant
+
+The `termq-guide` plugin is one skill that helps an assistant use TermQ for you.
+
+```bash
+# Claude Code
+claude plugin marketplace add eyelock/TermQ
+claude plugin install termq-guide@termq
+
+# GitHub Copilot CLI
+copilot plugin marketplace add eyelock/TermQ
+copilot plugin install termq-guide@termq
+
+# Codex
+codex plugin marketplace add eyelock/TermQ
+codex plugin add termq-guide@termq
+```
+
+Or add the skill to a [YNH](https://github.com/eyelock/ynh) harness:
+
+```bash
+ynh include add <harness> github.com/eyelock/TermQ --path .agents --pick skills/termq-guide
+```
+
 ## Contributing
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for development setup, project structure, building, testing, and the release process.

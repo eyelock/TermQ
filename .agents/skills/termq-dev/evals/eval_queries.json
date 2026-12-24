@@ -1,0 +1,17 @@
+[
+  {"query": "I want to fix a bug in the TermQ source, where does the board persistence code live?", "should_trigger": true},
+  {"query": "I'm starting a session on the TermQ repo, get me oriented", "should_trigger": true},
+  {"query": "which module should a new Sendable type shared by the app and the CLI go in?", "should_trigger": true},
+  {"query": "add some TermQLogger lines to the focus handling and stream them while I reproduce it", "should_trigger": true},
+  {"query": "set up a worktree so I can work on a TermQ feature without touching main", "should_trigger": true},
+  {"query": "where do I put a one-off migration of an old board.json field in TermQ?", "should_trigger": true},
+  {"query": "make test says no such module XCTest in this repo, what am I doing wrong?", "should_trigger": true},
+  {"query": "I changed a SwiftUI view model in TermQ, how do I get it covered by tests?", "should_trigger": true},
+  {"query": "how do I add a card to my TermQ board from the command line?", "should_trigger": false},
+  {"query": "set up TermQ's MCP server for Claude Code", "should_trigger": false},
+  {"query": "queue a next action on my API Server terminal", "should_trigger": false},
+  {"query": "how do I launch a harness against a pull request in TermQ?", "should_trigger": false},
+  {"query": "cut a stable release of my npm package", "should_trigger": false},
+  {"query": "write a SwiftUI view for my own iOS todo app", "should_trigger": false},
+  {"query": "why is my Xcode project failing to code sign?", "should_trigger": false}
+]

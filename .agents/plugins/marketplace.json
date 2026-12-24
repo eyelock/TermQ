@@ -1,0 +1,28 @@
+{
+  "name": "termq",
+  "interface": {
+    "displayName": "TermQ"
+  },
+  "plugins": [
+    {
+      "name": "termq-guide",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      }
+    },
+    {
+      "name": "termq-dev",
+      "source": {
+        "source": "local",
+        "path": "./.agents"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      }
+    }
+  ]
+}
