@@ -29,10 +29,18 @@ final class WheelhouseInsightStore: ObservableObject {
     typealias TimelineFetch = @Sendable (YnrSession) async -> YnrActivity.Outcome<[YnrTimelineEntry]>
     typealias MemoryFetch = @Sendable (_ seatCommand: String, _ root: String) async -> SeatMemoryReader.Outcome
 
+    typealias AllMemoryFetch = @Sendable (_ root: String) async -> SeatMemoryReader.ListOutcome
+
     /// What ynh lists and when it was asked, or nil when it can't be.
     typealias RunningFetch = @MainActor () async -> YnrReadMoment?
 
-    @Published var window: YnrWindow = .today
+    @Published var window: YnrWindow = .today {
+        didSet {
+            guard window != oldValue else { return }
+            sessionList = SessionListState()
+            timelineZoom = nil
+        }
+    }
 
     /// What a seat's memory page has picked and filtered.
     struct MemoryViewState: Equatable {
@@ -41,6 +49,15 @@ final class WheelhouseInsightStore: ObservableObject {
         var query = ""
         var picked: String?
     }
+    /// The day and page of the list of sessions, and the stretch of the
+    /// timeline zoomed into. Kept here so Back finds them as they were.
+    struct SessionListState: Equatable {
+        var day: Date?
+        var page = 0
+    }
+    @Published var sessionList = SessionListState()
+    @Published var timelineZoom: ClosedRange<Date>?
+
     @Published var memoryViews: [String: MemoryViewState] = [:]
     /// The last good read of each window, so switching back shows it at once.
     @Published private(set) var reads: [YnrWindow: SessionsRead] = [:]
@@ -58,6 +75,11 @@ final class WheelhouseInsightStore: ObservableObject {
     @Published private(set) var memoryProblems: [String: Problem] = [:]
     @Published private(set) var memoryReadsUnderWay = 0
 
+    /// Every seat's memories, by Wheelhouse root, newest first.
+    @Published private(set) var wheelhouseMemories: [String: [SeatMemory]] = [:]
+    @Published private(set) var wheelhouseMemoryProblems: [String: Problem] = [:]
+
+    private let fetchAllMemory: AllMemoryFetch
     private let fetchSessions: SessionsFetch
     private let fetchTimeline: TimelineFetch
     private let fetchMemory: MemoryFetch
@@ -67,8 +89,10 @@ final class WheelhouseInsightStore: ObservableObject {
         fetchSessions: @escaping SessionsFetch = { await YnrActivity.fetchSessions(since: $0) },
         fetchTimeline: @escaping TimelineFetch = { await YnrActivity.fetchTimeline(of: $0) },
         fetchMemory: @escaping MemoryFetch = { await SeatMemoryReader.fetch(seatCommand: $0, root: $1) },
-        listRunning: @escaping RunningFetch = { await WheelhouseStore.shared.freshPresence() }
+        listRunning: @escaping RunningFetch = { await WheelhouseStore.shared.freshPresence() },
+        fetchAllMemory: @escaping AllMemoryFetch = { await SeatMemoryReader.fetchAll(root: $0) }
     ) {
+        self.fetchAllMemory = fetchAllMemory
         self.fetchSessions = fetchSessions
         self.fetchTimeline = fetchTimeline
         self.fetchMemory = fetchMemory
@@ -167,6 +191,26 @@ final class WheelhouseInsightStore: ObservableObject {
             TermQLogger.ui.warning("wheelhouse memory: ynm list failed")
         }
     }
+
+    /// Reads the memories of every seat of `wheelhouse`. Seats that aren't in
+    /// its roster are left out.
+    func readMemory(of wheelhouse: Wheelhouse) async {
+        memoryReadsUnderWay += 1
+        defer { memoryReadsUnderWay -= 1 }
+        let root = wheelhouse.root
+        let outcome = await fetchAllMemory(root)
+        guard !Task.isCancelled else { return }
+        switch outcome {
+        case .loaded(let memories):
+            let places = Set(wheelhouse.seats.map { SeatMemoryReader.namespace(forSeat: $0.command) })
+            wheelhouseMemories[root] = memories.filter { places.contains($0.namespace) }
+            wheelhouseMemoryProblems[root] = nil
+        case .notInstalled: wheelhouseMemoryProblems[root] = .notInstalled
+        case .failed(let message):
+            wheelhouseMemoryProblems[root] = .failed(message)
+            TermQLogger.ui.warning("wheelhouse memory: ynm list failed")
+        }
+    }
 }
 
 /// The sessions of the Wheelhouses in view, each with its seat and how it
@@ -179,6 +223,24 @@ struct WheelhouseActivity {
         let state: YnrSessionState
         var id: String { session.id }
         var seatKey: String { WheelhouseInsightStore.key(seat, in: wheelhouse) }
+    }
+
+    /// For each session that started others: what it cost together with all
+    /// of those, and the ones they started. Those with no cost add nothing.
+    static func costsWithStarted(_ rows: [Row]) -> [String: Double] {
+        let children = Dictionary(grouping: rows.filter { $0.session.parentId != nil }) { $0.session.parentId ?? "" }
+        var seen: Set<String> = []
+        func total(_ row: Row) -> Double {
+            guard seen.insert(row.id).inserted else { return 0 }
+            return (row.session.costUSD ?? 0) + (children[row.id] ?? []).reduce(0) { $0 + total($1) }
+        }
+        var costs: [String: Double] = [:]
+        for row in rows where children[row.id] != nil {
+            seen = []
+            let sum = total(row)
+            if sum > 0 { costs[row.id] = sum }
+        }
+        return costs
     }
 
     /// One seat's sessions, newest first.

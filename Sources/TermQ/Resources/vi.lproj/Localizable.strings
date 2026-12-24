@@ -1717,6 +1717,18 @@
 "wheelhouse.insight.all.seats" = "Tất cả ghế";
 "wheelhouse.insight.read.at %@" = "Đọc lúc %@";
 "wheelhouse.insight.reading" = "Đang đọc…";
+"wheelhouse.insight.all.days" = "Tất cả các ngày";
+"wheelhouse.insight.range %ld %ld %ld" = "%1$ld–%2$ld trên %3$ld";
+"wheelhouse.insight.reset.zoom" = "Đặt lại thu phóng";
+"wheelhouse.insight.zoom.hint" = "Kéo trên dòng thời gian để phóng to";
+"wheelhouse.insight.cost.with.started" = "Chi phí (gồm các phiên đã bắt đầu)";
+"wheelhouse.insight.back" = "Quay lại";
+"wheelhouse.insight.forward" = "Tiến";
+"wheelhouse.insight.nothing.found" = "Không tìm thấy gì";
+"wheelhouse.insight.total" = "Tổng";
+"wheelhouse.insight.latest.change" = "Thay đổi mới nhất";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld trên %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "Không thể đọc bộ nhớ của Wheelhouse";
 "wheelhouse.insight.read.again" = "Đọc lại";
 "wheelhouse.insight.window.today" = "Hôm nay";
 "wheelhouse.insight.window.week" = "7 ngày";
@@ -1732,7 +1744,6 @@
 "wheelhouse.insight.show.all %ld" = "Hiện tất cả (%ld)";
 "wheelhouse.insight.show.fewer" = "Hiện ít hơn";
 "wheelhouse.insight.latest.at %@" = "Mới nhất: %@";
-"wheelhouse.insight.latest" = "Các phiên mới nhất";
 "wheelhouse.insight.started" = "Bắt đầu";
 "wheelhouse.insight.seat" = "Ghế";
 "wheelhouse.insight.started.by" = "Khởi chạy bởi";

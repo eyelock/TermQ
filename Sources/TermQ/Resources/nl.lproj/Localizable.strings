@@ -1714,6 +1714,18 @@
 "wheelhouse.insight.all.seats" = "Alle plekken";
 "wheelhouse.insight.read.at %@" = "Gelezen om %@";
 "wheelhouse.insight.reading" = "Lezen…";
+"wheelhouse.insight.all.days" = "Alle dagen";
+"wheelhouse.insight.range %ld %ld %ld" = "%1$ld–%2$ld van %3$ld";
+"wheelhouse.insight.reset.zoom" = "Zoom herstellen";
+"wheelhouse.insight.zoom.hint" = "Sleep over de tijdlijn om in te zoomen";
+"wheelhouse.insight.cost.with.started" = "Kosten (met gestarte sessies)";
+"wheelhouse.insight.back" = "Terug";
+"wheelhouse.insight.forward" = "Vooruit";
+"wheelhouse.insight.nothing.found" = "Niets gevonden";
+"wheelhouse.insight.total" = "Totaal";
+"wheelhouse.insight.latest.change" = "Laatste wijziging";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld van %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "Kan het geheugen van de Wheelhouse niet lezen";
 "wheelhouse.insight.read.again" = "Opnieuw lezen";
 "wheelhouse.insight.window.today" = "Vandaag";
 "wheelhouse.insight.window.week" = "7 dagen";
@@ -1729,7 +1741,6 @@
 "wheelhouse.insight.show.all %ld" = "Toon alles (%ld)";
 "wheelhouse.insight.show.fewer" = "Toon minder";
 "wheelhouse.insight.latest.at %@" = "Laatste: %@";
-"wheelhouse.insight.latest" = "Laatste sessies";
 "wheelhouse.insight.started" = "Gestart";
 "wheelhouse.insight.seat" = "Plek";
 "wheelhouse.insight.started.by" = "Gestart door";

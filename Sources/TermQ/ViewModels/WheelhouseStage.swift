@@ -39,10 +39,13 @@ final class WheelhouseStage: ObservableObject {
             // Another Wheelhouse was picked: a page about a seat outside it is
             // left, and isn't come back to.
             guard !selectedRoot.isEmpty else { return }
-            if let page = lastMemory, page.root != selectedRoot { lastMemory = nil }
-            if case .seat(let page) = lastShown, page.root != selectedRoot { lastShown = .activity }
-            if case .seat(let page) = lastActivity, page.root != selectedRoot { lastActivity = .activity }
-            if case .seat(let page) = panel, page.root != selectedRoot { showActivity() }
+            func isElsewhere(_ page: WheelhousePanel) -> Bool { page.root.map { $0 != selectedRoot } ?? false }
+            if let page = lastMemory, isElsewhere(page) { lastMemory = nil }
+            if isElsewhere(lastShown) { lastShown = .activity }
+            if isElsewhere(lastActivity) { lastActivity = .activity }
+            history.forget(where: isElsewhere)
+            // The page stays on its tab, about the Wheelhouse now picked.
+            if isElsewhere(panel), let tab = panel.tab { showWheelhouse(selectedRoot, tab: tab) }
         }
     }
 
@@ -52,7 +55,43 @@ final class WheelhouseStage: ObservableObject {
 
     /// What fills the main panel: the terminals, or a page about the seats.
     /// Not persisted: a relaunch comes back to the terminals.
-    @Published private(set) var panel: WheelhousePanel = .terminals
+    @Published private(set) var panel: WheelhousePanel = .terminals {
+        didSet { remember() }
+    }
+
+    // MARK: Back and forward
+
+    @Published private(set) var history = WheelhousePageHistory()
+    private var isRetracing = false
+
+    private func remember() {
+        if !isRetracing { history.visit(panel) }
+    }
+
+    func goBack() {
+        if let page = history.back() { retrace(page) }
+    }
+
+    func goForward() {
+        if let page = history.forward() { retrace(page) }
+    }
+
+    private func retrace(_ page: WheelhousePanel) {
+        isRetracing = true
+        defer { isRetracing = false }
+        zoomed = nil
+        panel = page
+        lastShown = page
+        if page.tab == .memory { lastMemory = page } else { lastActivity = page }
+    }
+
+    /// Opens `page` from `origin`, so that Back returns to `origin` with its
+    /// session still picked, even one the page had only picked by itself.
+    func follow(from origin: WheelhouseSeatPage, to page: WheelhouseSeatPage) {
+        history.amend(.seat(origin))
+        panel = .seat(origin)
+        showSeat(page)
+    }
 
     var showsTerminals: Bool { panel == .terminals }
 
@@ -60,8 +99,8 @@ final class WheelhouseStage: ObservableObject {
 
     /// Where each tab was left, so switching tabs doesn't lose the place.
     private var lastActivity: WheelhousePanel = .activity
-    private var lastMemory: WheelhouseSeatPage?
-    /// The last page about seats, of either tab: its seat follows to the other.
+    private var lastMemory: WheelhousePanel?
+    /// The last page about seats, of either tab: what it is about follows to the other.
     private var lastShown: WheelhousePanel = .activity
 
     /// Zoom belongs to the terminals, so a page about the seats ends it.
@@ -76,41 +115,69 @@ final class WheelhouseStage: ObservableObject {
         zoomed = nil
         panel = .seat(page)
         lastShown = panel
-        if page.tab == .memory { lastMemory = page } else { lastActivity = panel }
+        if page.tab == .memory { lastMemory = panel } else { lastActivity = panel }
+    }
+
+    func showWheelhouse(_ root: String, tab: WheelhouseSeatPage.Tab) {
+        zoomed = nil
+        panel = .wheelhouse(root: root, tab: tab)
+        lastShown = panel
+        if tab == .memory { lastMemory = panel } else { lastActivity = panel }
     }
 
     /// Drops the remembered pages whose seat `exists` no longer knows.
-    func forgetPages(where exists: (WheelhouseSeatPage) -> Bool) {
-        if let page = lastMemory, !exists(page) { lastMemory = nil }
-        if case .seat(let page) = lastShown, !exists(page) { lastShown = .activity }
-        if case .seat(let page) = lastActivity, !exists(page) { lastActivity = .activity }
+    func forgetPages(
+        where exists: (WheelhouseSeatPage) -> Bool, wheelhouseExists: (String) -> Bool = { _ in true }
+    ) {
+        func isGone(_ page: WheelhousePanel) -> Bool {
+            switch page {
+            case .terminals, .activity: return false
+            case .seat(let seat): return !exists(seat)
+            case .wheelhouse(let root, _): return !wheelhouseExists(root)
+            }
+        }
+        history.forget(where: isGone)
+        if let page = lastMemory, isGone(page) { lastMemory = nil }
+        if isGone(lastShown) { lastShown = .activity }
+        if isGone(lastActivity) { lastActivity = .activity }
     }
 
-    /// The Activity tab: of the seat just read about on Memories, else where
-    /// it was left.
+    /// The Activity tab: about what was just read on Memories, else where it
+    /// was left.
     func showActivityTab() {
         zoomed = nil
-        guard case .seat(var page) = lastShown, page.tab == .memory else {
+        switch lastShown {
+        case .wheelhouse(let root, .memory):
+            showWheelhouse(root, tab: .activity)
+        case .seat(var page) where page.tab == .memory:
+            // Left on this seat: its picked session is still there.
+            if case .seat(let left) = lastActivity, left.root == page.root, left.command == page.command {
+                return showSeat(left)
+            }
+            page.tab = .activity
+            showSeat(page)
+        default:
             panel = lastActivity
             lastShown = panel
-            return
         }
-        // Left on this seat: its picked session is still there.
-        if case .seat(let left) = lastActivity, left.root == page.root, left.command == page.command {
-            return showSeat(left)
-        }
-        page.tab = .activity
-        showSeat(page)
     }
 
-    /// The Memories tab: of the seat whose activity was just read, else the
-    /// seat last read there, else `fallback`.
-    func showMemoriesTab(fallback: WheelhouseSeatPage?) {
-        if case .seat(var page) = lastShown {
+    /// The Memories tab: about what was just read on Activity, else what was
+    /// last read there, else `fallback`.
+    func showMemoriesTab(fallback: WheelhousePanel?) {
+        switch lastShown {
+        case .seat(var page):
             page.tab = .memory
-            return showSeat(page)
+            showSeat(page)
+        case .wheelhouse(let root, _):
+            showWheelhouse(root, tab: .memory)
+        case .terminals, .activity:
+            switch lastMemory ?? fallback {
+            case .seat(let page): showSeat(page)
+            case .wheelhouse(let root, _): showWheelhouse(root, tab: .memory)
+            case .terminals, .activity, nil: break
+            }
         }
-        if let page = lastMemory ?? fallback { showSeat(page) }
     }
 
     /// Cards whose close-out check is under way.

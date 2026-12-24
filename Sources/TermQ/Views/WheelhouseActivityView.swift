@@ -10,8 +10,9 @@ struct WheelhouseActivityView: View {
 
     private typealias Wording = Strings.WheelhouseInsight
     @ObservedObject private var stage: WheelhouseStage = .shared
+    @ObservedObject private var insight: WheelhouseInsightStore = .shared
 
-    private static let latestCount = 12
+    private static let pageSize = 25
     private static let notableCount = 6
     @State private var showsAllNotable = false
 
@@ -28,17 +29,21 @@ struct WheelhouseActivityView: View {
                     tiles
                     HStack(alignment: .top, spacing: 20) {
                         worthALook.frame(width: 280)
-                        latest
+                        sessionList
                     }
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
                             sectionTitle(Wording.sessionsBySeat)
                             Spacer()
+                            if insight.timelineZoom != nil {
+                                Button(Wording.resetZoom) { insight.timelineZoom = nil }
+                                    .controlSize(.small)
+                            }
                             legend
                         }
                         WheelhouseSessionTimeline(
-                            seats: model.bySeat(wheelhouses), span: model.span(window), now: model.now, onPick: open,
-                            onPickSeat: open)
+                            seats: model.bySeat(wheelhouses), span: insight.timelineZoom ?? model.span(window),
+                            now: model.now, onPick: open, onPickSeat: open, onZoom: { insight.timelineZoom = $0 })
                     }
                 }
                 .padding(16)
@@ -151,11 +156,36 @@ struct WheelhouseActivityView: View {
         .buttonStyle(.plain)
     }
 
-    // MARK: Latest
+    // MARK: Every session
 
-    private var latest: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            sectionTitle(Wording.latest)
+    private var days: [Date] {
+        Set(model.rows.map { Calendar.current.startOfDay(for: $0.session.startedAt) }).sorted(by: >)
+    }
+
+    private var sessionList: some View {
+        let days = self.days
+        // A day that has dropped out of the window shows every day.
+        let day = insight.sessionList.day.flatMap { days.contains($0) ? $0 : nil }
+        let rows =
+            day.map { day in
+                model.rows.filter { Calendar.current.isDate($0.session.startedAt, inSameDayAs: day) }
+            } ?? model.rows
+        let page = Self.page(insight.sessionList.page, of: rows.count, size: Self.pageSize)
+        let totals = WheelhouseActivity.costsWithStarted(model.rows)
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                sectionTitle(Wording.sessions)
+                Spacer()
+                Picker(Wording.allDays, selection: dayChoice(day)) {
+                    Text(Wording.allDays).tag(Date?.none)
+                    ForEach(days, id: \.self) { day in
+                        Text(day.formatted(.dateTime.weekday(.wide).day().month())).tag(Date?.some(day))
+                    }
+                }
+                .labelsHidden()
+                .controlSize(.small)
+                .fixedSize()
+            }
             Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 7) {
                 GridRow {
                     Text(Wording.started)
@@ -168,15 +198,59 @@ struct WheelhouseActivityView: View {
                 .font(.system(size: 11))
                 .foregroundColor(.secondary)
                 Divider()
-                ForEach(model.rows.prefix(Self.latestCount)) { row in
-                    latestRow(row)
+                ForEach(rows[page.range]) { row in
+                    sessionRow(row, total: totals[row.id])
                 }
             }
+            pager(page, of: rows.count)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func latestRow(_ row: WheelhouseActivity.Row) -> some View {
+    private func dayChoice(_ shown: Date?) -> Binding<Date?> {
+        Binding(get: { shown }, set: { insight.sessionList = .init(day: $0) })
+    }
+
+    struct Page: Equatable {
+        let number: Int
+        let last: Int
+        let range: Range<Int>
+    }
+
+    /// Page `wanted` of `count` rows, or the nearest there is.
+    static func page(_ wanted: Int, of count: Int, size: Int) -> Page {
+        let last = max(0, (count - 1) / size)
+        let number = min(max(0, wanted), last)
+        let start = min(number * size, count)
+        return Page(number: number, last: last, range: start..<min(start + size, count))
+    }
+
+    private func pager(_ page: Page, of count: Int) -> some View {
+        HStack(spacing: 10) {
+            Spacer()
+            Text(Wording.range(page.range.lowerBound + 1, page.range.upperBound, of: count))
+                .font(.system(size: 11))
+                .monospacedDigit()
+                .foregroundColor(.secondary)
+            Button {
+                insight.sessionList.page = page.number - 1
+            } label: {
+                Image(systemName: "chevron.left")
+            }
+            .disabled(page.number == 0)
+            .accessibilityLabel(Wording.back)
+            Button {
+                insight.sessionList.page = page.number + 1
+            } label: {
+                Image(systemName: "chevron.right")
+            }
+            .disabled(page.number == page.last)
+            .accessibilityLabel(Wording.forward)
+        }
+        .buttonStyle(.borderless)
+    }
+
+    private func sessionRow(_ row: WheelhouseActivity.Row, total: Double?) -> some View {
         GridRow {
             Text(WheelhouseInsightFormat.moment(row.session.startedAt, now: model.now))
                 .monospacedDigit()
@@ -189,9 +263,10 @@ struct WheelhouseActivityView: View {
                 WheelhouseInsightFormat.length(row.session.duration(state: row.state, now: model.now))
             )
             .monospacedDigit()
-            Text(row.session.costUSD.map(WheelhouseInsightFormat.cost) ?? "–")
+            let cost = WheelhouseInsightFormat.cost(row.session.costUSD, withStarted: total)
+            Text(cost ?? "–")
                 .monospacedDigit()
-                .foregroundColor(row.session.costUSD == nil ? .secondary : .primary)
+                .foregroundColor(cost == nil ? .secondary : .primary)
         }
         .font(.system(size: 12))
         .lineLimit(1)
@@ -219,126 +294,5 @@ struct WheelhouseActivityView: View {
         }
         .font(.system(size: 11))
         .foregroundColor(.secondary)
-    }
-}
-
-/// One line per seat, with a bar for each of its sessions.
-struct WheelhouseSessionTimeline: View {
-    let seats: [WheelhouseActivity.SeatRows]
-    let span: ClosedRange<Date>
-    let now: Date
-    let onPick: (WheelhouseActivity.Row) -> Void
-    let onPickSeat: (WheelhouseActivity.SeatRows) -> Void
-
-    private static let nameWidth: CGFloat = 110
-    private static let rowHeight: CGFloat = 24
-    private static let barHeight: CGFloat = 12
-    /// A session of seconds is still there to see and click.
-    private static let minimumBar: CGFloat = 4
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            ForEach(Array(seats.enumerated()), id: \.offset) { _, entry in
-                HStack(spacing: 8) {
-                    Button(entry.seat.name) { onPickSeat(entry) }
-                        .buttonStyle(.link)
-                        .font(.system(size: 12))
-                        .lineLimit(1)
-                        .frame(width: Self.nameWidth, alignment: .leading)
-                    GeometryReader { geometry in
-                        ZStack(alignment: .leading) {
-                            ticks(width: geometry.size.width)
-                            // Oldest first, so the newest is on top.
-                            ForEach(entry.rows.reversed()) { row in
-                                bar(row, width: geometry.size.width)
-                            }
-                        }
-                    }
-                }
-                .frame(height: Self.rowHeight)
-            }
-            axis
-        }
-    }
-
-    private func x(_ date: Date, width: CGFloat) -> CGFloat {
-        let length = span.upperBound.timeIntervalSince(span.lowerBound)
-        guard length > 0 else { return 0 }
-        return width * CGFloat(min(1, max(0, date.timeIntervalSince(span.lowerBound) / length)))
-    }
-
-    private func bar(_ row: WheelhouseActivity.Row, width: CGFloat) -> some View {
-        let start = x(row.session.startedAt, width: width)
-        let end = x(row.session.effectiveEnd(state: row.state, now: now), width: width)
-        let length = max(Self.minimumBar, end - start)
-        let summary = [
-            row.seat.name, Strings.WheelhouseInsight.state(row.state),
-            WheelhouseInsightFormat.moment(row.session.startedAt, now: now),
-            WheelhouseInsightFormat.length(row.session.duration(state: row.state, now: now)),
-        ].joined(separator: " · ")
-        return Button {
-            onPick(row)
-        } label: {
-            WheelhouseSessionBar(state: row.state)
-                .frame(width: length, height: Self.barHeight)
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .help(summary)
-        .accessibilityLabel(summary)
-        .offset(x: min(start, width - length))
-    }
-
-    // MARK: Axis
-
-    private var spansDays: Bool { span.upperBound.timeIntervalSince(span.lowerBound) > 36 * 3600 }
-
-    /// Round times across the span, few enough to label.
-    static func tickDates(in span: ClosedRange<Date>, calendar: Calendar = .current) -> [Date] {
-        let hours = span.upperBound.timeIntervalSince(span.lowerBound) / 3600
-        let (unit, step): (Calendar.Component, Int) =
-            hours > 36
-            ? (.day, max(1, Int((hours / 24 / 8).rounded(.up)))) : (.hour, max(1, Int((hours / 8).rounded(.up))))
-        guard var tick = calendar.dateInterval(of: unit, for: span.lowerBound)?.start else { return [] }
-        var ticks: [Date] = []
-        while tick <= span.upperBound {
-            if tick >= span.lowerBound { ticks.append(tick) }
-            guard let next = calendar.date(byAdding: unit, value: step, to: tick) else { break }
-            tick = next
-        }
-        return ticks
-    }
-
-    private func ticks(width: CGFloat) -> some View {
-        ForEach(Self.tickDates(in: span), id: \.self) { date in
-            Rectangle()
-                .fill(Color.primary.opacity(0.08))
-                .frame(width: 1)
-                .offset(x: x(date, width: width))
-        }
-    }
-
-    private var axis: some View {
-        GeometryReader { geometry in
-            ForEach(Self.tickDates(in: span), id: \.self) { date in
-                let position = x(date, width: geometry.size.width)
-                // The last label would run off the edge.
-                if position < geometry.size.width - 34 {
-                    Text(
-                        spansDays
-                            ? date.formatted(.dateTime.day().month(.abbreviated))
-                            : date.formatted(.dateTime.hour().minute())
-                    )
-                    .font(.system(size: 10))
-                    .foregroundColor(.secondary)
-                    .monospacedDigit()
-                    .fixedSize()
-                    .offset(x: position)
-                }
-            }
-        }
-        .padding(.leading, Self.nameWidth + 8)
-        .frame(height: 16)
-        .accessibilityHidden(true)
     }
 }

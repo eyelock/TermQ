@@ -94,9 +94,17 @@ copy-help:
 	@rsync -a --delete Docs/Help/ Sources/$(APP_NAME)/Resources/Help/
 	@echo "Help documentation copied to Resources"
 
+# SwiftPM's default build engine stamps the minimum macOS version as the SDK the
+# app was built with, and macOS then draws the old toolbar. Stamp the real one.
+# CI's toolchain already does, so this is for local builds only.
+ifndef CI
+SDK_STAMP_FLAGS = -Xlinker -platform_version -Xlinker macos -Xlinker 14.0 \
+	-Xlinker $(shell DEVELOPER_DIR=$(XCODE_DEVELOPER_DIR) xcrun --sdk macosx --show-sdk-version)
+endif
+
 # Compile Swift binaries (incremental - only rebuilds if sources or dependencies changed)
 $(DEBUG_BUILD_DIR)/$(APP_NAME): $(SWIFT_SOURCES) $(TEST_SOURCES) Package.swift copy-help
-	set +o pipefail; DEVELOPER_DIR=$(XCODE_DEVELOPER_DIR) swift build --build-tests -Xswiftc -DDEBUG -Xswiftc -DTERMQ_DEBUG_BUILD 2>&1 | $(FILTER_WARNINGS); exit $${PIPESTATUS[0]}
+	set +o pipefail; DEVELOPER_DIR=$(XCODE_DEVELOPER_DIR) swift build --build-tests -Xswiftc -DDEBUG -Xswiftc -DTERMQ_DEBUG_BUILD $(SDK_STAMP_FLAGS) 2>&1 | $(FILTER_WARNINGS); exit $${PIPESTATUS[0]}
 
 # Build debug CLI binary with TERMQ_DEBUG_BUILD flag
 # Note: Built to separate output directory to avoid contaminating regular build
@@ -118,7 +126,7 @@ compile: $(DEBUG_BUILD_DIR)/$(APP_NAME)
 build-release: copy-help
 	set +o pipefail; swift build -c release --product $(CLI_BINARY) 2>&1 | $(FILTER_WARNINGS); exit $${PIPESTATUS[0]}
 	set +o pipefail; swift build -c release --product $(MCP_BINARY) 2>&1 | $(FILTER_WARNINGS); exit $${PIPESTATUS[0]}
-	set +o pipefail; swift build -c release --product $(APP_NAME) 2>&1 | $(FILTER_WARNINGS); exit $${PIPESTATUS[0]}
+	set +o pipefail; swift build -c release --product $(APP_NAME) $(SDK_STAMP_FLAGS) 2>&1 | $(FILTER_WARNINGS); exit $${PIPESTATUS[0]}
 
 # Clean build artifacts
 clean:

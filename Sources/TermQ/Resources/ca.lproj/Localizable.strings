@@ -1709,6 +1709,18 @@
 "wheelhouse.insight.all.seats" = "Tots els seients";
 "wheelhouse.insight.read.at %@" = "Llegit a les %@";
 "wheelhouse.insight.reading" = "S’està llegint…";
+"wheelhouse.insight.all.days" = "Tots els dies";
+"wheelhouse.insight.range %ld %ld %ld" = "%1$ld–%2$ld de %3$ld";
+"wheelhouse.insight.reset.zoom" = "Restableix el zoom";
+"wheelhouse.insight.zoom.hint" = "Arrossega per la cronologia per ampliar";
+"wheelhouse.insight.cost.with.started" = "Cost (amb les sessions que ha iniciat)";
+"wheelhouse.insight.back" = "Enrere";
+"wheelhouse.insight.forward" = "Endavant";
+"wheelhouse.insight.nothing.found" = "No s'ha trobat res";
+"wheelhouse.insight.total" = "Total";
+"wheelhouse.insight.latest.change" = "Últim canvi";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld de %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "No s'ha pogut llegir la memòria del Wheelhouse";
 "wheelhouse.insight.read.again" = "Torna a llegir";
 "wheelhouse.insight.window.today" = "Avui";
 "wheelhouse.insight.window.week" = "7 dies";
@@ -1724,7 +1736,6 @@
 "wheelhouse.insight.show.all %ld" = "Mostra-ho tot (%ld)";
 "wheelhouse.insight.show.fewer" = "Mostra’n menys";
 "wheelhouse.insight.latest.at %@" = "Darrera: %@";
-"wheelhouse.insight.latest" = "Darreres sessions";
 "wheelhouse.insight.started" = "Inici";
 "wheelhouse.insight.seat" = "Seient";
 "wheelhouse.insight.started.by" = "Iniciada per";

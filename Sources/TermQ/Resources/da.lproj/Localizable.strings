@@ -1709,6 +1709,18 @@
 "wheelhouse.insight.all.seats" = "Alle pladser";
 "wheelhouse.insight.read.at %@" = "Læst %@";
 "wheelhouse.insight.reading" = "Læser…";
+"wheelhouse.insight.all.days" = "Alle dage";
+"wheelhouse.insight.range %ld %ld %ld" = "%1$ld–%2$ld af %3$ld";
+"wheelhouse.insight.reset.zoom" = "Nulstil zoom";
+"wheelhouse.insight.zoom.hint" = "Træk hen over tidslinjen for at zoome ind";
+"wheelhouse.insight.cost.with.started" = "Pris (med sessioner den startede)";
+"wheelhouse.insight.back" = "Tilbage";
+"wheelhouse.insight.forward" = "Frem";
+"wheelhouse.insight.nothing.found" = "Intet fundet";
+"wheelhouse.insight.total" = "I alt";
+"wheelhouse.insight.latest.change" = "Seneste ændring";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld af %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "Kunne ikke læse Wheelhouse'ens hukommelse";
 "wheelhouse.insight.read.again" = "Læs igen";
 "wheelhouse.insight.window.today" = "I dag";
 "wheelhouse.insight.window.week" = "7 dage";
@@ -1724,7 +1736,6 @@
 "wheelhouse.insight.show.all %ld" = "Vis alle (%ld)";
 "wheelhouse.insight.show.fewer" = "Vis færre";
 "wheelhouse.insight.latest.at %@" = "Seneste: %@";
-"wheelhouse.insight.latest" = "Seneste sessioner";
 "wheelhouse.insight.started" = "Startet";
 "wheelhouse.insight.seat" = "Plads";
 "wheelhouse.insight.started.by" = "Startet af";

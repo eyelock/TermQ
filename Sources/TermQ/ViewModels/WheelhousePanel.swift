@@ -6,6 +6,27 @@ enum WheelhousePanel: Equatable {
     /// Every seat's sessions.
     case activity
     case seat(WheelhouseSeatPage)
+    /// One Wheelhouse's page: every seat of it.
+    case wheelhouse(root: String, tab: WheelhouseSeatPage.Tab)
+
+    /// Which of the Activity and Memories tabs this is, if either.
+    var tab: WheelhouseSeatPage.Tab? {
+        switch self {
+        case .terminals: return nil
+        case .activity: return .activity
+        case .seat(let page): return page.tab
+        case .wheelhouse(_, let tab): return tab
+        }
+    }
+
+    /// The one Wheelhouse the page is about, if it is about one.
+    var root: String? {
+        switch self {
+        case .terminals, .activity: return nil
+        case .seat(let page): return page.root
+        case .wheelhouse(let root, _): return root
+        }
+    }
 }
 
 /// One seat's page: what it did, or what it remembers.

@@ -23,9 +23,11 @@ public enum ToolEnvironment {
     }
 
     /// `current` PATH entries first, in their order, then the folder of
-    /// `executable`, then any of `extra` not already there.
+    /// `executable`, then the login shell's, then any of `extra` not already
+    /// there.
     public static func path(
-        current: String?, executable: String? = nil, extra: [String] = commonDirectories
+        current: String?, executable: String? = nil, loginShell: String? = nil,
+        extra: [String] = commonDirectories
     ) -> String {
         var entries: [String] = []
         func add(_ directory: String) {
@@ -36,15 +38,24 @@ public enum ToolEnvironment {
         if let executable, executable.hasPrefix("/") {
             add(URL(fileURLWithPath: executable).deletingLastPathComponent().path)
         }
+        for directory in (loginShell ?? "").split(separator: ":") { add(String(directory)) }
         for directory in extra { add(directory) }
         return entries.joined(separator: ":")
     }
 
     /// The variables to set for a run of `executable`: no colour, and a PATH
     /// the tool can find its own helpers on.
-    public static func environment(
-        for executable: String?, inherited: [String: String] = ProcessInfo.processInfo.environment
+    public static func environment(for executable: String?) async -> [String: String] {
+        environment(for: executable, loginShellPath: await LoginShellPath.shared.value())
+    }
+
+    static func environment(
+        for executable: String?, loginShellPath: String?,
+        inherited: [String: String] = ProcessInfo.processInfo.environment
     ) -> [String: String] {
-        ["NO_COLOR": "1", "PATH": path(current: inherited["PATH"], executable: executable)]
+        [
+            "NO_COLOR": "1",
+            "PATH": path(current: inherited["PATH"], executable: executable, loginShell: loginShellPath),
+        ]
     }
 }

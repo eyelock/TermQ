@@ -174,7 +174,7 @@ struct WheelhouseStageView: View {
                 .foregroundColor(.accentColor)
             Text(store.wheelhouses.first { $0.root == scopeRoot }?.title ?? Strings.Wheelhouse.stageTitle)
                 .font(.system(size: 13, weight: .semibold))
-            WheelhousePanelPicker()
+            WheelhouseTopBarPicker()
             if !openSeatCards.isEmpty {
                 Divider().frame(height: 16)
                 ScrollView(.horizontal, showsIndicators: false) {

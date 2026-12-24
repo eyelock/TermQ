@@ -1704,6 +1704,18 @@
 "wheelhouse.insight.all.seats" = "All Seats";
 "wheelhouse.insight.read.at %@" = "Read at %@";
 "wheelhouse.insight.reading" = "Reading…";
+"wheelhouse.insight.all.days" = "All days";
+"wheelhouse.insight.range %ld %ld %ld" = "%1$ld–%2$ld of %3$ld";
+"wheelhouse.insight.reset.zoom" = "Reset Zoom";
+"wheelhouse.insight.zoom.hint" = "Drag across the timeline to zoom in";
+"wheelhouse.insight.cost.with.started" = "Cost (with sessions it started)";
+"wheelhouse.insight.back" = "Back";
+"wheelhouse.insight.forward" = "Forward";
+"wheelhouse.insight.nothing.found" = "Nothing found";
+"wheelhouse.insight.total" = "Total";
+"wheelhouse.insight.latest.change" = "Latest change";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld of %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "Couldn't read the Wheelhouse's memory";
 "wheelhouse.insight.read.again" = "Read again";
 "wheelhouse.insight.window.today" = "Today";
 "wheelhouse.insight.window.week" = "7 Days";
@@ -1719,7 +1731,6 @@
 "wheelhouse.insight.show.all %ld" = "Show All (%ld)";
 "wheelhouse.insight.show.fewer" = "Show Fewer";
 "wheelhouse.insight.latest.at %@" = "Latest: %@";
-"wheelhouse.insight.latest" = "Latest sessions";
 "wheelhouse.insight.started" = "Started";
 "wheelhouse.insight.seat" = "Seat";
 "wheelhouse.insight.started.by" = "Started by";

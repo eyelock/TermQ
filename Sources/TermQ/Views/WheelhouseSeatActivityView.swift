@@ -17,7 +17,13 @@ struct WheelhouseSeatActivityView: View {
     @ObservedObject private var insight: WheelhouseInsightStore = .shared
 
     private var picked: WheelhouseActivity.Row? {
-        Self.picked(page, in: rows) ?? rows.first
+        Self.shownRow(page, in: rows)
+    }
+
+    /// The session picked, else the one still open, which is what the seat is
+    /// doing now; else the newest.
+    static func shownRow(_ page: WheelhouseSeatPage, in rows: [WheelhouseActivity.Row]) -> WheelhouseActivity.Row? {
+        picked(page, in: rows) ?? rows.first { $0.state == .open } ?? rows.first
     }
 
     static func picked(_ page: WheelhouseSeatPage, in rows: [WheelhouseActivity.Row]) -> WheelhouseActivity.Row? {
@@ -46,7 +52,9 @@ struct WheelhouseSeatActivityView: View {
                 Divider()
                 if let picked {
                     WheelhouseSessionDetail(
-                        row: picked, others: everySeats, entries: insight.timelines[picked.id] ?? [],
+                        row: picked, others: everySeats, totals: WheelhouseActivity.costsWithStarted(everySeats),
+                        // ynr has nothing yet for a session it hasn't recorded.
+                        entries: picked.session.isRecorded ? insight.timelines[picked.id] : [],
                         failed: insight.timelineProblems.contains(picked.id), now: now, ask: { ask(picked) }
                     )
                     .id(picked.id)

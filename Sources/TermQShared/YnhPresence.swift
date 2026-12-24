@@ -203,7 +203,7 @@ public enum YnhPresence {
         do {
             let result = try await StackProcessRunner.run(
                 ynh, ["stop", "--grace", String(stopGraceSeconds), address], cwd: nil,
-                env: ToolEnvironment.environment(for: ynh))
+                env: await ToolEnvironment.environment(for: ynh))
             guard result.exitCode != 0 else { return nil }
             let message = result.stderr.trimmingCharacters(in: .whitespacesAndNewlines)
             return message.isEmpty ? "ynh stop exited with status \(result.exitCode)" : message
@@ -222,7 +222,8 @@ public enum YnhPresence {
         guard let ynh = findYnh() else { return nil }
         guard
             let result = try? await StackProcessRunner.run(
-                ynh, ["ps", "--json"], cwd: nil, env: ToolEnvironment.environment(for: ynh), timeout: fetchTimeout),
+                ynh, ["ps", "--json"], cwd: nil, env: await ToolEnvironment.environment(for: ynh), timeout: fetchTimeout
+            ),
             result.exitCode == 0
         else { return nil }
         return parse(Data(result.stdout.utf8))

@@ -1715,6 +1715,18 @@
 "wheelhouse.insight.all.seats" = "सभी सीटें";
 "wheelhouse.insight.read.at %@" = "%@ पर पढ़ा गया";
 "wheelhouse.insight.reading" = "पढ़ा जा रहा है…";
+"wheelhouse.insight.all.days" = "सभी दिन";
+"wheelhouse.insight.range %ld %ld %ld" = "%3$ld में से %1$ld–%2$ld";
+"wheelhouse.insight.reset.zoom" = "ज़ूम रीसेट करें";
+"wheelhouse.insight.zoom.hint" = "ज़ूम करने के लिए टाइमलाइन पर खींचें";
+"wheelhouse.insight.cost.with.started" = "लागत (शुरू किए गए सत्रों सहित)";
+"wheelhouse.insight.back" = "पीछे";
+"wheelhouse.insight.forward" = "आगे";
+"wheelhouse.insight.nothing.found" = "कुछ नहीं मिला";
+"wheelhouse.insight.total" = "कुल";
+"wheelhouse.insight.latest.change" = "नवीनतम बदलाव";
+"wheelhouse.insight.shown.of %ld %ld" = "%2$ld में से %1$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "Wheelhouse की मेमोरी पढ़ी नहीं जा सकी";
 "wheelhouse.insight.read.again" = "फिर से पढ़ें";
 "wheelhouse.insight.window.today" = "आज";
 "wheelhouse.insight.window.week" = "7 दिन";
@@ -1730,7 +1742,6 @@
 "wheelhouse.insight.show.all %ld" = "सभी दिखाएँ (%ld)";
 "wheelhouse.insight.show.fewer" = "कम दिखाएँ";
 "wheelhouse.insight.latest.at %@" = "नवीनतम: %@";
-"wheelhouse.insight.latest" = "नवीनतम सत्र";
 "wheelhouse.insight.started" = "शुरू हुआ";
 "wheelhouse.insight.seat" = "सीट";
 "wheelhouse.insight.started.by" = "किसने शुरू किया";

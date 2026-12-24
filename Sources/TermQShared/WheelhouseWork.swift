@@ -170,7 +170,7 @@ public enum WheelhouseIdentity {
                     "recall", "--namespace", "seat/\(seatCommand)", "--subject", "seat:\(seatCommand)",
                     "--tags", "identity", "--limit", "1", "--json",
                 ],
-                cwd: root, env: ToolEnvironment.environment(for: ynm)),
+                cwd: root, env: await ToolEnvironment.environment(for: ynm)),
             result.exitCode == 0
         else { return nil }
         return hasIdentity(recallOutput: Data(result.stdout.utf8))

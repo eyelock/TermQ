@@ -1715,6 +1715,18 @@
 "wheelhouse.insight.all.seats" = "Kaikki paikat";
 "wheelhouse.insight.read.at %@" = "Luettu %@";
 "wheelhouse.insight.reading" = "Luetaan…";
+"wheelhouse.insight.all.days" = "Kaikki päivät";
+"wheelhouse.insight.range %ld %ld %ld" = "%1$ld–%2$ld / %3$ld";
+"wheelhouse.insight.reset.zoom" = "Palauta zoomaus";
+"wheelhouse.insight.zoom.hint" = "Lähennä vetämällä aikajanan yli";
+"wheelhouse.insight.cost.with.started" = "Hinta (käynnistettyine istuntoineen)";
+"wheelhouse.insight.back" = "Takaisin";
+"wheelhouse.insight.forward" = "Eteenpäin";
+"wheelhouse.insight.nothing.found" = "Mitään ei löytynyt";
+"wheelhouse.insight.total" = "Yhteensä";
+"wheelhouse.insight.latest.change" = "Viimeisin muutos";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld / %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "Wheelhousen muistia ei voitu lukea";
 "wheelhouse.insight.read.again" = "Lue uudelleen";
 "wheelhouse.insight.window.today" = "Tänään";
 "wheelhouse.insight.window.week" = "7 päivää";
@@ -1730,7 +1742,6 @@
 "wheelhouse.insight.show.all %ld" = "Näytä kaikki (%ld)";
 "wheelhouse.insight.show.fewer" = "Näytä vähemmän";
 "wheelhouse.insight.latest.at %@" = "Viimeisin: %@";
-"wheelhouse.insight.latest" = "Viimeisimmät istunnot";
 "wheelhouse.insight.started" = "Aloitettu";
 "wheelhouse.insight.seat" = "Paikka";
 "wheelhouse.insight.started.by" = "Aloittaja";

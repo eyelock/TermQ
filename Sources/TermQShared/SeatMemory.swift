@@ -49,11 +49,13 @@ public struct SeatMemory: Equatable, Sendable, Identifiable {
     /// How much weight ynm still gives the memory for its age, 0 to 1. Nil
     /// from a ynm that doesn't say: TermQ doesn't work it out for itself.
     public let recency: Double?
+    /// Where ynm keeps it, such as `seat/rook`.
+    public let namespace: String
 
     public init(
         id: String, kind: SeatMemoryKind, title: String, content: String, tags: [String] = [],
         importance: Double = 0.5, isPinned: Bool = false, createdAt: Date? = nil, updatedAt: Date? = nil,
-        versions: Int = 1, recency: Double? = nil
+        versions: Int = 1, recency: Double? = nil, namespace: String = ""
     ) {
         self.id = id
         self.kind = kind
@@ -66,6 +68,7 @@ public struct SeatMemory: Equatable, Sendable, Identifiable {
         self.updatedAt = updatedAt
         self.versions = versions
         self.recency = recency
+        self.namespace = namespace
     }
 
     /// Whether every word of `query` is in the memory's text or tags.
@@ -121,6 +124,9 @@ public enum SeatMemoryReader {
     /// Where a seat keeps its memories in ynm.
     public static func namespace(forSeat command: String) -> String { "seat/\(command)" }
 
+    /// Where every seat's memories are, under one.
+    public static let seatsNamespace = "seat"
+
     /// The memories in `ynm list --json` output that are in `namespace`, nil
     /// when it isn't a list. ynm matches a namespace by its start, so another
     /// seat's can come back too; those are dropped, as are forgotten ones.
@@ -146,7 +152,8 @@ public enum SeatMemoryReader {
                 createdAt: (row["createdAt"] as? String).flatMap(dates.date),
                 updatedAt: (row["updatedAt"] as? String).flatMap(dates.date),
                 versions: (row["versions"] as? NSNumber)?.intValue ?? 1,
-                recency: (row["recency"] as? NSNumber)?.doubleValue)
+                recency: (row["recency"] as? NSNumber)?.doubleValue,
+                namespace: place)
         }
     }
 
@@ -193,9 +200,32 @@ public enum SeatMemoryReader {
         }
     }
 
+    public enum ListOutcome: Equatable, Sendable {
+        case loaded([SeatMemory])
+        case notInstalled
+        case failed(String)
+    }
+
+    /// Reads every seat's memories at once, from the Wheelhouse root.
+    public static func fetchAll(root: String) async -> ListOutcome {
+        let candidates = WheelhouseIdentity.ynmCandidates
+        guard let ynm = candidates.first(where: { FileManager.default.isExecutableFile(atPath: $0) }) else {
+            return .notInstalled
+        }
+        do {
+            let list = try await run(ynm, ["list", "--json", "--namespace", seatsNamespace], root: root)
+            guard list.exitCode == 0,
+                let memories = parseList(Data(list.stdout.utf8), namespace: seatsNamespace)
+            else { return .failed(failure(list, command: "ynm list")) }
+            return .loaded(memories)
+        } catch {
+            return .failed(StackProcessError.describe(error, command: "ynm list", timeout: timeout))
+        }
+    }
+
     private static func run(_ ynm: String, _ arguments: [String], root: String) async throws -> StackProcessResult {
         try await StackProcessRunner.run(
-            ynm, arguments, cwd: root, env: ToolEnvironment.environment(for: ynm), timeout: timeout,
+            ynm, arguments, cwd: root, env: await ToolEnvironment.environment(for: ynm), timeout: timeout,
             terminateOnCancel: true)
     }
 

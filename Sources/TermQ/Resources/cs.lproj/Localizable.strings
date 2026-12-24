@@ -1709,6 +1709,18 @@
 "wheelhouse.insight.all.seats" = "Všechna místa";
 "wheelhouse.insight.read.at %@" = "Načteno v %@";
 "wheelhouse.insight.reading" = "Načítání…";
+"wheelhouse.insight.all.days" = "Všechny dny";
+"wheelhouse.insight.range %ld %ld %ld" = "%1$ld–%2$ld z %3$ld";
+"wheelhouse.insight.reset.zoom" = "Obnovit přiblížení";
+"wheelhouse.insight.zoom.hint" = "Tažením přes časovou osu přiblížíte";
+"wheelhouse.insight.cost.with.started" = "Cena (včetně spuštěných relací)";
+"wheelhouse.insight.back" = "Zpět";
+"wheelhouse.insight.forward" = "Vpřed";
+"wheelhouse.insight.nothing.found" = "Nic nenalezeno";
+"wheelhouse.insight.total" = "Celkem";
+"wheelhouse.insight.latest.change" = "Poslední změna";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld z %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "Paměť Wheelhouse se nepodařilo načíst";
 "wheelhouse.insight.read.again" = "Načíst znovu";
 "wheelhouse.insight.window.today" = "Dnes";
 "wheelhouse.insight.window.week" = "7 dní";
@@ -1724,7 +1736,6 @@
 "wheelhouse.insight.show.all %ld" = "Zobrazit vše (%ld)";
 "wheelhouse.insight.show.fewer" = "Zobrazit méně";
 "wheelhouse.insight.latest.at %@" = "Poslední: %@";
-"wheelhouse.insight.latest" = "Poslední relace";
 "wheelhouse.insight.started" = "Zahájeno";
 "wheelhouse.insight.seat" = "Místo";
 "wheelhouse.insight.started.by" = "Zahájil";

@@ -1715,6 +1715,18 @@
 "wheelhouse.insight.all.seats" = "Tous les postes";
 "wheelhouse.insight.read.at %@" = "Lu à %@";
 "wheelhouse.insight.reading" = "Lecture…";
+"wheelhouse.insight.all.days" = "Tous les jours";
+"wheelhouse.insight.range %ld %ld %ld" = "%1$ld–%2$ld sur %3$ld";
+"wheelhouse.insight.reset.zoom" = "Réinitialiser le zoom";
+"wheelhouse.insight.zoom.hint" = "Faites glisser sur la chronologie pour zoomer";
+"wheelhouse.insight.cost.with.started" = "Coût (avec les sessions lancées)";
+"wheelhouse.insight.back" = "Précédent";
+"wheelhouse.insight.forward" = "Suivant";
+"wheelhouse.insight.nothing.found" = "Aucun résultat";
+"wheelhouse.insight.total" = "Total";
+"wheelhouse.insight.latest.change" = "Dernière modification";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld sur %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "Impossible de lire la mémoire du Wheelhouse";
 "wheelhouse.insight.read.again" = "Relire";
 "wheelhouse.insight.window.today" = "Aujourd’hui";
 "wheelhouse.insight.window.week" = "7 jours";
@@ -1730,7 +1742,6 @@
 "wheelhouse.insight.show.all %ld" = "Tout afficher (%ld)";
 "wheelhouse.insight.show.fewer" = "Afficher moins";
 "wheelhouse.insight.latest.at %@" = "Dernière : %@";
-"wheelhouse.insight.latest" = "Dernières sessions";
 "wheelhouse.insight.started" = "Début";
 "wheelhouse.insight.seat" = "Poste";
 "wheelhouse.insight.started.by" = "Lancée par";

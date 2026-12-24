@@ -52,7 +52,7 @@ public enum WheelhousePoll {
     public static func read(_ bd: String, _ arguments: [String], root: String) async -> Data? {
         func attempt(_ arguments: [String]) async -> StackProcessResult? {
             try? await StackProcessRunner.run(
-                bd, arguments, cwd: root, env: ToolEnvironment.environment(for: bd),
+                bd, arguments, cwd: root, env: await ToolEnvironment.environment(for: bd),
                 timeout: readTimeout, terminateOnCancel: true)
         }
         var result = await attempt(readArguments(arguments))

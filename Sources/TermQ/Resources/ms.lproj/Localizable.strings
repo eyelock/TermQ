@@ -1714,6 +1714,18 @@
 "wheelhouse.insight.all.seats" = "Semua Kerusi";
 "wheelhouse.insight.read.at %@" = "Dibaca pada %@";
 "wheelhouse.insight.reading" = "Membaca…";
+"wheelhouse.insight.all.days" = "Semua hari";
+"wheelhouse.insight.range %ld %ld %ld" = "%1$ld–%2$ld daripada %3$ld";
+"wheelhouse.insight.reset.zoom" = "Set Semula Zum";
+"wheelhouse.insight.zoom.hint" = "Seret merentas garis masa untuk zum masuk";
+"wheelhouse.insight.cost.with.started" = "Kos (termasuk sesi yang dimulakan)";
+"wheelhouse.insight.back" = "Kembali";
+"wheelhouse.insight.forward" = "Maju";
+"wheelhouse.insight.nothing.found" = "Tiada apa-apa ditemui";
+"wheelhouse.insight.total" = "Jumlah";
+"wheelhouse.insight.latest.change" = "Perubahan terkini";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld daripada %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "Tidak dapat membaca memori Wheelhouse";
 "wheelhouse.insight.read.again" = "Baca semula";
 "wheelhouse.insight.window.today" = "Hari Ini";
 "wheelhouse.insight.window.week" = "7 Hari";
@@ -1729,7 +1741,6 @@
 "wheelhouse.insight.show.all %ld" = "Tunjukkan Semua (%ld)";
 "wheelhouse.insight.show.fewer" = "Tunjukkan Kurang";
 "wheelhouse.insight.latest.at %@" = "Terkini: %@";
-"wheelhouse.insight.latest" = "Sesi terkini";
 "wheelhouse.insight.started" = "Dimulakan";
 "wheelhouse.insight.seat" = "Kerusi";
 "wheelhouse.insight.started.by" = "Dimulakan oleh";

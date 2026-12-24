@@ -1709,6 +1709,18 @@
 "wheelhouse.insight.all.seats" = "Toate locurile";
 "wheelhouse.insight.read.at %@" = "Citit la %@";
 "wheelhouse.insight.reading" = "Se citește…";
+"wheelhouse.insight.all.days" = "Toate zilele";
+"wheelhouse.insight.range %ld %ld %ld" = "%1$ld–%2$ld din %3$ld";
+"wheelhouse.insight.reset.zoom" = "Resetează zoomul";
+"wheelhouse.insight.zoom.hint" = "Trageți peste cronologie pentru a mări";
+"wheelhouse.insight.cost.with.started" = "Cost (cu sesiunile pornite)";
+"wheelhouse.insight.back" = "Înapoi";
+"wheelhouse.insight.forward" = "Înainte";
+"wheelhouse.insight.nothing.found" = "Nu s-a găsit nimic";
+"wheelhouse.insight.total" = "Total";
+"wheelhouse.insight.latest.change" = "Ultima modificare";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld din %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "Memoria Wheelhouse nu a putut fi citită";
 "wheelhouse.insight.read.again" = "Citește din nou";
 "wheelhouse.insight.window.today" = "Astăzi";
 "wheelhouse.insight.window.week" = "7 zile";
@@ -1724,7 +1736,6 @@
 "wheelhouse.insight.show.all %ld" = "Afișează tot (%ld)";
 "wheelhouse.insight.show.fewer" = "Afișează mai puțin";
 "wheelhouse.insight.latest.at %@" = "Cea mai recentă: %@";
-"wheelhouse.insight.latest" = "Cele mai recente sesiuni";
 "wheelhouse.insight.started" = "Începută";
 "wheelhouse.insight.seat" = "Loc";
 "wheelhouse.insight.started.by" = "Pornită de";

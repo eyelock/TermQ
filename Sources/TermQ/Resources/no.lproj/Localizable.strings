@@ -1714,6 +1714,18 @@
 "wheelhouse.insight.all.seats" = "Alle plasser";
 "wheelhouse.insight.read.at %@" = "Lest %@";
 "wheelhouse.insight.reading" = "Leser…";
+"wheelhouse.insight.all.days" = "Alle dager";
+"wheelhouse.insight.range %ld %ld %ld" = "%1$ld–%2$ld av %3$ld";
+"wheelhouse.insight.reset.zoom" = "Tilbakestill zoom";
+"wheelhouse.insight.zoom.hint" = "Dra over tidslinjen for å zoome inn";
+"wheelhouse.insight.cost.with.started" = "Kostnad (med økter den startet)";
+"wheelhouse.insight.back" = "Tilbake";
+"wheelhouse.insight.forward" = "Frem";
+"wheelhouse.insight.nothing.found" = "Ingenting funnet";
+"wheelhouse.insight.total" = "Totalt";
+"wheelhouse.insight.latest.change" = "Siste endring";
+"wheelhouse.insight.shown.of %ld %ld" = "%1$ld av %2$ld";
+"wheelhouse.insight.wheelhouse.memory.failed" = "Kunne ikke lese minnet til Wheelhouse";
 "wheelhouse.insight.read.again" = "Les på nytt";
 "wheelhouse.insight.window.today" = "I dag";
 "wheelhouse.insight.window.week" = "7 dager";
@@ -1729,7 +1741,6 @@
 "wheelhouse.insight.show.all %ld" = "Vis alle (%ld)";
 "wheelhouse.insight.show.fewer" = "Vis færre";
 "wheelhouse.insight.latest.at %@" = "Siste: %@";
-"wheelhouse.insight.latest" = "Siste økter";
 "wheelhouse.insight.started" = "Startet";
 "wheelhouse.insight.seat" = "Plass";
 "wheelhouse.insight.started.by" = "Startet av";

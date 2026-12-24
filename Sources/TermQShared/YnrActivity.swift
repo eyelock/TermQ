@@ -26,6 +26,8 @@ public struct YnrSession: Equatable, Sendable, Identifiable {
     public let seatCommand: String
     /// The seat of the session that started this one, when ynr knows it.
     public let startedBy: String?
+    /// The id of the session that started this one, when ynr knows it.
+    public let parentId: String?
     public let item: String?
     public let startedAt: Date
     public let endedAt: Date?
@@ -50,11 +52,12 @@ public struct YnrSession: Equatable, Sendable, Identifiable {
         endedAt: Date? = nil, lastSeenAt: Date? = nil, outcome: String, exitCode: Int? = nil, requests: Int? = nil,
         inputTokens: Int? = nil, outputTokens: Int? = nil, costUSD: Double? = nil, modelSeconds: Double? = nil,
         toolSeconds: Double? = nil, waitingSeconds: Double? = nil, labels: [String: String] = [:],
-        isRecorded: Bool = true
+        isRecorded: Bool = true, parentId: String? = nil
     ) {
         self.id = id
         self.seatCommand = seatCommand
         self.startedBy = startedBy
+        self.parentId = parentId
         self.item = item
         self.startedAt = startedAt
         self.endedAt = endedAt
@@ -178,7 +181,8 @@ public enum YnrActivity {
                 modelSeconds: double(row["model_s"]),
                 toolSeconds: double(row["tool_s"]),
                 waitingSeconds: double(row["waiting_s"]),
-                labels: labels(row["labels"] as? String ?? ""))
+                labels: labels(row["labels"] as? String ?? ""),
+                parentId: (row["parent"] as? String).flatMap { $0.isEmpty ? nil : $0 })
         }
     }
 
@@ -244,7 +248,7 @@ public enum YnrActivity {
         do {
             let result = try await StackProcessRunner.run(
                 ynr, ["query"] + arguments + ["--since", start, "--format", "json"], cwd: nil,
-                env: ToolEnvironment.environment(for: ynr), timeout: timeout, terminateOnCancel: true)
+                env: await ToolEnvironment.environment(for: ynr), timeout: timeout, terminateOnCancel: true)
             return outcome(of: result, parse: parse)
         } catch {
             return .failed(StackProcessError.describe(error, command: "ynr query", timeout: timeout))

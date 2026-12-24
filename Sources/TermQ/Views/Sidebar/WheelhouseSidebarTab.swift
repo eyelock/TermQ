@@ -45,6 +45,12 @@ struct WheelhouseSidebarTab: View {
     var body: some View {
         VStack(spacing: 0) {
             header
+            if !store.wheelhouses.isEmpty {
+                WheelhousePanelPicker()
+                    .frame(maxWidth: .infinity)
+                    .padding(.horizontal, 12)
+                    .padding(.bottom, 8)
+            }
             Divider()
             if store.wheelhouses.isEmpty && !store.isLoading {
                 emptyState
@@ -123,6 +129,7 @@ struct WheelhouseSidebarTab: View {
                     if !stage.focusMode {
                         Button {
                             stage.selectedRoot = ""
+                            if stage.panel.tab == .activity { stage.showActivity() }
                         } label: {
                             Label(Strings.Wheelhouse.allWheelhouses, systemImage: WheelhouseMenuIcon.allWheelhouses)
                         }
@@ -246,35 +253,52 @@ struct WheelhouseSidebarTab: View {
     private func wheelhouseSection(_ wheelhouse: Wheelhouse) -> some View {
         let isCollapsed = collapsed.contains(wheelhouse.root)
         let waiting = attentionCount(in: wheelhouse)
-        Button {
-            if isCollapsed { collapsed.remove(wheelhouse.root) } else { collapsed.insert(wheelhouse.root) }
-        } label: {
-            HStack(spacing: 6) {
+        HStack(spacing: 6) {
+            Button {
+                toggleCollapsed(wheelhouse)
+            } label: {
                 Image(systemName: isCollapsed ? "chevron.right" : "chevron.down")
                     .font(.system(size: 9, weight: .semibold))
                     .foregroundColor(.secondary)
-                    .frame(width: 10)
-                Image(systemName: "steeringwheel")
-                    .foregroundColor(.accentColor)
-                Text(wheelhouse.title)
-                    .font(.system(size: 13, weight: .semibold))
-                Text(Strings.Wheelhouse.seatCount(wheelhouse.seats.count))
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-                Spacer()
-                if waiting > 0 {
-                    Text("\(waiting)")
-                        .font(.caption2.weight(.bold))
-                        .foregroundColor(.black)
-                        .padding(.horizontal, 5)
-                        .background(Capsule().fill(Color.orange))
-                }
+                    .frame(width: 10, height: 16)
+                    .contentShape(Rectangle())
             }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .contentShape(Rectangle())
+            .buttonStyle(.plain)
+            .accessibilityLabel(wheelhouse.title)
+            // On Terminals the name collapses too; elsewhere it opens the
+            // Wheelhouse's page.
+            Button {
+                if let tab = stage.panel.tab {
+                    stage.showWheelhouse(wheelhouse.root, tab: tab)
+                } else {
+                    toggleCollapsed(wheelhouse)
+                }
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "steeringwheel")
+                        .foregroundColor(.accentColor)
+                    Text(wheelhouse.title)
+                        .font(.system(size: 13, weight: .semibold))
+                    Text(Strings.Wheelhouse.seatCount(wheelhouse.seats.count))
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                    Spacer()
+                    if waiting > 0 {
+                        Text("\(waiting)")
+                            .font(.caption2.weight(.bold))
+                            .foregroundColor(.black)
+                            .padding(.horizontal, 5)
+                            .background(Capsule().fill(Color.orange))
+                    }
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(isPageShown(wheelhouse) ? .isSelected : [])
         }
-        .buttonStyle(.plain)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(selection(isPageShown(wheelhouse)))
         .help(wheelhouse.root)
         .contextMenu {
             WheelhousePathMenuItems(path: wheelhouse.root).labelStyle(.titleAndIcon)
@@ -369,7 +393,7 @@ struct WheelhouseSidebarTab: View {
     private func conversationRow(_ seat: WheelhouseSeat, in wheelhouse: Wheelhouse) -> some View {
         let card = seatCard(seat, in: wheelhouse)
         let dot = dotKind(card, seat: seat, in: wheelhouse)
-        let onStage = card.map { stage.isOnStage($0.id) } ?? false
+        let shown = isShown(seat, in: wheelhouse, card: card)
         let bead = store.currentBead(for: seat, in: wheelhouse)
         let issues = seatIssues(seat, in: wheelhouse)
         return Button {
@@ -379,7 +403,7 @@ struct WheelhouseSidebarTab: View {
                 HStack(spacing: 8) {
                     WheelhouseSeatDot(kind: dot)
                     Text(seat.name)
-                        .font(.system(size: 13, weight: onStage ? .semibold : .regular))
+                        .font(.system(size: 13, weight: shown ? .semibold : .regular))
                         .foregroundColor(.primary)
                         .lineLimit(1)
                     actionRequiredIcon(issues, seat: seat)
@@ -408,11 +432,7 @@ struct WheelhouseSidebarTab: View {
             .padding(.leading, 28)
             .padding(.trailing, 10)
             .padding(.vertical, 4)
-            .background(
-                RoundedRectangle(cornerRadius: 6)
-                    .fill(onStage ? Color.accentColor.opacity(0.16) : Color.clear)
-                    .padding(.horizontal, 4)
-            )
+            .background(selection(shown))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -448,6 +468,7 @@ struct WheelhouseSidebarTab: View {
         .padding(.leading, 28)
         .padding(.trailing, 10)
         .padding(.vertical, 3)
+        .background(selection(isShown(seat, in: wheelhouse, card: card)))
         .contentShape(Rectangle())
         .onTapGesture {
             // One rule for every seat: a click opens it, or shows what it
@@ -458,10 +479,17 @@ struct WheelhouseSidebarTab: View {
         .contextMenu { seatMenu(seat, in: wheelhouse, card: card) }
     }
 
-    /// A click on a seat: open it, or, while something stops it from running,
+    /// A click on a seat. On Activity and Memories it picks whose page is
+    /// shown, and never launches anything. On Terminals: open it, or, while something stops it from running,
     /// show the fix panel instead of a launch that would fail.
     private func openOrFix(_ seat: WheelhouseSeat, in wheelhouse: Wheelhouse, issues: [WheelhouseSeatIssue]) {
-        if issues.isEmpty {
+        if let tab = stage.panel.tab {
+            // The open page stays, with the session picked on it.
+            if case .seat(let page) = stage.panel, page.root == wheelhouse.root, page.command == seat.command {
+                return
+            }
+            stage.showSeat(WheelhouseSeatPage(root: wheelhouse.root, command: seat.command, tab: tab))
+        } else if issues.isEmpty {
             onSeatAction?(wheelhouse, seat, .open)
         } else {
             fixing = WheelhouseSeatFixRequest(wheelhouse: wheelhouse, seat: seat)
@@ -556,6 +584,40 @@ struct WheelhouseSidebarTab: View {
             Divider()
             WheelhousePathMenuItems(path: folder)
         }
+    }
+}
+
+// MARK: - What the main panel is showing
+
+extension WheelhouseSidebarTab {
+    private func toggleCollapsed(_ wheelhouse: Wheelhouse) {
+        if collapsed.remove(wheelhouse.root) == nil { collapsed.insert(wheelhouse.root) }
+    }
+
+    /// Whether the main panel shows this Wheelhouse's own page. With one
+    /// Wheelhouse in view, the page about all of them is its page too.
+    private func isPageShown(_ wheelhouse: Wheelhouse) -> Bool {
+        switch stage.panel {
+        case .wheelhouse(let root, _): return root == wheelhouse.root
+        case .activity: return visibleWheelhouses.count == 1
+        case .terminals, .seat: return false
+        }
+    }
+
+    /// Whether a seat's row is the one the main panel is about: on stage on
+    /// Terminals, else the seat whose page is open.
+    private func isShown(_ seat: WheelhouseSeat, in wheelhouse: Wheelhouse, card: TerminalCard?) -> Bool {
+        switch stage.panel {
+        case .terminals: return card.map { stage.isOnStage($0.id) } ?? false
+        case .seat(let page): return page.root == wheelhouse.root && page.command == seat.command
+        case .activity, .wheelhouse: return false
+        }
+    }
+
+    private func selection(_ selected: Bool) -> some View {
+        RoundedRectangle(cornerRadius: 6)
+            .fill(selected ? Color.accentColor.opacity(0.16) : Color.clear)
+            .padding(.horizontal, 4)
     }
 }
 
