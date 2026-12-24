@@ -16,7 +16,7 @@ Open Settings (**⌘,**) › **Wheelhouses** and switch on **Show Wheelhouses si
 
 ![Wheelhouses setting](../Images/wheelhouse-feature-flag-settings.png)
 
-A steering-wheel icon joins the tabs at the top of the sidebar. **⌃⌘W** jumps to it from anywhere (⌃⌘R, ⌃⌘H and ⌃⌘M do the same for Repositories, Harnesses and Marketplaces).
+A steering-wheel icon joins the tabs at the top of the sidebar. **⌃⌘W** jumps to it from anywhere (⌃⌘R, ⌃⌘H and ⌃⌘T do the same for Repositories, Harnesses and Factories).
 
 ---
 

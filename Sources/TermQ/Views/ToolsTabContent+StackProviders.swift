@@ -55,26 +55,6 @@ struct StackProviderOption: Equatable, Identifiable {
 /// not a "pick one" screen: each card reports its own availability independently, and the
 /// preferred-backend picker only breaks ties for repos neither tool has claimed yet.
 extension ToolsTabContent {
-    /// The section-level indicator: stacking works if ANY backend is usable.
-    var stackingStatusIndicator: StatusIndicatorState {
-        switch stackService.availability {
-        case .missing: return .inactive
-        case .unusable: return .disabled
-        case .ready: return .ready
-        }
-    }
-
-    var stackingStatusMessage: String {
-        switch stackService.availability {
-        case .missing:
-            return Strings.Settings.notInstalled
-        case .unusable(let reason):
-            return Strings.Settings.Stacking.statusUnusable(reason)
-        case .ready(let version):
-            return version
-        }
-    }
-
     @ViewBuilder
     var stackProvidersSection: some View {
         Section {

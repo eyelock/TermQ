@@ -127,7 +127,7 @@ extension ContentView {
     /// it, unless you picked another general terminal while on the stage.
     func wheelhouseStageVisibilityChanged(showing: Bool) {
         if showing {
-            wheelhouseStage.cardBeforeStage = selectedNonSeatCard?.id
+            wheelhouseStage.cardBeforeStage = selectedNonSeatCard?.id ?? factoryStore.cardBeforeFactory
             return
         }
         // Zoom belongs to the stage: coming back shows the whole stage.

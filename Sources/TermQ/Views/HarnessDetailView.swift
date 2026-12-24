@@ -36,7 +36,7 @@ struct HarnessDetailView: View {
     let onFork: (String) -> Void
     let onExport: (String, String) -> Void
 
-    @ObservedObject private var sidebarState = SidebarState.shared
+    @Environment(\.openSettings) private var openSettings
     @ObservedObject private var marketplaceStore: MarketplaceStore = .shared
     @ObservedObject private var ynhPersistence: YNHPersistence = .shared
     @ObservedObject private var boardVM: BoardViewModel = .shared
@@ -78,7 +78,8 @@ struct HarnessDetailView: View {
 
                 Button {
                     marketplaceStore.preselectedHarnessTarget = harness.id
-                    sidebarState.selectedTab = .marketplaces
+                    SidebarMenuCoordinator.shared.requestInMarketplaces()
+                    openSettings()
                 } label: {
                     Label(Strings.Harnesses.configureFromMarketplaces, systemImage: "storefront")
                         .frame(maxWidth: .infinity)

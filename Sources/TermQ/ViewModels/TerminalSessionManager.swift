@@ -445,7 +445,9 @@ class TerminalSessionManager: ObservableObject {
             initCmd = tokenizer.replace(initCmd, with: .init(prompt: "", nextAction: ""))
         }
 
-        dispatchInitCommand(initCmd, to: terminal, for: card, backend: effectiveBackend(for: card))
+        let backend = effectiveBackend(for: card)
+        if card.runsInitCommandOnce { card.initCommand = "" }
+        dispatchInitCommand(initCmd, to: terminal, for: card, backend: backend)
     }
 
     /// Check if a session exists and is running

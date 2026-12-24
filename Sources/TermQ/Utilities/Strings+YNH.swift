@@ -16,7 +16,6 @@ extension Strings.Settings {
         static var resolvedPaths: String { localized("settings.ynh.resolved.paths") }
         static var redetect: String { localized("settings.ynh.redetect") }
         static var initRequired: String { localized("settings.ynh.init.required") }
-        static var ready: String { localized("settings.ynh.ready") }
         static var pathLabel: String { localized("settings.ynh.path.label") }
         static var yndPathLabel: String { localized("settings.ynh.ynd.path.label") }
         static var statusLabel: String { localized("settings.ynh.status.label") }

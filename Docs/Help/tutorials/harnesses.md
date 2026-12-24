@@ -75,7 +75,7 @@ Click **Install** on any row. TermQ opens a transient terminal running `ynh inst
 
 > **Empty registries section?** Add a registry first — click the **globe** button in the Harnesses sidebar header. See §3 for a walk-through.
 
-> **Manage your sources without leaving the picker:** click the **gear** icon next to the search field to open the Manage Sources sheet — a quick alternative to Settings → External Sources (marketplaces) and Settings → Harnesses (ynh registries).
+> **Manage your sources without leaving the picker:** click the **gear** icon next to the search field to open the Manage Sources sheet — a quick alternative to Settings → Marketplaces (marketplaces) and Settings → Harnesses (ynh registries).
 
 ### Git URL tab
 
@@ -421,7 +421,7 @@ Click **Add**. TermQ runs the command in a transient terminal pane at the bottom
 
 ## 17 — Default author directory
 
-Before creating a harness, tell TermQ where to scaffold new harnesses by default. Open **Settings → External Sources → Default Author Directory** and click **Browse…**.
+Before creating a harness, tell TermQ where to scaffold new harnesses by default. Open **Settings → Marketplaces → Default Author Directory** and click **Browse…**.
 
 ![Default author directory setting](../Images/harnesses-author-directory.png)
 
@@ -442,7 +442,7 @@ Click the **wand** button (✦) in the Harnesses sidebar header. The **New Harne
 - **Name** — a slug for the harness (`my-project-harness`). Becomes the leaf segment of the canonical id (`local/my-project-harness`). Only alphanumerics, hyphens, and underscores are allowed; TermQ validates this before letting you proceed.
 - **Description** — optional free-text summary.
 - **Vendor** — which AI client this harness targets (Claude, Cursor, etc.). Affects which default profile and hook templates `ynd` scaffolds.
-- **Destination** — where the harness directory will be created. Pre-filled from Settings → External Sources → Default Author Directory or the YNH-detected path.
+- **Destination** — where the harness directory will be created. Pre-filled from Settings → Marketplaces → Default Author Directory or the YNH-detected path.
 - **Install after create** — when checked, TermQ runs `ynh install <path>` immediately after scaffolding. Requires YNH to be installed and ready.
 
 Click **Create**. The wizard moves to Step 2.
