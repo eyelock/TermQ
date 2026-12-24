@@ -1,0 +1,16 @@
+{
+  "name": "termq-guide",
+  "description": "Use TermQ: the board, the termqcli command line, the termqmcp server, harnesses and worktrees. One skill.",
+  "author": {
+    "name": "eyelock",
+    "url": "https://github.com/eyelock"
+  },
+  "keywords": [
+    "termq",
+    "terminal",
+    "mcp"
+  ],
+  "skills": [
+    "./"
+  ]
+}

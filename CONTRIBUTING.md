@@ -68,6 +68,7 @@ termq/
 │   └── termq-cli/         # termqcli
 ├── Tests/                 # One test target per module, plus integration tests
 ├── Docs/Help/             # User documentation, also shown in the app
+├── .agents/               # Skills, agents, commands and the termq-dev harness (see AGENTS.md)
 └── .github/workflows/     # CI, release and appcast workflows
 ```
 
@@ -526,7 +527,7 @@ For LLM-assisted translation:
 | `Sources/TermQ/Resources/en.lproj/Localizable.strings` | English (base) translations |
 | `Sources/TermQ/Resources/<lang>.lproj/Localizable.strings` | Other language translations |
 | `scripts/localization/*.sh` | Translation management scripts |
-| `.claude/commands/localization.md` | Claude command for localization tasks |
+| `.agents/commands/localization.md` | Claude command for localization tasks |
 
 ### Key Naming Convention
 

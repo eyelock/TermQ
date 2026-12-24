@@ -1,0 +1,21 @@
+{
+  "name": "termq",
+  "owner": {
+    "name": "eyelock"
+  },
+  "metadata": {
+    "description": "Use TermQ, or contribute to TermQ."
+  },
+  "plugins": [
+    {
+      "name": "termq-guide",
+      "source": "./.agents/skills/termq-guide",
+      "description": "Use TermQ: the board, the termqcli command line, the termqmcp server, harnesses and worktrees. One skill."
+    },
+    {
+      "name": "termq-dev",
+      "source": "./.agents",
+      "description": "Contribute to TermQ itself: the contributor skills, agents and commands, the quality gate and the release procedure."
+    }
+  ]
+}

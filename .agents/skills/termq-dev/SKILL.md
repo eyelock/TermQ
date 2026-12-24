@@ -1,12 +1,13 @@
 ---
 name: termq-dev
-description: TermQ development context. Load at session start and when working on TermQ. Covers project structure, module layout, toolchain rules, worktree workflow, settings architecture, and debugging (TermQLogger categories, log streaming, TERMQ_DEBUG mode).
-compatibility: Designed for Claude Code. Requires Xcode, Swift 6, macOS 15+.
+description: Development context for working on TermQ's own source code. Load at session start in the TermQ repository, and when fixing a bug or adding a feature there: finding which module code belongs in, building and testing (make build, make test, XCTest or Xcode toolchain errors), getting a change covered by tests, migrations, the settings architecture, worktrees for TermQ development, and debugging with TermQLogger, log streaming or TERMQ_DEBUG. Not for using the TermQ app.
 ---
 
 # TermQ Development
 
 TermQ is a macOS terminal emulator built in Swift 6. It wraps tmux sessions in a native SwiftUI interface and exposes them via an MCP server for AI-driven terminal control.
+
+Development needs Xcode and Swift 6. TermQ targets macOS 14 or later.
 
 ## Module Structure
 

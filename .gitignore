@@ -58,9 +58,6 @@ ehthumbs.db
 .claude/*
 !.claude/CLAUDE.md
 !.claude/settings.json
-!.claude/commands/
-!.claude/agents/
-!.claude/skills/
 
 # Testing files
 TESTING-TMUX-RECOVERY.md
