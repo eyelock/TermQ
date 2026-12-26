@@ -41,6 +41,7 @@
 "card.unpin" = "Ξεκαρφίτσωμα τερματικού";
 "card.running" = "Το τερματικό εκτελείται";
 "card.open" = "Ανοικτό";
+"card.open.vscode" = "Άνοιγμα στο VS Code";
 
 "card.edit" = "Επεξεργασία λεπτομερειών...";
 
@@ -1700,6 +1701,18 @@
 "actions.choose.clone.folder %@" = "Επιλέξτε τον φάκελο όπου θα κλωνοποιηθεί το %@. Θα προστεθεί στο TermQ.";
 "actions.pr.not.found %lld" = "Το pull request #%lld δεν είναι ανοιχτό σε αυτό το αποθετήριο.";
 "actions.folder.not.repository %@ %@" = "Το %@ δεν είναι κλώνος του %@, οπότε δεν προστέθηκε. Επιλέξτε άλλο φάκελο.";
+"vscode.section" = "Επέκταση VS Code";
+"vscode.explanation" = "Ο πίνακάς σας μέσα στο VS Code: ανοίξτε το τερματικό ή το harness μιας κάρτας και δείτε τις αλλαγές της, χωρίς να φύγετε από τον επεξεργαστή.";
+"vscode.not.installed" = "Δεν έχει εγκατασταθεί";
+"vscode.installed %@" = "Εγκατεστημένη έκδοση %@";
+"vscode.update.available %@" = "Εγκατεστημένη έκδοση %@, διαθέσιμη ενημέρωση";
+"vscode.install" = "Εγκατάσταση";
+"vscode.update" = "Ενημέρωση";
+"vscode.walkthrough" = "Εμφάνιση οδηγού";
+"vscode.not.now" = "Όχι τώρα";
+"vscode.offer.title" = "Ενημέρωση της επέκτασης VS Code;";
+"vscode.offer.message" = "Αυτή η έκδοση του TermQ περιλαμβάνει νεότερη επέκταση από εκείνη στο VS Code. Στη συνέχεια, φορτώστε ξανά τα ανοιχτά παράθυρα του VS Code.";
+"vscode.failed" = "Το VS Code δεν μπόρεσε να εγκαταστήσει την επέκταση.";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "Τερματικά";

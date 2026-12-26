@@ -41,6 +41,7 @@
 "card.unpin" = "Odpni terminal";
 "card.running" = "Terminal deluje";
 "card.open" = "Odprto";
+"card.open.vscode" = "Odpri v VS Code";
 
 "card.edit" = "Uredi podrobnosti...";
 
@@ -1707,6 +1708,18 @@
 "actions.choose.clone.folder %@" = "Izberite mapo, v katero se klonira %@. Dodan bo v TermQ.";
 "actions.pr.not.found %lld" = "Pull request #%lld v tem repozitoriju ni odprt.";
 "actions.folder.not.repository %@ %@" = "%@ ni klon %@, zato ni bil dodan. Izberite drugo mapo.";
+"vscode.section" = "Razširitev za VS Code";
+"vscode.explanation" = "Vaša tabla v VS Code: odprite terminal ali harness kartice in si oglejte njene spremembe, ne da bi zapustili urejevalnik.";
+"vscode.not.installed" = "Ni nameščeno";
+"vscode.installed %@" = "Nameščena različica %@";
+"vscode.update.available %@" = "Nameščena različica %@, na voljo je posodobitev";
+"vscode.install" = "Namesti";
+"vscode.update" = "Posodobi";
+"vscode.walkthrough" = "Pokaži vodnik";
+"vscode.not.now" = "Ne zdaj";
+"vscode.offer.title" = "Želite posodobiti razširitev za VS Code?";
+"vscode.offer.message" = "Ta različica TermQ ima novejšo razširitev od tiste v VS Code. Nato znova naložite odprta okna VS Code.";
+"vscode.failed" = "VS Code ni mogel namestiti razširitve.";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "Terminali";

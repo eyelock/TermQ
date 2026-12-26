@@ -41,6 +41,7 @@
 "card.unpin" = "Frigør terminal";
 "card.running" = "Terminal kører";
 "card.open" = "Åben";
+"card.open.vscode" = "Åbn i VS Code";
 
 "card.edit" = "Rediger detaljer...";
 
@@ -1700,6 +1701,18 @@
 "actions.choose.clone.folder %@" = "Vælg mappen, som %@ skal klones til. Den bliver føjet til TermQ.";
 "actions.pr.not.found %lld" = "Pull request #%lld er ikke åben i det repository.";
 "actions.folder.not.repository %@ %@" = "%@ er ikke en klon af %@, så den blev ikke tilføjet. Vælg en anden mappe.";
+"vscode.section" = "VS Code-udvidelse";
+"vscode.explanation" = "Din tavle inde i VS Code: Åbn et korts terminal eller harness, og se dets ændringer uden at forlade editoren.";
+"vscode.not.installed" = "Ikke installeret";
+"vscode.installed %@" = "Version %@ er installeret";
+"vscode.update.available %@" = "Version %@ er installeret, opdatering tilgængelig";
+"vscode.install" = "Installer";
+"vscode.update" = "Opdater";
+"vscode.walkthrough" = "Vis gennemgang";
+"vscode.not.now" = "Ikke nu";
+"vscode.offer.title" = "Vil du opdatere VS Code-udvidelsen?";
+"vscode.offer.message" = "Denne version af TermQ har en nyere udvidelse end den i VS Code. Genindlæs åbne VS Code-vinduer bagefter.";
+"vscode.failed" = "VS Code kunne ikke installere udvidelsen.";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "Terminaler";

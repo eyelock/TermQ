@@ -41,6 +41,7 @@
 "card.unpin" = "터미널 고정 해제";
 "card.running" = "터미널 실행 중";
 "card.open" = "열림";
+"card.open.vscode" = "VS Code에서 열기";
 
 "card.edit" = "세부 정보 편집...";
 
@@ -1707,6 +1708,18 @@
 "actions.choose.clone.folder %@" = "%@을(를) 복제할 폴더를 선택하세요. TermQ에 추가됩니다.";
 "actions.pr.not.found %lld" = "풀 리퀘스트 #%lld이(가) 해당 저장소에서 열려 있지 않습니다.";
 "actions.folder.not.repository %@ %@" = "%@은(는) %@의 복제본이 아니어서 추가하지 않았습니다. 다른 폴더를 선택하세요.";
+"vscode.section" = "VS Code 확장";
+"vscode.explanation" = "VS Code 안에서 보드를 사용하세요. 편집기를 벗어나지 않고 카드의 터미널이나 harness를 열고 변경 사항을 확인할 수 있습니다.";
+"vscode.not.installed" = "설치되지 않음";
+"vscode.installed %@" = "버전 %@ 설치됨";
+"vscode.update.available %@" = "버전 %@ 설치됨, 업데이트 가능";
+"vscode.install" = "설치";
+"vscode.update" = "업데이트";
+"vscode.walkthrough" = "둘러보기 표시";
+"vscode.not.now" = "나중에";
+"vscode.offer.title" = "VS Code 확장을 업데이트할까요?";
+"vscode.offer.message" = "이 버전의 TermQ에는 VS Code에 설치된 것보다 최신 확장이 포함되어 있습니다. 업데이트 후 열려 있는 VS Code 창을 다시 로드하세요.";
+"vscode.failed" = "VS Code에서 확장을 설치할 수 없습니다.";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "터미널";

@@ -1,0 +1,446 @@
+{
+  "name": "termq-vscode",
+  "displayName": "TermQ",
+  "description": "Your TermQ board inside VS Code.",
+  "version": "0.1.0",
+  "publisher": "eyelock",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "termq",
+          "title": "TermQ",
+          "icon": "resources/termq.svg"
+        }
+      ]
+    },
+    "views": {
+      "termq": [
+        {
+          "id": "termq.board",
+          "name": "Board"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "termq.refresh",
+        "title": "Refresh Board",
+        "category": "TermQ",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "termq.openTerminal",
+        "title": "Open",
+        "category": "TermQ",
+        "icon": "$(play)"
+      },
+      {
+        "command": "termq.focusInTermQ",
+        "title": "Show in TermQ",
+        "category": "TermQ",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "termq.openWorktree",
+        "title": "Add Worktree Folder to Workspace",
+        "category": "TermQ",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "termq.revealInFinder",
+        "title": "Reveal Worktree in Finder",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.copyPath",
+        "title": "Copy Worktree Path",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.goToCard",
+        "title": "Go to Card",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.showPending",
+        "title": "Show Cards Waiting on You",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.createWorktree",
+        "title": "Create Worktree",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.removeWorktree",
+        "title": "Remove Worktree",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.stackStatus",
+        "title": "Stack Status",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.stackCreateBranch",
+        "title": "Create Stacked Branch",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.stackSubmit",
+        "title": "Submit Stack",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.stackRestack",
+        "title": "Restack",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.openAdditionalTerminal",
+        "title": "Open Additional Terminal",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.moveToColumn",
+        "title": "Move to Column…",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.launch",
+        "title": "Launch…",
+        "category": "TermQ",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "termq.newShell",
+        "title": "New Terminal Here",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.newCard",
+        "title": "New Card in TermQ",
+        "category": "TermQ",
+        "icon": "$(add)"
+      },
+      {
+        "command": "termq.showChanges",
+        "title": "Show Changes",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.openHarnessFiles",
+        "title": "Open Harness Files",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.openBoard",
+        "title": "Open Board",
+        "category": "TermQ",
+        "icon": "$(layout)"
+      },
+      {
+        "command": "termq.launchOption",
+        "title": "Launch Option",
+        "category": "TermQ"
+      },
+      {
+        "command": "termq.getStarted",
+        "title": "Get Started",
+        "category": "TermQ"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "termq.openBoard",
+          "when": "view == termq.board",
+          "group": "navigation@0"
+        },
+        {
+          "command": "termq.newCard",
+          "when": "view == termq.board",
+          "group": "navigation@1"
+        },
+        {
+          "command": "termq.refresh",
+          "when": "view == termq.board",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "termq.launch",
+          "when": "view == termq.board && viewItem == termqCard",
+          "group": "inline@0"
+        },
+        {
+          "command": "termq.focusInTermQ",
+          "when": "view == termq.board && viewItem == termqCard",
+          "group": "inline@1"
+        },
+        {
+          "command": "termq.openWorktree",
+          "when": "view == termq.board && viewItem == termqCard",
+          "group": "inline@2"
+        },
+        {
+          "command": "termq.openTerminal",
+          "when": "view == termq.board && viewItem == termqCard",
+          "group": "1_open@1"
+        },
+        {
+          "command": "termq.launch",
+          "when": "view == termq.board && viewItem == termqCard",
+          "group": "1_open@2"
+        },
+        {
+          "command": "termq.newShell",
+          "when": "view == termq.board && viewItem == termqCard",
+          "group": "1_open@3"
+        },
+        {
+          "command": "termq.focusInTermQ",
+          "when": "view == termq.board && viewItem == termqCard",
+          "group": "2_termq@1"
+        },
+        {
+          "command": "termq.moveToColumn",
+          "when": "view == termq.board && viewItem == termqCard",
+          "group": "2_termq@2"
+        },
+        {
+          "command": "termq.openWorktree",
+          "when": "view == termq.board && viewItem == termqCard",
+          "group": "3_path@0"
+        },
+        {
+          "command": "termq.revealInFinder",
+          "when": "view == termq.board && viewItem == termqCard",
+          "group": "3_path@1"
+        },
+        {
+          "command": "termq.copyPath",
+          "when": "view == termq.board && viewItem == termqCard",
+          "group": "3_path@2"
+        },
+        {
+          "command": "termq.showChanges",
+          "when": "view == termq.board && viewItem == termqCard",
+          "group": "1_open@4"
+        },
+        {
+          "command": "termq.openHarnessFiles",
+          "when": "view == termq.board && viewItem == termqCard",
+          "group": "3_path@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "termq.launchOption",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "TermQ",
+      "properties": {
+        "termq.profile": {
+          "type": "string",
+          "enum": [
+            "production",
+            "debug"
+          ],
+          "default": "production",
+          "enumDescriptions": [
+            "Read ~/Library/Application Support/TermQ",
+            "Read ~/Library/Application Support/TermQ-Debug"
+          ],
+          "description": "Which TermQ app profile's data directory to read. A debug build of TermQ writes to a separate directory."
+        },
+        "termq.dataDirectory": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path override for the TermQ data directory. When set, this wins over termq.profile.",
+          "scope": "machine"
+        },
+        "termq.clickAction": {
+          "type": "string",
+          "enum": [
+            "openTerminal",
+            "focus",
+            "openWorktree",
+            "none"
+          ],
+          "default": "openTerminal",
+          "enumDescriptions": [
+            "Open a VS Code terminal using the card's TermQ configuration",
+            "Bring TermQ to the front and select the card",
+            "Add the card's worktree folder to this workspace",
+            "Do nothing on click; use the context menu"
+          ],
+          "description": "What a single click on a card does. Every action is also on the right-click menu."
+        },
+        "termq.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a status bar item counting cards with a queued next action."
+        },
+        "termq.appPath": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path to TermQ.app, if it is installed somewhere the extension cannot find. Used to locate the bundled MCP server binary.",
+          "scope": "machine"
+        }
+      }
+    },
+    "terminalProfiles": [
+      {
+        "id": "termq.cardTerminal",
+        "title": "TermQ Card…",
+        "icon": "terminal"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "termq.goToCard",
+        "key": "ctrl+k ctrl+t",
+        "mac": "cmd+k cmd+t"
+      }
+    ],
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "termq.mcpServers",
+        "label": "TermQ"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "termq.start",
+        "title": "Get started with TermQ",
+        "description": "What TermQ is, and using it from VS Code.",
+        "steps": [
+          {
+            "id": "termq.setup",
+            "title": "Get TermQ",
+            "description": "Install the app this works with.\n[Download TermQ](https://github.com/eyelock/TermQ/releases)",
+            "media": {
+              "markdown": "walkthrough/setup.md"
+            },
+            "completionEvents": [
+              "onContext:termq.hasBoard"
+            ]
+          },
+          {
+            "id": "termq.meet",
+            "title": "Meet TermQ",
+            "description": "Cards, columns and the board.\n[Open Board](command:termq.openBoard)",
+            "media": {
+              "markdown": "walkthrough/meet.md"
+            },
+            "completionEvents": [
+              "onCommand:termq.openBoard"
+            ]
+          },
+          {
+            "id": "termq.card",
+            "title": "Make your first card",
+            "description": "A card for a folder you work in.\n[New Card](command:termq.newCard)",
+            "media": {
+              "markdown": "walkthrough/card.md"
+            },
+            "completionEvents": [
+              "onCommand:termq.newCard"
+            ]
+          },
+          {
+            "id": "termq.open",
+            "title": "Open a card",
+            "description": "Its terminal, here in VS Code.\n[Go to Card](command:termq.goToCard)",
+            "media": {
+              "markdown": "walkthrough/open.md"
+            },
+            "completionEvents": [
+              "onCommand:termq.goToCard"
+            ]
+          },
+          {
+            "id": "termq.harness",
+            "title": "Work with an AI assistant",
+            "description": "Harnesses, focuses and profiles.\n[Show the board list](command:termq.board.focus)",
+            "media": {
+              "markdown": "walkthrough/harness.md"
+            },
+            "completionEvents": [
+              "onCommand:termq.launch"
+            ]
+          },
+          {
+            "id": "termq.track",
+            "title": "See what needs you",
+            "description": "Running, open and waiting.\n[Cards waiting on you](command:termq.showPending)",
+            "media": {
+              "markdown": "walkthrough/track.md"
+            },
+            "completionEvents": [
+              "onCommand:termq.showPending"
+            ]
+          },
+          {
+            "id": "termq.more",
+            "title": "Go further",
+            "description": "Worktrees, stacked branches and the tutorials.\n[Create Worktree](command:termq.createWorktree)",
+            "media": {
+              "markdown": "walkthrough/more.md"
+            },
+            "completionEvents": [
+              "onCommand:termq.createWorktree"
+            ]
+          }
+        ]
+      }
+    ],
+    "viewsWelcome": [
+      {
+        "view": "termq.board",
+        "when": "termq.noBoard",
+        "contents": "No TermQ board found. TermQ is a macOS app that keeps your terminals as cards on a board; install it and open it once.\n[Download TermQ](https://github.com/eyelock/TermQ/releases)\n[Get Started](command:termq.getStarted)\n[Refresh](command:termq.refresh)\nUsing a debug build? Set termq.profile to \"debug\"."
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile",
+    "test": "npm run compile && node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.101.0",
+    "@vscode/vsce": "4.1.1",
+    "typescript": "^5.4.0"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true,
+      "description": "Reads TermQ's board and runs the installed TermQ and ynh. Workspace settings cannot redirect either."
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "Requires local filesystem access to TermQ's data directory."
+    }
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onUri"
+  ]
+}

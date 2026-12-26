@@ -30,6 +30,7 @@ jobs:
       pull-requests: read
     outputs:
       code: ${{ steps.filter.outputs.code }}
+      extension: ${{ steps.filter.outputs.extension }}
     steps:
       - uses: actions/checkout@v7
       - uses: dorny/paths-filter@v4
@@ -45,6 +46,10 @@ jobs:
               - '.swiftlint.yml'
               - '.swift-format'
               - '.github/workflows/**'
+            extension:
+              - 'vscode-extension/**'
+              - 'scripts/check-vscode-version.sh'
+              - '.github/workflows/ci.yml'
 
   build:
     name: Build
@@ -110,6 +115,33 @@ jobs:
       - name: Check formatting
         run: make format-check
 
+  extension:
+    name: VS Code Extension
+    runs-on: ubuntu-latest
+    needs: changes
+    if: needs.changes.outputs.extension == 'true'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # The version check compares with the last release tag.
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Test
+        run: make -C vscode-extension test
+
+      - name: Check the version was raised if the extension changed
+        run: ./scripts/check-vscode-version.sh
+
+      - name: Package
+        run: make -C vscode-extension vsix
+
   build-release:
     name: Build Release
     runs-on: macos-26
@@ -136,7 +168,7 @@ jobs:
   all-clear:
     name: All Clear
     runs-on: ubuntu-latest
-    needs: [changes, build, test, lint, format]
+    needs: [changes, build, test, lint, format, extension]
     if: always()
     permissions: {}
 
@@ -149,6 +181,7 @@ jobs:
           echo "  test: ${{ needs.test.result }}"
           echo "  lint: ${{ needs.lint.result }}"
           echo "  format: ${{ needs.format.result }}"
+          echo "  extension: ${{ needs.extension.result }}"
 
           if [[ "${{ contains(needs.*.result, 'failure') }}" == "true" ]]; then
             echo "❌ One or more required checks failed"

@@ -40,6 +40,7 @@
 "card.unpin" = "Eliberare terminal";
 "card.running" = "Terminalul rulează";
 "card.open" = "Deschis";
+"card.open.vscode" = "Deschide în VS Code";
 
 "card.edit" = "Editare detalii...";
 
@@ -1700,6 +1701,18 @@
 "actions.choose.clone.folder %@" = "Alege dosarul în care să fie clonat %@. Va fi adăugat în TermQ.";
 "actions.pr.not.found %lld" = "Pull request-ul #%lld nu este deschis în acel depozit.";
 "actions.folder.not.repository %@ %@" = "%@ nu este o clonă a %@, așa că nu a fost adăugat. Alege alt dosar.";
+"vscode.section" = "Extensie VS Code";
+"vscode.explanation" = "Panoul dvs. în VS Code: deschideți terminalul sau harness-ul unui card și vedeți modificările acestuia, fără a părăsi editorul.";
+"vscode.not.installed" = "Neinstalată";
+"vscode.installed %@" = "Versiunea %@ este instalată";
+"vscode.update.available %@" = "Versiunea %@ este instalată, actualizare disponibilă";
+"vscode.install" = "Instalează";
+"vscode.update" = "Actualizează";
+"vscode.walkthrough" = "Afișează ghidul";
+"vscode.not.now" = "Nu acum";
+"vscode.offer.title" = "Actualizați extensia VS Code?";
+"vscode.offer.message" = "Această versiune TermQ are o extensie mai nouă decât cea din VS Code. Apoi reîncărcați ferestrele VS Code deschise.";
+"vscode.failed" = "VS Code nu a putut instala extensia.";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "Terminale";

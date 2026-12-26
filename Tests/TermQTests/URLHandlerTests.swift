@@ -1,6 +1,10 @@
 import Foundation
 import XCTest
 
+// Selective import: TermQCore and TermQShared both define Board/Column/Card,
+// so importing the whole module here makes those names ambiguous.
+import enum TermQShared.AppProfile
+
 @testable import TermQ
 @testable import TermQCore
 
@@ -545,6 +549,47 @@ final class URLHandlerTests: XCTestCase {
         let url = makeURL(host: "focus", items: [qi("id", UUID().uuidString)])
 
         handler.handleURL(url)
+
+        XCTAssertTrue(mock.selectCardCalls.isEmpty)
+    }
+
+    // MARK: - Scheme acceptance
+
+    // Both builds register a different scheme, and each must honour its own.
+    // Hard-coding "termq" made the debug build drop every `termqd://` URL,
+    // which silently disabled the CLI and MCP server against it.
+    func testHandleURL_everyRegisteredScheme_isAccepted() {
+        for scheme in AppProfile.allURLSchemes {
+            let mock = MockBoardViewModel()
+            let card = makeCard()
+            mock.stubbedCards[card.id] = card
+            let handler = URLHandler(boardViewModel: mock)
+
+            var components = URLComponents()
+            components.scheme = scheme
+            components.host = "focus"
+            components.queryItems = [qi("id", card.id.uuidString)]
+
+            handler.handleURL(components.url!)
+
+            XCTAssertEqual(
+                mock.selectCardCalls.count, 1,
+                "URLs with the \(scheme):// scheme should be handled")
+        }
+    }
+
+    func testHandleURL_foreignScheme_isIgnored() {
+        let mock = MockBoardViewModel()
+        let card = makeCard()
+        mock.stubbedCards[card.id] = card
+        let handler = URLHandler(boardViewModel: mock)
+
+        var components = URLComponents()
+        components.scheme = "nottermq"
+        components.host = "focus"
+        components.queryItems = [qi("id", card.id.uuidString)]
+
+        handler.handleURL(components.url!)
 
         XCTAssertTrue(mock.selectCardCalls.isEmpty)
     }

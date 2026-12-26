@@ -25,6 +25,7 @@ struct TermQApp: App {
                     // Validate AppProfile matches actual bundle (debug builds only)
                     AppProfileValidator.validateAtStartup()
                     checkForOrphanedBackup()
+                    Task { await VSCodeExtension.shared.offerUpdateIfNeeded() }
                     let count = NSApplication.shared.windows.count
                     TermQLogger.window.notice("Window onAppear: \(count) window(s)")
                 }

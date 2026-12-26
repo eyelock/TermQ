@@ -41,6 +41,7 @@
 "card.unpin" = "Відкріпити термінал";
 "card.running" = "Термінал працює";
 "card.open" = "Відкрито";
+"card.open.vscode" = "Відкрити у VS Code";
 
 "card.edit" = "Редагувати деталі...";
 
@@ -1707,6 +1708,18 @@
 "actions.choose.clone.folder %@" = "Виберіть теку для клонування %@. Репозиторій буде додано до TermQ.";
 "actions.pr.not.found %lld" = "Pull request #%lld не відкритий у цьому репозиторії.";
 "actions.folder.not.repository %@ %@" = "%@ не є клоном %@, тому його не додано. Виберіть іншу теку.";
+"vscode.section" = "Розширення VS Code";
+"vscode.explanation" = "Ваша дошка всередині VS Code: відкривайте термінал або harness картки та переглядайте її зміни, не виходячи з редактора.";
+"vscode.not.installed" = "Не встановлено";
+"vscode.installed %@" = "Встановлено версію %@";
+"vscode.update.available %@" = "Встановлено версію %@, доступне оновлення";
+"vscode.install" = "Встановити";
+"vscode.update" = "Оновити";
+"vscode.walkthrough" = "Показати огляд";
+"vscode.not.now" = "Не зараз";
+"vscode.offer.title" = "Оновити розширення VS Code?";
+"vscode.offer.message" = "Ця версія TermQ має новіше розширення, ніж у VS Code. Після цього перезавантажте відкриті вікна VS Code.";
+"vscode.failed" = "VS Code не вдалося встановити розширення.";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "Термінали";
