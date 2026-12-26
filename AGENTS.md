@@ -155,10 +155,7 @@ AGENTS.md                      ← this file, the navigation hub
 │   ├── verify.md
 │   ├── commit.md
 │   ├── push.md
-│   ├── localization.md
-│   ├── release.md
-│   ├── release-beta.md
-│   └── release-hotfix.md
+│   └── localization.md
 ├── agents/                    ← sub-agent definitions
 │   ├── termq-explorer.md
 │   ├── reviewer.md
