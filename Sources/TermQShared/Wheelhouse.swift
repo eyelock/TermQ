@@ -2,7 +2,7 @@ import Foundation
 
 // MARK: - Roster
 
-/// The roster of a Wheelhouse, decoded from `skills/roster/assets/roster.json`.
+/// The roster of a Wheelhouse, decoded from `.agents/skills/roster/assets/roster.json`.
 ///
 /// A Wheelhouse (built with the `wheelhouse` plugin from eyelock/assistants) is a
 /// repository whose seats are named ynh harnesses. TermQ only reads the roster;
@@ -320,11 +320,17 @@ public struct Wheelhouse: Equatable, Sendable, Identifiable {
 
 /// Finds and reads Wheelhouses on disk.
 public enum WheelhouseLoader {
-    /// Roster path relative to a Wheelhouse root.
-    public static let rosterRelativePath = "skills/roster/assets/roster.json"
+    /// Where the roster may live, relative to a Wheelhouse root, preferred
+    /// first. The root `skills/` folder is the older layout.
+    public static let rosterCandidates = [
+        ".agents/skills/roster/assets/roster.json", "skills/roster/assets/roster.json",
+    ]
 
-    public static func rosterURL(root: String) -> URL {
-        URL(fileURLWithPath: root).appendingPathComponent(rosterRelativePath)
+    /// The roster file of the Wheelhouse at `root`, or nil when it has none.
+    public static func rosterURL(root: String) -> URL? {
+        rosterCandidates
+            .map { URL(fileURLWithPath: root).appendingPathComponent($0) }
+            .first { FileManager.default.fileExists(atPath: $0.path) }
     }
 
     /// A folder path as typed or pasted: whitespace and wrapping quotes
@@ -348,14 +354,13 @@ public enum WheelhouseLoader {
 
     /// Whether `root` holds a roster file.
     public static func isWheelhouse(root: String) -> Bool {
-        FileManager.default.fileExists(atPath: rosterURL(root: root).path)
+        rosterURL(root: root) != nil
     }
 
     /// Reads the Wheelhouse at `root`. Returns nil when there is no roster;
     /// throws when the roster exists but cannot be read or decoded.
     public static func load(root: String) throws -> Wheelhouse? {
-        let url = rosterURL(root: root)
-        guard FileManager.default.fileExists(atPath: url.path) else { return nil }
+        guard let url = rosterURL(root: root) else { return nil }
         let data = try Data(contentsOf: url)
         let roster = try JSONDecoder().decode(WheelhouseRoster.self, from: data)
         var harnesses: [String: WheelhouseSeatHarness] = [:]

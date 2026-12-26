@@ -131,6 +131,51 @@ final class WheelhouseSeatHarnessTests: XCTestCase {
     }
 }
 
+final class WheelhouseRosterLocationTests: XCTestCase {
+    private var root: URL!
+
+    override func setUpWithError() throws {
+        root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("TermQ-WheelhouseRoster-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+    }
+
+    override func tearDownWithError() throws {
+        try? FileManager.default.removeItem(at: root)
+    }
+
+    private func writeRoster(title: String, under folder: String) throws {
+        let assets = root.appendingPathComponent(folder).appendingPathComponent("roster/assets")
+        try FileManager.default.createDirectory(at: assets, withIntermediateDirectories: true)
+        try Data(#"{"wheelhouse": {"title": "\#(title)"}, "seats": []}"#.utf8)
+            .write(to: assets.appendingPathComponent("roster.json"))
+    }
+
+    private func loadedTitle() throws -> String? {
+        try WheelhouseLoader.load(root: root.path)?.roster.wheelhouse?.title
+    }
+
+    func testReadsRosterFromAgentsSkills() throws {
+        try writeRoster(title: "New", under: ".agents/skills")
+
+        XCTAssertTrue(WheelhouseLoader.isWheelhouse(root: root.path))
+        XCTAssertEqual(try loadedTitle(), "New")
+    }
+
+    func testAgentsSkillsRosterWinsOverRootSkills() throws {
+        try writeRoster(title: "Old", under: "skills")
+        try writeRoster(title: "New", under: ".agents/skills")
+
+        XCTAssertEqual(try loadedTitle(), "New")
+    }
+
+    func testFolderWithoutRosterIsNotAWheelhouse() throws {
+        XCTAssertFalse(WheelhouseLoader.isWheelhouse(root: root.path))
+        XCTAssertNil(WheelhouseLoader.rosterURL(root: root.path))
+        XCTAssertNil(try WheelhouseLoader.load(root: root.path))
+    }
+}
+
 final class WheelhouseIdentityTests: XCTestCase {
     func testIdentityFromRecallOutput() {
         XCTAssertEqual(WheelhouseIdentity.hasIdentity(recallOutput: Data("[]".utf8)), false)
