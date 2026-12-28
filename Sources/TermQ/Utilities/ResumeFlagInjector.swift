@@ -31,14 +31,20 @@ struct ResumeFlagInjector {
         // by hand always wins.
         if containsResumeFlag(trimmed) { return command }
 
-        guard let separatorRange = promptSeparatorRange(in: trimmed) else {
-            return trimmed + " " + Self.flag
+        return insert(Self.flag, into: trimmed)
+    }
+
+    /// Returns `command` with `argument` placed before the prompt separator,
+    /// or at the end when there is none.
+    func insert(_ argument: String, into command: String) -> String {
+        guard let separatorRange = promptSeparatorRange(in: command) else {
+            return command + " " + argument
         }
 
-        let head = trimmed[trimmed.startIndex..<separatorRange.lowerBound]
+        let head = command[command.startIndex..<separatorRange.lowerBound]
             .trimmingCharacters(in: .whitespaces)
-        let tail = trimmed[separatorRange.lowerBound...]
-        return head + " " + Self.flag + " " + tail
+        let tail = command[separatorRange.lowerBound...]
+        return head + " " + argument + " " + tail
     }
 
     /// Returns `command` without its trailing ` -- <prompt>` tail.
@@ -59,8 +65,15 @@ struct ResumeFlagInjector {
 
     /// Whether the command already carries a resume flag in any form.
     func containsResumeFlag(_ command: String) -> Bool {
-        tokens(of: command).contains {
-            $0 == Self.flag || $0.hasPrefix(Self.flag + "=")
+        containsFlag(Self.flag, in: command)
+    }
+
+    /// Whether `flag` is one of the command's own flags, bare or as
+    /// `flag=value`. Words after the prompt separator don't count.
+    func containsFlag(_ flag: String, in command: String) -> Bool {
+        let end = promptSeparatorRange(in: command)?.lowerBound ?? command.endIndex
+        return tokens(of: String(command[..<end])).contains {
+            $0 == flag || $0.hasPrefix(flag + "=")
         }
     }
 

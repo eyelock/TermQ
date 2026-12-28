@@ -69,6 +69,27 @@ extension TerminalSessionManager {
         return injector.inject(into: base)
     }
 
+    /// Returns `command` with a seat's session named after the seat, on the
+    /// vendors whose interactive CLI takes a name: Claude Code and Copilot.
+    /// Codex, Cursor and OpenCode don't, so their commands are unchanged.
+    ///
+    /// Copilot refuses `--name` with `--resume`; a resumed session already has
+    /// the name it started with.
+    func nameSeatSession(_ command: String, for card: TerminalCard) -> String {
+        func tag(_ key: String) -> String? { card.tags.first { $0.key == key }?.value }
+        let vendor = tag("vendor")
+        guard vendor == "claude" || (vendor == "copilot" && !ResumeFlagInjector().containsResumeFlag(command)),
+            let root = tag(WheelhouseCardMatcher.wheelhouseTagKey),
+            let seat = tag(WheelhouseCardMatcher.seatTagKey)
+        else { return command }
+
+        // The folder's name, not the seats' `wheelhouse` label: it is known
+        // before the roster is read, so a seat's name never changes.
+        let name = SeatSessionNameInjector.name(
+            wheelhouse: URL(fileURLWithPath: root).lastPathComponent, seat: seat)
+        return SeatSessionNameInjector().inject(name: name, into: command)
+    }
+
     /// Sends the init command once the resume decision is made.
     ///
     /// The send delay for direct and tmux-attach backends is measured from now,
@@ -88,7 +109,8 @@ extension TerminalSessionManager {
 
         Task { @MainActor [weak self] in
             guard let self else { return }
-            let resolved = await self.resolveInitCommand(command, for: card, override: override)
+            let resumed = await self.resolveInitCommand(command, for: card, override: override)
+            let resolved = self.nameSeatSession(resumed, for: card)
             // The pane may have been closed while the vendor list loaded.
             guard self.sessionExists(for: card.id) else { return }
 
