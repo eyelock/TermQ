@@ -1856,6 +1856,11 @@
 "factories.runs.none" = "Nog geen runs.";
 "factories.runs.showing %lld %lld" = "%lld van %lld weergegeven";
 "factories.runs.show.all" = "Alles tonen";
+"factories.config.none" = "Geen enkele ynf-configuratie noemt deze fabriek. Er zijn dus geen tickets en hij kan niet worden uitgevoerd.";
+"factories.config.file" = "ynf-configuratie";
+"factories.loading" = "Fabrieken laden…";
+"factories.run.typed" = "Getypte taak";
+"factories.run.retry.note" = "Opnieuw proberen voert dezelfde taak nogmaals uit, ook als het werk inmiddels anders is gedaan. Lees eerst het logboek.";
 "factories.run.copy" = "Uitvoeropdracht kopiëren";
 "factories.run.retry" = "Opnieuw proberen";
 "factories.run.retry.help" = "Zet het ticket terug op klaar voor de volgende ronde";

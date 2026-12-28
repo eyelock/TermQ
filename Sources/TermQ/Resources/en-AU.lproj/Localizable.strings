@@ -1849,6 +1849,11 @@
 "factories.runs.none" = "No runs yet.";
 "factories.runs.showing %lld %lld" = "Showing %lld of %lld";
 "factories.runs.show.all" = "Show all";
+"factories.config.none" = "No ynf config names this factory, so it has no tickets here and can't be run.";
+"factories.config.file" = "ynf config";
+"factories.loading" = "Loading factories…";
+"factories.run.typed" = "Typed task";
+"factories.run.retry.note" = "Retry runs the same task again, even if the work has since been done another way. Read the log first.";
 "factories.run.copy" = "Copy run command";
 "factories.run.retry" = "Retry";
 "factories.run.retry.help" = "Puts the ticket back to ready, for the next sweep";

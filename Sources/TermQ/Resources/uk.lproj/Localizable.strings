@@ -1858,6 +1858,11 @@
 "factories.runs.none" = "Запусків ще немає.";
 "factories.runs.showing %lld %lld" = "Показано %lld з %lld";
 "factories.runs.show.all" = "Показати все";
+"factories.config.none" = "Жодна конфігурація ynf не вказує цю фабрику, тому в неї немає завдань і її не можна запустити.";
+"factories.config.file" = "Конфігурація ynf";
+"factories.loading" = "Завантаження фабрик…";
+"factories.run.typed" = "Введене завдання";
+"factories.run.retry.note" = "Повторна спроба знову виконає те саме завдання, навіть якщо роботу вже зроблено іншим способом. Спочатку прочитайте журнал.";
 "factories.run.copy" = "Копіювати команду запуску";
 "factories.run.retry" = "Повторити";
 "factories.run.retry.help" = "Повертає задачу в стан готовності для наступного проходу";

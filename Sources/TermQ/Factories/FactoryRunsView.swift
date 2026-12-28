@@ -9,18 +9,22 @@ struct FactoryRunControls: View {
     /// Opens a terminal running the command; nil when the factory names no
     /// repository ynf could be working on for it.
     let onRun: ((String) -> Void)?
+    /// The config file the run reads; nil for ynf's default.
+    let config: String?
     @ObservedObject private var variables = GlobalEnvironmentManager.shared
     @State private var isStarting = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
-                if let onRun, let command = FactoryCommand.sweep(lane: lane.name, now: store.searchesNow) {
+                if let onRun,
+                    let command = FactoryCommand.sweep(lane: lane.name, now: store.searchesNow, config: config)
+                {
                     Button {
                         guard !isStarting else { return }
                         isStarting = true
                         Task {
-                            if let found = await store.runCommand(lane: lane.name) { onRun(found) }
+                            if let found = await store.runCommand(lane: lane.name, config: config) { onRun(found) }
                             isStarting = false
                         }
                     } label: {
@@ -29,7 +33,7 @@ struct FactoryRunControls: View {
                     .disabled(isStarting || !lane.enabled || runs.contains { $0.state == "running" })
                     .help(command)
                 }
-                if let command = FactoryCommand.sweep(lane: lane.name, now: store.searchesNow) {
+                if let command = FactoryCommand.sweep(lane: lane.name, now: store.searchesNow, config: config) {
                     Button {
                         NSPasteboard.general.clearContents()
                         NSPasteboard.general.setString(command, forType: .string)
@@ -73,7 +77,12 @@ struct FactoryRunList: View {
     private func row(_ run: FactoryRun) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 10) {
-                link(run.ticket.key, run.ticketURL)
+                if run.isTyped {
+                    Text(Strings.Factories.typedTask).help(run.ticket.key)
+                } else {
+                    link(run.ticket.key, run.ticketURL)
+                }
+                Text(verbatim: run.repo).font(.caption)
                 Text(verbatim: run.lane).font(.caption).foregroundColor(.secondary)
                 Text(verbatim: run.state)
                     .font(.system(.caption, design: .monospaced))
@@ -86,7 +95,7 @@ struct FactoryRunList: View {
                 if run.canRetry {
                     Button(Strings.Factories.retry) { Task { await store.retry(run) } }
                         .help(Strings.Factories.retryHelp)
-                        .disabled(store.retrying.contains(run.key))
+                        .disabled(store.retrying.contains(run.id))
                 }
                 Button(Strings.Factories.showLog) {
                     Task { log = Log(id: run.ticket.key, text: await store.log(of: run)) }

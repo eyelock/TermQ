@@ -1858,6 +1858,11 @@
 "factories.runs.none" = "ยังไม่มีการรัน";
 "factories.runs.showing %lld %lld" = "แสดง %lld จาก %lld";
 "factories.runs.show.all" = "แสดงทั้งหมด";
+"factories.config.none" = "ไม่มีการตั้งค่า ynf ใดระบุโรงงานนี้ จึงไม่มีตั๋วงานและรันไม่ได้";
+"factories.config.file" = "การตั้งค่า ynf";
+"factories.loading" = "กำลังโหลดโรงงาน…";
+"factories.run.typed" = "งานที่พิมพ์เอง";
+"factories.run.retry.note" = "การลองใหม่จะรันงานเดิมอีกครั้ง แม้ว่างานนั้นจะทำเสร็จด้วยวิธีอื่นไปแล้ว อ่านบันทึกก่อน";
 "factories.run.copy" = "คัดลอกคำสั่งรัน";
 "factories.run.retry" = "ลองอีกครั้ง";
 "factories.run.retry.help" = "ตั้งตั๋วกลับเป็นพร้อมสำหรับรอบถัดไป";

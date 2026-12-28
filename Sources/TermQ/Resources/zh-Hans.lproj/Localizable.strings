@@ -1854,6 +1854,11 @@
 "factories.runs.none" = "尚无运行记录。";
 "factories.runs.showing %lld %lld" = "显示 %lld / %lld";
 "factories.runs.show.all" = "全部显示";
+"factories.config.none" = "没有任何 ynf 配置指向此工厂，因此没有工单，也无法运行。";
+"factories.config.file" = "ynf 配置";
+"factories.loading" = "正在加载工厂…";
+"factories.run.typed" = "手动输入的任务";
+"factories.run.retry.note" = "重试会再次运行同一任务，即使该工作已通过其他方式完成。请先查看日志。";
 "factories.run.copy" = "复制运行命令";
 "factories.run.retry" = "重试";
 "factories.run.retry.help" = "将工单恢复为就绪状态,等待下一次扫描";

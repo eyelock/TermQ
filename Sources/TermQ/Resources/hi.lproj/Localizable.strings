@@ -1857,6 +1857,11 @@
 "factories.runs.none" = "अभी तक कोई रन नहीं।";
 "factories.runs.showing %lld %lld" = "%lld / %lld दिखाए जा रहे हैं";
 "factories.runs.show.all" = "सभी दिखाएँ";
+"factories.config.none" = "कोई भी ynf कॉन्फ़िग इस फ़ैक्टरी का नाम नहीं लेता, इसलिए इसके टिकट नहीं हैं और इसे चलाया नहीं जा सकता।";
+"factories.config.file" = "ynf कॉन्फ़िग";
+"factories.loading" = "फ़ैक्टरियाँ लोड हो रही हैं…";
+"factories.run.typed" = "टाइप किया गया कार्य";
+"factories.run.retry.note" = "दोबारा कोशिश वही कार्य फिर चलाती है, भले ही काम तब से किसी और तरीके से हो चुका हो। पहले लॉग पढ़ें।";
 "factories.run.copy" = "रन कमांड कॉपी करें";
 "factories.run.retry" = "फिर कोशिश करें";
 "factories.run.retry.help" = "अगले स्वीप के लिए टिकट को तैयार स्थिति में लौटाता है";

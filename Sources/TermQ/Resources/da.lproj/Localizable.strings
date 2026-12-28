@@ -1851,6 +1851,11 @@
 "factories.runs.none" = "Ingen kørsler endnu.";
 "factories.runs.showing %lld %lld" = "Viser %lld af %lld";
 "factories.runs.show.all" = "Vis alle";
+"factories.config.none" = "Ingen ynf-konfiguration nævner denne fabrik, så den har ingen sager her og kan ikke køres.";
+"factories.config.file" = "ynf-konfiguration";
+"factories.loading" = "Indlæser fabrikker…";
+"factories.run.typed" = "Indtastet opgave";
+"factories.run.retry.note" = "Prøv igen kører den samme opgave igen, også selvom arbejdet siden er udført på anden vis. Læs loggen først.";
 "factories.run.copy" = "Kopiér kørselskommando";
 "factories.run.retry" = "Prøv igen";
 "factories.run.retry.help" = "Sætter sagen tilbage til klar til næste gennemløb";

@@ -1851,6 +1851,11 @@
 "factories.runs.none" = "尚無執行紀錄。";
 "factories.runs.showing %lld %lld" = "顯示 %lld / %lld";
 "factories.runs.show.all" = "全部顯示";
+"factories.config.none" = "沒有任何 ynf 設定指向此工廠，因此沒有工單，也無法執行。";
+"factories.config.file" = "ynf 設定";
+"factories.loading" = "正在載入工廠…";
+"factories.run.typed" = "手動輸入的任務";
+"factories.run.retry.note" = "重試會再次執行同一任務，即使該工作已透過其他方式完成。請先查看記錄。";
 "factories.run.copy" = "複製執行指令";
 "factories.run.retry" = "重試";
 "factories.run.retry.help" = "將工單恢復為就緒狀態,等待下一次掃描";

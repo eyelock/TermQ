@@ -41,7 +41,8 @@ struct FactoryDetailView: View {
         Task { @MainActor in withAnimation { proxy.scrollTo(lane, anchor: .top) } }
     }
 
-    private var waiting: [FactoryRun] { factory.runs(in: store.runs).filter(\.canRetry) }
+    private var tickets: [FactoryRun] { factory.runs(in: store.runs(for: factory)) }
+    private var waiting: [FactoryRun] { tickets.filter(\.canRetry) }
 
     private var content: some View {
         ScrollView {
@@ -58,7 +59,10 @@ struct FactoryDetailView: View {
                 summary
                 Divider()
                 tabPicker
-                if let failure = store.runsFailure {
+                if store.config(of: factory) == nil {
+                    Text(Strings.Factories.noConfig).font(.caption).foregroundColor(.orange)
+                }
+                if let failure = store.failure(for: factory) {
                     Label {
                         Text(verbatim: failure).textSelection(.enabled)
                     } icon: {
@@ -104,13 +108,14 @@ struct FactoryDetailView: View {
         if waiting.isEmpty {
             Text(Strings.Factories.needsYouNone).foregroundColor(.secondary)
         } else {
+            Text(Strings.Factories.retryNote).font(.caption).foregroundColor(.secondary)
             FactoryRunList(runs: waiting, store: store)
         }
     }
 
     @ViewBuilder
     private var allRuns: some View {
-        let runs = factory.runs(in: store.runs)
+        let runs = tickets
         if runs.isEmpty {
             Text(Strings.Factories.noRuns).foregroundColor(.secondary)
         } else {
@@ -137,9 +142,9 @@ struct FactoryDetailView: View {
             FactoryLaneView(
                 factory: factory, lane: lane, isSelected: lane.name == self.lane,
                 saving: store.saving,
-                runs: factory.runs(of: lane, in: store.runs),
+                runs: factory.runs(of: lane, in: store.runs(for: factory)),
                 store: store,
-                onRun: factory.repos.isEmpty || factory.lanesFingerprint == nil
+                onRun: factory.repos.isEmpty || factory.lanesFingerprint == nil || store.config(of: factory) == nil
                     ? nil : { command in onRun(lane.name, command) },
                 edit: { editing = lane },
                 setEnabled: { enabled in
@@ -196,6 +201,7 @@ struct FactoryDetailView: View {
             FactoryField(Strings.Factories.worksOn, factory.repos.map(FactoryText.shortRepo))
             FactoryField(Strings.RemotePRs.runHarnessLabel, factory.harnessNames)
             branchRow
+            FactoryField(Strings.Factories.ynfConfig, [store.config(of: factory)?.file], monospaced: true)
             FactoryField(Strings.Harnesses.detailPath, [factory.path], monospaced: true)
         }
     }
@@ -331,12 +337,13 @@ private struct FactoryLaneView: View {
                 FactoryField(Strings.Factories.labels, lane.labels.map(labelLine), monospaced: true)
             }
             // Where there is a ynf to run it.
-            if factory.lanesFingerprint != nil {
+            if factory.lanesFingerprint != nil, store.config(of: factory) != nil {
                 VStack(alignment: .leading, spacing: 8) {
                     Divider()
                     Label(Strings.Factories.runs, systemImage: "play.circle")
                         .font(.subheadline).fontWeight(.semibold)
-                    FactoryRunControls(lane: lane, runs: runs, store: store, onRun: onRun)
+                    FactoryRunControls(
+                        lane: lane, runs: runs, store: store, onRun: onRun, config: store.config(of: factory)?.file)
                 }
             }
         }

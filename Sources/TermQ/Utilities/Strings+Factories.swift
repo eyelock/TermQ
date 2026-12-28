@@ -167,6 +167,11 @@ extension Strings {
         static func summaryNewFocus(_ name: String) -> String { localized("factories.ui.summary.newFocus %@", name) }
         static var ynfRunsThis: String { localized("factories.branch.ynf") }
         static var scratchCopy: String { localized("factories.branch.scratch") }
+        static var noConfig: String { localized("factories.config.none") }
+        static var ynfConfig: String { localized("factories.config.file") }
+        static var loading: String { localized("factories.loading") }
+        static var typedTask: String { localized("factories.run.typed") }
+        static var retryNote: String { localized("factories.run.retry.note") }
         static var runNow: String { localized("factories.run.now") }
         static var needsYou: String { localized("factories.tab.needs.you") }
         static var needsYouNone: String { localized("factories.tab.needs.you.none") }

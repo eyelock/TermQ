@@ -25,13 +25,16 @@ struct FactoryRun: Decodable, Equatable, Sendable, Identifiable {
     let pr: Int?
     let lastRun: LastRun?
     let updated: String
+    /// The config file it was listed with; nil for ynf's default.
+    var config: String?
 
     enum CodingKeys: String, CodingKey {
         case key, lane, ticket, forge, repo, number, state, reason, pr, updated
         case lastRun = "last_run"
     }
 
-    var id: String { key }
+    /// Two configs may know the same ticket.
+    var id: String { "\(config ?? "")|\(key)" }
 
     /// What went wrong or where it stands. While it waits for a person that is
     /// the last run's own account; a retried ticket still carries the old one.
@@ -39,6 +42,9 @@ struct FactoryRun: Decodable, Equatable, Sendable, Identifiable {
 
     /// Whether it waits for a person, so it can be retried.
     var canRetry: Bool { state == "escalated" || state == "quarantined" }
+
+    /// Started from a typed task, so its ticket has nothing to name or open.
+    var isTyped: Bool { ticket.host == "adhoc" }
 
     var ticketURL: URL? {
         guard let number, ticket.host == forge else { return nil }
@@ -92,12 +98,16 @@ enum FactoryCommand {
     /// hold back a control character, and the name comes from a repository.
     /// `now` searches even when the lane's `every` isn't due; only a ynf that
     /// honours `every` knows the flag.
-    static func sweep(lane: String, ynf: String = "ynf", now: Bool = false) -> String? {
+    static func sweep(
+        lane: String, ynf: String = "ynf", now: Bool = false, config: String? = nil
+    ) -> String? {
         let plain = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-")
         guard !lane.isEmpty, !lane.hasPrefix("-"), lane.unicodeScalars.allSatisfy(plain.contains),
-            !ynf.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
+            ![ynf, config ?? ""].joined().unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
         else { return nil }
-        return "\(ynf == "ynf" ? ynf : quoted(ynf)) -v sweep\(now ? " --now" : "") --lane \(quoted(lane))"
+        let tool = ynf == "ynf" ? ynf : quoted(ynf)
+        let file = config.map { " --config \(quoted($0))" } ?? ""
+        return "\(tool) -v\(file) sweep\(now ? " --now" : "") --lane \(quoted(lane))"
     }
 
     private static func quoted(_ text: String) -> String {

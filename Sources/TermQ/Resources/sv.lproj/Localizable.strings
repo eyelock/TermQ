@@ -1858,6 +1858,11 @@
 "factories.runs.none" = "Inga körningar ännu.";
 "factories.runs.showing %lld %lld" = "Visar %lld av %lld";
 "factories.runs.show.all" = "Visa alla";
+"factories.config.none" = "Ingen ynf-konfiguration anger den här fabriken, så den har inga ärenden och kan inte köras.";
+"factories.config.file" = "ynf-konfiguration";
+"factories.loading" = "Läser in fabriker…";
+"factories.run.typed" = "Inskriven uppgift";
+"factories.run.retry.note" = "Försök igen kör samma uppgift igen, även om arbetet sedan dess har gjorts på annat sätt. Läs loggen först.";
 "factories.run.copy" = "Kopiera körkommando";
 "factories.run.retry" = "Försök igen";
 "factories.run.retry.help" = "Sätter tillbaka ärendet som redo för nästa genomgång";

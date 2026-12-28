@@ -1851,6 +1851,11 @@
 "factories.runs.none" = "実行はまだありません。";
 "factories.runs.showing %lld %lld" = "%lld 件を表示中（全 %lld 件）";
 "factories.runs.show.all" = "すべて表示";
+"factories.config.none" = "このファクトリーを指定する ynf 設定がないため、チケットはなく、実行できません。";
+"factories.config.file" = "ynf 設定";
+"factories.loading" = "ファクトリーを読み込み中…";
+"factories.run.typed" = "入力したタスク";
+"factories.run.retry.note" = "再試行すると、別の方法で作業が済んでいても同じタスクがもう一度実行されます。先にログを確認してください。";
 "factories.run.copy" = "実行コマンドをコピー";
 "factories.run.retry" = "再試行";
 "factories.run.retry.help" = "次の処理に向けてチケットを準備完了に戻します";

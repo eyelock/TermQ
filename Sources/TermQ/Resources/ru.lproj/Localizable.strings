@@ -1851,6 +1851,11 @@
 "factories.runs.none" = "Запусков пока нет.";
 "factories.runs.showing %lld %lld" = "Показано %lld из %lld";
 "factories.runs.show.all" = "Показать все";
+"factories.config.none" = "Эта фабрика не указана ни в одной конфигурации ynf, поэтому у неё нет задач и её нельзя запустить.";
+"factories.config.file" = "Конфигурация ynf";
+"factories.loading" = "Загрузка фабрик…";
+"factories.run.typed" = "Введённая задача";
+"factories.run.retry.note" = "Повтор снова выполнит ту же задачу, даже если работу уже сделали другим способом. Сначала прочитайте журнал.";
 "factories.run.copy" = "Скопировать команду запуска";
 "factories.run.retry" = "Повторить";
 "factories.run.retry.help" = "Возвращает задачу в состояние готовности для следующего прохода";

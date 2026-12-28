@@ -20,6 +20,14 @@ struct FactoryYnf: Sendable {
     /// Whether its `sweep` takes `--now`.
     var searchesNow = false
     static let nowFeature = "tracker-intake"
+    /// The config file the ticket commands read; nil for ynf's default.
+    var config: String?
+
+    func reading(_ config: String?) -> FactoryYnf {
+        var ynf = self
+        ynf.config = config
+        return ynf
+    }
 }
 
 /// Takes what a factory's files say from `ynf lanes show` and `ynf factory
@@ -251,7 +259,11 @@ enum FactoryYnfReader {
     /// The tickets ynf knows about.
     static func runs(with ynf: FactoryYnf) async throws -> [FactoryRun] {
         let output = try await output(["--format", "json", "items", "ls"], ynf)
-        return try JSONDecoder().decode(Items.self, from: Data(output.utf8)).items ?? []
+        return (try JSONDecoder().decode(Items.self, from: Data(output.utf8)).items ?? []).map {
+            var run = $0
+            run.config = ynf.config
+            return run
+        }
     }
 
     /// Everything ynf decided and did about a ticket.
@@ -276,7 +288,9 @@ enum FactoryYnfReader {
             .merging(ToolEnvironment.environment(for: ynf.path)) { $1 }
         let result: CommandRunner.Result
         do {
-            result = try await ynf.runner.run(executable: ynf.path, arguments: arguments, environment: environment)
+            let chosen = ynf.config.map { ["--config", $0] } ?? []
+            result = try await ynf.runner.run(
+                executable: ynf.path, arguments: chosen + arguments, environment: environment)
         } catch {
             throw EditFailure(reason: nil, message: error.localizedDescription)
         }

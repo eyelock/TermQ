@@ -1857,6 +1857,11 @@
 "factories.runs.none" = "Još nema pokretanja.";
 "factories.runs.showing %lld %lld" = "Prikazano %lld od %lld";
 "factories.runs.show.all" = "Prikaži sve";
+"factories.config.none" = "Nijedna ynf konfiguracija ne navodi ovu tvornicu, pa nema zadataka i ne može se pokrenuti.";
+"factories.config.file" = "ynf konfiguracija";
+"factories.loading" = "Učitavanje tvornica…";
+"factories.run.typed" = "Upisani zadatak";
+"factories.run.retry.note" = "Ponovni pokušaj opet pokreće isti zadatak, čak i ako je posao u međuvremenu obavljen drukčije. Najprije pročitajte zapisnik.";
 "factories.run.copy" = "Kopiraj naredbu za pokretanje";
 "factories.run.retry" = "Pokušaj ponovno";
 "factories.run.retry.help" = "Vraća zadatak u stanje spremno za sljedeći prolaz";

@@ -1856,6 +1856,11 @@
 "factories.runs.none" = "Belum ada larian.";
 "factories.runs.showing %lld %lld" = "Menunjukkan %lld daripada %lld";
 "factories.runs.show.all" = "Tunjukkan semua";
+"factories.config.none" = "Tiada konfigurasi ynf menamakan kilang ini, jadi tiada tiket dan ia tidak boleh dijalankan.";
+"factories.config.file" = "Konfigurasi ynf";
+"factories.loading" = "Memuatkan kilang…";
+"factories.run.typed" = "Tugas yang ditaip";
+"factories.run.retry.note" = "Cuba semula menjalankan tugas yang sama sekali lagi, walaupun kerja itu sudah disiapkan dengan cara lain. Baca log dahulu.";
 "factories.run.copy" = "Salin arahan larian";
 "factories.run.retry" = "Cuba lagi";
 "factories.run.retry.help" = "Mengembalikan tiket kepada sedia untuk sapuan seterusnya";

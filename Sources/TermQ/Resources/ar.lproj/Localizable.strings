@@ -1851,6 +1851,11 @@
 "factories.runs.none" = "لم تُنفَّذ أي مهام بعد.";
 "factories.runs.showing %lld %lld" = "عرض %lld من %lld";
 "factories.runs.show.all" = "عرض الكل";
+"factories.config.none" = "لا يشير أي إعداد ynf إلى هذا المصنع، لذا لا تظهر له مهام ولا يمكن تشغيله.";
+"factories.config.file" = "إعداد ynf";
+"factories.loading" = "جارٍ تحميل المصانع…";
+"factories.run.typed" = "مهمة مكتوبة";
+"factories.run.retry.note" = "تؤدي إعادة المحاولة إلى تنفيذ المهمة نفسها مرة أخرى، حتى لو أُنجز العمل بطريقة أخرى منذ ذلك الحين. اقرأ السجل أولاً.";
 "factories.run.copy" = "نسخ أمر التشغيل";
 "factories.run.retry" = "إعادة المحاولة";
 "factories.run.retry.help" = "يعيد التذكرة إلى حالة الجاهزية للمسح التالي";

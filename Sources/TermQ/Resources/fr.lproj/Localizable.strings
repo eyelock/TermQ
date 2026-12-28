@@ -1857,6 +1857,11 @@
 "factories.runs.none" = "Aucune exécution pour le moment.";
 "factories.runs.showing %lld %lld" = "%lld sur %lld affichés";
 "factories.runs.show.all" = "Tout afficher";
+"factories.config.none" = "Aucune configuration ynf ne désigne cette usine : elle n'a aucun ticket et ne peut pas être exécutée.";
+"factories.config.file" = "Configuration ynf";
+"factories.loading" = "Chargement des usines…";
+"factories.run.typed" = "Tâche saisie";
+"factories.run.retry.note" = "Réessayer relance la même tâche, même si le travail a depuis été fait autrement. Lisez d'abord le journal.";
 "factories.run.copy" = "Copier la commande d’exécution";
 "factories.run.retry" = "Réessayer";
 "factories.run.retry.help" = "Remet le ticket à l’état prêt pour le prochain passage";

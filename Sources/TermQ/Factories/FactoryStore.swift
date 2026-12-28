@@ -29,7 +29,9 @@ final class FactoryStore: ObservableObject {
     private var picked: [String: Factory.ID] = [:]
     /// The factory ynf is set to run.
     @Published private(set) var target: FactoryYnfTarget?
-    private let readTarget: () -> FactoryYnfTarget?
+    private let readConfigs: () -> [FactoryYnfConfig]
+    /// ynf's config files, the default first.
+    private(set) var configs: [FactoryYnfConfig] = []
     @Published private(set) var isLoading = false
     /// A row in the list: a factory, or one of its lanes.
     struct Selection: Hashable, Sendable {
@@ -64,6 +66,8 @@ final class FactoryStore: ObservableObject {
     @Published private(set) var searchesNow = false
     /// Why the tickets couldn't be listed; `runs` keeps what was last read.
     @Published private(set) var runsFailure: String?
+    /// The same, for each config file other than the default.
+    @Published private(set) var configFailures: [String: String] = [:]
     /// The tickets being retried, by key.
     @Published private(set) var retrying: Set<String> = []
     /// Why the last change wasn't saved, until it has been shown.
@@ -74,10 +78,10 @@ final class FactoryStore: ObservableObject {
 
     init(
         ynf: @escaping @MainActor () async -> FactoryYnf? = FactoryStore.installedYnf,
-        target: @escaping () -> FactoryYnfTarget? = { FactoryYnfTarget.read() }
+        configs: @escaping () -> [FactoryYnfConfig] = { FactoryYnfConfig.all() }
     ) {
         self.ynf = ynf
-        readTarget = target
+        readConfigs = configs
     }
 
     static func installedYnf() async -> FactoryYnf? {
@@ -130,21 +134,18 @@ final class FactoryStore: ObservableObject {
         isLoading = true
         let tool = await ynf()
         searchesNow = tool?.searchesNow ?? false
-        async let listed = Self.runs(with: tool)
+        let read = readConfigs()
+        async let listed = Self.runs(with: tool, configs: read)
         let scanned = await Self.scan(repositories, ynf: tool)
         let latest = await listed
         guard current == generation else { return false }
-        switch latest {
-        case .success(let listed):
-            if listed != runs { runs = listed }
-            runsFailure = nil
-        case .failure(let failure): runsFailure = failure.message
-        }
+        configs = read
+        apply(latest)
         isLoading = false
         // What is open stays on screen, whatever has changed around it.
         if let selected { pick(selected) }
         found = scanned
-        target = readTarget()
+        target = read.first?.factory
         showPicked()
         if let selected {
             if let lane = selection?.lane, !selected.lanes.contains(where: { $0.name == lane }) {
@@ -179,6 +180,25 @@ final class FactoryStore: ObservableObject {
             group.factories.contains { $0.id == factory.id }
                 && target?.runs(factory, in: group.repository.path) == true
         }
+    }
+
+    /// The config that runs a factory; nil when none does.
+    func config(of factory: Factory) -> FactoryYnfConfig? {
+        for group in found where group.factories.contains(where: { $0.id == factory.id }) {
+            return FactoryYnfConfig.running(factory, in: group.repository.path, of: configs)
+        }
+        return configs.first
+    }
+
+    /// The tickets recorded under a factory's config.
+    func runs(for factory: Factory) -> [FactoryRun] {
+        guard let config = config(of: factory) else { return [] }
+        return runs.filter { $0.config == config.file }
+    }
+
+    func failure(for factory: Factory) -> String? {
+        guard let file = config(of: factory)?.file else { return runsFailure }
+        return configFailures[file]
     }
 
     /// Looks at another branch's version of the factory that is open.
@@ -308,11 +328,11 @@ final class FactoryStore: ObservableObject {
     }
 
     func retry(_ run: FactoryRun) async {
-        guard retrying.insert(run.key).inserted else { return }
-        defer { retrying.remove(run.key) }
+        guard retrying.insert(run.id).inserted else { return }
+        defer { retrying.remove(run.id) }
         do {
             guard let ynf = await ynf() else { throw FactoryYnfReader.EditFailure(reason: "no_ynf", message: "") }
-            try await FactoryYnfReader.retry(run, with: ynf)
+            try await FactoryYnfReader.retry(run, with: ynf.reading(run.config))
         } catch {
             var failure = error as? FactoryYnfReader.EditFailure
             failure?.subject = run.ticket.key
@@ -323,30 +343,54 @@ final class FactoryStore: ObservableObject {
     }
 
     /// The command that runs a lane in a terminal, when ynf is there to run it.
-    func runCommand(lane: String) async -> String? {
+    func runCommand(lane: String, config: String?) async -> String? {
         guard let ynf = await ynf() else {
             runsFailure = Strings.Factories.editNoYnf
             return nil
         }
-        return FactoryCommand.sweep(lane: lane, ynf: ynf.path, now: ynf.searchesNow)
+        return FactoryCommand.sweep(lane: lane, ynf: ynf.path, now: ynf.searchesNow, config: config)
     }
 
     func log(of run: FactoryRun) async -> String {
         guard let ynf = await ynf() else { return Strings.Factories.editNoYnf }
-        return await FactoryYnfReader.log(of: run, with: ynf)
+        return await FactoryYnfReader.log(of: run, with: ynf.reading(run.config))
+    }
+
+    private typealias Listing = Result<[FactoryRun], FactoryYnfReader.EditFailure>
+
+    /// A config that can't be read keeps the tickets last read from it.
+    private func apply(_ listings: [(config: String?, listing: Listing)]) {
+        var all: [FactoryRun] = []
+        var failures: [String: String] = [:]
+        var defaultFailure: String?
+        for (config, listing) in listings {
+            switch listing {
+            case .success(let listed): all += listed
+            case .failure(let failure):
+                all += runs.filter { $0.config == config }
+                if let config { failures[config] = failure.message } else { defaultFailure = failure.message }
+            }
+        }
+        if all != runs { runs = all }
+        configFailures = failures
+        runsFailure = defaultFailure
     }
 
     nonisolated private static func runs(
-        with ynf: FactoryYnf?
-    ) async -> Result<[FactoryRun], FactoryYnfReader.EditFailure> {
-        guard let ynf else { return .success([]) }
-        do {
-            return .success(try await FactoryYnfReader.runs(with: ynf))
-        } catch let failure as FactoryYnfReader.EditFailure {
-            return .failure(failure)
-        } catch {
-            return .failure(.init(reason: nil, message: error.localizedDescription))
+        with ynf: FactoryYnf?, configs: [FactoryYnfConfig]
+    ) async -> [(config: String?, listing: Listing)] {
+        guard let ynf else { return [(nil, .success([]))] }
+        var listings: [(config: String?, listing: Listing)] = []
+        for config in configs.map(\.file) {
+            do {
+                listings.append((config, .success(try await FactoryYnfReader.runs(with: ynf.reading(config)))))
+            } catch let failure as FactoryYnfReader.EditFailure {
+                listings.append((config, .failure(failure)))
+            } catch {
+                listings.append((config, .failure(.init(reason: nil, message: error.localizedDescription))))
+            }
         }
+        return listings
     }
 
     nonisolated private static func scan(_ repositories: [Repository], ynf: FactoryYnf?) async -> [Group] {

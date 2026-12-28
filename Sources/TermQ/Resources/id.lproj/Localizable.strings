@@ -1851,6 +1851,11 @@
 "factories.runs.none" = "Belum ada proses.";
 "factories.runs.showing %lld %lld" = "Menampilkan %lld dari %lld";
 "factories.runs.show.all" = "Tampilkan semua";
+"factories.config.none" = "Tidak ada konfigurasi ynf yang menyebut pabrik ini, sehingga tidak ada tiket dan tidak dapat dijalankan.";
+"factories.config.file" = "Konfigurasi ynf";
+"factories.loading" = "Memuat pabrik…";
+"factories.run.typed" = "Tugas yang diketik";
+"factories.run.retry.note" = "Coba lagi menjalankan tugas yang sama, sekalipun pekerjaannya sudah diselesaikan dengan cara lain. Baca log dulu.";
 "factories.run.copy" = "Salin perintah jalankan";
 "factories.run.retry" = "Coba lagi";
 "factories.run.retry.help" = "Mengembalikan tiket ke siap untuk sapuan berikutnya";

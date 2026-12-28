@@ -57,10 +57,44 @@ final class FactoryRunTests: XCTestCase {
         XCTAssertEqual(factory.runs(of: FactoryLane(name: "other", lane: LaneSettings(), defaults: nil), in: runs), [])
     }
 
+    func test_eachFactory_isRunByTheConfigThatNamesIt() {
+        var factory = Factory(name: "f", path: "/r/factories/x", relativePath: "factories/x", configPath: "/r/c")
+        factory.branch = "pilot"
+        let other = FactoryYnfConfig(factory: .init(repo: "o/r", path: "factories/y"))
+        let onMain = FactoryYnfConfig(file: "/a.yaml", factory: .init(repo: "o/r", path: "factories/x"))
+        let onBranch = FactoryYnfConfig(
+            file: "/b.yaml", factory: .init(repo: "o/r", path: "factories/x", ref: "pilot"))
+        func running(_ configs: [FactoryYnfConfig]) -> FactoryYnfConfig? {
+            FactoryYnfConfig.running(factory, in: "/r", of: configs)
+        }
+        XCTAssertEqual(running([other, onMain, onBranch]), onBranch)
+        XCTAssertEqual(running([other, onMain]), onMain)
+        XCTAssertNil(running([other]))
+        XCTAssertEqual(running([FactoryYnfConfig()]), FactoryYnfConfig())
+        XCTAssertEqual(
+            FactoryCommand.sweep(lane: "a", config: "/a b.yaml"), "ynf -v --config '/a b.yaml' sweep --lane 'a'")
+    }
+
+    func test_configs_areTheDefaultThenTheOthersThatNameAFactory() throws {
+        let home = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let folder = home.appendingPathComponent(try XCTUnwrap(FactoryLoader.configFolders.first))
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: home) }
+        for (name, text) in [
+            ("config.yaml", "factory: { repo: o/r }"), ("b.yaml", "factory: { repo: o/s, ref: x }"),
+            ("secrets.yaml", "token: t"), ("config.yaml.bak", "factory: { repo: o/t }"),
+        ] {
+            try Data(text.utf8).write(to: folder.appendingPathComponent(name))
+        }
+        let found = FactoryYnfConfig.all(home: home)
+        XCTAssertEqual(found.map { $0.factory?.repo }, ["o/r", "o/s"])
+        XCTAssertEqual(found.map { $0.file.map { URL(fileURLWithPath: $0).lastPathComponent } }, [nil, "b.yaml"])
+    }
+
     @MainActor
     func test_aRefusedRetry_isReported() async throws {
         let runner = ynf
-        let store = FactoryStore(ynf: { runner })
+        let store = FactoryStore(ynf: { runner }, configs: { [.init()] })
         let listed = try await FactoryYnfReader.runs(with: runner)
         let run = try XCTUnwrap(listed.last)
         await store.retry(run)

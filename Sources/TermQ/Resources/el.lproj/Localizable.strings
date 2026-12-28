@@ -1851,6 +1851,11 @@
 "factories.runs.none" = "Καμία εκτέλεση ακόμη.";
 "factories.runs.showing %lld %lld" = "Εμφάνιση %lld από %lld";
 "factories.runs.show.all" = "Εμφάνιση όλων";
+"factories.config.none" = "Καμία ρύθμιση ynf δεν αναφέρει αυτό το εργοστάσιο, οπότε δεν έχει εισιτήρια και δεν μπορεί να εκτελεστεί.";
+"factories.config.file" = "Ρύθμιση ynf";
+"factories.loading" = "Φόρτωση εργοστασίων…";
+"factories.run.typed" = "Πληκτρολογημένη εργασία";
+"factories.run.retry.note" = "Η επανάληψη εκτελεί ξανά την ίδια εργασία, ακόμη κι αν η δουλειά έγινε στο μεταξύ με άλλον τρόπο. Διαβάστε πρώτα το αρχείο καταγραφής.";
 "factories.run.copy" = "Αντιγραφή εντολής εκτέλεσης";
 "factories.run.retry" = "Νέα προσπάθεια";
 "factories.run.retry.help" = "Επαναφέρει το ticket σε έτοιμο για το επόμενο πέρασμα";

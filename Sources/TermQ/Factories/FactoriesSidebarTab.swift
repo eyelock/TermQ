@@ -16,7 +16,11 @@ struct FactoriesSidebarTab: View {
         VStack(spacing: 0) {
             header
             Divider()
-            if store.groups.isEmpty && !store.isLoading {
+            if store.groups.isEmpty && store.isLoading {
+                ProgressView(Strings.Factories.loading)
+                    .controlSize(.small)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if store.groups.isEmpty {
                 emptyState
             } else {
                 list
@@ -35,15 +39,20 @@ struct FactoriesSidebarTab: View {
             Text(Strings.Settings.Ynf.tabFactories)
                 .font(.headline)
             Spacer()
-            Button {
-                Task { await store.refresh(repositories: repositories) }
-            } label: {
-                Image(systemName: "arrow.clockwise")
-                    .imageScale(.medium)
+            if store.isLoading {
+                ProgressView()
+                    .controlSize(.small)
+                    .accessibilityLabel(Strings.Factories.loading)
+            } else {
+                Button {
+                    Task { await store.refresh(repositories: repositories) }
+                } label: {
+                    Image(systemName: "arrow.clockwise")
+                        .imageScale(.medium)
+                }
+                .buttonStyle(.plain)
+                .help(Strings.Factories.refreshHelp)
             }
-            .buttonStyle(.plain)
-            .help(Strings.Factories.refreshHelp)
-            .disabled(store.isLoading)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)

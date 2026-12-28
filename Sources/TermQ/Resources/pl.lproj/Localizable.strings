@@ -1856,6 +1856,11 @@
 "factories.runs.none" = "Brak uruchomień.";
 "factories.runs.showing %lld %lld" = "Wyświetlono %lld z %lld";
 "factories.runs.show.all" = "Pokaż wszystkie";
+"factories.config.none" = "Żadna konfiguracja ynf nie wskazuje tej fabryki, więc nie ma zgłoszeń i nie można jej uruchomić.";
+"factories.config.file" = "Konfiguracja ynf";
+"factories.loading" = "Wczytywanie fabryk…";
+"factories.run.typed" = "Wpisane zadanie";
+"factories.run.retry.note" = "Ponowienie uruchamia to samo zadanie jeszcze raz, nawet jeśli pracę wykonano już inaczej. Najpierw przeczytaj dziennik.";
 "factories.run.copy" = "Kopiuj polecenie uruchomienia";
 "factories.run.retry" = "Ponów";
 "factories.run.retry.help" = "Przywraca zgłoszenie do stanu gotowego na następny przebieg";

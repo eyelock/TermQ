@@ -1858,6 +1858,11 @@
 "factories.runs.none" = "Zagonov še ni.";
 "factories.runs.showing %lld %lld" = "Prikazanih %lld od %lld";
 "factories.runs.show.all" = "Pokaži vse";
+"factories.config.none" = "Nobena konfiguracija ynf ne navaja te tovarne, zato nima zahtevkov in je ni mogoče zagnati.";
+"factories.config.file" = "Konfiguracija ynf";
+"factories.loading" = "Nalaganje tovarn…";
+"factories.run.typed" = "Vnesena naloga";
+"factories.run.retry.note" = "Ponovni poskus znova zažene isto nalogo, tudi če je bilo delo medtem opravljeno drugače. Najprej preberite dnevnik.";
 "factories.run.copy" = "Kopiraj ukaz za zagon";
 "factories.run.retry" = "Poskusi znova";
 "factories.run.retry.help" = "Vrne zahtevek v stanje pripravljeno za naslednji prehod";

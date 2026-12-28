@@ -1857,6 +1857,11 @@
 "factories.runs.none" = "Még nincs futtatás.";
 "factories.runs.showing %lld %lld" = "%lld / %lld megjelenítve";
 "factories.runs.show.all" = "Összes megjelenítése";
+"factories.config.none" = "Egyetlen ynf-beállítás sem nevezi meg ezt a gyárat, ezért nincsenek jegyei, és nem futtatható.";
+"factories.config.file" = "ynf-beállítás";
+"factories.loading" = "Gyárak betöltése…";
+"factories.run.typed" = "Beírt feladat";
+"factories.run.retry.note" = "Az újrapróbálás ugyanazt a feladatot futtatja újra, akkor is, ha a munka azóta más módon elkészült. Előbb olvassa el a naplót.";
 "factories.run.copy" = "Futtatási parancs másolása";
 "factories.run.retry" = "Újra";
 "factories.run.retry.help" = "A jegyet visszaállítja készre a következő körhöz";

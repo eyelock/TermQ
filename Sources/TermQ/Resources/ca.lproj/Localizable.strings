@@ -1851,6 +1851,11 @@
 "factories.runs.none" = "Encara no hi ha execucions.";
 "factories.runs.showing %lld %lld" = "Mostrant %lld de %lld";
 "factories.runs.show.all" = "Mostra-ho tot";
+"factories.config.none" = "Cap configuració de ynf anomena aquesta fàbrica, així que no té tiquets ni es pot executar.";
+"factories.config.file" = "Configuració de ynf";
+"factories.loading" = "S'estan carregant les fàbriques…";
+"factories.run.typed" = "Tasca escrita";
+"factories.run.retry.note" = "Tornar-ho a provar executa la mateixa tasca, encara que la feina ja s'hagi fet d'una altra manera. Llegiu primer el registre.";
 "factories.run.copy" = "Copia l'ordre d'execució";
 "factories.run.retry" = "Torna-ho a provar";
 "factories.run.retry.help" = "Torna el tiquet a preparat per a la propera passada";

@@ -1851,6 +1851,11 @@
 "factories.runs.none" = "Zatiaľ žiadne spustenia.";
 "factories.runs.showing %lld %lld" = "Zobrazené %lld z %lld";
 "factories.runs.show.all" = "Zobraziť všetko";
+"factories.config.none" = "Túto továreň neuvádza žiadna konfigurácia ynf, takže nemá tikety a nedá sa spustiť.";
+"factories.config.file" = "Konfigurácia ynf";
+"factories.loading" = "Načítavajú sa továrne…";
+"factories.run.typed" = "Zadaná úloha";
+"factories.run.retry.note" = "Opakovanie spustí tú istú úlohu znova, aj keď už bola práca spravená inak. Najprv si prečítajte protokol.";
 "factories.run.copy" = "Kopírovať príkaz na spustenie";
 "factories.run.retry" = "Skúsiť znova";
 "factories.run.retry.help" = "Vráti tiket medzi pripravené pre ďalší prechod";

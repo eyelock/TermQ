@@ -1851,6 +1851,11 @@
 "factories.runs.none" = "Încă nu există rulări.";
 "factories.runs.showing %lld %lld" = "Se afișează %lld din %lld";
 "factories.runs.show.all" = "Afișează tot";
+"factories.config.none" = "Nicio configurație ynf nu numește această fabrică, deci nu are tichete și nu poate fi rulată.";
+"factories.config.file" = "Configurație ynf";
+"factories.loading" = "Se încarcă fabricile…";
+"factories.run.typed" = "Sarcină introdusă";
+"factories.run.retry.note" = "Reîncercarea rulează din nou aceeași sarcină, chiar dacă munca a fost făcută între timp altfel. Citiți întâi jurnalul.";
 "factories.run.copy" = "Copiază comanda de rulare";
 "factories.run.retry" = "Reîncearcă";
 "factories.run.retry.help" = "Readuce tichetul la gata pentru următoarea trecere";

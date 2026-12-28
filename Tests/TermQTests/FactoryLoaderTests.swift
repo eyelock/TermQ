@@ -366,7 +366,7 @@ final class FactoryLoaderTests: XCTestCase {
         }
         try write("version: 1", to: "tree/factories/a/.agents/factory/lanes.yaml")
 
-        let store = FactoryStore(ynf: { nil }, target: { nil })
+        let store = FactoryStore(ynf: { nil }, configs: { [] })
         await store.refresh(repositories: [.init(name: "Main", path: main)])
         XCTAssertEqual(store.groups.map(\.repository.name), ["Main"])
         XCTAssertEqual(store.groups.first?.factories.map(\.branch), ["feat/x"])
@@ -416,7 +416,7 @@ final class FactoryLoaderTests: XCTestCase {
         try write("repos: [a/c]", to: "tree/factories/a/.agents/factory/factory.yaml")
 
         let target = FactoryYnfTarget(repo: "owner/main", path: "factories/a", ref: "feat/x")
-        let store = FactoryStore(ynf: { nil }, target: { target })
+        let store = FactoryStore(ynf: { nil }, configs: { [.init(factory: target)] })
         await store.refresh(repositories: [.init(name: "Main", path: main)])
         let shown = try XCTUnwrap(store.groups.first?.factories)
         XCTAssertEqual(shown.map(\.onBranch), ["feat/x"])
@@ -442,7 +442,8 @@ final class FactoryLoaderTests: XCTestCase {
 
     func test_ynfTarget_isReadFromItsConfig() throws {
         try write("factory:\n  repo: o/n\n  path: factories/a\n  ref: b\n", to: ".ynf/config.yaml")
-        XCTAssertEqual(FactoryYnfTarget.read(home: repo), .init(repo: "o/n", path: "factories/a", ref: "b"))
+        XCTAssertEqual(
+            FactoryYnfConfig.all(home: repo), [.init(factory: .init(repo: "o/n", path: "factories/a", ref: "b"))])
     }
 
     /// Back to board must not bring back the terminal set aside for a factory.

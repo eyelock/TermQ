@@ -1856,6 +1856,11 @@
 "factories.runs.none" = "Ingen kjøringer ennå.";
 "factories.runs.showing %lld %lld" = "Viser %lld av %lld";
 "factories.runs.show.all" = "Vis alle";
+"factories.config.none" = "Ingen ynf-konfigurasjon navngir denne fabrikken, så den har ingen saker og kan ikke kjøres.";
+"factories.config.file" = "ynf-konfigurasjon";
+"factories.loading" = "Laster fabrikker…";
+"factories.run.typed" = "Innskrevet oppgave";
+"factories.run.retry.note" = "Prøv igjen kjører den samme oppgaven på nytt, selv om arbeidet siden er gjort på en annen måte. Les loggen først.";
 "factories.run.copy" = "Kopier kjørekommando";
 "factories.run.retry" = "Prøv igjen";
 "factories.run.retry.help" = "Setter saken tilbake til klar for neste gjennomgang";

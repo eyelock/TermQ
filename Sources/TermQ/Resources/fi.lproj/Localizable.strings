@@ -1857,6 +1857,11 @@
 "factories.runs.none" = "Ei vielä ajoja.";
 "factories.runs.showing %lld %lld" = "Näytetään %lld / %lld";
 "factories.runs.show.all" = "Näytä kaikki";
+"factories.config.none" = "Mikään ynf-asetustiedosto ei nimeä tätä tehdasta, joten sillä ei ole tikettejä eikä sitä voi ajaa.";
+"factories.config.file" = "ynf-asetukset";
+"factories.loading" = "Ladataan tehtaita…";
+"factories.run.typed" = "Kirjoitettu tehtävä";
+"factories.run.retry.note" = "Uudelleenyritys ajaa saman tehtävän uudestaan, vaikka työ olisi sittemmin tehty muulla tavalla. Lue ensin loki.";
 "factories.run.copy" = "Kopioi ajokomento";
 "factories.run.retry" = "Yritä uudelleen";
 "factories.run.retry.help" = "Palauttaa tiketin valmiiksi seuraavaa läpikäyntiä varten";
