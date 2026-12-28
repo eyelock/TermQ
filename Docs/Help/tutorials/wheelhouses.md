@@ -96,6 +96,8 @@ A bell counts even from the pane you're in — on a busy stage you may not be lo
 
 **Clicking a seat** in the sidebar does what its terminal's state calls for: a seat that isn't running **starts fresh** (a new session, not the last one resumed); a seat whose shell is up but whose harness has exited **resumes** its last session in the same terminal; a running seat is **shown**.
 
+A seat on Claude Code or GitHub Copilot CLI starts with its session named `<wheelhouse>-<seat>`, such as `ynw-desk` (the Wheelhouse's folder name, then the seat's command), so you don't need to `/rename` it. A resumed Copilot session keeps the name it already had. Codex, Cursor and OpenCode can't be named at launch. A `--name` or `-n` you put in the card's command wins.
+
 Right-click a seat (in the sidebar or the tab bar) for its actions:
 
 - **Quick Launch ‹seat›** — what a click does.
