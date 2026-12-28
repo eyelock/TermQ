@@ -1846,6 +1846,11 @@
 "factories.lane.override" = "可能僅覆寫設定儲存庫中的一個通道";
 "factories.invalid %@" = "ynf 在 %@ 中發現問題";
 "factories.runs" = "執行紀錄";
+"factories.tab.needs.you" = "待您處理";
+"factories.tab.needs.you.none" = "沒有待您處理的事項。";
+"factories.runs.none" = "尚無執行紀錄。";
+"factories.runs.showing %lld %lld" = "顯示 %lld / %lld";
+"factories.runs.show.all" = "全部顯示";
 "factories.run.copy" = "複製執行指令";
 "factories.run.retry" = "重試";
 "factories.run.retry.help" = "將工單恢復為就緒狀態,等待下一次掃描";

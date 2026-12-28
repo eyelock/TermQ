@@ -1846,6 +1846,11 @@
 "factories.lane.override" = "設定リポジトリのレーンを上書きするだけの可能性があります";
 "factories.invalid %@" = "ynf が %@ に問題を見つけました";
 "factories.runs" = "実行";
+"factories.tab.needs.you" = "要対応";
+"factories.tab.needs.you.none" = "対応待ちはありません。";
+"factories.runs.none" = "実行はまだありません。";
+"factories.runs.showing %lld %lld" = "%lld 件を表示中（全 %lld 件）";
+"factories.runs.show.all" = "すべて表示";
 "factories.run.copy" = "実行コマンドをコピー";
 "factories.run.retry" = "再試行";
 "factories.run.retry.help" = "次の処理に向けてチケットを準備完了に戻します";

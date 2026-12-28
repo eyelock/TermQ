@@ -1852,6 +1852,11 @@
 "factories.lane.override" = "Saattaa vain ohittaa asetusrepositorion linjan";
 "factories.invalid %@" = "ynf löytää ongelmia kohteessa %@";
 "factories.runs" = "Ajot";
+"factories.tab.needs.you" = "Odottaa sinua";
+"factories.tab.needs.you.none" = "Mikään ei odota sinua.";
+"factories.runs.none" = "Ei vielä ajoja.";
+"factories.runs.showing %lld %lld" = "Näytetään %lld / %lld";
+"factories.runs.show.all" = "Näytä kaikki";
 "factories.run.copy" = "Kopioi ajokomento";
 "factories.run.retry" = "Yritä uudelleen";
 "factories.run.retry.help" = "Palauttaa tiketin valmiiksi seuraavaa läpikäyntiä varten";

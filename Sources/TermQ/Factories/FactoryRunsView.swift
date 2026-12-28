@@ -1,8 +1,8 @@
 import AppKit
 import SwiftUI
 
-/// A lane's tickets: where each stands and what can be done about it.
-struct FactoryRunsView: View {
+/// Runs a lane once, and says what that run needs.
+struct FactoryRunControls: View {
     let lane: FactoryLane
     let runs: [FactoryRun]
     @ObservedObject var store: FactoryStore
@@ -12,25 +12,8 @@ struct FactoryRunsView: View {
     @ObservedObject private var variables = GlobalEnvironmentManager.shared
     @State private var isStarting = false
 
-    @State private var log: Log?
-
-    private struct Log: Identifiable {
-        let id: String
-        let text: String
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            if let failure = store.runsFailure {
-                Label {
-                    Text(verbatim: failure).textSelection(.enabled)
-                } icon: {
-                    Image(systemName: "exclamationmark.triangle.fill")
-                }
-                .font(.caption)
-                .foregroundColor(.orange)
-            }
-            ForEach(runs) { run in row(run) }
             HStack(spacing: 10) {
                 if let onRun, let command = FactoryCommand.sweep(lane: lane.name, now: store.searchesNow) {
                     Button {
@@ -66,6 +49,24 @@ struct FactoryRunsView: View {
                 }
             }
         }
+    }
+}
+
+/// Tickets: where each stands and what can be done about it.
+struct FactoryRunList: View {
+    let runs: [FactoryRun]
+    @ObservedObject var store: FactoryStore
+    @State private var log: Log?
+
+    private struct Log: Identifiable {
+        let id: String
+        let text: String
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ForEach(runs) { run in row(run) }
+        }
         .sheet(item: $log) { log in sheet(log) }
     }
 
@@ -73,6 +74,7 @@ struct FactoryRunsView: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 10) {
                 link(run.ticket.key, run.ticketURL)
+                Text(verbatim: run.lane).font(.caption).foregroundColor(.secondary)
                 Text(verbatim: run.state)
                     .font(.system(.caption, design: .monospaced))
                     .foregroundColor(run.canRetry ? .orange : .secondary)

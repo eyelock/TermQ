@@ -1846,6 +1846,11 @@
 "factories.lane.override" = "Potser només sobreescriu un carril del repositori de configuració";
 "factories.invalid %@" = "ynf troba problemes a %@";
 "factories.runs" = "Execucions";
+"factories.tab.needs.you" = "Et requereix";
+"factories.tab.needs.you.none" = "No hi ha res que t'esperi.";
+"factories.runs.none" = "Encara no hi ha execucions.";
+"factories.runs.showing %lld %lld" = "Mostrant %lld de %lld";
+"factories.runs.show.all" = "Mostra-ho tot";
 "factories.run.copy" = "Copia l'ordre d'execució";
 "factories.run.retry" = "Torna-ho a provar";
 "factories.run.retry.help" = "Torna el tiquet a preparat per a la propera passada";

@@ -168,6 +168,13 @@ extension Strings {
         static var ynfRunsThis: String { localized("factories.branch.ynf") }
         static var scratchCopy: String { localized("factories.branch.scratch") }
         static var runNow: String { localized("factories.run.now") }
+        static var needsYou: String { localized("factories.tab.needs.you") }
+        static var needsYouNone: String { localized("factories.tab.needs.you.none") }
+        static var noRuns: String { localized("factories.runs.none") }
+        static var showAllRuns: String { localized("factories.runs.show.all") }
+        static func runsShowing(_ shown: Int, _ total: Int) -> String {
+            localized("factories.runs.showing %lld %lld", shown, total)
+        }
         static var runSource: String { localized("factories.run.source") }
         static func missingVariables(_ names: String) -> String {
             localized("factories.run.variables.missing %@", names)

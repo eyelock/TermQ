@@ -1852,6 +1852,11 @@
 "factories.lane.override" = "Remplace peut-être seulement une ligne du dépôt de configuration";
 "factories.invalid %@" = "ynf trouve des problèmes dans %@";
 "factories.runs" = "Exécutions";
+"factories.tab.needs.you" = "À traiter";
+"factories.tab.needs.you.none" = "Rien ne vous attend.";
+"factories.runs.none" = "Aucune exécution pour le moment.";
+"factories.runs.showing %lld %lld" = "%lld sur %lld affichés";
+"factories.runs.show.all" = "Tout afficher";
 "factories.run.copy" = "Copier la commande d’exécution";
 "factories.run.retry" = "Réessayer";
 "factories.run.retry.help" = "Remet le ticket à l’état prêt pour le prochain passage";

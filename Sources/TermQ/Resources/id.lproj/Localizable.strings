@@ -1846,6 +1846,11 @@
 "factories.lane.override" = "Mungkin hanya menimpa jalur di repositori konfigurasi";
 "factories.invalid %@" = "ynf menemukan masalah di %@";
 "factories.runs" = "Proses";
+"factories.tab.needs.you" = "Perlu Anda";
+"factories.tab.needs.you.none" = "Tidak ada yang menunggu Anda.";
+"factories.runs.none" = "Belum ada proses.";
+"factories.runs.showing %lld %lld" = "Menampilkan %lld dari %lld";
+"factories.runs.show.all" = "Tampilkan semua";
 "factories.run.copy" = "Salin perintah jalankan";
 "factories.run.retry" = "Coba lagi";
 "factories.run.retry.help" = "Mengembalikan tiket ke siap untuk sapuan berikutnya";

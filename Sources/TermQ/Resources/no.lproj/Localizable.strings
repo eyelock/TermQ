@@ -1851,6 +1851,11 @@
 "factories.lane.override" = "Overstyrer kanskje bare en bane i konfigurasjonsrepositoriet";
 "factories.invalid %@" = "ynf finner problemer i %@";
 "factories.runs" = "Kjøringer";
+"factories.tab.needs.you" = "Trenger deg";
+"factories.tab.needs.you.none" = "Ingenting venter på deg.";
+"factories.runs.none" = "Ingen kjøringer ennå.";
+"factories.runs.showing %lld %lld" = "Viser %lld av %lld";
+"factories.runs.show.all" = "Vis alle";
 "factories.run.copy" = "Kopier kjørekommando";
 "factories.run.retry" = "Prøv igjen";
 "factories.run.retry.help" = "Setter saken tilbake til klar for neste gjennomgang";

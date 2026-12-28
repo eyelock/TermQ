@@ -1847,6 +1847,11 @@
 "factories.lane.override" = "Überschreibt möglicherweise nur eine Lane im Konfigurations-Repository";
 "factories.invalid %@" = "ynf findet Probleme in %@";
 "factories.runs" = "Läufe";
+"factories.tab.needs.you" = "Wartet auf Sie";
+"factories.tab.needs.you.none" = "Nichts wartet auf Sie.";
+"factories.runs.none" = "Noch keine Läufe.";
+"factories.runs.showing %lld %lld" = "%lld von %lld angezeigt";
+"factories.runs.show.all" = "Alle anzeigen";
 "factories.run.copy" = "Startbefehl kopieren";
 "factories.run.retry" = "Wiederholen";
 "factories.run.retry.help" = "Setzt das Ticket für den nächsten Durchlauf wieder auf bereit";

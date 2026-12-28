@@ -12,11 +12,20 @@ struct FactoryDetailView: View {
     let onRun: (_ lane: String, _ command: String) -> Void
     @ObservedObject var store: FactoryStore = .shared
     @State private var editing: FactoryLane?
+    @State private var tab = FactoryDetailTab.lanes
+    @State private var showsAllRuns = false
+
+    /// How many tickets the Runs tab shows until asked for all of them.
+    private static let runLimit = 20
 
     var body: some View {
         ScrollViewReader { proxy in
             content
-                .onAppear { show(lane, in: proxy) }
+                .onAppear {
+                    tab = .opening(lane: lane, waiting: waiting.count)
+                    showsAllRuns = false
+                    show(lane, in: proxy)
+                }
                 .onChange(of: lane) { _, lane in show(lane, in: proxy) }
         }
         .id(factory.id)
@@ -26,8 +35,13 @@ struct FactoryDetailView: View {
     }
 
     private func show(_ lane: String?, in proxy: ScrollViewProxy) {
-        if let lane { withAnimation { proxy.scrollTo(lane, anchor: .top) } }
+        guard let lane else { return }
+        tab = .lanes
+        // After the lanes are on screen.
+        Task { @MainActor in withAnimation { proxy.scrollTo(lane, anchor: .top) } }
     }
+
+    private var waiting: [FactoryRun] { factory.runs(in: store.runs).filter(\.canRetry) }
 
     private var content: some View {
         ScrollView {
@@ -43,30 +57,97 @@ struct FactoryDetailView: View {
                 }
                 summary
                 Divider()
-                Text(Strings.Factories.lanes).font(.title2).fontWeight(.semibold)
-                if factory.lanes.isEmpty {
-                    Text(Strings.Factories.noLanes).foregroundColor(.secondary)
+                tabPicker
+                if let failure = store.runsFailure {
+                    Label {
+                        Text(verbatim: failure).textSelection(.enabled)
+                    } icon: {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                    }
+                    .font(.caption)
+                    .foregroundColor(.orange)
                 }
-                ForEach(factory.lanes) { lane in
-                    FactoryLaneView(
-                        factory: factory, lane: lane, isSelected: lane.name == self.lane,
-                        saving: store.saving,
-                        runs: factory.runs(of: lane, in: store.runs),
-                        store: store,
-                        onRun: factory.repos.isEmpty || factory.lanesFingerprint == nil
-                            ? nil : { command in onRun(lane.name, command) },
-                        edit: { editing = lane },
-                        setEnabled: { enabled in
-                            Task { await store.setEnabled(enabled, lane: lane.name, in: factory) }
-                        }
-                    )
-                    .id(lane.name)
+                switch tab {
+                case .needsYou: needsYou
+                case .runs: allRuns
+                case .lanes: lanes
                 }
             }
             .padding(24)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .background(Color(nsColor: .textBackgroundColor))
+    }
+
+    private var tabPicker: some View {
+        Picker(factory.displayName, selection: $tab) {
+            ForEach(FactoryDetailTab.allCases, id: \.self) { tab in
+                Text(verbatim: title(of: tab)).tag(tab)
+            }
+        }
+        .pickerStyle(.segmented)
+        .labelsHidden()
+        .fixedSize()
+    }
+
+    private func title(of tab: FactoryDetailTab) -> String {
+        switch tab {
+        case .needsYou:
+            waiting.isEmpty ? Strings.Factories.needsYou : "\(Strings.Factories.needsYou) (\(waiting.count))"
+        case .runs: Strings.Factories.runs
+        case .lanes: Strings.Factories.lanes
+        }
+    }
+
+    @ViewBuilder
+    private var needsYou: some View {
+        if waiting.isEmpty {
+            Text(Strings.Factories.needsYouNone).foregroundColor(.secondary)
+        } else {
+            FactoryRunList(runs: waiting, store: store)
+        }
+    }
+
+    @ViewBuilder
+    private var allRuns: some View {
+        let runs = factory.runs(in: store.runs)
+        if runs.isEmpty {
+            Text(Strings.Factories.noRuns).foregroundColor(.secondary)
+        } else {
+            let shown = showsAllRuns ? runs : Array(runs.prefix(Self.runLimit))
+            FactoryRunList(runs: shown, store: store)
+            if shown.count < runs.count {
+                HStack(spacing: 10) {
+                    Text(Strings.Factories.runsShowing(shown.count, runs.count))
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                    Button(Strings.Factories.showAllRuns) { showsAllRuns = true }
+                        .controlSize(.small)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var lanes: some View {
+        if factory.lanes.isEmpty {
+            Text(Strings.Factories.noLanes).foregroundColor(.secondary)
+        }
+        ForEach(factory.lanes) { lane in
+            FactoryLaneView(
+                factory: factory, lane: lane, isSelected: lane.name == self.lane,
+                saving: store.saving,
+                runs: factory.runs(of: lane, in: store.runs),
+                store: store,
+                onRun: factory.repos.isEmpty || factory.lanesFingerprint == nil
+                    ? nil : { command in onRun(lane.name, command) },
+                edit: { editing = lane },
+                setEnabled: { enabled in
+                    Task { await store.setEnabled(enabled, lane: lane.name, in: factory) }
+                }
+            )
+            .id(lane.name)
+        }
     }
 
     /// The issues not already shown in full as a problem.
@@ -249,13 +330,13 @@ private struct FactoryLaneView: View {
                 }
                 FactoryField(Strings.Factories.labels, lane.labels.map(labelLine), monospaced: true)
             }
-            // Where there is a ynf to run it, or it has already run.
-            if !runs.isEmpty || factory.lanesFingerprint != nil {
+            // Where there is a ynf to run it.
+            if factory.lanesFingerprint != nil {
                 VStack(alignment: .leading, spacing: 8) {
                     Divider()
                     Label(Strings.Factories.runs, systemImage: "play.circle")
                         .font(.subheadline).fontWeight(.semibold)
-                    FactoryRunsView(lane: lane, runs: runs, store: store, onRun: onRun)
+                    FactoryRunControls(lane: lane, runs: runs, store: store, onRun: onRun)
                 }
             }
         }

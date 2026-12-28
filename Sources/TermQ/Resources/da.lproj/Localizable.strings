@@ -1846,6 +1846,11 @@
 "factories.lane.override" = "Tilsidesætter måske kun en bane i konfigurationsrepositoriet";
 "factories.invalid %@" = "ynf finder problemer i %@";
 "factories.runs" = "Kørsler";
+"factories.tab.needs.you" = "Kræver dig";
+"factories.tab.needs.you.none" = "Intet venter på dig.";
+"factories.runs.none" = "Ingen kørsler endnu.";
+"factories.runs.showing %lld %lld" = "Viser %lld af %lld";
+"factories.runs.show.all" = "Vis alle";
 "factories.run.copy" = "Kopiér kørselskommando";
 "factories.run.retry" = "Prøv igen";
 "factories.run.retry.help" = "Sætter sagen tilbage til klar til næste gennemløb";

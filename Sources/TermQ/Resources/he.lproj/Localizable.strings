@@ -1852,6 +1852,11 @@
 "factories.lane.override" = "ייתכן שרק דורס מסלול במאגר התצורה";
 "factories.invalid %@" = "ynf מוצא בעיות ב־%@";
 "factories.runs" = "הרצות";
+"factories.tab.needs.you" = "ממתין לך";
+"factories.tab.needs.you.none" = "שום דבר לא ממתין לך.";
+"factories.runs.none" = "אין עדיין הרצות.";
+"factories.runs.showing %lld %lld" = "מוצגות %lld מתוך %lld";
+"factories.runs.show.all" = "הצגת הכול";
 "factories.run.copy" = "העתקת פקודת ההרצה";
 "factories.run.retry" = "ניסיון חוזר";
 "factories.run.retry.help" = "מחזיר את הכרטיס למצב מוכן לסריקה הבאה";

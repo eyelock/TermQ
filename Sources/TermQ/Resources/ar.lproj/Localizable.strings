@@ -1846,6 +1846,11 @@
 "factories.lane.override" = "ربما يتجاوز فقط مسارًا في مستودع الإعدادات";
 "factories.invalid %@" = "يجد ynf مشكلات في %@";
 "factories.runs" = "عمليات التشغيل";
+"factories.tab.needs.you" = "يحتاج إليك";
+"factories.tab.needs.you.none" = "لا شيء ينتظرك.";
+"factories.runs.none" = "لم تُنفَّذ أي مهام بعد.";
+"factories.runs.showing %lld %lld" = "عرض %lld من %lld";
+"factories.runs.show.all" = "عرض الكل";
 "factories.run.copy" = "نسخ أمر التشغيل";
 "factories.run.retry" = "إعادة المحاولة";
 "factories.run.retry.help" = "يعيد التذكرة إلى حالة الجاهزية للمسح التالي";

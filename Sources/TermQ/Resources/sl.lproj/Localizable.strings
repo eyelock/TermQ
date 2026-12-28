@@ -1853,6 +1853,11 @@
 "factories.lane.override" = "Morda samo preglasi stezo iz konfiguracijskega repozitorija";
 "factories.invalid %@" = "ynf najde težave v %@";
 "factories.runs" = "Zagoni";
+"factories.tab.needs.you" = "Čaka vas";
+"factories.tab.needs.you.none" = "Nič vas ne čaka.";
+"factories.runs.none" = "Zagonov še ni.";
+"factories.runs.showing %lld %lld" = "Prikazanih %lld od %lld";
+"factories.runs.show.all" = "Pokaži vse";
 "factories.run.copy" = "Kopiraj ukaz za zagon";
 "factories.run.retry" = "Poskusi znova";
 "factories.run.retry.help" = "Vrne zahtevek v stanje pripravljeno za naslednji prehod";

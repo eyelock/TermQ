@@ -1846,6 +1846,11 @@
 "factories.lane.override" = "Forse sovrascrive soltanto una corsia del repository di configurazione";
 "factories.invalid %@" = "ynf trova problemi in %@";
 "factories.runs" = "Esecuzioni";
+"factories.tab.needs.you" = "Richiede te";
+"factories.tab.needs.you.none" = "Niente ti aspetta.";
+"factories.runs.none" = "Ancora nessuna esecuzione.";
+"factories.runs.showing %lld %lld" = "Visualizzati %lld di %lld";
+"factories.runs.show.all" = "Mostra tutto";
 "factories.run.copy" = "Copia comando di esecuzione";
 "factories.run.retry" = "Riprova";
 "factories.run.retry.help" = "Riporta il ticket a pronto per il prossimo passaggio";

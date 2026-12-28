@@ -1846,6 +1846,11 @@
 "factories.lane.override" = "Ίσως μόνο παρακάμπτει μια λωρίδα του αποθετηρίου ρυθμίσεων";
 "factories.invalid %@" = "Το ynf βρίσκει προβλήματα στο %@";
 "factories.runs" = "Εκτελέσεις";
+"factories.tab.needs.you" = "Σας περιμένει";
+"factories.tab.needs.you.none" = "Τίποτα δεν σας περιμένει.";
+"factories.runs.none" = "Καμία εκτέλεση ακόμη.";
+"factories.runs.showing %lld %lld" = "Εμφάνιση %lld από %lld";
+"factories.runs.show.all" = "Εμφάνιση όλων";
 "factories.run.copy" = "Αντιγραφή εντολής εκτέλεσης";
 "factories.run.retry" = "Νέα προσπάθεια";
 "factories.run.retry.help" = "Επαναφέρει το ticket σε έτοιμο για το επόμενο πέρασμα";

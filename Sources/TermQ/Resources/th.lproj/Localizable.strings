@@ -1853,6 +1853,11 @@
 "factories.lane.override" = "อาจเพียงแทนที่ค่าของเลนในที่เก็บการกำหนดค่า";
 "factories.invalid %@" = "ynf พบปัญหาใน %@";
 "factories.runs" = "การรัน";
+"factories.tab.needs.you" = "รอคุณ";
+"factories.tab.needs.you.none" = "ไม่มีรายการที่รอคุณ";
+"factories.runs.none" = "ยังไม่มีการรัน";
+"factories.runs.showing %lld %lld" = "แสดง %lld จาก %lld";
+"factories.runs.show.all" = "แสดงทั้งหมด";
 "factories.run.copy" = "คัดลอกคำสั่งรัน";
 "factories.run.retry" = "ลองอีกครั้ง";
 "factories.run.retry.help" = "ตั้งตั๋วกลับเป็นพร้อมสำหรับรอบถัดไป";

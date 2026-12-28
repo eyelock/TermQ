@@ -1846,6 +1846,11 @@
 "factories.lane.override" = "Возможно, только переопределяет линию из репозитория конфигурации";
 "factories.invalid %@" = "ynf находит проблемы в %@";
 "factories.runs" = "Запуски";
+"factories.tab.needs.you" = "Ждёт вас";
+"factories.tab.needs.you.none" = "Вас ничего не ждёт.";
+"factories.runs.none" = "Запусков пока нет.";
+"factories.runs.showing %lld %lld" = "Показано %lld из %lld";
+"factories.runs.show.all" = "Показать все";
 "factories.run.copy" = "Скопировать команду запуска";
 "factories.run.retry" = "Повторить";
 "factories.run.retry.help" = "Возвращает задачу в состояние готовности для следующего прохода";

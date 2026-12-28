@@ -125,4 +125,10 @@ final class FactoryRunTests: XCTestCase {
         let saved = try JSONDecoder().decode(TerminalCard.self, from: JSONEncoder().encode(card))
         XCTAssertFalse(saved.runsInitCommandOnce)
     }
+
+    func test_aFactory_opensAtWhatWasAskedFor_elseWhatIsWaiting() {
+        XCTAssertEqual(FactoryDetailTab.opening(lane: nil, waiting: 2), .needsYou)
+        XCTAssertEqual(FactoryDetailTab.opening(lane: nil, waiting: 0), .lanes)
+        XCTAssertEqual(FactoryDetailTab.opening(lane: "docs", waiting: 2), .lanes)
+    }
 }

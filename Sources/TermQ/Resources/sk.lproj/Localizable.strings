@@ -1846,6 +1846,11 @@
 "factories.lane.override" = "Možno iba prepisuje linku z konfiguračného repozitára";
 "factories.invalid %@" = "ynf našiel problémy v %@";
 "factories.runs" = "Behy";
+"factories.tab.needs.you" = "Čaká na vás";
+"factories.tab.needs.you.none" = "Nič na vás nečaká.";
+"factories.runs.none" = "Zatiaľ žiadne spustenia.";
+"factories.runs.showing %lld %lld" = "Zobrazené %lld z %lld";
+"factories.runs.show.all" = "Zobraziť všetko";
 "factories.run.copy" = "Kopírovať príkaz na spustenie";
 "factories.run.retry" = "Skúsiť znova";
 "factories.run.retry.help" = "Vráti tiket medzi pripravené pre ďalší prechod";

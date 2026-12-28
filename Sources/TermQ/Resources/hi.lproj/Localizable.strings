@@ -1852,6 +1852,11 @@
 "factories.lane.override" = "संभवतः केवल कॉन्फ़िगरेशन रिपॉज़िटरी की एक लेन को ओवरराइड करती है";
 "factories.invalid %@" = "ynf को %@ में समस्याएँ मिलीं";
 "factories.runs" = "रन";
+"factories.tab.needs.you" = "आपकी ज़रूरत है";
+"factories.tab.needs.you.none" = "कुछ भी आपका इंतज़ार नहीं कर रहा।";
+"factories.runs.none" = "अभी तक कोई रन नहीं।";
+"factories.runs.showing %lld %lld" = "%lld / %lld दिखाए जा रहे हैं";
+"factories.runs.show.all" = "सभी दिखाएँ";
 "factories.run.copy" = "रन कमांड कॉपी करें";
 "factories.run.retry" = "फिर कोशिश करें";
 "factories.run.retry.help" = "अगले स्वीप के लिए टिकट को तैयार स्थिति में लौटाता है";

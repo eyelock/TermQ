@@ -1851,6 +1851,11 @@
 "factories.lane.override" = "Mungkin hanya mengatasi lorong dalam repositori konfigurasi";
 "factories.invalid %@" = "ynf menemui masalah dalam %@";
 "factories.runs" = "Larian";
+"factories.tab.needs.you" = "Perlukan anda";
+"factories.tab.needs.you.none" = "Tiada apa-apa menunggu anda.";
+"factories.runs.none" = "Belum ada larian.";
+"factories.runs.showing %lld %lld" = "Menunjukkan %lld daripada %lld";
+"factories.runs.show.all" = "Tunjukkan semua";
 "factories.run.copy" = "Salin arahan larian";
 "factories.run.retry" = "Cuba lagi";
 "factories.run.retry.help" = "Mengembalikan tiket kepada sedia untuk sapuan seterusnya";

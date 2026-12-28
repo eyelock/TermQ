@@ -1846,6 +1846,11 @@
 "factories.lane.override" = "Možná pouze přepisuje linku z konfiguračního repozitáře";
 "factories.invalid %@" = "ynf našel problémy v %@";
 "factories.runs" = "Běhy";
+"factories.tab.needs.you" = "Čeká na vás";
+"factories.tab.needs.you.none" = "Nic na vás nečeká.";
+"factories.runs.none" = "Zatím žádná spuštění.";
+"factories.runs.showing %lld %lld" = "Zobrazeno %lld z %lld";
+"factories.runs.show.all" = "Zobrazit vše";
 "factories.run.copy" = "Kopírovat příkaz ke spuštění";
 "factories.run.retry" = "Zkusit znovu";
 "factories.run.retry.help" = "Vrátí tiket mezi připravené pro další průchod";

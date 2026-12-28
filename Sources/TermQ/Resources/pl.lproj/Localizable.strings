@@ -1851,6 +1851,11 @@
 "factories.lane.override" = "Być może tylko nadpisuje linię z repozytorium konfiguracji";
 "factories.invalid %@" = "ynf znajduje problemy w %@";
 "factories.runs" = "Uruchomienia";
+"factories.tab.needs.you" = "Czeka na Ciebie";
+"factories.tab.needs.you.none" = "Nic na Ciebie nie czeka.";
+"factories.runs.none" = "Brak uruchomień.";
+"factories.runs.showing %lld %lld" = "Wyświetlono %lld z %lld";
+"factories.runs.show.all" = "Pokaż wszystkie";
 "factories.run.copy" = "Kopiuj polecenie uruchomienia";
 "factories.run.retry" = "Ponów";
 "factories.run.retry.help" = "Przywraca zgłoszenie do stanu gotowego na następny przebieg";

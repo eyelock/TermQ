@@ -67,6 +67,22 @@ extension Factory {
         }
         .sorted { $0.updated > $1.updated }
     }
+
+    /// The tickets of all its lanes, newest first.
+    func runs(in runs: [FactoryRun]) -> [FactoryRun] {
+        lanes.flatMap { self.runs(of: $0, in: runs) }.sorted { $0.updated > $1.updated }
+    }
+}
+
+/// The parts a factory's details are split into.
+enum FactoryDetailTab: CaseIterable {
+    case needsYou, runs, lanes
+
+    /// The one a factory opens at. A lane picked in the list is what was asked
+    /// for; otherwise a ticket waiting for a person comes first.
+    static func opening(lane: String?, waiting: Int) -> FactoryDetailTab {
+        lane == nil && waiting > 0 ? .needsYou : .lanes
+    }
 }
 
 /// The command that runs a lane once, in a shell that has the variables the

@@ -1852,6 +1852,11 @@
 "factories.lane.override" = "Lehet, hogy csak felülír egy sávot a konfigurációs tárolóból";
 "factories.invalid %@" = "A ynf hibákat talál itt: %@";
 "factories.runs" = "Futtatások";
+"factories.tab.needs.you" = "Önre vár";
+"factories.tab.needs.you.none" = "Semmi sem vár Önre.";
+"factories.runs.none" = "Még nincs futtatás.";
+"factories.runs.showing %lld %lld" = "%lld / %lld megjelenítve";
+"factories.runs.show.all" = "Összes megjelenítése";
 "factories.run.copy" = "Futtatási parancs másolása";
 "factories.run.retry" = "Újra";
 "factories.run.retry.help" = "A jegyet visszaállítja készre a következő körhöz";

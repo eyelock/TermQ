@@ -1853,6 +1853,11 @@
 "factories.lane.override" = "Åsidosätter kanske bara en bana i konfigurationsförrådet";
 "factories.invalid %@" = "ynf hittar problem i %@";
 "factories.runs" = "Körningar";
+"factories.tab.needs.you" = "Väntar på dig";
+"factories.tab.needs.you.none" = "Inget väntar på dig.";
+"factories.runs.none" = "Inga körningar ännu.";
+"factories.runs.showing %lld %lld" = "Visar %lld av %lld";
+"factories.runs.show.all" = "Visa alla";
 "factories.run.copy" = "Kopiera körkommando";
 "factories.run.retry" = "Försök igen";
 "factories.run.retry.help" = "Sätter tillbaka ärendet som redo för nästa genomgång";

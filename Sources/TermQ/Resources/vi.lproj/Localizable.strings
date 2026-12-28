@@ -1854,6 +1854,11 @@
 "factories.lane.override" = "Có thể chỉ ghi đè một làn trong kho cấu hình";
 "factories.invalid %@" = "ynf phát hiện vấn đề trong %@";
 "factories.runs" = "Lần chạy";
+"factories.tab.needs.you" = "Cần bạn";
+"factories.tab.needs.you.none" = "Không có gì đang chờ bạn.";
+"factories.runs.none" = "Chưa có lần chạy nào.";
+"factories.runs.showing %lld %lld" = "Đang hiển thị %lld / %lld";
+"factories.runs.show.all" = "Hiện tất cả";
 "factories.run.copy" = "Sao chép lệnh chạy";
 "factories.run.retry" = "Thử lại";
 "factories.run.retry.help" = "Đưa phiếu về trạng thái sẵn sàng cho lượt quét tiếp theo";

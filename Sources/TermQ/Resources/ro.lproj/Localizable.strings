@@ -1846,6 +1846,11 @@
 "factories.lane.override" = "Poate doar suprascrie o bandă din depozitul de configurare";
 "factories.invalid %@" = "ynf găsește probleme în %@";
 "factories.runs" = "Rulări";
+"factories.tab.needs.you" = "Vă așteaptă";
+"factories.tab.needs.you.none" = "Nimic nu vă așteaptă.";
+"factories.runs.none" = "Încă nu există rulări.";
+"factories.runs.showing %lld %lld" = "Se afișează %lld din %lld";
+"factories.runs.show.all" = "Afișează tot";
 "factories.run.copy" = "Copiază comanda de rulare";
 "factories.run.retry" = "Reîncearcă";
 "factories.run.retry.help" = "Readuce tichetul la gata pentru următoarea trecere";

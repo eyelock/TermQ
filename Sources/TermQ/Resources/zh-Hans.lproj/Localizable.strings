@@ -1849,6 +1849,11 @@
 "factories.lane.override" = "可能仅覆盖配置仓库中的一个通道";
 "factories.invalid %@" = "ynf 在 %@ 中发现问题";
 "factories.runs" = "运行记录";
+"factories.tab.needs.you" = "待您处理";
+"factories.tab.needs.you.none" = "没有待您处理的事项。";
+"factories.runs.none" = "尚无运行记录。";
+"factories.runs.showing %lld %lld" = "显示 %lld / %lld";
+"factories.runs.show.all" = "全部显示";
 "factories.run.copy" = "复制运行命令";
 "factories.run.retry" = "重试";
 "factories.run.retry.help" = "将工单恢复为就绪状态,等待下一次扫描";

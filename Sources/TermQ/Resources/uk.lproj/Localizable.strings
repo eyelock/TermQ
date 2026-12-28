@@ -1853,6 +1853,11 @@
 "factories.lane.override" = "Можливо, лише перевизначає лінію з репозиторію конфігурації";
 "factories.invalid %@" = "ynf знаходить проблеми в %@";
 "factories.runs" = "Запуски";
+"factories.tab.needs.you" = "Чекає на вас";
+"factories.tab.needs.you.none" = "Вас нічого не чекає.";
+"factories.runs.none" = "Запусків ще немає.";
+"factories.runs.showing %lld %lld" = "Показано %lld з %lld";
+"factories.runs.show.all" = "Показати все";
 "factories.run.copy" = "Копіювати команду запуску";
 "factories.run.retry" = "Повторити";
 "factories.run.retry.help" = "Повертає задачу в стан готовності для наступного проходу";

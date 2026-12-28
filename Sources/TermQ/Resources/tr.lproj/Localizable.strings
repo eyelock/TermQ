@@ -1853,6 +1853,11 @@
 "factories.lane.override" = "Yalnızca yapılandırma deposundaki bir şeridi geçersiz kılıyor olabilir";
 "factories.invalid %@" = "ynf %@ içinde sorun buluyor";
 "factories.runs" = "Çalıştırmalar";
+"factories.tab.needs.you" = "Sizi bekliyor";
+"factories.tab.needs.you.none" = "Sizi bekleyen bir şey yok.";
+"factories.runs.none" = "Henüz çalıştırma yok.";
+"factories.runs.showing %lld %lld" = "%lld / %lld gösteriliyor";
+"factories.runs.show.all" = "Tümünü göster";
 "factories.run.copy" = "Çalıştırma komutunu kopyala";
 "factories.run.retry" = "Yeniden dene";
 "factories.run.retry.help" = "İş kaydını bir sonraki tarama için hazır durumuna döndürür";
