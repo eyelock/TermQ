@@ -22,7 +22,7 @@ A steering-wheel icon joins the tabs at the top of the sidebar. **⌃⌘W** jump
 
 ## 2 — Adding a Wheelhouse
 
-A Wheelhouse is a repository with a roster at `skills/roster/assets/roster.json`. Any repository already in your Repositories list that has one appears in the tab automatically.
+A Wheelhouse is a repository with a roster at `.agents/skills/roster/assets/roster.json`. Any repository already in your Repositories list that has one appears in the tab automatically.
 
 To add one, click **＋** in the Wheelhouses header (or choose **Add Wheelhouse…** from the switcher), paste the folder's path — `~/…` and quoted paths work — and press **Add**. **Choose Folder…** picks it in a folder panel instead. TermQ checks for the roster and adds the folder as a repository. With more than one Wheelhouse, the switcher at the top of the tab picks one, or **All Wheelhouses**.
 
