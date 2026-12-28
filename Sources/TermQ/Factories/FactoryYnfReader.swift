@@ -285,7 +285,7 @@ enum FactoryYnfReader {
         // The item commands sign in to the forge, through `gh` if need be, so
         // they need more than the PATH an app is started with.
         let environment = ProcessInfo.processInfo.environment
-            .merging(ToolEnvironment.environment(for: ynf.path)) { $1 }
+            .merging(await ToolEnvironment.environment(for: ynf.path)) { $1 }
         let result: CommandRunner.Result
         do {
             let chosen = ynf.config.map { ["--config", $0] } ?? []

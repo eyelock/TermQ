@@ -118,7 +118,7 @@ struct FactoryEditorSources: Sendable {
     static func labels(of repository: String, gh: String) async -> [String] {
         struct Label: Decodable { let name: String }
         let environment = ProcessInfo.processInfo.environment
-            .merging(ToolEnvironment.environment(for: gh)) { $1 }
+            .merging(await ToolEnvironment.environment(for: gh)) { $1 }
         guard
             let result = try? await CommandRunner.run(
                 executable: gh,
@@ -134,7 +134,7 @@ struct FactoryEditorSources: Sendable {
     /// can't run it.
     static func matches(of query: String, host: String, gh: String) async -> Int? {
         let environment = ProcessInfo.processInfo.environment
-            .merging(ToolEnvironment.environment(for: gh)) { $1 }
+            .merging(await ToolEnvironment.environment(for: gh)) { $1 }
         guard
             let result = try? await CommandRunner.run(
                 executable: gh,
@@ -155,7 +155,7 @@ struct FactoryEditorSources: Sendable {
         var arguments = ["focus", "add", folder.path, name, prompt]
         if !profile.isEmpty { arguments += ["--profile", profile] }
         let environment = ProcessInfo.processInfo.environment
-            .merging(ToolEnvironment.environment(for: ynh)) { $1 }
+            .merging(await ToolEnvironment.environment(for: ynh)) { $1 }
         let result = try await CommandRunner.run(executable: ynh, arguments: arguments, environment: environment)
         guard result.didSucceed else {
             throw FactoryYnfReader.EditFailure(reason: nil, message: result.stderr.nonEmpty ?? result.stdout)
