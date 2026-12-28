@@ -32,7 +32,7 @@ struct FactoryRunsView: View {
             }
             ForEach(runs) { run in row(run) }
             HStack(spacing: 10) {
-                if let onRun, let command = FactoryCommand.sweep(lane: lane.name) {
+                if let onRun, let command = FactoryCommand.sweep(lane: lane.name, now: store.searchesNow) {
                     Button {
                         guard !isStarting else { return }
                         isStarting = true
@@ -46,7 +46,7 @@ struct FactoryRunsView: View {
                     .disabled(isStarting || !lane.enabled || runs.contains { $0.state == "running" })
                     .help(command)
                 }
-                if let command = FactoryCommand.sweep(lane: lane.name) {
+                if let command = FactoryCommand.sweep(lane: lane.name, now: store.searchesNow) {
                     Button {
                         NSPasteboard.general.clearContents()
                         NSPasteboard.general.setString(command, forType: .string)

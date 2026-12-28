@@ -1862,6 +1862,7 @@
 "factories.field.guards.eligible" = "Ta bara ärenden när";
 "factories.field.github.search" = "GitHub-sökning";
 "factories.field.jira.search" = "Jira-sökning";
+"factories.field.tracker" = "Ärendehanterare";
 "factories.field.every" = "Kontrollera var";
 "factories.field.run.runner" = "Körmotor";
 "factories.field.run.ynh.harness" = "Harness";

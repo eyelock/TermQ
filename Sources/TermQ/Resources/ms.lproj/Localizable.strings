@@ -1860,6 +1860,7 @@
 "factories.field.guards.eligible" = "Ambil tiket hanya apabila";
 "factories.field.github.search" = "Carian GitHub";
 "factories.field.jira.search" = "Carian Jira";
+"factories.field.tracker" = "Penjejak";
 "factories.field.every" = "Semak setiap";
 "factories.field.run.runner" = "Runner";
 "factories.field.run.ynh.harness" = "Harness";

@@ -1855,6 +1855,7 @@
 "factories.field.guards.eligible" = "Tag kun sager når";
 "factories.field.github.search" = "GitHub-søgning";
 "factories.field.jira.search" = "Jira-søgning";
+"factories.field.tracker" = "Opgavestyring";
 "factories.field.every" = "Tjek hver";
 "factories.field.run.runner" = "Kører";
 "factories.field.run.ynh.harness" = "Harness";

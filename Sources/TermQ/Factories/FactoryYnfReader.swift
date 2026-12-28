@@ -17,6 +17,9 @@ struct FactoryYnf: Sendable {
                 try await CommandRunner.run(executable: $0, arguments: $1, input: $2)
             }
     static let editFeature = "lanes-edit"
+    /// Whether its `sweep` takes `--now`.
+    var searchesNow = false
+    static let nowFeature = "tracker-intake"
 }
 
 /// Takes what a factory's files say from `ynf lanes show` and `ynf factory

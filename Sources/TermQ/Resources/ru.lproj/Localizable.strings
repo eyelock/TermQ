@@ -1855,6 +1855,7 @@
 "factories.field.guards.eligible" = "Брать тикеты, только когда";
 "factories.field.github.search" = "Поиск GitHub";
 "factories.field.jira.search" = "Поиск Jira";
+"factories.field.tracker" = "Трекер задач";
 "factories.field.every" = "Проверять каждые";
 "factories.field.run.runner" = "Исполнитель";
 "factories.field.run.ynh.harness" = "Harness";

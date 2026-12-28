@@ -1855,6 +1855,7 @@
 "factories.field.guards.eligible" = "Ambil tiket hanya jika";
 "factories.field.github.search" = "Pencarian GitHub";
 "factories.field.jira.search" = "Pencarian Jira";
+"factories.field.tracker" = "Pelacak";
 "factories.field.every" = "Periksa setiap";
 "factories.field.run.runner" = "Runner";
 "factories.field.run.ynh.harness" = "Harness";

@@ -1855,6 +1855,7 @@
 "factories.field.guards.eligible" = "Agafa tiquets només quan";
 "factories.field.github.search" = "Cerca de GitHub";
 "factories.field.jira.search" = "Cerca de Jira";
+"factories.field.tracker" = "Gestor de tasques";
 "factories.field.every" = "Comprova cada";
 "factories.field.run.runner" = "Executor";
 "factories.field.run.ynh.harness" = "Arnès";

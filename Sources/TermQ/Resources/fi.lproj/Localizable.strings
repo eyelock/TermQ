@@ -1861,6 +1861,7 @@
 "factories.field.guards.eligible" = "Ota tikettejä vain kun";
 "factories.field.github.search" = "GitHub-haku";
 "factories.field.jira.search" = "Jira-haku";
+"factories.field.tracker" = "Tehtävänseuranta";
 "factories.field.every" = "Tarkistusväli";
 "factories.field.run.runner" = "Suorittaja";
 "factories.field.run.ynh.harness" = "Harness";

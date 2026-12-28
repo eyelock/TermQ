@@ -1860,6 +1860,7 @@
 "factories.field.guards.eligible" = "Só aceitar tickets quando";
 "factories.field.github.search" = "Pesquisa no GitHub";
 "factories.field.jira.search" = "Pesquisa no Jira";
+"factories.field.tracker" = "Sistema de registo";
 "factories.field.every" = "Verificar a cada";
 "factories.field.run.runner" = "Executor";
 "factories.field.run.ynh.harness" = "Harness";

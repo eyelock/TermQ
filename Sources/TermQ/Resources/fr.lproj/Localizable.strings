@@ -1861,6 +1861,7 @@
 "factories.field.guards.eligible" = "Prendre des tickets seulement si";
 "factories.field.github.search" = "Recherche GitHub";
 "factories.field.jira.search" = "Recherche Jira";
+"factories.field.tracker" = "Outil de suivi";
 "factories.field.every" = "Vérifier toutes les";
 "factories.field.run.runner" = "Exécuteur";
 "factories.field.run.ynh.harness" = "Harnais";

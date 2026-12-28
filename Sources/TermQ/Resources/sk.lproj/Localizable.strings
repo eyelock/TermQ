@@ -1855,6 +1855,7 @@
 "factories.field.guards.eligible" = "Brať tikety, len keď";
 "factories.field.github.search" = "Vyhľadávanie GitHub";
 "factories.field.jira.search" = "Vyhľadávanie Jira";
+"factories.field.tracker" = "Systém na sledovanie úloh";
 "factories.field.every" = "Kontrolovať každých";
 "factories.field.run.runner" = "Spúšťač";
 "factories.field.run.ynh.harness" = "Harness";

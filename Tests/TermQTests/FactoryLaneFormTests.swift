@@ -55,6 +55,21 @@ final class FactoryLaneFormTests: XCTestCase {
             ])
     }
 
+    func test_aTrackerIntake_savesHowOftenItSearches() throws {
+        let set = try value(#"{"intake":[{"tracker":"scanning","every":"1h"}]}"#)
+        var form = FactoryLaneForm(lane: "a", fingerprint: "f", set: set, effective: set)
+        XCTAssertEqual(form.searches.map(\.key), ["tracker"])
+        XCTAssertEqual(form.searches.map(\.query), ["scanning"])
+        form.searches[0].every = "6h"
+        XCTAssertEqual(
+            form.changes,
+            [
+                .set(
+                    ["lanes", "a", "intake"],
+                    .array([.object(["tracker": .string("scanning"), "every": .string("6h")])]))
+            ])
+    }
+
     /// A script or an empty argument would be mangled as lines.
     func test_listsThatLinesCannotHold_areLeftAlone() throws {
         let set = try value(#"{"run":{"command":{"argv":["sh","-c","set -e\nmake\n"]},"env":["A"]}}"#)

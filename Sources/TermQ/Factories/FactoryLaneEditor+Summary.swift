@@ -95,7 +95,8 @@ extension FactoryLaneEditor {
 
     private func changeName(_ change: FactoryChange) -> String {
         let key = change.path.split(separator: "/").dropFirst(2).joined(separator: ".")
-        let name = Strings.Factories.fieldName(key == "intake" ? "github.search" : key)
+        let intake = model.form?.searches.first?.key ?? "github.search"
+        let name = Strings.Factories.fieldName(key == "intake" ? intake : key)
         return name.hasPrefix("factories.field.") ? key : name
     }
 

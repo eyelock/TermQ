@@ -1860,6 +1860,7 @@
 "factories.field.guards.eligible" = "Tickets alleen oppakken wanneer";
 "factories.field.github.search" = "GitHub-zoekopdracht";
 "factories.field.jira.search" = "Jira-zoekopdracht";
+"factories.field.tracker" = "Tracker";
 "factories.field.every" = "Controleren elke";
 "factories.field.run.runner" = "Runner";
 "factories.field.run.ynh.harness" = "Harness";

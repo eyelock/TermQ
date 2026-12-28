@@ -60,6 +60,8 @@ final class FactoryStore: ObservableObject {
     @Published private(set) var saving: Saving?
     /// The tickets ynf has taken on, across every factory.
     @Published private(set) var runs: [FactoryRun] = []
+    /// Whether a run can ask for a search that isn't due yet.
+    @Published private(set) var searchesNow = false
     /// Why the tickets couldn't be listed; `runs` keeps what was last read.
     @Published private(set) var runsFailure: String?
     /// The tickets being retried, by key.
@@ -84,7 +86,9 @@ final class FactoryStore: ObservableObject {
         guard case .ready(let path) = detector.status,
             FactoryYnf.features.allSatisfy(detector.features.contains)
         else { return nil }
-        return FactoryYnf(path: path, canEdit: detector.features.contains(FactoryYnf.editFeature))
+        return FactoryYnf(
+            path: path, canEdit: detector.features.contains(FactoryYnf.editFeature),
+            searchesNow: detector.features.contains(FactoryYnf.nowFeature))
     }
 
     var selected: Factory? {
@@ -125,6 +129,7 @@ final class FactoryStore: ObservableObject {
         let current = generation
         isLoading = true
         let tool = await ynf()
+        searchesNow = tool?.searchesNow ?? false
         async let listed = Self.runs(with: tool)
         let scanned = await Self.scan(repositories, ynf: tool)
         let latest = await listed
@@ -323,7 +328,7 @@ final class FactoryStore: ObservableObject {
             runsFailure = Strings.Factories.editNoYnf
             return nil
         }
-        return FactoryCommand.sweep(lane: lane, ynf: ynf.path)
+        return FactoryCommand.sweep(lane: lane, ynf: ynf.path, now: ynf.searchesNow)
     }
 
     func log(of run: FactoryRun) async -> String {

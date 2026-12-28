@@ -1860,6 +1860,7 @@
 "factories.field.guards.eligible" = "Ta saker bare når";
 "factories.field.github.search" = "GitHub-søk";
 "factories.field.jira.search" = "Jira-søk";
+"factories.field.tracker" = "Sakssporing";
 "factories.field.every" = "Sjekk hver";
 "factories.field.run.runner" = "Runner";
 "factories.field.run.ynh.harness" = "Harness";

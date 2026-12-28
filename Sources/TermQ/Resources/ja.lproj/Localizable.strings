@@ -1855,6 +1855,7 @@
 "factories.field.guards.eligible" = "チケットを取る条件";
 "factories.field.github.search" = "GitHub 検索";
 "factories.field.jira.search" = "Jira 検索";
+"factories.field.tracker" = "トラッカー";
 "factories.field.every" = "確認間隔";
 "factories.field.run.runner" = "ランナー";
 "factories.field.run.ynh.harness" = "ハーネス";

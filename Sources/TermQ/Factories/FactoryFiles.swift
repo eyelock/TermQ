@@ -35,6 +35,8 @@ struct LaneSettings: Decodable {
         let githubWebhook: GitHubWebhook?
         let jiraWebhook: JiraWebhook?
         let topic: Topic?
+        /// The name of a tracker the factory declares, which finds the work itself.
+        let tracker: String?
         let every: String?
 
         enum CodingKeys: String, CodingKey {
@@ -42,7 +44,7 @@ struct LaneSettings: Decodable {
             case jiraSearch = "jira.search"
             case githubWebhook = "github.webhook"
             case jiraWebhook = "jira.webhook"
-            case topic, every
+            case topic, tracker, every
         }
 
         /// What the entry listens to; nil for a kind TermQ doesn't know.
@@ -54,6 +56,7 @@ struct LaneSettings: Decodable {
                 return .init(source: .githubWebhook, query: terms.joined(separator: " "), every: nil)
             }
             if let hook = jiraWebhook { return .init(source: .jiraWebhook, query: hook.jql ?? "", every: nil) }
+            if let tracker { return .init(source: .tracker, query: tracker, every: every) }
             if let topic { return .init(source: .topic, query: topic.url ?? "", every: nil) }
             return nil
         }

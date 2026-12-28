@@ -1862,6 +1862,7 @@
 "factories.field.guards.eligible" = "รับทิกเก็ตเมื่อ";
 "factories.field.github.search" = "การค้นหา GitHub";
 "factories.field.jira.search" = "การค้นหา Jira";
+"factories.field.tracker" = "ระบบติดตามงาน";
 "factories.field.every" = "ตรวจสอบทุก";
 "factories.field.run.runner" = "ตัวรัน";
 "factories.field.run.ynh.harness" = "Harness";

@@ -159,6 +159,11 @@ final class FactoryLoaderTests: XCTestCase {
         XCTAssertEqual(lane.intake.last?.shortQuery, "repo:o/r is:open")
     }
 
+    func test_aTrackerIntake_isShownByItsName() throws {
+        let lane = try lane("lanes:\n  t:\n    intake: [{ tracker: scanning, every: 1h }]")
+        XCTAssertEqual(lane.intake, [.init(source: .tracker, query: "scanning", every: "1h")])
+    }
+
     func test_webhooksAndTopics_areShownToo() throws {
         let lane = try lane(
             """

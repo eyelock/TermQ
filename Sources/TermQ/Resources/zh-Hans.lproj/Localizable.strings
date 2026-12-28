@@ -1858,6 +1858,7 @@
 "factories.field.guards.eligible" = "仅在以下情况接单";
 "factories.field.github.search" = "GitHub 搜索";
 "factories.field.jira.search" = "Jira 搜索";
+"factories.field.tracker" = "任务跟踪器";
 "factories.field.every" = "检查间隔";
 "factories.field.run.runner" = "运行器";
 "factories.field.run.ynh.harness" = "Harness";

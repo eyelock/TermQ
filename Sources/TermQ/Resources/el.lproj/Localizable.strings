@@ -1855,6 +1855,7 @@
 "factories.field.guards.eligible" = "Ανάληψη δελτίων μόνο όταν";
 "factories.field.github.search" = "Αναζήτηση GitHub";
 "factories.field.jira.search" = "Αναζήτηση Jira";
+"factories.field.tracker" = "Σύστημα παρακολούθησης";
 "factories.field.every" = "Έλεγχος κάθε";
 "factories.field.run.runner" = "Εκτελεστής";
 "factories.field.run.ynh.harness" = "Harness";

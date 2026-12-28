@@ -1855,6 +1855,7 @@
 "factories.field.guards.eligible" = "Preia tichete doar când";
 "factories.field.github.search" = "Căutare GitHub";
 "factories.field.jira.search" = "Căutare Jira";
+"factories.field.tracker" = "Sistem de urmărire";
 "factories.field.every" = "Verifică la fiecare";
 "factories.field.run.runner" = "Executor";
 "factories.field.run.ynh.harness" = "Harness";

@@ -154,13 +154,14 @@ struct FactoryLane: Equatable, Sendable, Identifiable {
             case githubWebhook = "GitHub webhook"
             case jiraWebhook = "JIRA webhook"
             case topic = "Topic"
+            case tracker = "Tracker"
 
             /// The system behind it, whichever way work arrives from there.
             var system: String {
                 switch self {
                 case .github, .githubWebhook: return Source.github.rawValue
                 case .jira, .jiraWebhook: return Source.jira.rawValue
-                case .topic: return rawValue
+                case .topic, .tracker: return rawValue
                 }
             }
         }

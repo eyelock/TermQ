@@ -1861,6 +1861,7 @@
 "factories.field.guards.eligible" = "לקחת כרטיסים רק כאשר";
 "factories.field.github.search" = "חיפוש ב־GitHub";
 "factories.field.jira.search" = "חיפוש ב־Jira";
+"factories.field.tracker" = "מערכת מעקב";
 "factories.field.every" = "בדיקה כל";
 "factories.field.run.runner" = "מריץ";
 "factories.field.run.ynh.harness" = "Harness";

@@ -111,6 +111,7 @@ final class FactoryRunTests: XCTestCase {
     /// The name comes from a repository and is typed into a shell holding secrets.
     func test_theRunCommand_isOnlyMadeForAPlainLaneName() {
         XCTAssertEqual(FactoryCommand.sweep(lane: "lint-paydown.v2"), "ynf -v sweep --lane 'lint-paydown.v2'")
+        XCTAssertEqual(FactoryCommand.sweep(lane: "docs", now: true), "ynf -v sweep --now --lane 'docs'")
         for name in ["", "-v", "a b", "a'b", "a;b", "a\u{3}rm x\n", "a\nb"] {
             XCTAssertNil(FactoryCommand.sweep(lane: name), name.debugDescription)
         }

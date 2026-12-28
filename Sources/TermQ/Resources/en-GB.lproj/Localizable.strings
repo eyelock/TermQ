@@ -1854,6 +1854,7 @@
 "factories.field.guards.eligible" = "Only take tickets when";
 "factories.field.github.search" = "GitHub search";
 "factories.field.jira.search" = "Jira search";
+"factories.field.tracker" = "Tracker";
 "factories.field.every" = "Check every";
 "factories.field.run.runner" = "Runner";
 "factories.field.run.ynh.harness" = "Harness";

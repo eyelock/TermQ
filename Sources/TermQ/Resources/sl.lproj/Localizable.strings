@@ -1862,6 +1862,7 @@
 "factories.field.guards.eligible" = "Prevzemi zahtevke le, ko";
 "factories.field.github.search" = "Iskanje GitHub";
 "factories.field.jira.search" = "Iskanje Jira";
+"factories.field.tracker" = "Sledilnik";
 "factories.field.every" = "Preveri vsakih";
 "factories.field.run.runner" = "Izvajalnik";
 "factories.field.run.ynh.harness" = "Harness";

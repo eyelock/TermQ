@@ -1856,6 +1856,7 @@
 "factories.field.guards.eligible" = "Tickets nur übernehmen, wenn";
 "factories.field.github.search" = "GitHub-Suche";
 "factories.field.jira.search" = "Jira-Suche";
+"factories.field.tracker" = "Ticketsystem";
 "factories.field.every" = "Prüfen alle";
 "factories.field.run.runner" = "Runner";
 "factories.field.run.ynh.harness" = "Harness";

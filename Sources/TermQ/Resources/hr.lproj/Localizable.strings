@@ -1861,6 +1861,7 @@
 "factories.field.guards.eligible" = "Uzimaj tikete samo kad";
 "factories.field.github.search" = "GitHub pretraga";
 "factories.field.jira.search" = "Jira pretraga";
+"factories.field.tracker" = "Sustav za praćenje";
 "factories.field.every" = "Provjeravaj svakih";
 "factories.field.run.runner" = "Pokretač";
 "factories.field.run.ynh.harness" = "Harness";

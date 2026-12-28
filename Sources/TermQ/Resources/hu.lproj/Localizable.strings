@@ -1861,6 +1861,7 @@
 "factories.field.guards.eligible" = "Jegy felvétele csak, ha";
 "factories.field.github.search" = "GitHub-keresés";
 "factories.field.jira.search" = "Jira-keresés";
+"factories.field.tracker" = "Feladatkövető";
 "factories.field.every" = "Ellenőrzés gyakorisága";
 "factories.field.run.runner" = "Futtató";
 "factories.field.run.ynh.harness" = "Harness";

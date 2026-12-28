@@ -1862,6 +1862,7 @@
 "factories.field.guards.eligible" = "티켓을 가져오는 조건";
 "factories.field.github.search" = "GitHub 검색";
 "factories.field.jira.search" = "Jira 검색";
+"factories.field.tracker" = "트래커";
 "factories.field.every" = "확인 주기";
 "factories.field.run.runner" = "러너";
 "factories.field.run.ynh.harness" = "하네스";

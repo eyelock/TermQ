@@ -74,12 +74,14 @@ extension Factory {
 enum FactoryCommand {
     /// Nil for a lane name that can't safely be typed into a shell: quotes don't
     /// hold back a control character, and the name comes from a repository.
-    static func sweep(lane: String, ynf: String = "ynf") -> String? {
+    /// `now` searches even when the lane's `every` isn't due; only a ynf that
+    /// honours `every` knows the flag.
+    static func sweep(lane: String, ynf: String = "ynf", now: Bool = false) -> String? {
         let plain = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-")
         guard !lane.isEmpty, !lane.hasPrefix("-"), lane.unicodeScalars.allSatisfy(plain.contains),
             !ynf.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains)
         else { return nil }
-        return "\(ynf == "ynf" ? ynf : quoted(ynf)) -v sweep --lane \(quoted(lane))"
+        return "\(ynf == "ynf" ? ynf : quoted(ynf)) -v sweep\(now ? " --now" : "") --lane \(quoted(lane))"
     }
 
     private static func quoted(_ text: String) -> String {

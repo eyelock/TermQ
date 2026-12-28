@@ -1863,6 +1863,7 @@
 "factories.field.guards.eligible" = "Chỉ nhận phiếu khi";
 "factories.field.github.search" = "Tìm kiếm GitHub";
 "factories.field.jira.search" = "Tìm kiếm Jira";
+"factories.field.tracker" = "Trình theo dõi";
 "factories.field.every" = "Kiểm tra mỗi";
 "factories.field.run.runner" = "Trình chạy";
 "factories.field.run.ynh.harness" = "Harness";

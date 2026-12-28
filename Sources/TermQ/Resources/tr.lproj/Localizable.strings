@@ -1862,6 +1862,7 @@
 "factories.field.guards.eligible" = "Bilet alma koşulu";
 "factories.field.github.search" = "GitHub araması";
 "factories.field.jira.search" = "Jira araması";
+"factories.field.tracker" = "İş takipçisi";
 "factories.field.every" = "Denetleme aralığı";
 "factories.field.run.runner" = "Çalıştırıcı";
 "factories.field.run.ynh.harness" = "Harness";

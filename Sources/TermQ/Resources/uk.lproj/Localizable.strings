@@ -1862,6 +1862,7 @@
 "factories.field.guards.eligible" = "Брати тікети, лише коли";
 "factories.field.github.search" = "Пошук GitHub";
 "factories.field.jira.search" = "Пошук Jira";
+"factories.field.tracker" = "Трекер завдань";
 "factories.field.every" = "Перевіряти кожні";
 "factories.field.run.runner" = "Виконавець";
 "factories.field.run.ynh.harness" = "Harness";

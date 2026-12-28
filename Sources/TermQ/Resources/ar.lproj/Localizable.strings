@@ -1855,6 +1855,7 @@
 "factories.field.guards.eligible" = "خذ التذاكر فقط عندما";
 "factories.field.github.search" = "بحث GitHub";
 "factories.field.jira.search" = "بحث Jira";
+"factories.field.tracker" = "متتبّع المهام";
 "factories.field.every" = "التحقق كل";
 "factories.field.run.runner" = "المشغّل";
 "factories.field.run.ynh.harness" = "الطوق";

@@ -1861,6 +1861,7 @@
 "factories.field.guards.eligible" = "टिकट केवल तब लें जब";
 "factories.field.github.search" = "GitHub खोज";
 "factories.field.jira.search" = "Jira खोज";
+"factories.field.tracker" = "ट्रैकर";
 "factories.field.every" = "जाँच का अंतराल";
 "factories.field.run.runner" = "रनर";
 "factories.field.run.ynh.harness" = "हार्नेस";

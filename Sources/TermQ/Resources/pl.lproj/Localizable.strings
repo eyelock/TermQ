@@ -1860,6 +1860,7 @@
 "factories.field.guards.eligible" = "Pobieraj zgłoszenia tylko, gdy";
 "factories.field.github.search" = "Wyszukiwanie GitHub";
 "factories.field.jira.search" = "Wyszukiwanie Jira";
+"factories.field.tracker" = "System śledzenia zgłoszeń";
 "factories.field.every" = "Sprawdzaj co";
 "factories.field.run.runner" = "Runner";
 "factories.field.run.ynh.harness" = "Harness";

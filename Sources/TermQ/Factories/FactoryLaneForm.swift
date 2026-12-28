@@ -226,7 +226,7 @@ struct FactoryLaneForm: Equatable, Sendable {
     /// A search the lane takes work from.
     struct Search: Equatable, Sendable, Identifiable {
         var id = UUID()
-        /// `github.search` or `jira.search`; nil for another kind, kept as it is.
+        /// `github.search`, `jira.search` or `tracker`; nil for another kind, kept as it is.
         var key: String?
         var query = ""
         var every = ""
@@ -234,7 +234,7 @@ struct FactoryLaneForm: Equatable, Sendable {
 
         init(_ value: FactoryValue) {
             original = value
-            key = ["github.search", "jira.search"].first { value[[$0]] != nil }
+            key = ["github.search", "jira.search", "tracker"].first { value[[$0]] != nil }
             query = key.flatMap { value[[$0]]?.inline } ?? value.inline
             every = value[["every"]]?.inline ?? ""
         }
