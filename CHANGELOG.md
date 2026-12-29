@@ -9,10 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Factories** — a sidebar tab listing the ynf factories in your repositories, including those only a worktree has, with each lane's tickets, vendor, limits and outcomes. A warning triangle marks a factory worth a look. When your ynf can, TermQ asks it what they say, and each lane has a switch to turn it on or off and lists its tickets, with their state, log, pull request and a retry. **Edit** changes a lane's settings in `lanes.yaml`, **Run** makes one pass over it in a terminal, and a factory that differs between branches is listed once, with a branch picker. Turn it on in Settings → Factories, which also shows whether ynf is installed.
 - **Wheelhouse activity** — switch the stage from Terminals to Activity to see every seat's sessions: which are open, how each ended, how long it took and what it cost. Needs a version of ynr that can list sessions.
 - **Seat memory** — see what a seat remembers in ynm, by type, and which of it ynm loads when the seat starts.
 - **Sessions that didn't finish** — a session ended by a signal shows as Stopped or Killed rather than Failed, says what that means, and has a button that opens the seat and asks it about that session.
 - **Wheelhouse tabs** — Terminals, Activity and Memories each keep your place, and a session's tool line opens to list every call with how long it took.
+
+### Changed
+
+- **Marketplaces** move from the sidebar into Settings → Marketplaces (previously External Sources). A button on the Harnesses tab and ⌃⌘M open them.
+- **Settings → Integrations** no longer repeats the status of `gh`, stacked PRs and ynh. Each is in the section it belongs to: Git & Stacks and Harnesses. The number of active tmux sessions moves to the tmux group.
 
 ### Fixed
 

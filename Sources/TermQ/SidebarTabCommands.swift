@@ -1,11 +1,12 @@
 import SwiftUI
 
-/// View menu items that pick a sidebar tab: ⌃⌘ plus the tab's first letter
-/// (R, H, M, W). Each shows the sidebar if it was collapsed. Digits are kept
+/// View menu items that pick a sidebar tab: ⌃⌘ plus the tab's letter
+/// (R, H, T, W). Each shows the sidebar if it was collapsed. Digits are kept
 /// free for the Wheelhouse stage.
 @MainActor
 struct SidebarTabCommands: Commands {
     @AppStorage("feature.harnessTab") private var harnessTabEnabled = false
+    @AppStorage("feature.factoryTab") private var factoryTabEnabled = false
     @AppStorage("feature.wheelhouseTab") private var wheelhouseTabEnabled = false
     @ObservedObject private var detector: YNHDetector = .shared
 
@@ -22,7 +23,7 @@ struct SidebarTabCommands: Commands {
                 .disabled(
                     !tab.isAvailable(
                         harnessTabEnabled: harnessTabEnabled, ynhMissing: detector.status == .missing,
-                        wheelhouseTabEnabled: wheelhouseTabEnabled))
+                        factoryTabEnabled: factoryTabEnabled, wheelhouseTabEnabled: wheelhouseTabEnabled))
             }
         }
     }
@@ -45,7 +46,7 @@ extension SidebarTab {
         switch self {
         case .repositories: return Strings.Menu.workspaceRepositories
         case .harnesses: return Strings.Menu.workspaceHarnesses
-        case .marketplaces: return Strings.Menu.workspaceMarketplaces
+        case .factories: return Strings.Settings.Ynf.tabFactories
         case .wheelhouses: return Strings.Wheelhouse.title
         }
     }

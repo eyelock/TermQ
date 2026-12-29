@@ -46,7 +46,7 @@ Global environment variables injected into every terminal session. Manage variab
 | **Protected Branches** | Comma-separated list of branch names that are never offered for deletion when pruning merged branches. Defaults to `main, master, develop`. Can be overridden per-repository in **Edit Repository**. |
 | **Initialize Git Submodules** | Fetch submodule content when creating a worktree or adding a repository |
 | **PRs per repository** | Most pull requests shown per repository in [Remote PRs](../tutorials/remote-prs.md) |
-| **GitHub CLI and stacked PRs** | The `gh` CLI's status, and the backend used for [stacked branches](../tutorials/stacked-branches.md) |
+| **GitHub CLI and stacked PRs** | The `gh` CLI's version and sign-in, whether each stacking tool is installed, and the backend used for [stacked branches](../tutorials/stacked-branches.md) |
 
 ### Integrations
 
@@ -58,7 +58,21 @@ Global environment variables injected into every terminal session. Manage variab
 
 ### Harnesses
 
-The [YNH](https://github.com/eyelock/ynh) toolchain: whether it was found, **Show Harnesses sidebar tab**, the paths it uses, and **YNH Marketplaces** — the registries ynh installs harnesses from.
+The [YNH](https://github.com/eyelock/ynh) toolchain: whether it was found and its version, **Show Harnesses sidebar tab**, the paths it uses, and **YNH Marketplaces** — the registries ynh installs harnesses from.
+
+### Factories
+
+The [ynf](https://github.com/eyelock/ynf) factory tool: whether it was found, its version and its path.
+
+**Show Factories sidebar tab** adds a tab listing the factories in your repositories. TermQ looks for one at the top of each repository you've added and in each folder under `factories/`, reading the files in your checkout as they are. It looks in the repository's other worktrees too, and shows the branch beside a factory that only a worktree has. Those from worktrees outside the repository's worktree folder (`.worktrees` unless you chose another), such as an agent's scratch copies, are listed last and dimmed.
+
+Each factory shows what its harness is for, the vendors it runs, where its tickets come from and the repositories it works on. Its lanes are listed below it, each with its search and whether it is on; click the lane count to hide them. A warning triangle means something is worth a look: a file TermQ can't read, a lane that passes a key without naming a vendor, or two lanes that are on with the same search.
+
+Click a factory or a lane for its details: what each lane picks up, what does the work, its limits and what happens next. With a ynf that can edit (`lanes-edit`), each lane has a switch to turn it on or off. ynf changes only that line of `lanes.yaml`, in the checkout or worktree the factory was found in; committing it is up to you.
+
+A lane also lists the tickets your ynf has taken on for it, with each one's state, what went wrong, and links to the ticket and pull request. **Show log** gives everything ynf did, and **Retry** puts a ticket that needs you back to ready. **Edit** on a lane opens its settings, named as `lanes.yaml` names them; ynf saves only the lines you change and refuses a change that would make the file wrong. A setting left empty is inherited, with what applies shown in grey. A lane can be removed there too. Adding a lane and changing `factory.yaml` or the file's `defaults` are done in the file. A factory is listed once. When branches have different versions of it, **Branch** on its page picks which one you see and edit; it starts on the branch your ynf is set to run, else your own checkout. **Run** opens a terminal and makes one pass over the lane: ynf takes each ticket the lane's search finds and stops. It doesn't keep watching, so a pull request's checks are read on the next pass. It is there for a factory that names its repositories; **Copy run command** gives you the same command for your own shell. The run needs the variables the lane lists, such as your model key: save them as secrets in Settings → Environment, which TermQ gives to every terminal it opens. A run follows what your ynf is configured to read, which may be another branch than the files shown. TermQ itself never holds a run: ynf does the work.
+
+With a ynf that can show these files (`lanes-show-file` and `factory-show-file` in `ynf version`), TermQ asks ynf what they say and reports what ynf finds wrong. Otherwise TermQ reads the files itself. A lane that may only override one in a configuration repository is marked as such, as TermQ doesn't read that repository. A lane that names no vendor, in itself or in the file's `defaults`, runs `claude`, whatever its harness says.
 
 ### Wheelhouses
 
@@ -68,9 +82,9 @@ The [YNH](https://github.com/eyelock/ynh) toolchain: whether it was found, **Sho
 | **Inbox name for any human** / **Your own inbox name** | The names whose beads make up your Wheelhouse inbox, along with the name each Wheelhouse uses for you in its `inbox` beads |
 | **Quick Terminal placement** | **Split** (the default) opens a seat's Quick Terminals in a panel beneath it; **Staged** gives each its own place on the stage |
 
-### External Sources
+### Marketplaces
 
-Plugin marketplaces for the [Marketplace browser](../tutorials/marketplace-browser.md), whether to refresh them automatically, and the default folder for authored harnesses.
+Plugin marketplaces: [browse, add, refresh and remove them](../tutorials/marketplace-browser.md), whether to refresh them automatically, and the default folder for authored harnesses.
 
 ### Data & Security
 

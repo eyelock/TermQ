@@ -2,10 +2,11 @@ import AppKit
 import SwiftUI
 import TermQShared
 
-/// Top-level sidebar container with tab switching between Repositories, Harnesses, and Marketplaces.
+/// Top-level sidebar container with tab switching between Repositories, Harnesses,
+/// Factories and Wheelhouses.
 ///
-/// When the `feature.harnessTab` flag is off (default), renders `WorktreeSidebarView` directly
-/// with no tab picker. When on, a three-icon tab bar appears at the top.
+/// With only Repositories available (the default), renders `WorktreeSidebarView` directly with no
+/// tab picker. Turning on another tab in Settings puts a tab bar at the top.
 struct SidebarView: View {
     @ObservedObject var worktreeViewModel: WorktreeSidebarViewModel
     @ObservedObject var detector: YNHDetector
@@ -27,6 +28,7 @@ struct SidebarView: View {
     var onDropQuarantine: ((String) -> Void)?
     var onSeatAction: ((Wheelhouse, WheelhouseSeat, WheelhouseSeatAction) -> Void)?
     @AppStorage("feature.harnessTab") private var harnessTabEnabled = false
+    @AppStorage("feature.factoryTab") private var factoryTabEnabled = false
     @AppStorage("feature.wheelhouseTab") private var wheelhouseTabEnabled = false
     @ObservedObject private var sidebarState = SidebarState.shared
     @ObservedObject private var boardVM: BoardViewModel = .shared
@@ -50,10 +52,10 @@ struct SidebarView: View {
         return nil
     }
 
-    private var showHarnessesTab: Bool {
-        SidebarTab.harnesses.isAvailable(
+    private func isAvailable(_ tab: SidebarTab) -> Bool {
+        tab.isAvailable(
             harnessTabEnabled: harnessTabEnabled, ynhMissing: detector.status == .missing,
-            wheelhouseTabEnabled: wheelhouseTabEnabled)
+            factoryTabEnabled: factoryTabEnabled, wheelhouseTabEnabled: wheelhouseTabEnabled)
     }
 
     @ObservedObject private var wheelhouseStage: WheelhouseStage = .shared
@@ -61,15 +63,11 @@ struct SidebarView: View {
     /// Wheelhouse focus mode shows only the Wheelhouse, with no other tabs.
     private var inWheelhouseFocus: Bool { wheelhouseTabEnabled && wheelhouseStage.focusMode }
 
-    private var showTabPicker: Bool { (showHarnessesTab || wheelhouseTabEnabled) && !inWheelhouseFocus }
+    private var showTabPicker: Bool { visibleTabs.count > 1 && !inWheelhouseFocus }
 
     /// Tabs shown in the picker, in order, for the enabled features.
     private var visibleTabs: [SidebarTab] {
-        SidebarTab.allCases.filter {
-            $0.isAvailable(
-                harnessTabEnabled: harnessTabEnabled, ynhMissing: detector.status == .missing,
-                wheelhouseTabEnabled: wheelhouseTabEnabled)
-        }
+        SidebarTab.allCases.filter(isAvailable)
     }
 
     var body: some View {
@@ -85,7 +83,7 @@ struct SidebarView: View {
                     viewModel: worktreeViewModel, onLaunchHarness: onLaunchHarnessInWorktree,
                     onAutoLaunchHarness: onAutoLaunchHarness,
                     onRunWithFocus: onRunWithFocus)
-            case .harnesses where showHarnessesTab:
+            case .harnesses where isAvailable(.harnesses):
                 HarnessesSidebarTab(
                     detector: detector,
                     repository: harnessRepository,
@@ -104,11 +102,8 @@ struct SidebarView: View {
                     activeHarnessId: activeHarnessId,
                     wheelhouseRoots: worktreeViewModel.repositories.map(\.path)
                 )
-            case .marketplaces where showHarnessesTab:
-                MarketplaceSidebarTab(
-                    detector: detector,
-                    harnessRepository: harnessRepository
-                )
+            case .factories where factoryTabEnabled:
+                FactoriesSidebarTab(worktreeViewModel: worktreeViewModel)
             case .wheelhouses where wheelhouseTabEnabled:
                 WheelhouseSidebarTab(
                     worktreeViewModel: worktreeViewModel,
@@ -134,7 +129,12 @@ struct SidebarView: View {
         .onChange(of: harnessTabEnabled) { _, enabled in
             if enabled {
                 Task { await detector.detect() }
-            } else if sidebarState.selectedTab == .harnesses || sidebarState.selectedTab == .marketplaces {
+            } else if sidebarState.selectedTab == .harnesses {
+                sidebarState.selectedTab = .repositories
+            }
+        }
+        .onChange(of: factoryTabEnabled) { _, enabled in
+            if !enabled && sidebarState.selectedTab == .factories {
                 sidebarState.selectedTab = .repositories
             }
         }

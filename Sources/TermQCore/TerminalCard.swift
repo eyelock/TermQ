@@ -146,6 +146,10 @@ public class TerminalCard: Identifiable, ObservableObject, Codable {
     // Runtime state (not persisted)
     public var isTransient: Bool = false
 
+    /// Whether `initCommand` is forgotten once it has run, so that reopening,
+    /// restarting or saving the card doesn't run it again. Never persisted.
+    public var runsInitCommandOnce = false
+
     enum CodingKeys: String, CodingKey {
         case id, title, description, tags, columnId, orderIndex, shellPath, workingDirectory
         case isFavourite, initCommand, llmPrompt, llmNextAction, badge, fontName, fontSize, safePasteEnabled, themeId

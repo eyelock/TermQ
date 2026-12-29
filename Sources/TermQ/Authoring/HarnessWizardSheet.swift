@@ -6,7 +6,7 @@ import TermQShared
 ///
 /// Step 1 — Identity & Destination: name, description, vendor, destination, install checkbox.
 /// Step 2 — Create: runs `ynd create harness <name>` + optional `ynh install`, streams output.
-/// Success overlay: primary CTA navigates to Marketplaces with HarnessIncludePicker pre-targeted.
+/// Success overlay: primary CTA opens Settings > Marketplaces with HarnessIncludePicker pre-targeted.
 struct HarnessWizardSheet: View {
     @ObservedObject var detector: YNHDetector
     @ObservedObject var harnessRepository: HarnessRepository
@@ -15,7 +15,7 @@ struct HarnessWizardSheet: View {
     @ObservedObject private var vendorService: VendorService = .shared
     @ObservedObject private var store: MarketplaceStore = .shared
     @ObservedObject private var authorPreferences = HarnessAuthorPreferences.shared
-    @ObservedObject private var sidebarState = SidebarState.shared
+    @Environment(\.openSettings) private var openSettings
     @StateObject private var author = HarnessAuthor()
 
     // Step 1 state
@@ -233,8 +233,9 @@ struct HarnessWizardSheet: View {
                     if let harnessID = createdHarnessID {
                         store.preselectedHarnessTarget = harnessID
                     }
-                    sidebarState.selectedTab = .marketplaces
+                    SidebarMenuCoordinator.shared.requestInMarketplaces()
                     dismiss()
+                    openSettings()
                 }
                 .buttonStyle(.borderedProminent)
 

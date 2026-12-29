@@ -7,9 +7,6 @@ struct SettingsMarketplacesView: View {
     @StateObject private var marketplaceService = YNHMarketplaceService()
     @ObservedObject private var authorPreferences = HarnessAuthorPreferences.shared
 
-    @State private var showAddSheet = false
-    @State private var marketplaceToRemove: Marketplace?
-    @State private var showRemoveConfirmation = false
     @State private var showAddYNHMarketplaceSheet = false
     @State private var ynhMarketplaceToRemove: YNHMarketplace?
     @State private var showRemoveYNHMarketplaceConfirmation = false
@@ -24,7 +21,7 @@ struct SettingsMarketplacesView: View {
 
     var body: some View {
         Group {
-            if parts.contains(.plugins) { pluginMarketplaces }
+            if parts.contains(.plugins) { MarketplaceBrowserSection() }
             if parts.contains(.ynh) { ynhMarketplaces }
             if parts.contains(.behaviour) { behaviour }
             if parts.contains(.authoring) { authoring }
@@ -33,11 +30,6 @@ struct SettingsMarketplacesView: View {
             // Only the instance showing ynh's marketplaces asks ynh for them.
             if parts.contains(.ynh), case .ready(let ynhPath, _, _) = ynhDetector.status {
                 Task { await marketplaceService.refresh(ynhPath: ynhPath, environment: ynhEnvironment) }
-            }
-        }
-        .sheet(isPresented: $showAddSheet) {
-            AddMarketplaceSheet { marketplace in
-                store.add(marketplace)
             }
         }
         .sheet(
@@ -49,23 +41,6 @@ struct SettingsMarketplacesView: View {
             },
             content: { AddYNHMarketplaceSheet(detector: ynhDetector) }
         )
-        .confirmationDialog(
-            Strings.Settings.Marketplaces.removeConfirmTitle,
-            isPresented: $showRemoveConfirmation,
-            titleVisibility: .visible,
-            presenting: marketplaceToRemove
-        ) { marketplace in
-            // Capture by value — dialog dismissal can clear @State before
-            // the destructive action's body runs, so reading marketplaceToRemove
-            // after dismissal is racy. See HarnessDetailDependencyView for the
-            // same pattern.
-            Button(Strings.Marketplace.rowRemove, role: .destructive) {
-                store.remove(id: marketplace.id)
-            }
-            Button(Strings.Common.cancel, role: .cancel) {}
-        } message: { marketplace in
-            Text(Strings.Settings.Marketplaces.removeConfirmMessage(marketplace.vendor.displayName))
-        }
         .confirmationDialog(
             Strings.Settings.Marketplaces.removeYNHMarketplaceConfirmTitle,
             isPresented: $showRemoveYNHMarketplaceConfirmation,
@@ -86,33 +61,6 @@ struct SettingsMarketplacesView: View {
             if let ynhMarketplace = ynhMarketplaceToRemove {
                 Text(Strings.Settings.Marketplaces.removeYNHMarketplaceConfirmMessage(ynhMarketplace.name))
             }
-        }
-    }
-
-    @ViewBuilder
-    private func marketplaceRow(_ marketplace: Marketplace) -> some View {
-        let name = marketplace.displayName
-        let browserURL: URL? =
-            marketplace.url.hasPrefix("http")
-            ? URL(string: marketplace.url)
-            : GitURLHelper.browserURL(for: marketplace.url)
-        HStack {
-            ExternalSourceRowLabel(
-                name: name,
-                shortURL: GitURLHelper.shortURL(marketplace.url),
-                description: marketplace.description,
-                browserURL: browserURL,
-                ref: marketplace.ref
-            )
-            Spacer()
-            Button(role: .destructive) {
-                marketplaceToRemove = marketplace
-                showRemoveConfirmation = true
-            } label: {
-                Image(systemName: "trash")
-            }
-            .buttonStyle(.plain)
-            .foregroundStyle(.red)
         }
     }
 
@@ -226,23 +174,6 @@ private struct ExternalSourceRowLabel: View {
 // MARK: - Sections
 
 extension SettingsMarketplacesView {
-    @ViewBuilder
-    fileprivate var pluginMarketplaces: some View {
-        Section(Strings.Settings.Marketplaces.sectionMarketplaces) {
-            if store.marketplaces.isEmpty {
-                Text(Strings.Settings.Marketplaces.noMarketplaces)
-                    .foregroundStyle(.secondary)
-            } else {
-                ForEach(store.marketplaces) { marketplace in
-                    marketplaceRow(marketplace)
-                }
-            }
-            Button(Strings.Settings.Marketplaces.addMarketplace) {
-                showAddSheet = true
-            }
-        }
-    }
-
     @ViewBuilder
     fileprivate var ynhMarketplaces: some View {
         if case .ready(let ynhPath, _, _) = ynhDetector.status {

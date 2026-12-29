@@ -853,7 +853,7 @@ extension BoardViewModel {
     @discardableResult
     func newTerminal(
         at path: String, branch: String? = nil, repoName: String? = nil, title: String? = nil,
-        extraTags: [(key: String, value: String)] = []
+        extraTags: [(key: String, value: String)] = [], oneOff command: String? = nil
     ) -> TerminalCard? {
         let column: Column
         if let current = selectedCard,
@@ -877,14 +877,18 @@ extension BoardViewModel {
                 + extraTags.map { Tag(key: $0.key, value: $0.value) },
             columnId: column.id,
             workingDirectory: path,
+            initCommand: command ?? "",
             safePasteEnabled: nil,
             allowAutorun: defaults.allowAutorun,
             allowOscClipboard: defaults.allowOscClipboard,
             confirmExternalModifications: defaults.confirmExternalModifications,
-            backend: nil,
+            // A one-off command runs directly: every backend doesn't pass the
+            // Settings variables on, and closing the tab should stop it.
+            backend: command == nil ? nil : .direct,
             workspaceId: newCardWorkspaceId
         )
         card.isTransient = true
+        card.runsInitCommandOnce = command != nil
         tabManager.addTransientCard(card)
 
         if let current = selectedCard {

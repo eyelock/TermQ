@@ -3,7 +3,7 @@ import TermQShared
 
 /// Full-width detail view for a marketplace — header, search, plugin list.
 ///
-/// Presented as a sheet from `MarketplaceSidebarTab`.
+/// Presented as a sheet from `MarketplaceBrowserSection`.
 struct MarketplaceDetailView: View {
     let marketplace: Marketplace
     @ObservedObject var detector: YNHDetector

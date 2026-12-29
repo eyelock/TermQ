@@ -44,6 +44,7 @@ enum CommandRunner {
         arguments: [String],
         environment: [String: String]? = nil,
         currentDirectory: String? = nil,
+        input: Data? = nil,
         onStdoutLine: (@Sendable (String) -> Void)? = nil,
         onStderrLine: (@Sendable (String) -> Void)? = nil
     ) async throws -> Result {
@@ -65,6 +66,13 @@ enum CommandRunner {
                 }
                 if let currentDirectory {
                     process.currentDirectoryURL = URL(fileURLWithPath: currentDirectory)
+                }
+                let stdinPipe = input.map { _ in Pipe() }
+                if let stdinPipe {
+                    // A child that exits without reading must not take the app
+                    // down with SIGPIPE.
+                    _ = fcntl(stdinPipe.fileHandleForWriting.fileDescriptor, F_SETNOSIGPIPE, 1)
+                    process.standardInput = stdinPipe
                 }
 
                 let stdoutAccum = ByteAccumulator()
@@ -92,6 +100,11 @@ enum CommandRunner {
                 let drained = DispatchGroup()
                 drain(stdoutPipe, into: stdoutAccum, lines: stdoutLines, group: drained)
                 drain(stderrPipe, into: stderrAccum, lines: stderrLines, group: drained)
+
+                if let stdinPipe, let input {
+                    try? stdinPipe.fileHandleForWriting.write(contentsOf: input)
+                    try? stdinPipe.fileHandleForWriting.close()
+                }
 
                 process.waitUntilExit()
                 drained.wait()

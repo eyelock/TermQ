@@ -70,10 +70,10 @@ final class AppStorageOwnerTests: XCTestCase {
 
     func test_sidebarState_selectedTab_persists() {
         let first = SidebarState(defaults: defaults)
-        first.selectedTab = .marketplaces
+        first.selectedTab = .factories
 
         let second = SidebarState(defaults: defaults)
-        XCTAssertEqual(second.selectedTab, .marketplaces)
+        XCTAssertEqual(second.selectedTab, .factories)
     }
 
     func test_sidebarState_unknownStoredValue_fallsBackToRepositories() {
