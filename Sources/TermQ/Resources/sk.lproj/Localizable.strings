@@ -1746,6 +1746,13 @@
 "factories.config.setUp.noRemote" = "Tento repozitár nemá vzdialený origin, ktorý by ynf mohol čítať.";
 "factories.config.setUp.notPushed %@" = "Vetva %@ na origin nie je. Odošlite ju alebo vyberte inú.";
 "factories.lanes.local" = "Zmeny sa ukladajú do vašej pracovnej kópie. ynf spúšťa len to, čo je potvrdené a odoslané.";
+"factories.run.takeOver" = "Prevziať";
+"factories.run.takeOver.help" = "Otvorí terminál vo worktree vetvy tohto tiketu";
+"factories.run.takeOver.noRepository %@" = "%@ nie je medzi vašimi repozitármi. Pridajte ho na karte Repozitáre.";
+"factories.run.open.pr" = "Otvoriť pull request";
+"factories.run.open.issue" = "Otvoriť issue";
+"factories.run.copy.reason" = "Kopírovať dôvod";
+"factories.run.copy.log" = "Kopírovať protokol";
 "factories.run.copy" = "Kopírovať príkaz na spustenie";
 "factories.run.retry" = "Skúsiť znova";
 "factories.run.retry.help" = "Vráti tiket medzi pripravené pre ďalší prechod";

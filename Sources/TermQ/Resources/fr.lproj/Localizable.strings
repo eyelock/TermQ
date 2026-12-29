@@ -1752,6 +1752,13 @@
 "factories.config.setUp.noRemote" = "Ce dépôt n'a pas de dépôt distant origin lisible par ynf.";
 "factories.config.setUp.notPushed %@" = "La branche %@ n'est pas sur origin. Poussez-la ou choisissez-en une autre.";
 "factories.lanes.local" = "Les modifications sont enregistrées dans votre copie locale. ynf n'exécute que ce qui est validé et poussé.";
+"factories.run.takeOver" = "Reprendre";
+"factories.run.takeOver.help" = "Ouvre un terminal dans un worktree de la branche de ce ticket";
+"factories.run.takeOver.noRepository %@" = "%@ ne fait pas partie de vos dépôts. Ajoutez-le dans l'onglet Dépôts.";
+"factories.run.open.pr" = "Ouvrir la pull request";
+"factories.run.open.issue" = "Ouvrir le ticket";
+"factories.run.copy.reason" = "Copier la raison";
+"factories.run.copy.log" = "Copier le journal";
 "factories.run.copy" = "Copier la commande d’exécution";
 "factories.run.retry" = "Réessayer";
 "factories.run.retry.help" = "Remet le ticket à l’état prêt pour le prochain passage";

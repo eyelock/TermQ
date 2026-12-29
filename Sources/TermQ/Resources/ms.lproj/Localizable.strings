@@ -1751,6 +1751,13 @@
 "factories.config.setUp.noRemote" = "Repositori ini tiada remote origin yang boleh dibaca ynf.";
 "factories.config.setUp.notPushed %@" = "Cawangan %@ tiada di origin. Tolak cawangan itu atau pilih yang lain.";
 "factories.lanes.local" = "Perubahan disimpan dalam salinan tempatan anda. ynf hanya menjalankan yang sudah di-commit dan ditolak.";
+"factories.run.takeOver" = "Ambil alih";
+"factories.run.takeOver.help" = "Membuka terminal dalam worktree cawangan tiket ini";
+"factories.run.takeOver.noRepository %@" = "%@ tiada dalam repositori anda. Tambahkannya di tab Repositori.";
+"factories.run.open.pr" = "Buka pull request";
+"factories.run.open.issue" = "Buka isu";
+"factories.run.copy.reason" = "Salin sebab";
+"factories.run.copy.log" = "Salin log";
 "factories.run.copy" = "Salin arahan larian";
 "factories.run.retry" = "Cuba lagi";
 "factories.run.retry.help" = "Mengembalikan tiket kepada sedia untuk sapuan seterusnya";

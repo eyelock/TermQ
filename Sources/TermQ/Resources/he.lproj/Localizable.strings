@@ -1752,6 +1752,13 @@
 "factories.config.setUp.noRemote" = "למאגר הזה אין origin ש-ynf יכול לקרוא.";
 "factories.config.setUp.notPushed %@" = "הענף %@ לא נמצא ב-origin. דחפו אותו או בחרו ענף אחר.";
 "factories.lanes.local" = "השינויים נשמרים בעותק המקומי. ynf מריץ רק מה שבוצע לו commit ו-push.";
+"factories.run.takeOver" = "לקיחת שליטה";
+"factories.run.takeOver.help" = "פותח מסוף ב-worktree של הענף של הכרטיס";
+"factories.run.takeOver.noRepository %@" = "%@ אינו בין המאגרים שלכם. הוסיפו אותו בלשונית המאגרים.";
+"factories.run.open.pr" = "פתיחת pull request";
+"factories.run.open.issue" = "פתיחת issue";
+"factories.run.copy.reason" = "העתקת הסיבה";
+"factories.run.copy.log" = "העתקת היומן";
 "factories.run.copy" = "העתקת פקודת ההרצה";
 "factories.run.retry" = "ניסיון חוזר";
 "factories.run.retry.help" = "מחזיר את הכרטיס למצב מוכן לסריקה הבאה";

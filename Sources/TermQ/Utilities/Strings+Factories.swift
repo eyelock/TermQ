@@ -179,6 +179,15 @@ extension Strings {
             localized("factories.config.setUp.notPushed %@", branch)
         }
         static var lanesLocal: String { localized("factories.lanes.local") }
+        static var takeOver: String { localized("factories.run.takeOver") }
+        static var takeOverHelp: String { localized("factories.run.takeOver.help") }
+        static func takeOverNoRepository(_ name: String) -> String {
+            localized("factories.run.takeOver.noRepository %@", name)
+        }
+        static var openPullRequest: String { localized("factories.run.open.pr") }
+        static var openIssue: String { localized("factories.run.open.issue") }
+        static var copyReason: String { localized("factories.run.copy.reason") }
+        static var copyLog: String { localized("factories.run.copy.log") }
         static var runNow: String { localized("factories.run.now") }
         static var needsYou: String { localized("factories.tab.needs.you") }
         static var needsYouNone: String { localized("factories.tab.needs.you.none") }

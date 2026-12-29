@@ -1746,6 +1746,13 @@
 "factories.config.setUp.noRemote" = "Este repositorio no tiene un remoto origin que ynf pueda leer.";
 "factories.config.setUp.notPushed %@" = "La rama %@ no está en origin. Súbela o elige otra.";
 "factories.lanes.local" = "Los cambios se guardan en tu copia local. ynf solo ejecuta lo confirmado y subido.";
+"factories.run.takeOver" = "Tomar el control";
+"factories.run.takeOver.help" = "Abre una terminal en un worktree de la rama de este ticket";
+"factories.run.takeOver.noRepository %@" = "%@ no está entre tus repositorios. Agrégalo en la pestaña Repositorios.";
+"factories.run.open.pr" = "Abrir pull request";
+"factories.run.open.issue" = "Abrir issue";
+"factories.run.copy.reason" = "Copiar motivo";
+"factories.run.copy.log" = "Copiar registro";
 "factories.run.copy" = "Copiar comando de ejecución";
 "factories.run.retry" = "Reintentar";
 "factories.run.retry.help" = "Devuelve el ticket a listo para la siguiente pasada";

@@ -1751,6 +1751,13 @@
 "factories.config.setUp.noRemote" = "Deze repository heeft geen origin die ynf kan lezen.";
 "factories.config.setUp.notPushed %@" = "De branch %@ staat niet op origin. Push hem of kies een andere.";
 "factories.lanes.local" = "Wijzigingen worden in uw werkkopie opgeslagen. ynf voert alleen uit wat gecommit en gepusht is.";
+"factories.run.takeOver" = "Overnemen";
+"factories.run.takeOver.help" = "Opent een terminal in een worktree van de branch van dit ticket";
+"factories.run.takeOver.noRepository %@" = "%@ staat niet bij uw repository's. Voeg hem toe op het tabblad Repository's.";
+"factories.run.open.pr" = "Pull request openen";
+"factories.run.open.issue" = "Issue openen";
+"factories.run.copy.reason" = "Reden kopiëren";
+"factories.run.copy.log" = "Logboek kopiëren";
 "factories.run.copy" = "Uitvoeropdracht kopiëren";
 "factories.run.retry" = "Opnieuw proberen";
 "factories.run.retry.help" = "Zet het ticket terug op klaar voor de volgende ronde";

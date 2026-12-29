@@ -23,13 +23,15 @@ struct FactoryRun: Decodable, Equatable, Sendable, Identifiable {
     let state: String
     let reason: String?
     let pr: Int?
+    /// The branch ynf works on; on the forge once there is a pull request.
+    var branch: String?
     let lastRun: LastRun?
     let updated: String
     /// The config file it was listed with; nil for ynf's default.
     var config: String?
 
     enum CodingKeys: String, CodingKey {
-        case key, lane, ticket, forge, repo, number, state, reason, pr, updated
+        case key, lane, ticket, forge, repo, number, state, reason, pr, branch, updated
         case lastRun = "last_run"
     }
 
@@ -45,6 +47,9 @@ struct FactoryRun: Decodable, Equatable, Sendable, Identifiable {
 
     /// Started from a typed task, so its ticket has nothing to name or open.
     var isTyped: Bool { ticket.host == "adhoc" }
+
+    /// Whether there is a branch a person can take over.
+    var canTakeOver: Bool { pr != nil && branch?.nonEmpty != nil }
 
     var ticketURL: URL? {
         guard let number, ticket.host == forge else { return nil }

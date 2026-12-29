@@ -1753,6 +1753,13 @@
 "factories.config.setUp.noRemote" = "Det här arkivet har ingen origin som ynf kan läsa.";
 "factories.config.setUp.notPushed %@" = "Grenen %@ finns inte på origin. Pusha den eller välj en annan.";
 "factories.lanes.local" = "Ändringar sparas i din lokala kopia. ynf kör bara det som är incheckat och pushat.";
+"factories.run.takeOver" = "Ta över";
+"factories.run.takeOver.help" = "Öppnar en terminal i ett worktree med ärendets gren";
+"factories.run.takeOver.noRepository %@" = "%@ finns inte bland dina arkiv. Lägg till det på fliken Arkiv.";
+"factories.run.open.pr" = "Öppna pull request";
+"factories.run.open.issue" = "Öppna issue";
+"factories.run.copy.reason" = "Kopiera orsak";
+"factories.run.copy.log" = "Kopiera logg";
 "factories.run.copy" = "Kopiera körkommando";
 "factories.run.retry" = "Försök igen";
 "factories.run.retry.help" = "Sätter tillbaka ärendet som redo för nästa genomgång";

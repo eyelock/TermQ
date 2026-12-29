@@ -1753,6 +1753,13 @@
 "factories.config.setUp.noRemote" = "У цього репозиторію немає віддаленого origin, який ynf може прочитати.";
 "factories.config.setUp.notPushed %@" = "Гілки %@ немає на origin. Надішліть її або виберіть іншу.";
 "factories.lanes.local" = "Зміни зберігаються в локальній копії. ynf запускає лише те, що закомічено й надіслано.";
+"factories.run.takeOver" = "Перебрати";
+"factories.run.takeOver.help" = "Відкриває термінал у робочому дереві гілки цього завдання";
+"factories.run.takeOver.noRepository %@" = "%@ немає серед ваших репозиторіїв. Додайте його на вкладці «Репозиторії».";
+"factories.run.open.pr" = "Відкрити pull request";
+"factories.run.open.issue" = "Відкрити issue";
+"factories.run.copy.reason" = "Копіювати причину";
+"factories.run.copy.log" = "Копіювати журнал";
 "factories.run.copy" = "Копіювати команду запуску";
 "factories.run.retry" = "Повторити";
 "factories.run.retry.help" = "Повертає задачу в стан готовності для наступного проходу";

@@ -1746,6 +1746,13 @@
 "factories.config.setUp.noRemote" = "Αυτό το αποθετήριο δεν έχει origin που να μπορεί να διαβάσει το ynf.";
 "factories.config.setUp.notPushed %@" = "Ο κλάδος %@ δεν υπάρχει στο origin. Κάντε push ή επιλέξτε άλλον.";
 "factories.lanes.local" = "Οι αλλαγές αποθηκεύονται στο τοπικό αντίγραφο. Το ynf εκτελεί μόνο ό,τι έχει γίνει commit και push.";
+"factories.run.takeOver" = "Ανάληψη";
+"factories.run.takeOver.help" = "Ανοίγει τερματικό σε worktree του κλάδου αυτού του εισιτηρίου";
+"factories.run.takeOver.noRepository %@" = "Το %@ δεν είναι στα αποθετήριά σας. Προσθέστε το στην καρτέλα Αποθετήρια.";
+"factories.run.open.pr" = "Άνοιγμα pull request";
+"factories.run.open.issue" = "Άνοιγμα issue";
+"factories.run.copy.reason" = "Αντιγραφή αιτίας";
+"factories.run.copy.log" = "Αντιγραφή καταγραφής";
 "factories.run.copy" = "Αντιγραφή εντολής εκτέλεσης";
 "factories.run.retry" = "Νέα προσπάθεια";
 "factories.run.retry.help" = "Επαναφέρει το ticket σε έτοιμο για το επόμενο πέρασμα";

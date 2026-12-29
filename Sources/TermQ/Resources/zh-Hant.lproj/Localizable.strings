@@ -1746,6 +1746,13 @@
 "factories.config.setUp.noRemote" = "此儲存庫沒有 ynf 可讀取的 origin 遠端。";
 "factories.config.setUp.notPushed %@" = "分支 %@ 不在 origin 上。請推送該分支或選擇其他分支。";
 "factories.lanes.local" = "變更儲存在本機簽出中。ynf 只執行已提交並推送的內容。";
+"factories.run.takeOver" = "接手處理";
+"factories.run.takeOver.help" = "在此工單分支的工作樹中開啟終端機";
+"factories.run.takeOver.noRepository %@" = "%@ 不在您的儲存庫中。請在「儲存庫」分頁中加入。";
+"factories.run.open.pr" = "開啟提取要求";
+"factories.run.open.issue" = "開啟議題";
+"factories.run.copy.reason" = "拷貝原因";
+"factories.run.copy.log" = "拷貝記錄";
 "factories.run.copy" = "複製執行指令";
 "factories.run.retry" = "重試";
 "factories.run.retry.help" = "將工單恢復為就緒狀態,等待下一次掃描";

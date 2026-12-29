@@ -1752,6 +1752,13 @@
 "factories.config.setUp.noRemote" = "इस रिपॉज़िटरी में ऐसा origin नहीं है जिसे ynf पढ़ सके।";
 "factories.config.setUp.notPushed %@" = "ब्रांच %@ origin पर नहीं है। उसे push करें या दूसरी चुनें।";
 "factories.lanes.local" = "बदलाव आपकी स्थानीय प्रति में सहेजे जाते हैं। ynf केवल commit और push किया हुआ ही चलाता है।";
+"factories.run.takeOver" = "काम संभालें";
+"factories.run.takeOver.help" = "इस टिकट की ब्रांच के worktree में टर्मिनल खोलता है";
+"factories.run.takeOver.noRepository %@" = "%@ आपकी रिपॉज़िटरी में नहीं है। इसे रिपॉज़िटरी टैब में जोड़ें।";
+"factories.run.open.pr" = "पुल रिक्वेस्ट खोलें";
+"factories.run.open.issue" = "इश्यू खोलें";
+"factories.run.copy.reason" = "कारण कॉपी करें";
+"factories.run.copy.log" = "लॉग कॉपी करें";
 "factories.run.copy" = "रन कमांड कॉपी करें";
 "factories.run.retry" = "फिर कोशिश करें";
 "factories.run.retry.help" = "अगले स्वीप के लिए टिकट को तैयार स्थिति में लौटाता है";

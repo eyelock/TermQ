@@ -1752,6 +1752,13 @@
 "factories.config.setUp.noRemote" = "Tällä repositoriolla ei ole origin-etävarastoa, jota ynf voisi lukea.";
 "factories.config.setUp.notPushed %@" = "Haara %@ ei ole originissa. Työnnä se tai valitse toinen.";
 "factories.lanes.local" = "Muutokset tallennetaan paikalliseen kopioosi. ynf ajaa vain commitoidun ja työnnetyn.";
+"factories.run.takeOver" = "Ota hoitaaksesi";
+"factories.run.takeOver.help" = "Avaa päätteen tämän tiketin haaran työpuuhun";
+"factories.run.takeOver.noRepository %@" = "%@ ei ole repositorioissasi. Lisää se Repositoriot-välilehdellä.";
+"factories.run.open.pr" = "Avaa pull request";
+"factories.run.open.issue" = "Avaa issue";
+"factories.run.copy.reason" = "Kopioi syy";
+"factories.run.copy.log" = "Kopioi loki";
 "factories.run.copy" = "Kopioi ajokomento";
 "factories.run.retry" = "Yritä uudelleen";
 "factories.run.retry.help" = "Palauttaa tiketin valmiiksi seuraavaa läpikäyntiä varten";

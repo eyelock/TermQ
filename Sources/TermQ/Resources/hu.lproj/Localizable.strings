@@ -1752,6 +1752,13 @@
 "factories.config.setUp.noRemote" = "Ennek a tárolónak nincs ynf által olvasható origin távoli tárolója.";
 "factories.config.setUp.notPushed %@" = "A(z) %@ ág nincs az originen. Küldje fel, vagy válasszon másikat.";
 "factories.lanes.local" = "A módosítások a helyi példányba kerülnek. A ynf csak a véglegesített és felküldött tartalmat futtatja.";
+"factories.run.takeOver" = "Átvétel";
+"factories.run.takeOver.help" = "Terminált nyit a jegy ágának munkafájában";
+"factories.run.takeOver.noRepository %@" = "A(z) %@ nincs a tárolói között. Adja hozzá a Tárolók lapon.";
+"factories.run.open.pr" = "Pull request megnyitása";
+"factories.run.open.issue" = "Issue megnyitása";
+"factories.run.copy.reason" = "Ok másolása";
+"factories.run.copy.log" = "Napló másolása";
 "factories.run.copy" = "Futtatási parancs másolása";
 "factories.run.retry" = "Újra";
 "factories.run.retry.help" = "A jegyet visszaállítja készre a következő körhöz";

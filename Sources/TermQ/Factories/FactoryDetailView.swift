@@ -10,6 +10,7 @@ struct FactoryDetailView: View {
     let onDismiss: () -> Void
     /// Opens a terminal in the factory's folder running a lane.
     let onRun: (_ lane: String, _ command: String) -> Void
+    let openTerminal: (_ directory: String, _ title: String) -> Void
     @ObservedObject var store: FactoryStore = .shared
     @State private var editing: FactoryLane?
     @State private var tab = FactoryDetailTab.lanes
@@ -95,6 +96,14 @@ struct FactoryDetailView: View {
         }
     }
 
+    private func ticketList(_ runs: [FactoryRun]) -> some View {
+        FactoryRunList(
+            runs: runs, store: store,
+            editLane: factory.lanesFingerprint == nil
+                ? nil : { name in editing = factory.lanes.first { $0.name == name } },
+            openTerminal: openTerminal)
+    }
+
     private var tabPicker: some View {
         Picker(factory.displayName, selection: $tab) {
             ForEach(FactoryDetailTab.allCases, id: \.self) { tab in
@@ -121,7 +130,7 @@ struct FactoryDetailView: View {
             Text(Strings.Factories.needsYouNone).foregroundColor(.secondary)
         } else {
             Text(Strings.Factories.retryNote).font(.caption).foregroundColor(.secondary)
-            FactoryRunList(runs: waiting, store: store)
+            ticketList(waiting)
         }
     }
 
@@ -132,7 +141,7 @@ struct FactoryDetailView: View {
             Text(Strings.Factories.noRuns).foregroundColor(.secondary)
         } else {
             let shown = showsAllRuns ? runs : Array(runs.prefix(Self.runLimit))
-            FactoryRunList(runs: shown, store: store)
+            ticketList(shown)
             if shown.count < runs.count {
                 HStack(spacing: 10) {
                     Text(Strings.Factories.runsShowing(shown.count, runs.count))

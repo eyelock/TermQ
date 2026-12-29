@@ -1753,6 +1753,13 @@
 "factories.config.setUp.noRemote" = "이 저장소에는 ynf가 읽을 수 있는 origin 원격이 없습니다.";
 "factories.config.setUp.notPushed %@" = "%@ 브랜치가 origin에 없습니다. 푸시하거나 다른 브랜치를 선택하세요.";
 "factories.lanes.local" = "변경 사항은 로컬 체크아웃에 저장됩니다. ynf는 커밋하고 푸시한 내용만 실행합니다.";
+"factories.run.takeOver" = "직접 이어받기";
+"factories.run.takeOver.help" = "이 티켓 브랜치의 워크트리에서 터미널을 엽니다";
+"factories.run.takeOver.noRepository %@" = "%@은(는) 저장소 목록에 없습니다. 저장소 탭에서 추가하세요.";
+"factories.run.open.pr" = "풀 리퀘스트 열기";
+"factories.run.open.issue" = "이슈 열기";
+"factories.run.copy.reason" = "이유 복사";
+"factories.run.copy.log" = "로그 복사";
 "factories.run.copy" = "실행 명령 복사";
 "factories.run.retry" = "다시 시도";
 "factories.run.retry.help" = "다음 처리를 위해 티켓을 준비 상태로 되돌립니다";

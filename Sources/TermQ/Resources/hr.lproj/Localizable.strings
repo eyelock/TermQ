@@ -1752,6 +1752,13 @@
 "factories.config.setUp.noRemote" = "Ovaj repozitorij nema origin koji ynf može čitati.";
 "factories.config.setUp.notPushed %@" = "Grana %@ nije na originu. Pošaljite je ili odaberite drugu.";
 "factories.lanes.local" = "Promjene se spremaju u vašu lokalnu kopiju. ynf pokreće samo ono što je potvrđeno i poslano.";
+"factories.run.takeOver" = "Preuzmi";
+"factories.run.takeOver.help" = "Otvara terminal u radnom stablu grane ovog zadatka";
+"factories.run.takeOver.noRepository %@" = "%@ nije među vašim repozitorijima. Dodajte ga na kartici Repozitoriji.";
+"factories.run.open.pr" = "Otvori pull request";
+"factories.run.open.issue" = "Otvori issue";
+"factories.run.copy.reason" = "Kopiraj razlog";
+"factories.run.copy.log" = "Kopiraj zapisnik";
 "factories.run.copy" = "Kopiraj naredbu za pokretanje";
 "factories.run.retry" = "Pokušaj ponovno";
 "factories.run.retry.help" = "Vraća zadatak u stanje spremno za sljedeći prolaz";

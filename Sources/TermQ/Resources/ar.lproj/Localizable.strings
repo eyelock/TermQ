@@ -1746,6 +1746,13 @@
 "factories.config.setUp.noRemote" = "لا يملك هذا المستودع مصدرًا بعيدًا origin يمكن لـ ynf قراءته.";
 "factories.config.setUp.notPushed %@" = "الفرع %@ غير موجود على origin. ادفعه أو اختر فرعًا آخر.";
 "factories.lanes.local" = "تُحفظ التغييرات في نسختك المحلية. لا يشغّل ynf إلا ما تم تأكيده ودفعه.";
+"factories.run.takeOver" = "تولّي المهمة";
+"factories.run.takeOver.help" = "يفتح طرفية في شجرة عمل لفرع هذه المهمة";
+"factories.run.takeOver.noRepository %@" = "%@ ليس ضمن مستودعاتك. أضفه في تبويب المستودعات.";
+"factories.run.open.pr" = "فتح طلب السحب";
+"factories.run.open.issue" = "فتح المشكلة";
+"factories.run.copy.reason" = "نسخ السبب";
+"factories.run.copy.log" = "نسخ السجل";
 "factories.run.copy" = "نسخ أمر التشغيل";
 "factories.run.retry" = "إعادة المحاولة";
 "factories.run.retry.help" = "يعيد التذكرة إلى حالة الجاهزية للمسح التالي";

@@ -1753,6 +1753,13 @@
 "factories.config.setUp.noRemote" = "Bu deponun ynf'nin okuyabileceği bir origin uzak deposu yok.";
 "factories.config.setUp.notPushed %@" = "%@ dalı origin'de yok. Gönderin ya da başka bir dal seçin.";
 "factories.lanes.local" = "Değişiklikler yerel kopyanıza kaydedilir. ynf yalnızca commit edilip gönderilenleri çalıştırır.";
+"factories.run.takeOver" = "Devral";
+"factories.run.takeOver.help" = "Bu kaydın dalının çalışma ağacında bir terminal açar";
+"factories.run.takeOver.noRepository %@" = "%@ depolarınız arasında değil. Depolar sekmesinden ekleyin.";
+"factories.run.open.pr" = "Pull request'i aç";
+"factories.run.open.issue" = "Issue'yu aç";
+"factories.run.copy.reason" = "Nedeni kopyala";
+"factories.run.copy.log" = "Günlüğü kopyala";
 "factories.run.copy" = "Çalıştırma komutunu kopyala";
 "factories.run.retry" = "Yeniden dene";
 "factories.run.retry.help" = "İş kaydını bir sonraki tarama için hazır durumuna döndürür";

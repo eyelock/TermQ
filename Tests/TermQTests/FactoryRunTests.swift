@@ -126,6 +126,38 @@ final class FactoryRunTests: XCTestCase {
             .init(repo: "o/tools", path: "factories/a", ref: "main"))
     }
 
+    func test_takeOver_opensTheBranchInAWorktreeOfItsOwn() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let origin = root.appendingPathComponent("origin").path
+        let clone = root.appendingPathComponent("clone").path
+        try FileManager.default.createDirectory(atPath: origin, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        for (path, arguments) in [
+            (origin, ["init", "-q", "-b", "main"]),
+            (
+                origin,
+                [
+                    "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false",
+                    "commit", "-q", "--allow-empty", "-m", "x",
+                ]
+            ),
+            (root.path, ["clone", "-q", origin, clone]),
+            (origin, ["branch", "ynf/issue-1"]),
+        ] {
+            _ = try await GitServiceShared.runGitCommand(repoPath: path, args: arguments)
+        }
+        let folder = clone + "/.worktrees"
+
+        let made = try await FactoryTakeOver.worktree(of: "ynf/issue-1", repository: clone, folder: folder)
+        let branch = try await GitServiceShared.getCurrentBranch(path: made)
+        XCTAssertEqual(branch, "ynf/issue-1")
+        let again = try await FactoryTakeOver.worktree(of: "ynf/issue-1", repository: clone, folder: folder)
+        XCTAssertEqual(
+            URL(fileURLWithPath: again).resolvingSymlinksInPath(), URL(fileURLWithPath: made).resolvingSymlinksInPath())
+        let main = try await GitServiceShared.getCurrentBranch(path: clone)
+        XCTAssertEqual(main, "main", "what was checked out stays")
+    }
+
     @MainActor
     func test_aRefusedRetry_isReported() async throws {
         let runner = ynf

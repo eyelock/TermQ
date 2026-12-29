@@ -60,6 +60,10 @@ struct FactoryRunControls: View {
 struct FactoryRunList: View {
     let runs: [FactoryRun]
     @ObservedObject var store: FactoryStore
+    /// Opens a lane's editor; nil when ynf can't change this factory.
+    let editLane: ((String) -> Void)?
+    /// Opens a terminal in a folder, titled as given.
+    let openTerminal: (_ directory: String, _ title: String) -> Void
     @State private var log: Log?
 
     private struct Log: Identifiable {
@@ -92,14 +96,19 @@ struct FactoryRunList: View {
                     Text(date, style: .relative).font(.caption).foregroundColor(.secondary)
                 }
                 Spacer()
+                if run.canTakeOver {
+                    Button(Strings.Factories.takeOver) { takeOver(run) }
+                        .help(Strings.Factories.takeOverHelp)
+                }
+                if let editLane {
+                    Button(Strings.Factories.editLane) { editLane(run.lane) }
+                }
                 if run.canRetry {
                     Button(Strings.Factories.retry) { Task { await store.retry(run) } }
                         .help(Strings.Factories.retryHelp)
                         .disabled(store.retrying.contains(run.id))
                 }
-                Button(Strings.Factories.showLog) {
-                    Task { log = Log(id: run.ticket.key, text: await store.log(of: run)) }
-                }
+                Button(Strings.Factories.showLog) { showLog(run) }
             }
             .controlSize(.small)
             if let account = run.account {
@@ -110,7 +119,54 @@ struct FactoryRunList: View {
                     .textSelection(.enabled)
                     .help(account)
             }
+            if let failure = store.takeOverFailure, failure.run == run.id {
+                Text(verbatim: failure.message).font(.caption).foregroundColor(.orange).textSelection(.enabled)
+            }
         }
+        .contentShape(Rectangle())
+        .contextMenu { menu(run) }
+    }
+
+    @ViewBuilder
+    private func menu(_ run: FactoryRun) -> some View {
+        if run.canTakeOver {
+            Button(Strings.Factories.takeOver) { takeOver(run) }
+        }
+        if let editLane {
+            Button(Strings.Factories.editLane) { editLane(run.lane) }
+        }
+        if let url = run.pullRequestURL {
+            Button(Strings.Factories.openPullRequest) { NSWorkspace.shared.open(url) }
+        }
+        if let url = run.ticketURL {
+            Button(Strings.Factories.openIssue) { NSWorkspace.shared.open(url) }
+        }
+        Divider()
+        if let account = run.account {
+            Button(Strings.Factories.copyReason) { copy(account) }
+        }
+        Button(Strings.Factories.copyLog) { Task { copy(await store.log(of: run)) } }
+        Button(Strings.Factories.showLog) { showLog(run) }
+        if run.canRetry {
+            Divider()
+            Button(Strings.Factories.retry) { Task { await store.retry(run) } }
+                .disabled(store.retrying.contains(run.id))
+        }
+    }
+
+    private func takeOver(_ run: FactoryRun) {
+        Task {
+            if let directory = await store.takeOver(run) { openTerminal(directory, "ynf · \(run.lane)") }
+        }
+    }
+
+    private func showLog(_ run: FactoryRun) {
+        Task { log = Log(id: run.ticket.key, text: await store.log(of: run)) }
+    }
+
+    private func copy(_ text: String) {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(text, forType: .string)
     }
 
     @ViewBuilder

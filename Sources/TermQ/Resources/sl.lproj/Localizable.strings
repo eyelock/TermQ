@@ -1753,6 +1753,13 @@
 "factories.config.setUp.noRemote" = "Ta repozitorij nima oddaljenega origin, ki bi ga ynf lahko bral.";
 "factories.config.setUp.notPushed %@" = "Veje %@ ni na origin. Potisnite jo ali izberite drugo.";
 "factories.lanes.local" = "Spremembe se shranijo v vašo lokalno kopijo. ynf zaganja le potrjeno in potisnjeno.";
+"factories.run.takeOver" = "Prevzemi";
+"factories.run.takeOver.help" = "Odpre terminal v delovnem drevesu veje tega zahtevka";
+"factories.run.takeOver.noRepository %@" = "%@ ni med vašimi repozitoriji. Dodajte ga na zavihku Repozitoriji.";
+"factories.run.open.pr" = "Odpri pull request";
+"factories.run.open.issue" = "Odpri issue";
+"factories.run.copy.reason" = "Kopiraj razlog";
+"factories.run.copy.log" = "Kopiraj dnevnik";
 "factories.run.copy" = "Kopiraj ukaz za zagon";
 "factories.run.retry" = "Poskusi znova";
 "factories.run.retry.help" = "Vrne zahtevek v stanje pripravljeno za naslednji prehod";

@@ -1745,6 +1745,13 @@
 "factories.config.setUp.noRemote" = "This repository has no origin remote ynf can read.";
 "factories.config.setUp.notPushed %@" = "The branch %@ isn't on origin. Push it, or pick another branch.";
 "factories.lanes.local" = "Changes are saved to your checkout. ynf runs only what is committed and pushed.";
+"factories.run.takeOver" = "Take over";
+"factories.run.takeOver.help" = "Opens a terminal in a worktree of this ticket's branch";
+"factories.run.takeOver.noRepository %@" = "%@ isn't among your repositories. Add it on the Repositories tab.";
+"factories.run.open.pr" = "Open pull request";
+"factories.run.open.issue" = "Open issue";
+"factories.run.copy.reason" = "Copy reason";
+"factories.run.copy.log" = "Copy log";
 "factories.run.copy" = "Copy run command";
 "factories.run.retry" = "Retry";
 "factories.run.retry.help" = "Puts the ticket back to ready, for the next sweep";

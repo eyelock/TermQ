@@ -1753,6 +1753,13 @@
 "factories.config.setUp.noRemote" = "ที่เก็บนี้ไม่มี origin ที่ ynf อ่านได้";
 "factories.config.setUp.notPushed %@" = "ไม่มีสาขา %@ บน origin ให้พุชขึ้นไปหรือเลือกสาขาอื่น";
 "factories.lanes.local" = "การเปลี่ยนแปลงจะบันทึกในสำเนาในเครื่อง ynf รันเฉพาะสิ่งที่คอมมิตและพุชแล้ว";
+"factories.run.takeOver" = "รับช่วงต่อ";
+"factories.run.takeOver.help" = "เปิดเทอร์มินัลใน worktree ของสาขาของตั๋วงานนี้";
+"factories.run.takeOver.noRepository %@" = "%@ ไม่อยู่ในที่เก็บของคุณ เพิ่มได้ที่แท็บที่เก็บ";
+"factories.run.open.pr" = "เปิดพูลรีเควสต์";
+"factories.run.open.issue" = "เปิด issue";
+"factories.run.copy.reason" = "คัดลอกสาเหตุ";
+"factories.run.copy.log" = "คัดลอกบันทึก";
 "factories.run.copy" = "คัดลอกคำสั่งรัน";
 "factories.run.retry" = "ลองอีกครั้ง";
 "factories.run.retry.help" = "ตั้งตั๋วกลับเป็นพร้อมสำหรับรอบถัดไป";

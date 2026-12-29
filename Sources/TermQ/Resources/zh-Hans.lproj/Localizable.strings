@@ -1748,6 +1748,13 @@
 "factories.config.setUp.noRemote" = "此仓库没有 ynf 可读取的 origin 远程。";
 "factories.config.setUp.notPushed %@" = "分支 %@ 不在 origin 上。请推送该分支或选择其他分支。";
 "factories.lanes.local" = "更改保存在本地检出中。ynf 只运行已提交并推送的内容。";
+"factories.run.takeOver" = "接手处理";
+"factories.run.takeOver.help" = "在此工单分支的工作树中打开终端";
+"factories.run.takeOver.noRepository %@" = "%@ 不在您的仓库中。请在“仓库”标签页中添加。";
+"factories.run.open.pr" = "打开拉取请求";
+"factories.run.open.issue" = "打开议题";
+"factories.run.copy.reason" = "复制原因";
+"factories.run.copy.log" = "复制日志";
 "factories.run.copy" = "复制运行命令";
 "factories.run.retry" = "重试";
 "factories.run.retry.help" = "将工单恢复为就绪状态,等待下一次扫描";

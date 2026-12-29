@@ -1746,6 +1746,13 @@
 "factories.config.setUp.noRemote" = "Aquest repositori no té cap remot origin que ynf pugui llegir.";
 "factories.config.setUp.notPushed %@" = "La branca %@ no és a origin. Pugeu-la o trieu-ne una altra.";
 "factories.lanes.local" = "Els canvis es desen a la vostra còpia local. ynf només executa el que s'ha confirmat i pujat.";
+"factories.run.takeOver" = "Agafa el relleu";
+"factories.run.takeOver.help" = "Obre un terminal en un worktree de la branca d'aquest tiquet";
+"factories.run.takeOver.noRepository %@" = "%@ no és entre els vostres repositoris. Afegiu-lo a la pestanya Repositoris.";
+"factories.run.open.pr" = "Obre la pull request";
+"factories.run.open.issue" = "Obre la incidència";
+"factories.run.copy.reason" = "Copia el motiu";
+"factories.run.copy.log" = "Copia el registre";
 "factories.run.copy" = "Copia l'ordre d'execució";
 "factories.run.retry" = "Torna-ho a provar";
 "factories.run.retry.help" = "Torna el tiquet a preparat per a la propera passada";

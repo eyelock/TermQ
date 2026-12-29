@@ -111,7 +111,8 @@ struct ContentView: View {
                     FactoryDetailView(
                         factory: factory, lane: factoryStore.selection?.lane,
                         onDismiss: { factoryStore.selection = nil },
-                        onRun: { lane, command in runFactoryLane(factory, lane: lane, command: command) })
+                        onRun: { lane, command in runFactoryLane(factory, lane: lane, command: command) },
+                        openTerminal: { directory, title in viewModel.newTerminal(at: directory, title: title) })
                 } else if showsWheelhouseStage {
                     WheelhouseStageView(onSeatAction: seatAction)
                 } else if let selectedCard = selectedNonSeatCard {

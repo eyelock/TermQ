@@ -211,6 +211,23 @@ final class FactoryStore: ObservableObject {
         while await !refresh(repositories: repositories) {}
     }
 
+    /// Why the last ticket asked for couldn't be taken over.
+    @Published private(set) var takeOverFailure: (run: FactoryRun.ID, message: String)?
+
+    /// The folder to open a terminal in, to work on a ticket's branch.
+    func takeOver(_ run: FactoryRun) async -> String? {
+        takeOverFailure = nil
+        do {
+            return try await FactoryTakeOver.directory(for: run, in: repositories)
+        } catch {
+            let message =
+                error as? FactoryTakeOver.Failure == .noRepository
+                ? Strings.Factories.takeOverNoRepository(run.repo) : error.localizedDescription
+            takeOverFailure = (run.id, message)
+            return nil
+        }
+    }
+
     /// The tickets recorded under a factory's config.
     func runs(for factory: Factory) -> [FactoryRun] {
         guard let config = config(of: factory) else { return [] }

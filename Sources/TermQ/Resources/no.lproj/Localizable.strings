@@ -1751,6 +1751,13 @@
 "factories.config.setUp.noRemote" = "Dette repositoriet har ingen origin som ynf kan lese.";
 "factories.config.setUp.notPushed %@" = "Grenen %@ finnes ikke på origin. Push den, eller velg en annen.";
 "factories.lanes.local" = "Endringer lagres i din lokale kopi. ynf kjører bare det som er committet og pushet.";
+"factories.run.takeOver" = "Ta over";
+"factories.run.takeOver.help" = "Åpner en terminal i et worktree med sakens gren";
+"factories.run.takeOver.noRepository %@" = "%@ er ikke blant repositoriene dine. Legg det til i fanen Repositorier.";
+"factories.run.open.pr" = "Åpne pull request";
+"factories.run.open.issue" = "Åpne issue";
+"factories.run.copy.reason" = "Kopier årsak";
+"factories.run.copy.log" = "Kopier logg";
 "factories.run.copy" = "Kopier kjørekommando";
 "factories.run.retry" = "Prøv igjen";
 "factories.run.retry.help" = "Setter saken tilbake til klar for neste gjennomgang";

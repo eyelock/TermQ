@@ -1754,6 +1754,13 @@
 "factories.config.setUp.noRemote" = "Kho này không có remote origin mà ynf đọc được.";
 "factories.config.setUp.notPushed %@" = "Nhánh %@ không có trên origin. Hãy đẩy lên hoặc chọn nhánh khác.";
 "factories.lanes.local" = "Thay đổi được lưu vào bản sao cục bộ. ynf chỉ chạy những gì đã commit và đẩy lên.";
+"factories.run.takeOver" = "Tiếp quản";
+"factories.run.takeOver.help" = "Mở terminal trong worktree của nhánh thuộc phiếu này";
+"factories.run.takeOver.noRepository %@" = "%@ không có trong các kho của bạn. Hãy thêm ở tab Kho.";
+"factories.run.open.pr" = "Mở pull request";
+"factories.run.open.issue" = "Mở issue";
+"factories.run.copy.reason" = "Sao chép lý do";
+"factories.run.copy.log" = "Sao chép nhật ký";
 "factories.run.copy" = "Sao chép lệnh chạy";
 "factories.run.retry" = "Thử lại";
 "factories.run.retry.help" = "Đưa phiếu về trạng thái sẵn sàng cho lượt quét tiếp theo";
