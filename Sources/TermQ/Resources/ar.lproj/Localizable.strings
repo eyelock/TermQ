@@ -1741,6 +1741,11 @@
 "factories.loading" = "جارٍ تحميل المصانع…";
 "factories.run.typed" = "مهمة مكتوبة";
 "factories.run.retry.note" = "تؤدي إعادة المحاولة إلى تنفيذ المهمة نفسها مرة أخرى، حتى لو أُنجز العمل بطريقة أخرى منذ ذلك الحين. اقرأ السجل أولاً.";
+"factories.config.setUp" = "الإعداد للتشغيل";
+"factories.config.setUp.hint" = "ينشئ إعداد ynf لهذا المصنع. لا يعمل شيء حتى تضغط «تشغيل».";
+"factories.config.setUp.noRemote" = "لا يملك هذا المستودع مصدرًا بعيدًا origin يمكن لـ ynf قراءته.";
+"factories.config.setUp.notPushed %@" = "الفرع %@ غير موجود على origin. ادفعه أو اختر فرعًا آخر.";
+"factories.lanes.local" = "تُحفظ التغييرات في نسختك المحلية. لا يشغّل ynf إلا ما تم تأكيده ودفعه.";
 "factories.run.copy" = "نسخ أمر التشغيل";
 "factories.run.retry" = "إعادة المحاولة";
 "factories.run.retry.help" = "يعيد التذكرة إلى حالة الجاهزية للمسح التالي";

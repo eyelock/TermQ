@@ -1741,6 +1741,11 @@
 "factories.loading" = "正在載入工廠…";
 "factories.run.typed" = "手動輸入的任務";
 "factories.run.retry.note" = "重試會再次執行同一任務，即使該工作已透過其他方式完成。請先查看記錄。";
+"factories.config.setUp" = "設定為可執行";
+"factories.config.setUp.hint" = "為此工廠建立 ynf 設定。在您按下「執行」之前不會執行任何內容。";
+"factories.config.setUp.noRemote" = "此儲存庫沒有 ynf 可讀取的 origin 遠端。";
+"factories.config.setUp.notPushed %@" = "分支 %@ 不在 origin 上。請推送該分支或選擇其他分支。";
+"factories.lanes.local" = "變更儲存在本機簽出中。ynf 只執行已提交並推送的內容。";
 "factories.run.copy" = "複製執行指令";
 "factories.run.retry" = "重試";
 "factories.run.retry.help" = "將工單恢復為就緒狀態,等待下一次掃描";

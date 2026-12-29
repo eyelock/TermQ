@@ -1747,6 +1747,11 @@
 "factories.loading" = "फ़ैक्टरियाँ लोड हो रही हैं…";
 "factories.run.typed" = "टाइप किया गया कार्य";
 "factories.run.retry.note" = "दोबारा कोशिश वही कार्य फिर चलाती है, भले ही काम तब से किसी और तरीके से हो चुका हो। पहले लॉग पढ़ें।";
+"factories.config.setUp" = "चलाने के लिए सेट करें";
+"factories.config.setUp.hint" = "इस फ़ैक्टरी के लिए ynf कॉन्फ़िग बनाता है। आपके चलाएँ दबाने तक कुछ नहीं चलता।";
+"factories.config.setUp.noRemote" = "इस रिपॉज़िटरी में ऐसा origin नहीं है जिसे ynf पढ़ सके।";
+"factories.config.setUp.notPushed %@" = "ब्रांच %@ origin पर नहीं है। उसे push करें या दूसरी चुनें।";
+"factories.lanes.local" = "बदलाव आपकी स्थानीय प्रति में सहेजे जाते हैं। ynf केवल commit और push किया हुआ ही चलाता है।";
 "factories.run.copy" = "रन कमांड कॉपी करें";
 "factories.run.retry" = "फिर कोशिश करें";
 "factories.run.retry.help" = "अगले स्वीप के लिए टिकट को तैयार स्थिति में लौटाता है";

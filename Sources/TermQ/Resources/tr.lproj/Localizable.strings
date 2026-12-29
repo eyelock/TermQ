@@ -1748,6 +1748,11 @@
 "factories.loading" = "Fabrikalar yükleniyor…";
 "factories.run.typed" = "Yazılan görev";
 "factories.run.retry.note" = "Yeniden denemek, iş başka bir yolla yapılmış olsa bile aynı görevi tekrar çalıştırır. Önce günlüğü okuyun.";
+"factories.config.setUp" = "Çalıştırmaya hazırla";
+"factories.config.setUp.hint" = "Bu fabrika için bir ynf yapılandırması oluşturur. Çalıştır'a basana kadar hiçbir şey çalışmaz.";
+"factories.config.setUp.noRemote" = "Bu deponun ynf'nin okuyabileceği bir origin uzak deposu yok.";
+"factories.config.setUp.notPushed %@" = "%@ dalı origin'de yok. Gönderin ya da başka bir dal seçin.";
+"factories.lanes.local" = "Değişiklikler yerel kopyanıza kaydedilir. ynf yalnızca commit edilip gönderilenleri çalıştırır.";
 "factories.run.copy" = "Çalıştırma komutunu kopyala";
 "factories.run.retry" = "Yeniden dene";
 "factories.run.retry.help" = "İş kaydını bir sonraki tarama için hazır durumuna döndürür";

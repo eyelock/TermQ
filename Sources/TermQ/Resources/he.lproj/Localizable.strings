@@ -1747,6 +1747,11 @@
 "factories.loading" = "טוען מפעלים…";
 "factories.run.typed" = "משימה שהוקלדה";
 "factories.run.retry.note" = "ניסיון חוזר מריץ שוב את אותה משימה, גם אם העבודה כבר נעשתה בדרך אחרת. קראו קודם את היומן.";
+"factories.config.setUp" = "הגדרה להרצה";
+"factories.config.setUp.hint" = "יוצר תצורת ynf למפעל הזה. שום דבר לא רץ עד שלוחצים על הרצה.";
+"factories.config.setUp.noRemote" = "למאגר הזה אין origin ש-ynf יכול לקרוא.";
+"factories.config.setUp.notPushed %@" = "הענף %@ לא נמצא ב-origin. דחפו אותו או בחרו ענף אחר.";
+"factories.lanes.local" = "השינויים נשמרים בעותק המקומי. ynf מריץ רק מה שבוצע לו commit ו-push.";
 "factories.run.copy" = "העתקת פקודת ההרצה";
 "factories.run.retry" = "ניסיון חוזר";
 "factories.run.retry.help" = "מחזיר את הכרטיס למצב מוכן לסריקה הבאה";

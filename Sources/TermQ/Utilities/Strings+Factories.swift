@@ -172,6 +172,13 @@ extension Strings {
         static var loading: String { localized("factories.loading") }
         static var typedTask: String { localized("factories.run.typed") }
         static var retryNote: String { localized("factories.run.retry.note") }
+        static var setUp: String { localized("factories.config.setUp") }
+        static var setUpHint: String { localized("factories.config.setUp.hint") }
+        static var setUpNoRemote: String { localized("factories.config.setUp.noRemote") }
+        static func setUpNotPushed(_ branch: String) -> String {
+            localized("factories.config.setUp.notPushed %@", branch)
+        }
+        static var lanesLocal: String { localized("factories.lanes.local") }
         static var runNow: String { localized("factories.run.now") }
         static var needsYou: String { localized("factories.tab.needs.you") }
         static var needsYouNone: String { localized("factories.tab.needs.you.none") }

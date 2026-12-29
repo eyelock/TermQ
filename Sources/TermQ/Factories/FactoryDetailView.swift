@@ -60,7 +60,7 @@ struct FactoryDetailView: View {
                 Divider()
                 tabPicker
                 if store.config(of: factory) == nil {
-                    Text(Strings.Factories.noConfig).font(.caption).foregroundColor(.orange)
+                    setUpOffer
                 }
                 if let failure = store.failure(for: factory) {
                     Label {
@@ -81,6 +81,18 @@ struct FactoryDetailView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .background(Color(nsColor: .textBackgroundColor))
+    }
+
+    private var setUpOffer: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(Strings.Factories.noConfig).foregroundColor(.orange)
+            Button(Strings.Factories.setUp) { Task { await store.setUp(factory) } }
+                .disabled(store.isLoading)
+            Text(Strings.Factories.setUpHint).font(.caption).foregroundColor(.secondary)
+            if let failure = store.setUpFailure, failure.factory == factory.id {
+                Text(verbatim: failure.message).font(.caption).foregroundColor(.orange).textSelection(.enabled)
+            }
+        }
     }
 
     private var tabPicker: some View {
@@ -135,6 +147,9 @@ struct FactoryDetailView: View {
 
     @ViewBuilder
     private var lanes: some View {
+        if factory.lanesFingerprint != nil {
+            Text(Strings.Factories.lanesLocal).font(.caption).foregroundColor(.secondary)
+        }
         if factory.lanes.isEmpty {
             Text(Strings.Factories.noLanes).foregroundColor(.secondary)
         }

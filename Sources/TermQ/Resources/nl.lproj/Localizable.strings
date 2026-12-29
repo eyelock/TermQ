@@ -1746,6 +1746,11 @@
 "factories.loading" = "Fabrieken laden…";
 "factories.run.typed" = "Getypte taak";
 "factories.run.retry.note" = "Opnieuw proberen voert dezelfde taak nogmaals uit, ook als het werk inmiddels anders is gedaan. Lees eerst het logboek.";
+"factories.config.setUp" = "Instellen om uit te voeren";
+"factories.config.setUp.hint" = "Maakt een ynf-configuratie voor deze fabriek. Er wordt niets uitgevoerd tot u op Uitvoeren drukt.";
+"factories.config.setUp.noRemote" = "Deze repository heeft geen origin die ynf kan lezen.";
+"factories.config.setUp.notPushed %@" = "De branch %@ staat niet op origin. Push hem of kies een andere.";
+"factories.lanes.local" = "Wijzigingen worden in uw werkkopie opgeslagen. ynf voert alleen uit wat gecommit en gepusht is.";
 "factories.run.copy" = "Uitvoeropdracht kopiëren";
 "factories.run.retry" = "Opnieuw proberen";
 "factories.run.retry.help" = "Zet het ticket terug op klaar voor de volgende ronde";

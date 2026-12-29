@@ -1741,6 +1741,11 @@
 "factories.loading" = "Fabriken werden geladen …";
 "factories.run.typed" = "Eingegebene Aufgabe";
 "factories.run.retry.note" = "Ein neuer Versuch führt dieselbe Aufgabe erneut aus, auch wenn die Arbeit inzwischen anders erledigt wurde. Lesen Sie zuerst das Protokoll.";
+"factories.config.setUp" = "Zum Ausführen einrichten";
+"factories.config.setUp.hint" = "Erstellt eine ynf-Konfiguration für diese Fabrik. Nichts läuft, bevor Sie auf Ausführen drücken.";
+"factories.config.setUp.noRemote" = "Dieses Repository hat kein origin, das ynf lesen kann.";
+"factories.config.setUp.notPushed %@" = "Der Branch %@ ist nicht auf origin. Pushen Sie ihn oder wählen Sie einen anderen.";
+"factories.lanes.local" = "Änderungen werden in Ihrer Arbeitskopie gespeichert. ynf führt nur aus, was committet und gepusht ist.";
 "factories.run.copy" = "Startbefehl kopieren";
 "factories.run.retry" = "Wiederholen";
 "factories.run.retry.help" = "Setzt das Ticket für den nächsten Durchlauf wieder auf bereit";

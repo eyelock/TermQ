@@ -1741,6 +1741,11 @@
 "factories.loading" = "ファクトリーを読み込み中…";
 "factories.run.typed" = "入力したタスク";
 "factories.run.retry.note" = "再試行すると、別の方法で作業が済んでいても同じタスクがもう一度実行されます。先にログを確認してください。";
+"factories.config.setUp" = "実行できるように設定";
+"factories.config.setUp.hint" = "このファクトリー用の ynf 設定を作成します。「実行」を押すまで何も実行されません。";
+"factories.config.setUp.noRemote" = "このリポジトリには ynf が読める origin リモートがありません。";
+"factories.config.setUp.notPushed %@" = "ブランチ %@ は origin にありません。プッシュするか、別のブランチを選んでください。";
+"factories.lanes.local" = "変更はローカルのチェックアウトに保存されます。ynf が実行するのはコミットしてプッシュした内容だけです。";
 "factories.run.copy" = "実行コマンドをコピー";
 "factories.run.retry" = "再試行";
 "factories.run.retry.help" = "次の処理に向けてチケットを準備完了に戻します";

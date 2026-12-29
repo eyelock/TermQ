@@ -1741,6 +1741,11 @@
 "factories.loading" = "Se încarcă fabricile…";
 "factories.run.typed" = "Sarcină introdusă";
 "factories.run.retry.note" = "Reîncercarea rulează din nou aceeași sarcină, chiar dacă munca a fost făcută între timp altfel. Citiți întâi jurnalul.";
+"factories.config.setUp" = "Pregătește pentru rulare";
+"factories.config.setUp.hint" = "Creează o configurație ynf pentru această fabrică. Nimic nu rulează până nu apăsați Rulează.";
+"factories.config.setUp.noRemote" = "Acest depozit nu are un origin pe care ynf să îl poată citi.";
+"factories.config.setUp.notPushed %@" = "Ramura %@ nu există pe origin. Trimiteți-o sau alegeți alta.";
+"factories.lanes.local" = "Modificările se salvează în copia locală. ynf rulează doar ce a fost comis și trimis.";
 "factories.run.copy" = "Copiază comanda de rulare";
 "factories.run.retry" = "Reîncearcă";
 "factories.run.retry.help" = "Readuce tichetul la gata pentru următoarea trecere";

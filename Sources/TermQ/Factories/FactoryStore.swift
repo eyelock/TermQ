@@ -68,6 +68,8 @@ final class FactoryStore: ObservableObject {
     @Published private(set) var runsFailure: String?
     /// The same, for each config file other than the default.
     @Published private(set) var configFailures: [String: String] = [:]
+    /// Why the last factory asked for couldn't be set up to run.
+    @Published private(set) var setUpFailure: (factory: Factory.ID, message: String)?
     /// The tickets being retried, by key.
     @Published private(set) var retrying: Set<String> = []
     /// Why the last change wasn't saved, until it has been shown.
@@ -188,6 +190,25 @@ final class FactoryStore: ObservableObject {
             return FactoryYnfConfig.running(factory, in: group.repository.path, of: configs)
         }
         return configs.first
+    }
+
+    /// Writes a ynf config for a factory that has none, then reads again.
+    func setUp(_ factory: Factory) async {
+        setUpFailure = nil
+        guard let group = found.first(where: { $0.factories.contains { $0.id == factory.id } }) else { return }
+        do {
+            _ = try await FactoryConfigWriter.write(factory, repository: group.repository.path)
+        } catch {
+            let message =
+                switch error {
+                case FactoryConfigWriter.Failure.noRemote: Strings.Factories.setUpNoRemote
+                case FactoryConfigWriter.Failure.notPushed(let branch): Strings.Factories.setUpNotPushed(branch)
+                default: error.localizedDescription
+                }
+            setUpFailure = (factory.id, message)
+            return
+        }
+        while await !refresh(repositories: repositories) {}
     }
 
     /// The tickets recorded under a factory's config.

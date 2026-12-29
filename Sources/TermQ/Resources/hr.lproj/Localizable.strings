@@ -1747,6 +1747,11 @@
 "factories.loading" = "Učitavanje tvornica…";
 "factories.run.typed" = "Upisani zadatak";
 "factories.run.retry.note" = "Ponovni pokušaj opet pokreće isti zadatak, čak i ako je posao u međuvremenu obavljen drukčije. Najprije pročitajte zapisnik.";
+"factories.config.setUp" = "Pripremi za pokretanje";
+"factories.config.setUp.hint" = "Stvara ynf konfiguraciju za ovu tvornicu. Ništa se ne pokreće dok ne pritisnete Pokreni.";
+"factories.config.setUp.noRemote" = "Ovaj repozitorij nema origin koji ynf može čitati.";
+"factories.config.setUp.notPushed %@" = "Grana %@ nije na originu. Pošaljite je ili odaberite drugu.";
+"factories.lanes.local" = "Promjene se spremaju u vašu lokalnu kopiju. ynf pokreće samo ono što je potvrđeno i poslano.";
 "factories.run.copy" = "Kopiraj naredbu za pokretanje";
 "factories.run.retry" = "Pokušaj ponovno";
 "factories.run.retry.help" = "Vraća zadatak u stanje spremno za sljedeći prolaz";

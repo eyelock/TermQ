@@ -1746,6 +1746,11 @@
 "factories.loading" = "Memuatkan kilang…";
 "factories.run.typed" = "Tugas yang ditaip";
 "factories.run.retry.note" = "Cuba semula menjalankan tugas yang sama sekali lagi, walaupun kerja itu sudah disiapkan dengan cara lain. Baca log dahulu.";
+"factories.config.setUp" = "Sediakan untuk dijalankan";
+"factories.config.setUp.hint" = "Mencipta konfigurasi ynf untuk kilang ini. Tiada apa-apa dijalankan sehingga anda menekan Jalankan.";
+"factories.config.setUp.noRemote" = "Repositori ini tiada remote origin yang boleh dibaca ynf.";
+"factories.config.setUp.notPushed %@" = "Cawangan %@ tiada di origin. Tolak cawangan itu atau pilih yang lain.";
+"factories.lanes.local" = "Perubahan disimpan dalam salinan tempatan anda. ynf hanya menjalankan yang sudah di-commit dan ditolak.";
 "factories.run.copy" = "Salin arahan larian";
 "factories.run.retry" = "Cuba lagi";
 "factories.run.retry.help" = "Mengembalikan tiket kepada sedia untuk sapuan seterusnya";

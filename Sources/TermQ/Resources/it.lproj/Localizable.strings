@@ -1741,6 +1741,11 @@
 "factories.loading" = "Caricamento delle fabbriche…";
 "factories.run.typed" = "Attività digitata";
 "factories.run.retry.note" = "Riprova esegue di nuovo la stessa attività, anche se il lavoro nel frattempo è stato fatto in altro modo. Leggi prima il registro.";
+"factories.config.setUp" = "Prepara per l'esecuzione";
+"factories.config.setUp.hint" = "Crea una configurazione ynf per questa fabbrica. Non viene eseguito nulla finché non premi Esegui.";
+"factories.config.setUp.noRemote" = "Questo repository non ha un remoto origin leggibile da ynf.";
+"factories.config.setUp.notPushed %@" = "Il ramo %@ non è su origin. Caricalo o scegline un altro.";
+"factories.lanes.local" = "Le modifiche sono salvate nella copia locale. ynf esegue solo ciò che è stato committato e caricato.";
 "factories.run.copy" = "Copia comando di esecuzione";
 "factories.run.retry" = "Riprova";
 "factories.run.retry.help" = "Riporta il ticket a pronto per il prossimo passaggio";

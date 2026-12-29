@@ -1741,6 +1741,11 @@
 "factories.loading" = "S'estan carregant les fàbriques…";
 "factories.run.typed" = "Tasca escrita";
 "factories.run.retry.note" = "Tornar-ho a provar executa la mateixa tasca, encara que la feina ja s'hagi fet d'una altra manera. Llegiu primer el registre.";
+"factories.config.setUp" = "Prepara per executar";
+"factories.config.setUp.hint" = "Crea una configuració de ynf per a aquesta fàbrica. No s'executa res fins que premeu Executa.";
+"factories.config.setUp.noRemote" = "Aquest repositori no té cap remot origin que ynf pugui llegir.";
+"factories.config.setUp.notPushed %@" = "La branca %@ no és a origin. Pugeu-la o trieu-ne una altra.";
+"factories.lanes.local" = "Els canvis es desen a la vostra còpia local. ynf només executa el que s'ha confirmat i pujat.";
 "factories.run.copy" = "Copia l'ordre d'execució";
 "factories.run.retry" = "Torna-ho a provar";
 "factories.run.retry.help" = "Torna el tiquet a preparat per a la propera passada";

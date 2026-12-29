@@ -1746,6 +1746,11 @@
 "factories.loading" = "Laster fabrikker…";
 "factories.run.typed" = "Innskrevet oppgave";
 "factories.run.retry.note" = "Prøv igjen kjører den samme oppgaven på nytt, selv om arbeidet siden er gjort på en annen måte. Les loggen først.";
+"factories.config.setUp" = "Sett opp for kjøring";
+"factories.config.setUp.hint" = "Lager en ynf-konfigurasjon for denne fabrikken. Ingenting kjører før du trykker Kjør.";
+"factories.config.setUp.noRemote" = "Dette repositoriet har ingen origin som ynf kan lese.";
+"factories.config.setUp.notPushed %@" = "Grenen %@ finnes ikke på origin. Push den, eller velg en annen.";
+"factories.lanes.local" = "Endringer lagres i din lokale kopi. ynf kjører bare det som er committet og pushet.";
 "factories.run.copy" = "Kopier kjørekommando";
 "factories.run.retry" = "Prøv igjen";
 "factories.run.retry.help" = "Setter saken tilbake til klar for neste gjennomgang";

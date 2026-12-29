@@ -1747,6 +1747,11 @@
 "factories.loading" = "Chargement des usines…";
 "factories.run.typed" = "Tâche saisie";
 "factories.run.retry.note" = "Réessayer relance la même tâche, même si le travail a depuis été fait autrement. Lisez d'abord le journal.";
+"factories.config.setUp" = "Préparer l'exécution";
+"factories.config.setUp.hint" = "Crée une configuration ynf pour cette usine. Rien ne s'exécute avant que vous appuyiez sur Exécuter.";
+"factories.config.setUp.noRemote" = "Ce dépôt n'a pas de dépôt distant origin lisible par ynf.";
+"factories.config.setUp.notPushed %@" = "La branche %@ n'est pas sur origin. Poussez-la ou choisissez-en une autre.";
+"factories.lanes.local" = "Les changements sont enregistrés dans votre copie locale. ynf n'exécute que ce qui est validé et poussé.";
 "factories.run.copy" = "Copier la commande d’exécution";
 "factories.run.retry" = "Réessayer";
 "factories.run.retry.help" = "Remet le ticket à l’état prêt pour le prochain passage";

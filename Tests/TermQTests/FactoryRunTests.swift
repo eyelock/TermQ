@@ -1,5 +1,6 @@
 import Foundation
 import TermQCore
+import TermQShared
 import XCTest
 
 @testable import TermQ
@@ -89,6 +90,40 @@ final class FactoryRunTests: XCTestCase {
         let found = FactoryYnfConfig.all(home: home)
         XCTAssertEqual(found.map { $0.factory?.repo }, ["o/r", "o/s"])
         XCTAssertEqual(found.map { $0.file.map { URL(fileURLWithPath: $0).lastPathComponent } }, [nil, "b.yaml"])
+    }
+
+    func test_setUp_writesAConfigThatNamesTheFactory_andNeverOverAnother() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let repo = root.appendingPathComponent("tools")
+        try FileManager.default.createDirectory(at: repo, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        for arguments in [
+            ["init", "-q", "-b", "main"], ["remote", "add", "origin", "git@github.com:o/tools.git"],
+            [
+                "-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false", "commit",
+                "-q", "--allow-empty", "-m", "x",
+            ],
+        ] {
+            _ = try await GitServiceShared.runGitCommand(repoPath: repo.path, args: arguments)
+        }
+        var factory = Factory(name: "f", path: repo.path, relativePath: "factories/a", configPath: "/c")
+        factory.branch = "main"
+        do {
+            _ = try await FactoryConfigWriter.write(factory, repository: repo.path, home: root)
+            XCTFail("the branch isn't on origin")
+        } catch {
+            XCTAssertEqual(error as? FactoryConfigWriter.Failure, .notPushed(branch: "main"))
+        }
+        _ = try await GitServiceShared.runGitCommand(
+            repoPath: repo.path, args: ["update-ref", "refs/remotes/origin/main", "HEAD"])
+
+        let first = try await FactoryConfigWriter.write(factory, repository: repo.path, home: root)
+        let second = try await FactoryConfigWriter.write(factory, repository: repo.path, home: root)
+        XCTAssertEqual([first, second].map(\.lastPathComponent), ["config-a.yaml", "config-a-2.yaml"])
+        let configs = FactoryYnfConfig.all(home: root)
+        XCTAssertEqual(
+            FactoryYnfConfig.running(factory, in: repo.path, of: configs)?.factory,
+            .init(repo: "o/tools", path: "factories/a", ref: "main"))
     }
 
     @MainActor

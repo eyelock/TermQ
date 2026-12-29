@@ -1741,6 +1741,11 @@
 "factories.loading" = "Načítavajú sa továrne…";
 "factories.run.typed" = "Zadaná úloha";
 "factories.run.retry.note" = "Opakovanie spustí tú istú úlohu znova, aj keď už bola práca spravená inak. Najprv si prečítajte protokol.";
+"factories.config.setUp" = "Pripraviť na spustenie";
+"factories.config.setUp.hint" = "Vytvorí konfiguráciu ynf pre túto továreň. Nič sa nespustí, kým nestlačíte Spustiť.";
+"factories.config.setUp.noRemote" = "Tento repozitár nemá vzdialený origin, ktorý by ynf mohol čítať.";
+"factories.config.setUp.notPushed %@" = "Vetva %@ na origin nie je. Odošlite ju alebo vyberte inú.";
+"factories.lanes.local" = "Zmeny sa ukladajú do vašej pracovnej kópie. ynf spúšťa len to, čo je potvrdené a odoslané.";
 "factories.run.copy" = "Kopírovať príkaz na spustenie";
 "factories.run.retry" = "Skúsiť znova";
 "factories.run.retry.help" = "Vráti tiket medzi pripravené pre ďalší prechod";

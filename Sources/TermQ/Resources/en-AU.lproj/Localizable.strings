@@ -1739,6 +1739,11 @@
 "factories.loading" = "Loading factories…";
 "factories.run.typed" = "Typed task";
 "factories.run.retry.note" = "Retry runs the same task again, even if the work has since been done another way. Read the log first.";
+"factories.config.setUp" = "Set up to run";
+"factories.config.setUp.hint" = "Creates a ynf config for this factory. Nothing runs until you press Run.";
+"factories.config.setUp.noRemote" = "This repository has no origin remote ynf can read.";
+"factories.config.setUp.notPushed %@" = "The branch %@ isn't on origin. Push it, or pick another branch.";
+"factories.lanes.local" = "Changes are saved to your checkout. ynf runs only what is committed and pushed.";
 "factories.run.copy" = "Copy run command";
 "factories.run.retry" = "Retry";
 "factories.run.retry.help" = "Puts the ticket back to ready, for the next sweep";

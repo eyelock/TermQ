@@ -1743,6 +1743,11 @@
 "factories.loading" = "正在加载工厂…";
 "factories.run.typed" = "手动输入的任务";
 "factories.run.retry.note" = "重试会再次运行同一任务，即使该工作已通过其他方式完成。请先查看日志。";
+"factories.config.setUp" = "设置为可运行";
+"factories.config.setUp.hint" = "为此工厂创建 ynf 配置。在您按下“运行”之前不会运行任何内容。";
+"factories.config.setUp.noRemote" = "此仓库没有 ynf 可读取的 origin 远程。";
+"factories.config.setUp.notPushed %@" = "分支 %@ 不在 origin 上。请推送该分支或选择其他分支。";
+"factories.lanes.local" = "更改保存在本地检出中。ynf 只运行已提交并推送的内容。";
 "factories.run.copy" = "复制运行命令";
 "factories.run.retry" = "重试";
 "factories.run.retry.help" = "将工单恢复为就绪状态,等待下一次扫描";

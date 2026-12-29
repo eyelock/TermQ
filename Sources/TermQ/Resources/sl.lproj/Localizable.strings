@@ -1748,6 +1748,11 @@
 "factories.loading" = "Nalaganje tovarn…";
 "factories.run.typed" = "Vnesena naloga";
 "factories.run.retry.note" = "Ponovni poskus znova zažene isto nalogo, tudi če je bilo delo medtem opravljeno drugače. Najprej preberite dnevnik.";
+"factories.config.setUp" = "Pripravi za zagon";
+"factories.config.setUp.hint" = "Ustvari konfiguracijo ynf za to tovarno. Nič se ne zažene, dokler ne pritisnete Zaženi.";
+"factories.config.setUp.noRemote" = "Ta repozitorij nima oddaljenega origin, ki bi ga ynf lahko bral.";
+"factories.config.setUp.notPushed %@" = "Veje %@ ni na origin. Potisnite jo ali izberite drugo.";
+"factories.lanes.local" = "Spremembe se shranijo v vašo lokalno kopijo. ynf zaganja le potrjeno in potisnjeno.";
 "factories.run.copy" = "Kopiraj ukaz za zagon";
 "factories.run.retry" = "Poskusi znova";
 "factories.run.retry.help" = "Vrne zahtevek v stanje pripravljeno za naslednji prehod";

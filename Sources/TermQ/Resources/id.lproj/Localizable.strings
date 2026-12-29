@@ -1741,6 +1741,11 @@
 "factories.loading" = "Memuat pabrik…";
 "factories.run.typed" = "Tugas yang diketik";
 "factories.run.retry.note" = "Coba lagi menjalankan tugas yang sama, sekalipun pekerjaannya sudah diselesaikan dengan cara lain. Baca log dulu.";
+"factories.config.setUp" = "Siapkan untuk dijalankan";
+"factories.config.setUp.hint" = "Membuat konfigurasi ynf untuk pabrik ini. Tidak ada yang berjalan sampai Anda menekan Jalankan.";
+"factories.config.setUp.noRemote" = "Repositori ini tidak punya remote origin yang dapat dibaca ynf.";
+"factories.config.setUp.notPushed %@" = "Cabang %@ tidak ada di origin. Push cabang itu atau pilih yang lain.";
+"factories.lanes.local" = "Perubahan disimpan di salinan lokal Anda. ynf hanya menjalankan yang sudah di-commit dan di-push.";
 "factories.run.copy" = "Salin perintah jalankan";
 "factories.run.retry" = "Coba lagi";
 "factories.run.retry.help" = "Mengembalikan tiket ke siap untuk sapuan berikutnya";

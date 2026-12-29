@@ -1749,6 +1749,11 @@
 "factories.loading" = "Đang tải các nhà máy…";
 "factories.run.typed" = "Tác vụ đã nhập";
 "factories.run.retry.note" = "Thử lại sẽ chạy lại cùng tác vụ, kể cả khi công việc đã được làm theo cách khác. Hãy đọc nhật ký trước.";
+"factories.config.setUp" = "Thiết lập để chạy";
+"factories.config.setUp.hint" = "Tạo cấu hình ynf cho nhà máy này. Không có gì chạy cho đến khi bạn nhấn Chạy.";
+"factories.config.setUp.noRemote" = "Kho này không có remote origin mà ynf đọc được.";
+"factories.config.setUp.notPushed %@" = "Nhánh %@ không có trên origin. Hãy đẩy lên hoặc chọn nhánh khác.";
+"factories.lanes.local" = "Thay đổi được lưu vào bản sao cục bộ. ynf chỉ chạy những gì đã commit và đẩy lên.";
 "factories.run.copy" = "Sao chép lệnh chạy";
 "factories.run.retry" = "Thử lại";
 "factories.run.retry.help" = "Đưa phiếu về trạng thái sẵn sàng cho lượt quét tiếp theo";

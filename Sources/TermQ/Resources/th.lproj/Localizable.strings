@@ -1748,6 +1748,11 @@
 "factories.loading" = "กำลังโหลดโรงงาน…";
 "factories.run.typed" = "งานที่พิมพ์เอง";
 "factories.run.retry.note" = "การลองใหม่จะรันงานเดิมอีกครั้ง แม้ว่างานนั้นจะทำเสร็จด้วยวิธีอื่นไปแล้ว อ่านบันทึกก่อน";
+"factories.config.setUp" = "ตั้งค่าเพื่อรัน";
+"factories.config.setUp.hint" = "สร้างการตั้งค่า ynf สำหรับโรงงานนี้ จะไม่มีอะไรทำงานจนกว่าคุณจะกดรัน";
+"factories.config.setUp.noRemote" = "ที่เก็บนี้ไม่มี origin ที่ ynf อ่านได้";
+"factories.config.setUp.notPushed %@" = "ไม่มีสาขา %@ บน origin ให้พุชขึ้นไปหรือเลือกสาขาอื่น";
+"factories.lanes.local" = "การเปลี่ยนแปลงจะบันทึกในสำเนาในเครื่อง ynf รันเฉพาะสิ่งที่คอมมิตและพุชแล้ว";
 "factories.run.copy" = "คัดลอกคำสั่งรัน";
 "factories.run.retry" = "ลองอีกครั้ง";
 "factories.run.retry.help" = "ตั้งตั๋วกลับเป็นพร้อมสำหรับรอบถัดไป";
