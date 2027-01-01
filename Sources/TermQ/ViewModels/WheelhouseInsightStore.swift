@@ -27,9 +27,11 @@ final class WheelhouseInsightStore: ObservableObject {
 
     typealias SessionsFetch = @Sendable (Date) async -> YnrActivity.Outcome<[YnrSession]>
     typealias TimelineFetch = @Sendable (YnrSession) async -> YnrActivity.Outcome<[YnrTimelineEntry]>
-    typealias MemoryFetch = @Sendable (_ seatCommand: String, _ root: String) async -> SeatMemoryReader.Outcome
+    typealias MemoryFetch =
+        @Sendable (_ seat: WheelhouseSeat, _ root: String, _ wheelhouse: String?) async -> SeatMemoryReader.Outcome
 
-    typealias AllMemoryFetch = @Sendable (_ root: String) async -> SeatMemoryReader.ListOutcome
+    typealias AllMemoryFetch =
+        @Sendable (_ root: String, _ wheelhouse: String?) async -> SeatMemoryReader.ListOutcome
 
     /// What ynh lists and when it was asked, or nil when it can't be.
     typealias RunningFetch = @MainActor () async -> YnrReadMoment?
@@ -45,6 +47,8 @@ final class WheelhouseInsightStore: ObservableObject {
     /// What a seat's memory page has picked and filtered.
     struct MemoryViewState: Equatable {
         var startOnly = false
+        /// The block size picked; nil for the one the seat's sessions get.
+        var size: SeatMemorySize?
         var kind: SeatMemoryKind?
         var query = ""
         var picked: String?
@@ -88,9 +92,11 @@ final class WheelhouseInsightStore: ObservableObject {
     init(
         fetchSessions: @escaping SessionsFetch = { await YnrActivity.fetchSessions(since: $0) },
         fetchTimeline: @escaping TimelineFetch = { await YnrActivity.fetchTimeline(of: $0) },
-        fetchMemory: @escaping MemoryFetch = { await SeatMemoryReader.fetch(seatCommand: $0, root: $1) },
+        fetchMemory: @escaping MemoryFetch = {
+            await SeatMemoryReader.fetch(seat: $0, root: $1, wheelhouse: $2)
+        },
         listRunning: @escaping RunningFetch = { await WheelhouseStore.shared.freshPresence() },
-        fetchAllMemory: @escaping AllMemoryFetch = { await SeatMemoryReader.fetchAll(root: $0) }
+        fetchAllMemory: @escaping AllMemoryFetch = { await SeatMemoryReader.fetchAll(root: $0, wheelhouse: $1) }
     ) {
         self.fetchAllMemory = fetchAllMemory
         self.fetchSessions = fetchSessions
@@ -178,7 +184,7 @@ final class WheelhouseInsightStore: ObservableObject {
         memoryReadsUnderWay += 1
         defer { memoryReadsUnderWay -= 1 }
         let key = Self.key(seat, in: wheelhouse)
-        let outcome = await fetchMemory(seat.command, wheelhouse.root)
+        let outcome = await fetchMemory(seat, wheelhouse.root, wheelhouse.memoryName)
         guard !Task.isCancelled else { return }
         switch outcome {
         case .loaded(let snapshot):
@@ -198,18 +204,25 @@ final class WheelhouseInsightStore: ObservableObject {
         memoryReadsUnderWay += 1
         defer { memoryReadsUnderWay -= 1 }
         let root = wheelhouse.root
-        let outcome = await fetchAllMemory(root)
+        let outcome = await fetchAllMemory(root, wheelhouse.memoryName)
         guard !Task.isCancelled else { return }
         switch outcome {
         case .loaded(let memories):
-            let places = Set(wheelhouse.seats.map { SeatMemoryReader.namespace(forSeat: $0.command) })
-            wheelhouseMemories[root] = memories.filter { places.contains($0.namespace) }
+            wheelhouseMemories[root] = memories.filter { wheelhouse.seat(owning: $0) != nil }
             wheelhouseMemoryProblems[root] = nil
         case .notInstalled: wheelhouseMemoryProblems[root] = .notInstalled
         case .failed(let message):
             wheelhouseMemoryProblems[root] = .failed(message)
             TermQLogger.ui.warning("wheelhouse memory: ynm list failed")
         }
+    }
+}
+
+extension Wheelhouse {
+    /// The seat whose notes `memory` is among, if it is one of this
+    /// Wheelhouse's.
+    func seat(owning memory: SeatMemory) -> WheelhouseSeat? {
+        seats.first { SeatMemoryNames.isPlace(memory.namespace, ofSeat: $0.command, wheelhouse: memoryName) }
     }
 }
 

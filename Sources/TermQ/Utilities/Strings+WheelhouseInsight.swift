@@ -136,7 +136,46 @@ extension Strings {
 
         static func remembers(_ seat: String) -> String { localized("wheelhouse.insight.remembers %@", seat) }
         static var everything: String { localized("wheelhouse.insight.everything") }
-        static var startsWith: String { localized("wheelhouse.insight.starts.with") }
+        static var atStartView: String { localized("wheelhouse.insight.start.view") }
+        static var blockSize: String { localized("wheelhouse.insight.start.block.size") }
+        static func size(_ size: SeatMemorySize) -> String {
+            switch size {
+            case .small: return localized("wheelhouse.insight.start.size.small")
+            case .medium: return localized("wheelhouse.insight.start.size.medium")
+            case .large: return localized("wheelhouse.insight.start.size.large")
+            }
+        }
+        static func sizeInUse(_ size: String) -> String {
+            localized("wheelhouse.insight.start.size.in.use %@", size)
+        }
+        static func charactersUsed(_ used: Int, of limit: Int) -> String {
+            localized("wheelhouse.insight.start.characters %ld %ld", used, limit)
+        }
+        static func leftOut(_ count: Int) -> String { localized("wheelhouse.insight.start.left.out %ld", count) }
+        static func unread(_ count: Int) -> String { localized("wheelhouse.insight.start.unread %ld", count) }
+        static var nothingAtStart: String { localized("wheelhouse.insight.start.nothing") }
+        static var startNoHook: String { localized("wheelhouse.insight.start.no.hook") }
+        static var startNeedsShell: String { localized("wheelhouse.insight.start.needs.shell") }
+        static var startNeedsNewerYnm: String { localized("wheelhouse.insight.start.needs.newer.ynm") }
+        static var startFailed: String { localized("wheelhouse.insight.start.failed") }
+
+        static func fault(_ fault: SeatStartFault, seat: String) -> String {
+            switch fault {
+            case .noNamespace: return localized("wheelhouse.insight.start.fault.no.namespace %@", seat)
+            case .severalHooks: return localized("wheelhouse.insight.start.fault.several.hooks %@", seat)
+            case .noneOfOwn: return localized("wheelhouse.insight.start.fault.none.of.own %@", seat)
+            case .otherSeats: return localized("wheelhouse.insight.start.fault.other.seats %@", seat)
+            }
+        }
+
+        static func group(_ owner: SeatMemoryNames.Owner, seat: String, count: Int) -> String {
+            switch owner {
+            case .ownSeat: return localized("wheelhouse.insight.start.group.own %@ %ld", seat, count)
+            case .shared: return localized("wheelhouse.insight.start.group.shared %ld", count)
+            case .human: return localized("wheelhouse.insight.start.group.human %ld", count)
+            case .otherSeat: return localized("wheelhouse.insight.start.group.other %ld", count)
+            }
+        }
         static var allTypes: String { localized("wheelhouse.insight.all.types") }
         static var noMatches: String { localized("wheelhouse.insight.no.matches") }
         static var weightLeft: String { localized("wheelhouse.insight.weight.left") }

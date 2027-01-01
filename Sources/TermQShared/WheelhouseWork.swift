@@ -159,20 +159,24 @@ public enum WheelhouseIdentity {
 
     /// Asks ynm, from the Wheelhouse root, whether the seat has an identity.
     /// Nil when ynm is missing or fails: unknown, so no birth is offered.
-    public static func isBorn(seatCommand: String, root: String) async -> Bool? {
+    public static func isBorn(seatCommand: String, root: String, wheelhouse: String?) async -> Bool? {
         guard let ynm = ynmCandidates.first(where: { FileManager.default.isExecutableFile(atPath: $0) }) else {
             return nil
         }
-        guard
+        // Born under either name is born; unknown under one leaves it unknown.
+        var answer: Bool? = false
+        for place in SeatMemoryNames.places(forSeat: seatCommand, wheelhouse: wheelhouse) {
             let result = try? await StackProcessRunner.run(
                 ynm,
                 [
-                    "recall", "--namespace", "seat/\(seatCommand)", "--subject", "seat:\(seatCommand)",
-                    "--tags", "identity", "--limit", "1", "--json",
+                    "recall", "--namespace", place, "--subject", "seat:\(seatCommand)", "--tags", "identity",
+                    "--limit", "1", "--json",
                 ],
-                cwd: root, env: await ToolEnvironment.environment(for: ynm)),
-            result.exitCode == 0
-        else { return nil }
-        return hasIdentity(recallOutput: Data(result.stdout.utf8))
+                cwd: root, env: await ToolEnvironment.environment(for: ynm))
+            let found = result.flatMap { $0.exitCode == 0 ? hasIdentity(recallOutput: Data($0.stdout.utf8)) : nil }
+            if found == true { return true }
+            if found == nil { answer = nil }
+        }
+        return answer
     }
 }

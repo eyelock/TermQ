@@ -14,9 +14,13 @@ final class WheelhouseInsightTests: XCTestCase {
         WheelhouseStage(defaults: try XCTUnwrap(UserDefaults(suiteName: "WheelhouseInsightTests-\(UUID().uuidString)")))
     }
 
-    private func wheelhouse(_ root: String, _ commands: [String]) -> Wheelhouse {
+    private func wheelhouse(_ root: String, _ commands: [String], label: String? = nil) -> Wheelhouse {
         let seats = commands.map { WheelhouseSeat(name: $0.capitalized, group: .crew, command: $0) }
-        return Wheelhouse(root: root, roster: WheelhouseRoster(seats: seats))
+        let labels = label.map { ["wheelhouse": $0] } ?? [:]
+        let harness = WheelhouseSeatHarness(launchFocus: nil, focuses: [], labels: labels)
+        return Wheelhouse(
+            root: root, roster: WheelhouseRoster(seats: seats),
+            harnesses: Dictionary(uniqueKeysWithValues: commands.map { ($0, harness) }))
     }
 
     private func session(
@@ -278,13 +282,13 @@ final class WheelhouseInsightTests: XCTestCase {
     }
 
     func testMemoriesAreKeptPerSeatAndWheelhouse() async throws {
-        let store = WheelhouseInsightStore(fetchMemory: { command, root in
+        let store = WheelhouseInsightStore(fetchMemory: { seat, root, _ in
             root == "/none"
                 ? .notInstalled
                 : .loaded(
                     SeatMemorySnapshot(
-                        memories: [SeatMemory(id: root + command, kind: .semantic, title: "t", content: "c")],
-                        loadedAtStart: nil))
+                        seat: seat.command,
+                        memories: [SeatMemory(id: root + seat.command, kind: .semantic, title: "t", content: "c")]))
         })
         let one = wheelhouse("/a", ["rook"])
         let two = wheelhouse("/b", ["rook"])
@@ -295,6 +299,20 @@ final class WheelhouseInsightTests: XCTestCase {
         XCTAssertEqual(store.memories[key(two)]?.memories.map(\.id), ["/brook"])
         XCTAssertNil(store.memories[key(missing)])
         XCTAssertEqual(store.memoryProblems[key(missing)], .notInstalled)
+    }
+
+    func testEverySeatsMemoriesAreKeptUnderEitherName() async {
+        func memory(_ id: String, _ namespace: String) -> SeatMemory {
+            SeatMemory(id: id, kind: .semantic, title: id, content: id, namespace: namespace)
+        }
+        let read = [
+            memory("short", "seat/rook"), memory("long", "wheelhouse/h/seat/rook"),
+            memory("theirs", "wheelhouse/other/seat/rook"), memory("stranger", "seat/finch"),
+        ]
+        let store = WheelhouseInsightStore(fetchAllMemory: { _, _ in .loaded(read) })
+        let house = wheelhouse("/h", ["rook"], label: "h")
+        await store.readMemory(of: house)
+        XCTAssertEqual(store.wheelhouseMemories["/h"]?.map(\.id), ["short", "long"])
     }
 
     // MARK: What the page works out

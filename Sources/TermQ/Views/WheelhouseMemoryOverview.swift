@@ -50,8 +50,7 @@ struct WheelhouseMemoryOverview: View {
     private func read() { readsAsked += 1 }
 
     private func seatName(of memory: SeatMemory) -> String {
-        wheelhouse.seats.first { SeatMemoryReader.namespace(forSeat: $0.command) == memory.namespace }?.name
-            ?? memory.namespace
+        wheelhouse.seat(owning: memory)?.name ?? memory.namespace
     }
 
     private func page(_ memories: [SeatMemory]) -> some View {
@@ -67,8 +66,7 @@ struct WheelhouseMemoryOverview: View {
                 Divider()
                 if let current {
                     // What a seat starts with is read for one seat at a time.
-                    WheelhouseMemoryDetail(
-                        memory: current, snapshot: SeatMemorySnapshot(memories: [], loadedAtStart: nil))
+                    WheelhouseMemoryDetail(memory: current)
                 } else {
                     Text(Wording.noMatches)
                         .foregroundColor(.secondary)
@@ -111,10 +109,10 @@ struct WheelhouseMemoryOverview: View {
     // MARK: Seats
 
     private func summaries(_ memories: [SeatMemory]) -> some View {
-        let bySeat = Dictionary(grouping: memories, by: \.namespace)
-        let kinds = SeatMemorySnapshot(memories: memories, loadedAtStart: nil).counts().map(\.kind)
+        let bySeat = Dictionary(grouping: memories) { wheelhouse.seat(owning: $0)?.command ?? "" }
+        let kinds = SeatMemorySnapshot(seat: "", memories: memories).counts().map(\.kind)
         let rows = wheelhouse.seats.map { seat in
-            let own = bySeat[SeatMemoryReader.namespace(forSeat: seat.command)] ?? []
+            let own = bySeat[seat.command] ?? []
             return SeatSummary(
                 seat: seat, total: own.count, counts: Dictionary(grouping: own, by: \.kind).mapValues(\.count),
                 latest: own.compactMap { $0.updatedAt ?? $0.createdAt }.max())
