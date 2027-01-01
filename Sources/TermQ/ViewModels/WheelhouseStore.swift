@@ -404,29 +404,29 @@ final class WheelhouseStore: ObservableObject {
         let pending = wheelhouses.filter { force || !identityChecked.contains($0.root) }
         guard !pending.isEmpty else { return }
         identityTask?.cancel()
-        let jobs = pending.flatMap { wheelhouse in wheelhouse.seats.map { (wheelhouse.root, $0.command) } }
+        let jobs = pending.flatMap { wheelhouse in
+            wheelhouse.seats.map { (root: wheelhouse.root, command: $0.command, name: wheelhouse.memoryName) }
+        }
         identityTask = Task { [weak self] in
             var found: [String: Set<String>] = [:]
             await withTaskGroup(of: (String, String, Bool?).self) { group in
                 var iterator = jobs.makeIterator()
-                for _ in 0..<4 {
-                    guard let (root, command) = iterator.next() else { break }
-                    group.addTask { (root, command, await WheelhouseIdentity.isBorn(seatCommand: command, root: root)) }
+                func checkNext() {
+                    guard let job = iterator.next() else { return }
+                    group.addTask {
+                        let born = await WheelhouseIdentity.isBorn(
+                            seatCommand: job.command, root: job.root, wheelhouse: job.name)
+                        return (job.root, job.command, born)
+                    }
                 }
+                for _ in 0..<4 { checkNext() }
                 for await (root, command, born) in group {
                     if born == false { found[root, default: []].insert(command) }
-                    if let (nextRoot, nextCommand) = iterator.next() {
-                        group.addTask {
-                            (
-                                nextRoot, nextCommand,
-                                await WheelhouseIdentity.isBorn(seatCommand: nextCommand, root: nextRoot)
-                            )
-                        }
-                    }
+                    checkNext()
                 }
             }
             guard !Task.isCancelled, let self else { return }
-            for root in Set(jobs.map(\.0)) {
+            for root in Set(jobs.map(\.root)) {
                 self.unborn[root] = found[root] ?? []
                 // Only now is the root checked: a cancelled run is retried.
                 self.identityChecked.insert(root)

@@ -298,6 +298,19 @@ public struct Wheelhouse: Equatable, Sendable, Identifiable {
         return labels.count == 1 ? labels.first : nil
     }
 
+    /// The Wheelhouse's name in ynm's memory names: its label, else the one
+    /// its seats' start hooks agree on.
+    public var memoryName: String? {
+        if let label { return label }
+        let names = Set(
+            harnesses.flatMap { seat, harness in
+                harness.startHooks.flatMap(\.places).compactMap { place in
+                    SeatMemoryNames.seat(of: place).flatMap { $0.seat == seat ? $0.wheelhouse : nil }
+                }
+            })
+        return names.count == 1 ? names.first : nil
+    }
+
     /// Seats grouped by group, groups in plugin order, seats in roster order.
     public var seatsByGroup: [(group: WheelhouseGroup, seats: [WheelhouseSeat])] {
         var order: [WheelhouseGroup] = []
@@ -443,7 +456,14 @@ public struct WheelhouseSeatHarness: Equatable, Sendable {
     /// The labels ynh puts on the seat's sessions, such as `wheelhouse`.
     public let labels: [String: String]
 
-    public init(launchFocus: String?, focuses: [WheelhouseFocus], labels: [String: String] = [:]) {
+    /// The `ynm hook session-start` lines the seat's sessions run.
+    public let startHooks: [SeatStartHook]
+
+    public init(
+        launchFocus: String?, focuses: [WheelhouseFocus], labels: [String: String] = [:],
+        startHooks: [SeatStartHook] = []
+    ) {
+        self.startHooks = startHooks
         self.launchFocus = launchFocus
         self.focuses = focuses
         self.labels = labels
@@ -464,6 +484,8 @@ public struct WheelhouseSeatHarness: Equatable, Sendable {
             return lhs.name < rhs.name
         }
         let labels = (object["labels"] as? [String: Any] ?? [:]).compactMapValues { $0 as? String }
-        return WheelhouseSeatHarness(launchFocus: launch, focuses: focuses, labels: labels)
+        return WheelhouseSeatHarness(
+            launchFocus: launch, focuses: focuses, labels: labels, startHooks: SeatStartHook.parse(manifest: data) ?? []
+        )
     }
 }
