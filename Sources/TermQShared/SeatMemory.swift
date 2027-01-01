@@ -86,13 +86,25 @@ public struct SeatStartBlock: Equatable, Sendable {
     /// The ids of the memories in it, in the order ynm ranks them.
     public let included: [String]
     public let characters: Int
-    /// How many memories didn't fit.
-    public let leftOut: Int
+    /// How many memories didn't fit. Nil when more than one hook prints a
+    /// block: their counts overlap.
+    public let leftOut: Int?
 
-    public init(included: [String], characters: Int = 0, leftOut: Int = 0) {
+    public init(included: [String], characters: Int = 0, leftOut: Int? = 0) {
         self.included = included
         self.characters = characters
         self.leftOut = leftOut
+    }
+}
+
+extension SeatStartBlock {
+    /// What a session gets when each of several hooks prints a block.
+    static func together(_ blocks: [SeatStartBlock]) -> SeatStartBlock? {
+        guard blocks.count > 1 else { return blocks.first }
+        var seen: Set<String> = []
+        return SeatStartBlock(
+            included: blocks.flatMap(\.included).filter { seen.insert($0).inserted },
+            characters: blocks.reduce(0) { $0 + $1.characters }, leftOut: nil)
     }
 }
 
@@ -273,15 +285,14 @@ public enum SeatMemoryReader {
             leftOut: (object["leftOut"] as? NSNumber)?.intValue ?? 0)
     }
 
-    /// `context.size` in one of ynm's config files.
-    public static func parseConfiguredSize(_ data: Data) -> SeatMemorySize? {
+    /// The `context` settings of one of ynm's config files; nil when it has none.
+    static func configuredContext(_ data: Data) -> [String: Any]? {
         let object = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
-        let context = object?["context"] as? [String: Any]
-        return (context?["size"] as? String).flatMap(SeatMemorySize.init(rawValue:))
+        return object?["context"] as? [String: Any]
     }
 
     /// The size a seat's sessions get, in the order ynm settles it. Of its
-    /// config files the last to name one wins.
+    /// config files, the last with `context` settings replaces the others'.
     static func sizeInUse(
         hook: SeatStartHook, environment: [String: String], root: String, home: String = NSHomeDirectory()
     ) -> SeatMemorySize {
@@ -291,7 +302,8 @@ public enum SeatMemoryReader {
             project.appendingPathComponent("config.local.json"), project.appendingPathComponent("config.json"),
             global.appendingPathComponent("config.json"),
         ]
-        let configured = files.lazy.compactMap { (try? Data(contentsOf: $0)).flatMap(parseConfiguredSize) }.first
+        let context = files.lazy.compactMap { (try? Data(contentsOf: $0)).flatMap(configuredContext) }.first
+        let configured = (context?["size"] as? String).flatMap(SeatMemorySize.init(rawValue:))
         return hook.memory ?? environment["AGENT_MEMORY_SIZE"].flatMap(SeatMemorySize.init(rawValue:))
             ?? configured ?? .large
     }
@@ -325,25 +337,24 @@ public enum SeatMemoryReader {
         // The hook can say the Wheelhouse's name when the harness has no label.
         let name =
             wheelhouse
-            ?? hooks.flatMap(\.places).compactMap { SeatMemoryNames.seat(of: $0) }.first { $0.seat == seat }?.wheelhouse
-        // A hook with no namespace is the one that shows what has gone wrong.
-        let bare = hooks.first { $0.namespaces.isEmpty }
-        let hook = bare ?? hooks.first
-        let faults: [SeatStartFault] =
-            (bare == nil ? [] : [.noNamespace]) + (hooks.count > 1 ? [.severalHooks] : [])
+            ?? hooks.filter { !$0.needsShell }.flatMap(\.places).compactMap { SeatMemoryNames.seat(of: $0) }.first {
+                $0.seat == seat
+            }?.wheelhouse
+        let bare = hooks.contains { $0.namespaces.isEmpty }
+        let faults: [SeatStartFault] = (bare ? [.noNamespace] : []) + (hooks.count > 1 ? [.severalHooks] : [])
         do {
-            async let asked = blocks(ynm, hook: hook, root: root)
+            async let asked = blocks(ynm, hooks: hooks, root: root)
             let places = SeatMemoryNames.places(forSeat: seat, wheelhouse: name)
             // With no namespace the block can hold any memory there is.
-            var read = try await list(ynm, places: bare != nil ? [nil] : places + (hook?.places ?? []), root: root)
+            var read = try await list(ynm, places: bare ? [nil] : places + hooks.flatMap(\.places), root: root)
             let own = read.filter { SeatMemoryNames.isPlace($0.namespace, ofSeat: seat, wheelhouse: name) }
             let (problem, blocks) = await asked
             var start = problem ?? .failed
-            if let hook, problem == nil {
+            if let hook = hooks.first, problem == nil {
                 var included = Set(blocks.values.flatMap(\.included))
                 included.subtract(read.map(\.id))
                 // A namespace ynm reads differently from how it lists, such as `user/@me`.
-                if !included.isEmpty, bare == nil { read += try await list(ynm, places: [nil], root: root) }
+                if !included.isEmpty, !bare { read += try await list(ynm, places: [nil], root: root) }
                 let named = Set(blocks.values.flatMap(\.included))
                 // ynm inherits TermQ's environment, with these on top.
                 let environment = ProcessInfo.processInfo.environment
@@ -363,28 +374,35 @@ public enum SeatMemoryReader {
         }
     }
 
-    /// The block of every size, as `hook` asks for it. Without all of them,
+    /// The block of every size, as the hooks ask for it. Without all of them,
     /// none, and what stopped it.
     private static func blocks(
-        _ ynm: String, hook: SeatStartHook?, root: String
+        _ ynm: String, hooks: [SeatStartHook], root: String
     ) async -> (problem: SeatStartReading?, blocks: [SeatMemorySize: SeatStartBlock]) {
-        guard let hook else { return (.noHook, [:]) }
-        guard !hook.needsShell else { return (.needsShell, [:]) }
-        let namespaces = hook.namespaces.flatMap { ["--namespace", $0] }
-        let results = await withTaskGroup(of: (SeatMemorySize, StackProcessResult?).self) { group in
+        guard !hooks.isEmpty else { return (.noHook, [:]) }
+        guard !hooks.contains(where: \.needsShell) else { return (.needsShell, [:]) }
+        let results = await withTaskGroup(of: (SeatMemorySize, Int, StackProcessResult?).self) { group in
             for size in SeatMemorySize.allCases {
-                let arguments = ["context", "--json", "--memory", size.rawValue] + namespaces
-                group.addTask { (size, try? await run(ynm, arguments, root: root)) }
+                for (index, hook) in hooks.enumerated() {
+                    let arguments =
+                        ["context", "--json", "--memory", size.rawValue]
+                        + hook.namespaces.flatMap { ["--namespace", $0] }
+                    group.addTask { (size, index, try? await run(ynm, arguments, root: root)) }
+                }
             }
-            var results: [SeatMemorySize: StackProcessResult] = [:]
-            for await (size, result) in group { results[size] = result }
+            var results: [SeatMemorySize: [Int: StackProcessResult]] = [:]
+            for await (size, index, result) in group { results[size, default: [:]][index] = result }
             return results
         }
-        let blocks = results.compactMapValues { result in
-            result.exitCode == 0 ? parseStart(Data(result.stdout.utf8)) : nil
+        var blocks: [SeatMemorySize: SeatStartBlock] = [:]
+        for (size, answers) in results {
+            let parsed = hooks.indices.compactMap { index in
+                answers[index].flatMap { $0.exitCode == 0 ? parseStart(Data($0.stdout.utf8)) : nil }
+            }
+            if parsed.count == hooks.count { blocks[size] = .together(parsed) }
         }
         guard blocks.count == SeatMemorySize.allCases.count else {
-            let tooOld = results.values.contains { $0.stderr.contains("Nonexistent flag") }
+            let tooOld = results.values.flatMap(\.values).contains { $0.stderr.contains("Nonexistent flag") }
             return (tooOld ? .needsNewerYnm : .failed, [:])
         }
         return (nil, blocks)

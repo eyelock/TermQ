@@ -304,7 +304,7 @@ public struct Wheelhouse: Equatable, Sendable, Identifiable {
         if let label { return label }
         let names = Set(
             harnesses.flatMap { seat, harness in
-                harness.startHooks.flatMap(\.places).compactMap { place in
+                harness.startHooks.filter { !$0.needsShell }.flatMap(\.places).compactMap { place in
                     SeatMemoryNames.seat(of: place).flatMap { $0.seat == seat ? $0.wheelhouse : nil }
                 }
             })

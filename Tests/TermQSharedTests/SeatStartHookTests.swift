@@ -57,6 +57,9 @@ final class SeatStartHookTests: XCTestCase {
             .write(to: config.appendingPathComponent("config.local.json"))
         XCTAssertEqual(size(hook), .large)
         XCTAssertEqual(size(SeatStartHook(namespaces: [], memory: .large), ["AGENT_MEMORY_SIZE": "small"]), .large)
+        // A higher file's `context` replaces the lower one's, size or not.
+        try Data(#"{"context": {}}"#.utf8).write(to: config.appendingPathComponent("config.local.json"))
+        XCTAssertEqual(size(hook), .large)
     }
 
     func testABriefCountsAsInTheBlock() {
@@ -93,10 +96,16 @@ final class SeatStartHookTests: XCTestCase {
         XCTAssertEqual(snapshot.faults(at: .large), [.noNamespace, .noneOfOwn, .otherSeats])
     }
 
-    func testOfTwoHooksTheOneWithNoNamespaceIsShown() async throws {
+    func testEveryHooksBlockIsLoaded() async throws {
         let snapshot = try await read(hooks: [named, "ynm hook session-start"])
-        XCTAssertEqual(snapshot.hookFaults, [.noNamespace, .severalHooks])
-        XCTAssertEqual(snapshot.loaded(at: .large).map(\.id), ["other"])
+        XCTAssertEqual(snapshot.faults(at: .large), [.noNamespace, .severalHooks, .otherSeats])
+        XCTAssertEqual(snapshot.loaded(at: .large).map(\.id), ["new-own", "own", "shared", "other"])
+        XCTAssertNil(snapshot.knownStart?.blocks[.large]?.leftOut)
+    }
+
+    func testASizeSetInFrontOfTheHookCounts() {
+        let hooks = SeatStartHook.parse(command: "AGENT_MEMORY_SIZE=small ynm hook session-start")
+        XCTAssertEqual(hooks.map(\.memory), [.small])
     }
 
     func testWithoutAHookOnlyItsOwnNotesAreShown() async throws {

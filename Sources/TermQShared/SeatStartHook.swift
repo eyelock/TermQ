@@ -59,6 +59,8 @@ public struct SeatStartHook: Equatable, Sendable {
             var namespaces: [String] = []
             var memory: String?
             var flag: String?
+            // Set in front of the command, it is what ynm reads without a flag.
+            let assigned = words.prefix(at).last { $0.hasPrefix("AGENT_MEMORY_SIZE=") }
             for word in words.dropFirst(at + 3) {
                 if let name = flag {
                     if name == "--namespace" { namespaces.append(word) } else { memory = word }
@@ -71,6 +73,7 @@ public struct SeatStartHook: Equatable, Sendable {
                     memory = String(word.dropFirst("--memory=".count))
                 }
             }
+            memory = memory ?? assigned.map { String($0.dropFirst("AGENT_MEMORY_SIZE=".count)) }
             let values = namespaces + [memory].compactMap { $0 }
             return SeatStartHook(
                 namespaces: namespaces, memory: memory.flatMap(SeatMemorySize.init(rawValue:)),

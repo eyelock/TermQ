@@ -104,7 +104,8 @@ struct WheelhouseSeatMemoryView: View {
 
     @ViewBuilder
     private func warnings(_ snapshot: SeatMemorySnapshot) -> some View {
-        let faults = snapshot.faults(at: size(snapshot))
+        // About what the seat's sessions get, whatever size is on show.
+        let faults = snapshot.faults(at: snapshot.knownStart?.sizeInUse ?? .large)
         let lines = faults.map { Wording.fault($0, seat: seat.name) } + [unreadable(snapshot.start)].compactMap { $0 }
         if !lines.isEmpty {
             VStack(alignment: .leading, spacing: 4) {
@@ -139,7 +140,7 @@ struct WheelhouseSeatMemoryView: View {
         if let block = snapshot.knownStart?.blocks[size] {
             let unread = snapshot.unread(at: size)
             let facts = [
-                Wording.charactersUsed(block.characters, of: size.limit), Wording.leftOut(block.leftOut),
+                Wording.charactersUsed(block.characters, of: size.limit), block.leftOut.map(Wording.leftOut),
                 unread > 0 ? Wording.unread(unread) : nil,
             ]
             Text(facts.compactMap { $0 }.joined(separator: " · "))
