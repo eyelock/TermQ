@@ -40,6 +40,7 @@
 "card.unpin" = "取消釘選終端機";
 "card.running" = "終端機執行中";
 "card.open" = "開啟";
+"card.open.vscode" = "在 VS Code 中打開";
 
 "card.edit" = "編輯詳細資訊...";
 
@@ -1700,6 +1701,18 @@
 "actions.choose.clone.folder %@" = "選擇要將 %@ 複製到的資料夾。它會被加入 TermQ。";
 "actions.pr.not.found %lld" = "拉取請求 #%lld 在該儲存庫中未處於開啟狀態。";
 "actions.folder.not.repository %@ %@" = "%@ 不是 %@ 的複製，因此未加入。請選擇其他資料夾。";
+"vscode.section" = "VS Code 延伸模組";
+"vscode.explanation" = "在 VS Code 中使用你的看板：不必離開編輯器，即可開啟卡片的終端機或 harness，並查看其變更。";
+"vscode.not.installed" = "未安裝";
+"vscode.installed %@" = "已安裝版本 %@";
+"vscode.update.available %@" = "已安裝版本 %@，有可用的更新";
+"vscode.install" = "安裝";
+"vscode.update" = "更新";
+"vscode.walkthrough" = "顯示逐步解說";
+"vscode.not.now" = "現在不要";
+"vscode.offer.title" = "要更新 VS Code 延伸模組嗎？";
+"vscode.offer.message" = "此版本的 TermQ 包含比 VS Code 中更新的延伸模組。更新後請重新載入開啟中的 VS Code 視窗。";
+"vscode.failed" = "VS Code 無法安裝延伸模組。";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "終端機";

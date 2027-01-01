@@ -41,6 +41,7 @@
 "card.unpin" = "Nyahsemat terminal";
 "card.running" = "Terminal sedang berjalan";
 "card.open" = "Terbuka";
+"card.open.vscode" = "Buka dalam VS Code";
 
 "card.edit" = "Edit Butiran...";
 
@@ -1705,6 +1706,18 @@
 "actions.choose.clone.folder %@" = "Pilih folder untuk mengklon %@. Ia akan ditambah ke TermQ.";
 "actions.pr.not.found %lld" = "Pull request #%lld tidak dibuka dalam repositori itu.";
 "actions.folder.not.repository %@ %@" = "%@ bukan klon %@, jadi ia tidak ditambah. Pilih folder lain.";
+"vscode.section" = "Sambungan VS Code";
+"vscode.explanation" = "Papan anda dalam VS Code: buka terminal atau harness sesebuah kad, dan lihat perubahannya, tanpa meninggalkan editor.";
+"vscode.not.installed" = "Tidak dipasang";
+"vscode.installed %@" = "Versi %@ dipasang";
+"vscode.update.available %@" = "Versi %@ dipasang, kemas kini tersedia";
+"vscode.install" = "Pasang";
+"vscode.update" = "Kemas Kini";
+"vscode.walkthrough" = "Tunjukkan Panduan";
+"vscode.not.now" = "Bukan Sekarang";
+"vscode.offer.title" = "Kemas kini sambungan VS Code?";
+"vscode.offer.message" = "Versi TermQ ini mempunyai sambungan yang lebih baharu daripada yang ada dalam VS Code. Selepas itu, muat semula tetingkap VS Code yang terbuka.";
+"vscode.failed" = "VS Code tidak dapat memasang sambungan.";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "Terminal";

@@ -41,6 +41,7 @@
 "card.unpin" = "เลิกปักหมุดเทอร์มินัล";
 "card.running" = "เทอร์มินัลกำลังทำงาน";
 "card.open" = "เปิด";
+"card.open.vscode" = "เปิดใน VS Code";
 
 "card.edit" = "แก้ไขรายละเอียด...";
 
@@ -1707,6 +1708,18 @@
 "actions.choose.clone.folder %@" = "เลือกโฟลเดอร์ที่จะโคลน %@ ไปไว้ ระบบจะเพิ่มลงใน TermQ";
 "actions.pr.not.found %lld" = "pull request #%lld ไม่ได้เปิดอยู่ในรีโพสิทอรีนั้น";
 "actions.folder.not.repository %@ %@" = "%@ ไม่ใช่โคลนของ %@ จึงไม่ได้เพิ่ม โปรดเลือกโฟลเดอร์อื่น";
+"vscode.section" = "ส่วนขยาย VS Code";
+"vscode.explanation" = "บอร์ดของคุณภายใน VS Code: เปิดเทอร์มินัลหรือ harness ของการ์ด และดูการเปลี่ยนแปลงได้โดยไม่ต้องออกจากตัวแก้ไข";
+"vscode.not.installed" = "ยังไม่ได้ติดตั้ง";
+"vscode.installed %@" = "ติดตั้งเวอร์ชัน %@ แล้ว";
+"vscode.update.available %@" = "ติดตั้งเวอร์ชัน %@ แล้ว มีอัปเดตใหม่";
+"vscode.install" = "ติดตั้ง";
+"vscode.update" = "อัปเดต";
+"vscode.walkthrough" = "แสดงคำแนะนำการใช้งาน";
+"vscode.not.now" = "ไว้ภายหลัง";
+"vscode.offer.title" = "อัปเดตส่วนขยาย VS Code หรือไม่";
+"vscode.offer.message" = "TermQ เวอร์ชันนี้มีส่วนขยายที่ใหม่กว่าใน VS Code หลังจากนั้นให้โหลดหน้าต่าง VS Code ที่เปิดอยู่ใหม่";
+"vscode.failed" = "VS Code ไม่สามารถติดตั้งส่วนขยายได้";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "เทอร์มินัล";

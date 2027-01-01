@@ -129,6 +129,18 @@ jobs:
       - name: Show Swift version
         run: swift --version
 
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # Before the signing certificate is imported, so no npm code runs with it.
+      - name: Build VS Code extension
+        run: |
+          make -C vscode-extension vsix
+          cp vscode-extension/dist/termq-vscode.vsix \
+            "TermQ-vscode-$(cat vscode-extension/dist/termq-vscode.version).vsix"
+
       - name: Import signing certificate
         env:
           CERTIFICATE_BASE64: ${{ secrets.APPLE_CERTIFICATE_BASE64 }}
@@ -320,6 +332,7 @@ jobs:
             cp -R .build/release/TermQ_TermQ.bundle TermQ.app/Contents/Resources/
           fi
           if [ -f AppIcon.icns ]; then cp AppIcon.icns TermQ.app/Contents/Resources/AppIcon.icns; fi
+          cp vscode-extension/dist/termq-vscode.vsix vscode-extension/dist/termq-vscode.version TermQ.app/Contents/Resources/
 
           # Embed Developer ID provisioning profile when present (enables Data
           # Protection Keychain via the keychain-access-groups entitlement —
@@ -515,6 +528,7 @@ jobs:
         run: |
           shasum -a 256 TermQ-${{ steps.version.outputs.VERSION }}.dmg > checksums.txt
           shasum -a 256 TermQ-${{ steps.version.outputs.VERSION }}.zip >> checksums.txt
+          shasum -a 256 TermQ-vscode-*.vsix >> checksums.txt
           cat checksums.txt
 
       - name: Generate release notes
@@ -584,6 +598,7 @@ jobs:
             TermQ-${{ steps.version.outputs.VERSION }}.zip
             TermQ-${{ steps.version.outputs.VERSION }}.zip.sig
             checksums.txt
+            TermQ-vscode-*.vsix
 
       - name: Cleanup keychain
         if: always()

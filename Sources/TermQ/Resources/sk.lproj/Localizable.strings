@@ -40,6 +40,7 @@
 "card.unpin" = "Odopnúť terminál";
 "card.running" = "Terminál beží";
 "card.open" = "Otvorené";
+"card.open.vscode" = "Otvoriť vo VS Code";
 
 "card.edit" = "Upraviť podrobnosti...";
 
@@ -1700,6 +1701,18 @@
 "actions.choose.clone.folder %@" = "Vyberte priečinok, do ktorého sa má %@ naklonovať. Pridá sa do TermQ.";
 "actions.pr.not.found %lld" = "Pull request #%lld v tomto repozitári nie je otvorený.";
 "actions.folder.not.repository %@ %@" = "%@ nie je klonom %@, preto sa nepridal. Vyberte iný priečinok.";
+"vscode.section" = "Rozšírenie pre VS Code";
+"vscode.explanation" = "Vaša nástenka priamo vo VS Code: otvorte terminál alebo harness karty a pozrite si jej zmeny bez toho, aby ste opustili editor.";
+"vscode.not.installed" = "Nenainštalované";
+"vscode.installed %@" = "Nainštalovaná verzia %@";
+"vscode.update.available %@" = "Nainštalovaná verzia %@, k dispozícii je aktualizácia";
+"vscode.install" = "Nainštalovať";
+"vscode.update" = "Aktualizovať";
+"vscode.walkthrough" = "Zobraziť sprievodcu";
+"vscode.not.now" = "Teraz nie";
+"vscode.offer.title" = "Aktualizovať rozšírenie pre VS Code?";
+"vscode.offer.message" = "Táto verzia TermQ obsahuje novšie rozšírenie, než aké je vo VS Code. Potom znova načítajte otvorené okná VS Code.";
+"vscode.failed" = "VS Code nemohol rozšírenie nainštalovať.";
 
 // MARK: - Wheelhouse activity and seat memory
 "wheelhouse.insight.terminals" = "Terminály";
