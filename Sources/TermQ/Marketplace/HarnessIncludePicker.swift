@@ -23,6 +23,9 @@ struct HarnessIncludePicker: View {
 
     @State private var step: Step = .skills
     @State private var selectedPicks: Set<String> = []
+    /// `plugin` once its artifacts have been read from its own repository.
+    @State private var loadedPlugin: MarketplacePlugin?
+    private var current: MarketplacePlugin { loadedPlugin ?? plugin }
     @State private var targetHarnessID: String?
     @StateObject private var applier = IncludeApplier()
     @State private var applied = false
@@ -57,10 +60,7 @@ struct HarnessIncludePicker: View {
             if case .wizard(let id) = mode {
                 targetHarnessID = id
             }
-            let needsLoad =
-                plugin.skillsState == .pending
-                || (plugin.skillsState == .eager && plugin.picks.isEmpty && plugin.source.type.isExternal)
-            if needsLoad {
+            if plugin.needsArtifactLoad {
                 isLoadingPicks = true
                 Task { await loadPicks() }
             }
@@ -266,15 +266,15 @@ struct HarnessIncludePicker: View {
         let (resolvedURL, resolvedPath) = resolvedSource
         parts.append(resolvedURL)
         if let path = resolvedPath { parts += ["--path", path] }
-        let pick = Array(selectedPicks).sorted()
-        if !pick.isEmpty && pick.count < resolvedPicks.count {
+        let pick = current.pickList(selected: selectedPicks, available: resolvedPicks)
+        if !pick.isEmpty {
             parts += ["--pick", pick.joined(separator: ",")]
         }
         return parts.joined(separator: " ")
     }
 
     private var resolvedSource: (url: String, path: String?) {
-        plugin.source.resolved(marketplaceURL: marketplace.url, folder: marketplace.folder)
+        current.includeSource(marketplaceURL: marketplace.url, folder: marketplace.folder)
     }
 
     // MARK: - Progress & success
@@ -373,24 +373,25 @@ struct HarnessIncludePicker: View {
     }
 
     private func loadPicks() async {
-        let needsLoad =
-            plugin.skillsState == .pending
-            || (plugin.skillsState == .eager && plugin.picks.isEmpty && plugin.source.type.isExternal)
-        guard needsLoad else { return }
+        guard plugin.needsArtifactLoad else { return }
         isLoadingPicks = true
         defer { isLoadingPicks = false }
         do {
-            let picks = try await MarketplaceFetcher.fetchSkills(for: plugin)
+            let found = try await MarketplaceFetcher.fetchArtifacts(for: plugin)
+            var loaded = plugin
+            loaded.picks = found.picks
+            loaded.contentPath = found.contentPath
+            loaded.skillsState = .eager
+            loadedPlugin = loaded
             // Update the store so the detail view also sees the result
             var updated = marketplace
             if let idx = updated.plugins.firstIndex(where: { $0.id == plugin.id }) {
-                updated.plugins[idx].picks = picks
-                updated.plugins[idx].skillsState = .eager
+                updated.plugins[idx] = loaded
                 MarketplaceStore.shared.update(updated)
             }
-            resolvedPicks = picks
-            selectedPicks = Set(picks)
-            if picks.isEmpty { advance() }
+            resolvedPicks = found.picks
+            selectedPicks = Set(found.picks)
+            if found.picks.isEmpty { advance() }
         } catch {
             var updated = marketplace
             if let idx = updated.plugins.firstIndex(where: { $0.id == plugin.id }) {
@@ -402,12 +403,7 @@ struct HarnessIncludePicker: View {
 
     private func applyInclude() async {
         guard let ynhPath, let harness = targetHarnessID else { return }
-        let pick: [String]
-        if selectedPicks.isEmpty || selectedPicks.count == resolvedPicks.count {
-            pick = []
-        } else {
-            pick = Array(selectedPicks).sorted()
-        }
+        let pick = current.pickList(selected: selectedPicks, available: resolvedPicks)
 
         let (sourceURL, sourcePath) = resolvedSource
         await applier.apply(

@@ -369,8 +369,8 @@ struct EditIncludeSheet: View {
         isLoadingPicks = true
         defer { isLoadingPicks = false }
         do {
-            let picks = try await MarketplaceFetcher.fetchSkills(for: match.plugin)
-            applyResolvedPicks(picks)
+            let found = try await MarketplaceFetcher.fetchArtifacts(for: match.plugin)
+            applyResolvedPicks(found.picks)
         } catch {
             picksLookupNote = error.localizedDescription
         }

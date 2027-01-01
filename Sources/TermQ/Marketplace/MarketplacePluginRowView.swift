@@ -154,7 +154,8 @@ struct MarketplacePluginRowView: View {
     private func artifactSummary(_ picks: [String]) -> String {
         var counts: [String: Int] = [:]
         for pick in picks {
-            let type = String(pick.prefix(while: { $0 != "/" }))
+            // A bare name is a skill picked from a folder of skills.
+            let type = pick.contains("/") ? String(pick.prefix(while: { $0 != "/" })) : "skills"
             counts[type, default: 0] += 1
         }
         let order = ["skills", "agents", "commands", "rules"]
