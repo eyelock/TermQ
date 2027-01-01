@@ -114,6 +114,37 @@ struct MarketplacePlugin: Codable, Identifiable, Sendable {
     var source: PluginSourceSpec
     var picks: [String]  // artifact paths selectable via --pick (e.g. "skills/foo", "agents/bar")
     var skillsState: SkillsLoadState
+    /// Folder `picks` are relative to, when it is not the source's own folder: the plugin's manifest lists
+    /// its content elsewhere, or the source is a single skill folder. Relative to the repository root
+    /// (the marketplace root for a relative source). nil → the source's own folder.
+    var contentPath: String?
+
+    /// True when the artifacts still have to be read from the plugin's own repository.
+    var needsArtifactLoad: Bool {
+        skillsState == .pending || (skillsState == .eager && picks.isEmpty && source.type.isExternal)
+    }
+
+    /// The `(url, path)` to hand to `ynh include add` together with `picks`.
+    func includeSource(marketplaceURL: String, folder: String?) -> (url: String, path: String?) {
+        var spec = source
+        if let contentPath {
+            if spec.type.isRelative {
+                spec.url = contentPath
+                spec.path = nil
+            } else {
+                spec.path = contentPath
+            }
+        }
+        let resolved = spec.resolved(marketplaceURL: marketplaceURL, folder: folder)
+        return (resolved.url, resolved.path?.isEmpty == true ? nil : resolved.path)
+    }
+
+    /// The `--pick` list for a selection; empty means no flag, i.e. everything under the include path.
+    /// A narrowed plugin always names its picks: its folder also holds artifacts that are not part of it.
+    func pickList(selected: Set<String>, available: [String]) -> [String] {
+        if selected.isEmpty || (contentPath == nil && selected.count == available.count) { return [] }
+        return selected.sorted()
+    }
 }
 
 // MARK: - Source spec

@@ -177,7 +177,7 @@ final class CopilotAndFolderMarketplaceTests: XCTestCase {
         let p = try XCTUnwrap(result.plugins.first { $0.name == "p" })
         XCTAssertEqual(p.picks, ["agents/a.agent.md", "skills/s"])
         // Redirected content lives at the repo root, so the include is re-rooted there.
-        XCTAssertNil(p.source.resolved(marketplaceURL: "https://github.com/o/r", folder: nil).path)
+        XCTAssertNil(p.includeSource(marketplaceURL: "https://github.com/o/r", folder: nil).path)
         // Extension-only plugins have nothing pickable and keep their own path.
         let ext = try XCTUnwrap(result.plugins.first { $0.name == "ext" })
         XCTAssertEqual(ext.picks, [])

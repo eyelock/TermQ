@@ -214,16 +214,17 @@ struct MarketplaceDetailView: View {
     // MARK: - Lazy skill loading
 
     private func loadSkills(for plugin: MarketplacePlugin) async {
-        guard plugin.skillsState == .pending else { return }
+        guard plugin.needsArtifactLoad else { return }
         fetchingPluginID = plugin.id
         defer { fetchingPluginID = nil }
 
         do {
-            let skills = try await MarketplaceFetcher.fetchSkills(for: plugin)
+            let found = try await MarketplaceFetcher.fetchArtifacts(for: plugin)
             // Update the plugin in store
             var updated = marketplace
             if let idx = updated.plugins.firstIndex(where: { $0.id == plugin.id }) {
-                updated.plugins[idx].picks = skills
+                updated.plugins[idx].picks = found.picks
+                updated.plugins[idx].contentPath = found.contentPath
                 updated.plugins[idx].skillsState = .eager
                 MarketplaceStore.shared.update(updated)
             }

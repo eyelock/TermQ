@@ -105,31 +105,32 @@ enum MarketplaceFetcher {
 
     // MARK: - Skill enumeration for external-source plugins (on-demand)
 
-    /// Clone an external-source plugin and enumerate its skills.
+    /// Clone an external-source plugin and find its artifacts.
     ///
-    /// Results are cached under
-    /// `~/Library/Application Support/TermQ/marketplace-cache/<url-hash>/`.
-    /// The cache key is a stable hash of the source URL so it survives marketplace refreshes.
-    /// A `version.txt` sentinel in the cache dir enables version-based invalidation: if
-    /// `plugin.version` changes between refreshes the old clone is discarded and re-fetched.
-    static func fetchSkills(for plugin: MarketplacePlugin) async throws -> [String] {
-        let cacheDir = pluginCacheURL(for: plugin.source.url, pin: plugin.source.pin)
-        let versionFile = cacheDir.appendingPathComponent(".termq-cache-version")
+    /// A clone is kept under `~/Library/Application Support/TermQ/marketplace-cache/<url-hash>/` only
+    /// when the index pins the source (`sha`) or versions the plugin; a `version.txt` sentinel then
+    /// discards it when `plugin.version` changes. Anything else follows a moving branch, so it is
+    /// cloned afresh each time.
+    static func fetchArtifacts(for plugin: MarketplacePlugin) async throws -> PluginContents {
+        let source = plugin.source
+        let version = plugin.version ?? ""
+        let cacheable = source.sha != nil || !version.isEmpty
+        let cloneDir =
+            cacheable
+            ? pluginCacheURL(for: source.url, pin: source.pin)
+            : FileManager.default.temporaryDirectory
+                .appendingPathComponent("termq-plugin-\(UUID().uuidString)", isDirectory: true)
+        defer { if !cacheable { try? FileManager.default.removeItem(at: cloneDir) } }
 
-        // Validate existing cache: hit only if version file matches current plugin version
-        if FileManager.default.fileExists(atPath: cacheDir.path) {
-            let cachedVersion = (try? String(contentsOf: versionFile, encoding: .utf8)) ?? ""
-            let currentVersion = plugin.version ?? ""
-            if cachedVersion == currentVersion {
-                let root = plugin.source.path.map { cacheDir.appendingPathComponent($0) } ?? cacheDir
-                return enumerateArtifacts(in: root)
+        let versionFile = cloneDir.appendingPathComponent(".termq-cache-version")
+        if FileManager.default.fileExists(atPath: cloneDir.path) {
+            if (try? String(contentsOf: versionFile, encoding: .utf8)) == version {
+                return contents(ofPlugin: source.path, in: cloneDir)
             }
-            // Version mismatch — discard stale clone
-            try? FileManager.default.removeItem(at: cacheDir)
+            try? FileManager.default.removeItem(at: cloneDir)
         }
 
         let gitPath = try findGit()
-        let source = plugin.source
 
         var cloneURL = source.url
         // For github type, construct https URL if it looks like "owner/repo"
@@ -137,13 +138,96 @@ enum MarketplaceFetcher {
             cloneURL = "https://github.com/\(cloneURL)"
         }
 
-        try await clone(gitPath: gitPath, url: cloneURL, ref: source.pin, into: cacheDir)
+        try await clone(gitPath: gitPath, url: cloneURL, ref: source.pin, into: cloneDir)
 
         // Stamp the version so future fetches can detect staleness
-        try? (plugin.version ?? "").write(to: versionFile, atomically: true, encoding: .utf8)
+        try? version.write(to: versionFile, atomically: true, encoding: .utf8)
 
-        let root = source.path.map { cacheDir.appendingPathComponent($0) } ?? cacheDir
-        return enumerateArtifacts(in: root)
+        return contents(ofPlugin: source.path, in: cloneDir)
+    }
+
+    // MARK: - Locating a plugin's artifacts
+
+    /// A plugin's pickable artifacts, and the folder they are relative to when it is not the plugin's own.
+    struct PluginContents: Equatable {
+        var picks: [String]
+        var contentPath: String?
+    }
+
+    /// Find the artifacts of the plugin at `path` inside `repoRoot`. A plugin either holds them itself,
+    /// is a single skill folder, or lists them in its `.claude-plugin/plugin.json`.
+    static func contents(ofPlugin path: String?, in repoRoot: URL) -> PluginContents {
+        var base = path ?? ""
+        if base.hasPrefix("./") { base = String(base.dropFirst(2)) }
+        base = base.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        let dir = base.isEmpty ? repoRoot : repoRoot.appendingPathComponent(base)
+
+        let own = enumerateArtifacts(in: dir)
+        if !own.isEmpty { return PluginContents(picks: own) }
+
+        if !base.isEmpty, FileManager.default.fileExists(atPath: dir.appendingPathComponent("SKILL.md").path) {
+            return PluginContents(
+                picks: [(base as NSString).lastPathComponent],
+                contentPath: (base as NSString).deletingLastPathComponent)
+        }
+
+        return manifestContents(pluginDir: dir, base: base) ?? PluginContents(picks: [])
+    }
+
+    /// Artifacts listed by path in the plugin manifest. A `ynh` include takes one folder, so skills that
+    /// share a parent are picked by name from it; a mix of kinds is picked as `kind/name` from the
+    /// folder holding the kind folders. Entries that fit neither, or lead out of the plugin, are dropped.
+    private static func manifestContents(pluginDir: URL, base: String) -> PluginContents? {
+        let manifests = [".claude-plugin/plugin.json", ".cursor-plugin/plugin.json"]
+        guard
+            let data = manifests.lazy.compactMap({
+                try? Data(contentsOf: pluginDir.appendingPathComponent($0))
+            }).first,
+            let manifest = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+        else { return nil }
+
+        let fm = FileManager.default
+        let rootPrefix = pluginDir.resolvingSymlinksInPath().path + "/"
+        func isSkill(_ rel: String) -> Bool {
+            fm.fileExists(atPath: pluginDir.appendingPathComponent("\(rel)/SKILL.md").path)
+        }
+
+        var items: [(kind: String, rel: String)] = []
+        for kind in ["skills", "agents", "commands", "rules"] {
+            let declared = (manifest[kind] as? [String]) ?? (manifest[kind] as? String).map { [$0] } ?? []
+            for raw in declared {
+                let parts = raw.split(separator: "/").filter { $0 != "." }
+                let rel = parts.joined(separator: "/")
+                let url = pluginDir.appendingPathComponent(rel)
+                guard !parts.isEmpty, !parts.contains(".."), fm.fileExists(atPath: url.path),
+                    url.resolvingSymlinksInPath().path.hasPrefix(rootPrefix)
+                else { continue }
+                if kind != "skills" {
+                    if url.pathExtension == "md" { items.append((kind, rel)) }
+                } else if isSkill(rel) {
+                    items.append((kind, rel))
+                } else {
+                    // A folder of skills.
+                    let children = (try? fm.contentsOfDirectory(atPath: url.path)) ?? []
+                    items += children.map { "\(rel)/\($0)" }.filter(isSkill).map { (kind, $0) }
+                }
+            }
+        }
+        guard let first = items.first else { return nil }
+
+        func parent(_ rel: String) -> String { (rel as NSString).deletingLastPathComponent }
+        func name(_ rel: String) -> String { (rel as NSString).lastPathComponent }
+        func joined(_ sub: String) -> String { [base, sub].filter { !$0.isEmpty }.joined(separator: "/") }
+
+        let skillParent = parent(first.rel)
+        if items.allSatisfy({ $0.kind == "skills" && parent($0.rel) == skillParent }) {
+            return PluginContents(picks: items.map { name($0.rel) }.sorted(), contentPath: joined(skillParent))
+        }
+
+        let root = parent(parent(first.rel))
+        let picks = items.filter { name(parent($0.rel)) == $0.kind && parent(parent($0.rel)) == root }
+            .map { "\($0.kind)/\(name($0.rel))" }
+        return picks.isEmpty ? nil : PluginContents(picks: picks.sorted(), contentPath: joined(root))
     }
 
     // MARK: - Helpers
@@ -223,10 +307,11 @@ enum MarketplaceFetcher {
     }
 
     private static func mapPlugin(_ raw: RawMarketplacePlugin, cloneRoot: URL) -> MarketplacePlugin {
-        var source = raw.source ?? PluginSourceSpec(type: .unknown, url: "")
+        let source = raw.source ?? PluginSourceSpec(type: .unknown, url: "")
         let isRelative = source.type.isRelative
 
         var picks: [String] = []
+        var contentPath: String?
         var state: SkillsLoadState = .pending
 
         if isRelative {
@@ -242,8 +327,13 @@ enum MarketplaceFetcher {
                 let redirected = redirectedArtifacts(pluginDir: root, marketplaceRoot: cloneRoot)
                 if !redirected.isEmpty {
                     picks = redirected
-                    source = PluginSourceSpec(type: .relative, url: "./")
+                    contentPath = ""
                 }
+            }
+            if picks.isEmpty {
+                let found = contents(ofPlugin: source.url, in: cloneRoot)
+                picks = found.picks
+                contentPath = found.contentPath
             }
             state = .eager
             if picks.isEmpty {
@@ -261,7 +351,8 @@ enum MarketplaceFetcher {
             tags: raw.tags ?? [],
             source: source,
             picks: picks,
-            skillsState: state
+            skillsState: state,
+            contentPath: contentPath
         )
     }
 

@@ -80,7 +80,7 @@ final class AddIncludeContext: SourcePickerContext {
         selectedPicks = Set(plugin.picks)
         picksLoadError = nil
         libraryStage = .configuring(plugin: plugin, marketplace: marketplace)
-        if plugin.skillsState != .eager && plugin.picks.isEmpty {
+        if plugin.needsArtifactLoad {
             Task { await loadPicksForSelectedPlugin() }
         }
     }
@@ -95,7 +95,7 @@ final class AddIncludeContext: SourcePickerContext {
     }
 
     func existingMatch(for plugin: MarketplacePlugin, in marketplace: Marketplace) -> IncludeEditTarget? {
-        let resolved = plugin.source.resolved(marketplaceURL: marketplace.url, folder: marketplace.folder)
+        let resolved = plugin.includeSource(marketplaceURL: marketplace.url, folder: marketplace.folder)
         return existingIncludes.first { target in
             IncludeKey(url: target.sourceURL, path: target.path)
                 .matches(url: resolved.url, path: resolved.path)
@@ -104,22 +104,24 @@ final class AddIncludeContext: SourcePickerContext {
 
     /// Refresh picks for the currently-configured plugin (lazy-load case).
     func loadPicksForSelectedPlugin() async {
-        guard case .configuring(let plugin, let marketplace) = libraryStage else { return }
+        guard case .configuring(var plugin, let marketplace) = libraryStage else { return }
         isLoadingPicks = true
         defer { isLoadingPicks = false }
         do {
-            let picks = try await MarketplaceFetcher.fetchSkills(for: plugin)
-            resolvedPicks = picks
-            selectedPicks = Set(picks)
+            let found = try await MarketplaceFetcher.fetchArtifacts(for: plugin)
+            plugin.picks = found.picks
+            plugin.contentPath = found.contentPath
+            plugin.skillsState = .eager
+            resolvedPicks = found.picks
+            selectedPicks = Set(found.picks)
+            libraryStage = .configuring(plugin: plugin, marketplace: marketplace)
             // Update marketplace store with newly-fetched picks so we don't
             // re-fetch next time.
             if var market = MarketplaceStore.shared.marketplaces.first(where: { $0.id == marketplace.id }),
                 let idx = market.plugins.firstIndex(where: { $0.id == plugin.id })
             {
-                market.plugins[idx].picks = picks
-                market.plugins[idx].skillsState = .eager
+                market.plugins[idx] = plugin
                 MarketplaceStore.shared.update(market)
-                libraryStage = .configuring(plugin: market.plugins[idx], marketplace: market)
             }
         } catch {
             picksLoadError = error.localizedDescription
@@ -134,7 +136,7 @@ final class AddIncludeContext: SourcePickerContext {
     /// Resolved `(url, path)` for the currently-configuring plugin.
     var libraryResolvedSource: (url: String, path: String?)? {
         guard case .configuring(let plugin, let marketplace) = libraryStage else { return nil }
-        let resolved = plugin.source.resolved(marketplaceURL: marketplace.url, folder: marketplace.folder)
+        let resolved = plugin.includeSource(marketplaceURL: marketplace.url, folder: marketplace.folder)
         return (resolved.url, resolved.path)
     }
 
@@ -181,10 +183,9 @@ final class AddIncludeContext: SourcePickerContext {
     /// flag — selecting all = no flag (YNH default), empty selection
     /// from a non-empty list = no flag (treated as "use default").
     private func pickArgument() -> [String]? {
-        guard !resolvedPicks.isEmpty else { return nil }
-        if selectedPicks.count == resolvedPicks.count { return nil }
-        if selectedPicks.isEmpty { return nil }
-        return Array(selectedPicks).sorted()
+        guard !resolvedPicks.isEmpty, case .configuring(let plugin, _) = libraryStage else { return nil }
+        let picks = plugin.pickList(selected: selectedPicks, available: resolvedPicks)
+        return picks.isEmpty ? nil : picks
     }
 
     func applyLibrary() async {
