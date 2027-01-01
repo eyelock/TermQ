@@ -1795,7 +1795,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ har inga minnen än";
 "wheelhouse.insight.no.memories.message %@" = "Minnen visas här när %@ sparar sitt första.";
 "wheelhouse.insight.remembers %@" = "Vad %@ minns";
-"wheelhouse.insight.everything" = "Allt";
+"wheelhouse.insight.everything" = "Egna minnen";
 "wheelhouse.insight.start.view" = "Vid start";
 "wheelhouse.insight.start.block.size" = "Blockstorlek";
 "wheelhouse.insight.start.size.small" = "Liten";

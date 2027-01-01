@@ -1794,7 +1794,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ još nema sjećanja";
 "wheelhouse.insight.no.memories.message %@" = "Sjećanja će se pojaviti ovdje kad %@ spremi prvo.";
 "wheelhouse.insight.remembers %@" = "Čega se %@ sjeća";
-"wheelhouse.insight.everything" = "Sve";
+"wheelhouse.insight.everything" = "Vlastita sjećanja";
 "wheelhouse.insight.start.view" = "Pri pokretanju";
 "wheelhouse.insight.start.block.size" = "Veličina bloka";
 "wheelhouse.insight.start.size.small" = "Mali";

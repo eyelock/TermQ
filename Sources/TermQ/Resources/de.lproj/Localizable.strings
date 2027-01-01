@@ -1788,7 +1788,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ hat noch keine Erinnerungen";
 "wheelhouse.insight.no.memories.message %@" = "Erinnerungen erscheinen hier, sobald %@ die erste speichert.";
 "wheelhouse.insight.remembers %@" = "Woran sich %@ erinnert";
-"wheelhouse.insight.everything" = "Alles";
+"wheelhouse.insight.everything" = "Eigene Erinnerungen";
 "wheelhouse.insight.start.view" = "Beim Start";
 "wheelhouse.insight.start.block.size" = "Blockgröße";
 "wheelhouse.insight.start.size.small" = "Klein";

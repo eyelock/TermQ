@@ -1788,7 +1788,7 @@
 "wheelhouse.insight.no.memories %@" = "لا ذكريات لدى %@ بعد";
 "wheelhouse.insight.no.memories.message %@" = "تظهر الذكريات هنا بعد أن يحفظ %@ أول ذكرى.";
 "wheelhouse.insight.remembers %@" = "ما يتذكره %@";
-"wheelhouse.insight.everything" = "الكل";
+"wheelhouse.insight.everything" = "ذكرياته الخاصة";
 "wheelhouse.insight.start.view" = "عند البدء";
 "wheelhouse.insight.start.block.size" = "حجم الكتلة";
 "wheelhouse.insight.start.size.small" = "صغير";

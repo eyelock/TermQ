@@ -1788,7 +1788,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ belum punya ingatan";
 "wheelhouse.insight.no.memories.message %@" = "Ingatan akan muncul di sini setelah %@ menyimpan yang pertama.";
 "wheelhouse.insight.remembers %@" = "Apa yang diingat %@";
-"wheelhouse.insight.everything" = "Semua";
+"wheelhouse.insight.everything" = "Memori sendiri";
 "wheelhouse.insight.start.view" = "Saat mulai";
 "wheelhouse.insight.start.block.size" = "Ukuran blok";
 "wheelhouse.insight.start.size.small" = "Kecil";

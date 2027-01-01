@@ -1795,7 +1795,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ için henüz bellek kaydı yok";
 "wheelhouse.insight.no.memories.message %@" = "%@ ilk kaydını yaptığında bellek kayıtları burada görünür.";
 "wheelhouse.insight.remembers %@" = "%@ neleri hatırlıyor";
-"wheelhouse.insight.everything" = "Tümü";
+"wheelhouse.insight.everything" = "Kendi anıları";
 "wheelhouse.insight.start.view" = "Başlangıçta";
 "wheelhouse.insight.start.block.size" = "Blok boyutu";
 "wheelhouse.insight.start.size.small" = "Küçük";

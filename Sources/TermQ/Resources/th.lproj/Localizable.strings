@@ -1795,7 +1795,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ ยังไม่มีความจำ";
 "wheelhouse.insight.no.memories.message %@" = "ความจำจะแสดงที่นี่เมื่อ %@ บันทึกรายการแรก";
 "wheelhouse.insight.remembers %@" = "สิ่งที่ %@ จำได้";
-"wheelhouse.insight.everything" = "ทั้งหมด";
+"wheelhouse.insight.everything" = "ความจำของตัวเอง";
 "wheelhouse.insight.start.view" = "เมื่อเริ่มต้น";
 "wheelhouse.insight.start.block.size" = "ขนาดบล็อก";
 "wheelhouse.insight.start.size.small" = "เล็ก";

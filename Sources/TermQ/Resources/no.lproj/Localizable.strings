@@ -1793,7 +1793,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ har ingen minner ennå";
 "wheelhouse.insight.no.memories.message %@" = "Minner vises her når %@ har lagret sitt første.";
 "wheelhouse.insight.remembers %@" = "Det %@ husker";
-"wheelhouse.insight.everything" = "Alt";
+"wheelhouse.insight.everything" = "Egne minner";
 "wheelhouse.insight.start.view" = "Ved oppstart";
 "wheelhouse.insight.start.block.size" = "Blokkstørrelse";
 "wheelhouse.insight.start.size.small" = "Liten";

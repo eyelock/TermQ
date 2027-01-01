@@ -1788,7 +1788,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ 尚無記憶";
 "wheelhouse.insight.no.memories.message %@" = "%@ 儲存第一則記憶後，記憶便會顯示在這裡。";
 "wheelhouse.insight.remembers %@" = "%@ 記得的內容";
-"wheelhouse.insight.everything" = "全部";
+"wheelhouse.insight.everything" = "自己的記憶";
 "wheelhouse.insight.start.view" = "啟動時";
 "wheelhouse.insight.start.block.size" = "區塊大小";
 "wheelhouse.insight.start.size.small" = "小";

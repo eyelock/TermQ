@@ -1796,7 +1796,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ chưa có ghi nhớ nào";
 "wheelhouse.insight.no.memories.message %@" = "Các ghi nhớ sẽ xuất hiện ở đây khi %@ lưu ghi nhớ đầu tiên.";
 "wheelhouse.insight.remembers %@" = "Những gì %@ nhớ";
-"wheelhouse.insight.everything" = "Tất cả";
+"wheelhouse.insight.everything" = "Ký ức riêng";
 "wheelhouse.insight.start.view" = "Khi bắt đầu";
 "wheelhouse.insight.start.block.size" = "Kích thước khối";
 "wheelhouse.insight.start.size.small" = "Nhỏ";

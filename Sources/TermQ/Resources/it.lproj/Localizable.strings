@@ -1788,7 +1788,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ non ha ancora ricordi";
 "wheelhouse.insight.no.memories.message %@" = "I ricordi compariranno qui quando %@ salverà il primo.";
 "wheelhouse.insight.remembers %@" = "Cosa ricorda %@";
-"wheelhouse.insight.everything" = "Tutto";
+"wheelhouse.insight.everything" = "Memorie proprie";
 "wheelhouse.insight.start.view" = "All’avvio";
 "wheelhouse.insight.start.block.size" = "Dimensione del blocco";
 "wheelhouse.insight.start.size.small" = "Piccolo";

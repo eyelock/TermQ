@@ -1788,7 +1788,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ nu are încă amintiri";
 "wheelhouse.insight.no.memories.message %@" = "Amintirile apar aici după ce %@ salvează prima.";
 "wheelhouse.insight.remembers %@" = "Ce își amintește %@";
-"wheelhouse.insight.everything" = "Totul";
+"wheelhouse.insight.everything" = "Amintiri proprii";
 "wheelhouse.insight.start.view" = "La pornire";
 "wheelhouse.insight.start.block.size" = "Dimensiunea blocului";
 "wheelhouse.insight.start.size.small" = "Mic";

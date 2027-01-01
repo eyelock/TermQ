@@ -1794,7 +1794,7 @@
 "wheelhouse.insight.no.memories %@" = "Kohteella %@ ei ole vielä muistoja";
 "wheelhouse.insight.no.memories.message %@" = "Muistot näkyvät täällä, kun %@ tallentaa ensimmäisensä.";
 "wheelhouse.insight.remembers %@" = "Mitä %@ muistaa";
-"wheelhouse.insight.everything" = "Kaikki";
+"wheelhouse.insight.everything" = "Omat muistot";
 "wheelhouse.insight.start.view" = "Alussa";
 "wheelhouse.insight.start.block.size" = "Lohkon koko";
 "wheelhouse.insight.start.size.small" = "Pieni";

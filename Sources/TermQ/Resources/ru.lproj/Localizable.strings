@@ -1788,7 +1788,7 @@
 "wheelhouse.insight.no.memories %@" = "У %@ пока нет воспоминаний";
 "wheelhouse.insight.no.memories.message %@" = "Воспоминания появятся здесь, когда %@ сохранит первое.";
 "wheelhouse.insight.remembers %@" = "Что помнит %@";
-"wheelhouse.insight.everything" = "Всё";
+"wheelhouse.insight.everything" = "Свои воспоминания";
 "wheelhouse.insight.start.view" = "При запуске";
 "wheelhouse.insight.start.block.size" = "Размер блока";
 "wheelhouse.insight.start.size.small" = "Малый";

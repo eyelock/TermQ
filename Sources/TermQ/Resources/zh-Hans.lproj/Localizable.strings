@@ -1790,7 +1790,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ 还没有记忆";
 "wheelhouse.insight.no.memories.message %@" = "%@ 保存第一条记忆后，记忆会显示在此处。";
 "wheelhouse.insight.remembers %@" = "%@ 记得什么";
-"wheelhouse.insight.everything" = "全部";
+"wheelhouse.insight.everything" = "自己的记忆";
 "wheelhouse.insight.start.view" = "启动时";
 "wheelhouse.insight.start.block.size" = "块大小";
 "wheelhouse.insight.start.size.small" = "小";

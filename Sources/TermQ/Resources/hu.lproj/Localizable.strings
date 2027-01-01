@@ -1794,7 +1794,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ még nem rendelkezik emlékekkel";
 "wheelhouse.insight.no.memories.message %@" = "Az emlékek itt jelennek meg, amint %@ elmenti az elsőt.";
 "wheelhouse.insight.remembers %@" = "Amire %@ emlékszik";
-"wheelhouse.insight.everything" = "Minden";
+"wheelhouse.insight.everything" = "Saját emlékek";
 "wheelhouse.insight.start.view" = "Indításkor";
 "wheelhouse.insight.start.block.size" = "Blokkméret";
 "wheelhouse.insight.start.size.small" = "Kicsi";

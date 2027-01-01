@@ -1794,7 +1794,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ की अभी कोई स्मृति नहीं है";
 "wheelhouse.insight.no.memories.message %@" = "%@ के पहली स्मृति सहेजने पर स्मृतियाँ यहाँ दिखेंगी।";
 "wheelhouse.insight.remembers %@" = "%@ को क्या याद है";
-"wheelhouse.insight.everything" = "सब कुछ";
+"wheelhouse.insight.everything" = "अपनी स्मृतियाँ";
 "wheelhouse.insight.start.view" = "शुरू होते समय";
 "wheelhouse.insight.start.block.size" = "ब्लॉक का आकार";
 "wheelhouse.insight.start.size.small" = "छोटा";

@@ -1788,7 +1788,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ zatím nemá žádné vzpomínky";
 "wheelhouse.insight.no.memories.message %@" = "Vzpomínky se zde objeví, jakmile %@ uloží první.";
 "wheelhouse.insight.remembers %@" = "Co si %@ pamatuje";
-"wheelhouse.insight.everything" = "Vše";
+"wheelhouse.insight.everything" = "Vlastní paměti";
 "wheelhouse.insight.start.view" = "Při startu";
 "wheelhouse.insight.start.block.size" = "Velikost bloku";
 "wheelhouse.insight.start.size.small" = "Malý";

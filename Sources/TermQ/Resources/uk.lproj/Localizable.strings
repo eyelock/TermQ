@@ -1795,7 +1795,7 @@
 "wheelhouse.insight.no.memories %@" = "У %@ ще немає спогадів";
 "wheelhouse.insight.no.memories.message %@" = "Спогади з’являться тут, щойно %@ збереже перший.";
 "wheelhouse.insight.remembers %@" = "Що пам’ятає %@";
-"wheelhouse.insight.everything" = "Усе";
+"wheelhouse.insight.everything" = "Власні спогади";
 "wheelhouse.insight.start.view" = "Під час запуску";
 "wheelhouse.insight.start.block.size" = "Розмір блоку";
 "wheelhouse.insight.start.size.small" = "Малий";

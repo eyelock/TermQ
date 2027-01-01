@@ -1787,7 +1787,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ has no memories yet";
 "wheelhouse.insight.no.memories.message %@" = "Memories appear here once %@ saves its first one.";
 "wheelhouse.insight.remembers %@" = "What %@ remembers";
-"wheelhouse.insight.everything" = "Everything";
+"wheelhouse.insight.everything" = "Own memories";
 "wheelhouse.insight.start.view" = "At start";
 "wheelhouse.insight.start.block.size" = "Block size";
 "wheelhouse.insight.start.size.small" = "Small";

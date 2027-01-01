@@ -1788,7 +1788,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ encara no té records";
 "wheelhouse.insight.no.memories.message %@" = "Els records apareixen aquí quan %@ desa el primer.";
 "wheelhouse.insight.remembers %@" = "Què recorda %@";
-"wheelhouse.insight.everything" = "Tot";
+"wheelhouse.insight.everything" = "Memòries pròpies";
 "wheelhouse.insight.start.view" = "A l’inici";
 "wheelhouse.insight.start.block.size" = "Mida del bloc";
 "wheelhouse.insight.start.size.small" = "Petit";

@@ -1793,7 +1793,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ heeft nog geen herinneringen";
 "wheelhouse.insight.no.memories.message %@" = "Herinneringen verschijnen hier zodra %@ de eerste opslaat.";
 "wheelhouse.insight.remembers %@" = "Wat %@ onthoudt";
-"wheelhouse.insight.everything" = "Alles";
+"wheelhouse.insight.everything" = "Eigen herinneringen";
 "wheelhouse.insight.start.view" = "Bij start";
 "wheelhouse.insight.start.block.size" = "Blokgrootte";
 "wheelhouse.insight.start.size.small" = "Klein";

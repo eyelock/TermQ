@@ -1788,7 +1788,7 @@
 "wheelhouse.insight.no.memories %@" = "Το %@ δεν έχει ακόμη αναμνήσεις";
 "wheelhouse.insight.no.memories.message %@" = "Οι αναμνήσεις εμφανίζονται εδώ μόλις το %@ αποθηκεύσει την πρώτη.";
 "wheelhouse.insight.remembers %@" = "Τι θυμάται το %@";
-"wheelhouse.insight.everything" = "Όλα";
+"wheelhouse.insight.everything" = "Δικές του μνήμες";
 "wheelhouse.insight.start.view" = "Στην έναρξη";
 "wheelhouse.insight.start.block.size" = "Μέγεθος μπλοκ";
 "wheelhouse.insight.start.size.small" = "Μικρό";

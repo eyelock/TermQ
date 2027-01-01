@@ -1794,7 +1794,7 @@
 "wheelhouse.insight.no.memories %@" = "ל-%@ אין עדיין זיכרונות";
 "wheelhouse.insight.no.memories.message %@" = "זיכרונות יופיעו כאן לאחר ש-%@ ישמור את הראשון.";
 "wheelhouse.insight.remembers %@" = "מה %@ זוכר";
-"wheelhouse.insight.everything" = "הכול";
+"wheelhouse.insight.everything" = "זיכרונות משלו";
 "wheelhouse.insight.start.view" = "בהפעלה";
 "wheelhouse.insight.start.block.size" = "גודל הבלוק";
 "wheelhouse.insight.start.size.small" = "קטן";

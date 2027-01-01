@@ -1788,7 +1788,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ har ingen minder endnu";
 "wheelhouse.insight.no.memories.message %@" = "Minder vises her, når %@ gemmer det første.";
 "wheelhouse.insight.remembers %@" = "Det, %@ husker";
-"wheelhouse.insight.everything" = "Alt";
+"wheelhouse.insight.everything" = "Egne erindringer";
 "wheelhouse.insight.start.view" = "Ved start";
 "wheelhouse.insight.start.block.size" = "Blokstørrelse";
 "wheelhouse.insight.start.size.small" = "Lille";

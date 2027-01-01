@@ -1795,7 +1795,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ še nima spominov";
 "wheelhouse.insight.no.memories.message %@" = "Spomini se prikažejo tukaj, ko %@ shrani prvega.";
 "wheelhouse.insight.remembers %@" = "Česa se %@ spominja";
-"wheelhouse.insight.everything" = "Vse";
+"wheelhouse.insight.everything" = "Lastni spomini";
 "wheelhouse.insight.start.view" = "Ob zagonu";
 "wheelhouse.insight.start.block.size" = "Velikost bloka";
 "wheelhouse.insight.start.size.small" = "Majhen";

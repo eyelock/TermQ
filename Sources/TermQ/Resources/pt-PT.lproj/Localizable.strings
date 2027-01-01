@@ -1793,7 +1793,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ ainda não tem memórias";
 "wheelhouse.insight.no.memories.message %@" = "As memórias aparecem aqui assim que %@ guardar a primeira.";
 "wheelhouse.insight.remembers %@" = "O que %@ recorda";
-"wheelhouse.insight.everything" = "Tudo";
+"wheelhouse.insight.everything" = "Memórias próprias";
 "wheelhouse.insight.start.view" = "No arranque";
 "wheelhouse.insight.start.block.size" = "Tamanho do bloco";
 "wheelhouse.insight.start.size.small" = "Pequeno";

@@ -1788,7 +1788,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ にはまだ記憶がありません";
 "wheelhouse.insight.no.memories.message %@" = "%@ が最初の記憶を保存すると、ここに表示されます。";
 "wheelhouse.insight.remembers %@" = "%@ が覚えていること";
-"wheelhouse.insight.everything" = "すべて";
+"wheelhouse.insight.everything" = "自身のメモリー";
 "wheelhouse.insight.start.view" = "開始時";
 "wheelhouse.insight.start.block.size" = "ブロックサイズ";
 "wheelhouse.insight.start.size.small" = "小";

@@ -1793,7 +1793,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ belum mempunyai memori";
 "wheelhouse.insight.no.memories.message %@" = "Memori akan muncul di sini sebaik sahaja %@ menyimpan yang pertama.";
 "wheelhouse.insight.remembers %@" = "Apa yang %@ ingat";
-"wheelhouse.insight.everything" = "Semua";
+"wheelhouse.insight.everything" = "Memori sendiri";
 "wheelhouse.insight.start.view" = "Semasa mula";
 "wheelhouse.insight.start.block.size" = "Saiz blok";
 "wheelhouse.insight.start.size.small" = "Kecil";

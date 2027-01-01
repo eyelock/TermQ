@@ -1795,7 +1795,7 @@
 "wheelhouse.insight.no.memories %@" = "%@에는 아직 기억이 없습니다";
 "wheelhouse.insight.no.memories.message %@" = "%@이(가) 첫 기억을 저장하면 여기에 표시됩니다.";
 "wheelhouse.insight.remembers %@" = "%@이(가) 기억하는 것";
-"wheelhouse.insight.everything" = "전체";
+"wheelhouse.insight.everything" = "자체 메모리";
 "wheelhouse.insight.start.view" = "시작 시";
 "wheelhouse.insight.start.block.size" = "블록 크기";
 "wheelhouse.insight.start.size.small" = "작게";

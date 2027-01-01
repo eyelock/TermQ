@@ -1793,7 +1793,7 @@
 "wheelhouse.insight.no.memories %@" = "%@ nie ma jeszcze wspomnień";
 "wheelhouse.insight.no.memories.message %@" = "Wspomnienia pojawią się tutaj, gdy %@ zapisze pierwsze.";
 "wheelhouse.insight.remembers %@" = "Co pamięta %@";
-"wheelhouse.insight.everything" = "Wszystko";
+"wheelhouse.insight.everything" = "Własne wspomnienia";
 "wheelhouse.insight.start.view" = "Na starcie";
 "wheelhouse.insight.start.block.size" = "Rozmiar bloku";
 "wheelhouse.insight.start.size.small" = "Mały";
