@@ -77,6 +77,12 @@ final class SeatStartHookTests: XCTestCase {
         XCTAssertEqual(house.memoryName, "w1")
     }
 
+    func testAShellValueDoesNotHideANameWrittenOut() {
+        let hooks = SeatStartHook.parse(
+            command: #"ynm hook session-start --namespace wheelhouse/w1/seat/rook --namespace "user/$(id -un)""#)
+        XCTAssertEqual(hooks.flatMap(\.literalPlaces), ["wheelhouse/w1/seat/rook"])
+    }
+
     // MARK: The whole read, with a stand-in ynm
 
     func testAsksForEverySizeWithTheHooksNamespaces() async throws {
@@ -101,6 +107,7 @@ final class SeatStartHookTests: XCTestCase {
         XCTAssertEqual(snapshot.faults(at: .large), [.noNamespace, .severalHooks, .otherSeats])
         XCTAssertEqual(snapshot.loaded(at: .large).map(\.id), ["new-own", "own", "shared", "other"])
         XCTAssertNil(snapshot.knownStart?.blocks[.large]?.leftOut)
+        XCTAssertEqual(snapshot.knownStart?.blocks[.large]?.parts, 2)
     }
 
     func testASizeSetInFrontOfTheHookCounts() {

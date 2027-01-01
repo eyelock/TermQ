@@ -33,6 +33,9 @@ public struct SeatStartHook: Equatable, Sendable {
         self.needsShell = needsShell
     }
 
+    /// The places whose names are written out, not left for a shell.
+    public var literalPlaces: [String] { places.filter { !$0.contains("$") && !$0.contains("`") } }
+
     /// The namespaces without their share of the block.
     public var places: [String] {
         namespaces.map { $0.split(separator: "=").first.map(String.init) ?? $0 }

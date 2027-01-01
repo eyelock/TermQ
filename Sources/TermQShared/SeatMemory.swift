@@ -89,8 +89,11 @@ public struct SeatStartBlock: Equatable, Sendable {
     /// How many memories didn't fit. Nil when more than one hook prints a
     /// block: their counts overlap.
     public let leftOut: Int?
+    /// How many hooks print it, each held to the size's limit.
+    public let parts: Int
 
-    public init(included: [String], characters: Int = 0, leftOut: Int? = 0) {
+    public init(included: [String], characters: Int = 0, leftOut: Int? = 0, parts: Int = 1) {
+        self.parts = parts
         self.included = included
         self.characters = characters
         self.leftOut = leftOut
@@ -104,7 +107,7 @@ extension SeatStartBlock {
         var seen: Set<String> = []
         return SeatStartBlock(
             included: blocks.flatMap(\.included).filter { seen.insert($0).inserted },
-            characters: blocks.reduce(0) { $0 + $1.characters }, leftOut: nil)
+            characters: blocks.reduce(0) { $0 + $1.characters }, leftOut: nil, parts: blocks.count)
     }
 }
 
@@ -337,7 +340,7 @@ public enum SeatMemoryReader {
         // The hook can say the Wheelhouse's name when the harness has no label.
         let name =
             wheelhouse
-            ?? hooks.filter { !$0.needsShell }.flatMap(\.places).compactMap { SeatMemoryNames.seat(of: $0) }.first {
+            ?? hooks.flatMap(\.literalPlaces).compactMap { SeatMemoryNames.seat(of: $0) }.first {
                 $0.seat == seat
             }?.wheelhouse
         let bare = hooks.contains { $0.namespaces.isEmpty }

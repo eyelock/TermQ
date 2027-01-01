@@ -140,7 +140,8 @@ struct WheelhouseSeatMemoryView: View {
         if let block = snapshot.knownStart?.blocks[size] {
             let unread = snapshot.unread(at: size)
             let facts = [
-                Wording.charactersUsed(block.characters, of: size.limit), block.leftOut.map(Wording.leftOut),
+                Wording.charactersUsed(block.characters, of: size.limit * block.parts),
+                block.leftOut.map(Wording.leftOut),
                 unread > 0 ? Wording.unread(unread) : nil,
             ]
             Text(facts.compactMap { $0 }.joined(separator: " · "))
